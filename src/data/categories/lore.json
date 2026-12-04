@@ -1,0 +1,1198 @@
+{
+  "id": "lore",
+  "name": "Lore e Curiosidades",
+  "description": "História do universo VALORANT, origens dos agentes, codinomes e modos de jogo.",
+  "emoji": "📜",
+  "prompts": [
+    {
+      "id": "lore-01",
+      "question": "Cite um agente que vem das Américas",
+      "hint": "Tem baiana, mexicana, colombiano e alguns norte-americanos.",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "raze",
+          "name": "Raze",
+          "rarity": 30
+        },
+        {
+          "id": "reyna",
+          "name": "Reyna",
+          "rarity": 25
+        },
+        {
+          "id": "gekko",
+          "name": "Gekko",
+          "aliases": [
+            "Geco"
+          ],
+          "rarity": 12
+        },
+        {
+          "id": "brimstone",
+          "name": "Brimstone",
+          "aliases": [
+            "Brim"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "viper",
+          "name": "Viper",
+          "aliases": [
+            "Vaiper"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "tejo",
+          "name": "Tejo",
+          "rarity": 10
+        }
+      ],
+      "note": "Raze=Brasil (Salvador), Reyna=México, Tejo=Colômbia, Brimstone/Viper/Gekko=EUA."
+    },
+    {
+      "id": "lore-02",
+      "question": "Cite um agente que vem da Ásia",
+      "hint": "Coreia, China, Japão, Filipinas, Índia, Tailândia...",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "jett",
+          "name": "Jett",
+          "rarity": 22
+        },
+        {
+          "id": "sage",
+          "name": "Sage",
+          "rarity": 18
+        },
+        {
+          "id": "yoru",
+          "name": "Yoru",
+          "rarity": 15
+        },
+        {
+          "id": "neon",
+          "name": "Neon",
+          "rarity": 10
+        },
+        {
+          "id": "harbor",
+          "name": "Harbor",
+          "rarity": 8
+        },
+        {
+          "id": "iso",
+          "name": "Iso",
+          "rarity": 7
+        },
+        {
+          "id": "waylay",
+          "name": "Waylay",
+          "rarity": 6
+        },
+        {
+          "id": "fade",
+          "name": "Fade",
+          "rarity": 5
+        }
+      ],
+      "note": "Jett=Coreia do Sul, Sage e Iso=China, Yoru=Japão, Neon=Filipinas, Harbor=Índia, Waylay=Tailândia, Fade=Turquia (país transcontinental; aceita também em Europa)."
+    },
+    {
+      "id": "lore-03",
+      "question": "Cite um agente que vem da Europa",
+      "hint": "Londres, Alemanha, França, Suécia, Noruega, Escócia...",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "phoenix",
+          "name": "Phoenix",
+          "aliases": [
+            "Fenix"
+          ],
+          "rarity": 15
+        },
+        {
+          "id": "killjoy",
+          "name": "Killjoy",
+          "aliases": [
+            "KJ"
+          ],
+          "rarity": 15
+        },
+        {
+          "id": "chamber",
+          "name": "Chamber",
+          "rarity": 15
+        },
+        {
+          "id": "sova",
+          "name": "Sova",
+          "rarity": 15
+        },
+        {
+          "id": "breach",
+          "name": "Breach",
+          "rarity": 10
+        },
+        {
+          "id": "deadlock",
+          "name": "Deadlock",
+          "aliases": [
+            "DL"
+          ],
+          "rarity": 8
+        },
+        {
+          "id": "clove",
+          "name": "Clove",
+          "rarity": 8
+        },
+        {
+          "id": "miks",
+          "name": "Miks",
+          "rarity": 4
+        },
+        {
+          "id": "fade",
+          "name": "Fade",
+          "rarity": 3
+        }
+      ],
+      "note": "Phoenix=Reino Unido, Killjoy=Alemanha, Chamber=França, Sova=Rússia, Breach=Suécia, Deadlock=Noruega, Clove=Escócia, Miks=Croácia (2026, conferir), Fade=Turquia (transcontinental)."
+    },
+    {
+      "id": "lore-04",
+      "question": "Cite um agente que vem da África ou da Oceania",
+      "hint": "Gana, Marrocos, Senegal... e um país com cangurus.",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "cypher",
+          "name": "Cypher",
+          "aliases": [
+            "Cifra"
+          ],
+          "rarity": 30
+        },
+        {
+          "id": "astra",
+          "name": "Astra",
+          "rarity": 30
+        },
+        {
+          "id": "skye",
+          "name": "Skye",
+          "aliases": [
+            "Sky"
+          ],
+          "rarity": 25
+        },
+        {
+          "id": "veto",
+          "name": "Veto",
+          "rarity": 10
+        }
+      ],
+      "note": "Cypher=Marrocos, Astra=Gana, Veto=Senegal, Skye=Austrália."
+    },
+    {
+      "id": "lore-05",
+      "question": "Cite um país de origem de algum agente",
+      "hint": "Vale qualquer país que tenha pelo menos um agente — inclusive o nosso.",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "brasil",
+          "name": "Brasil",
+          "aliases": [
+            "Brazil"
+          ],
+          "rarity": 25
+        },
+        {
+          "id": "estados-unidos",
+          "name": "Estados Unidos",
+          "aliases": [
+            "EUA",
+            "USA",
+            "United States"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "coreia-do-sul",
+          "name": "Coreia do Sul",
+          "aliases": [
+            "Coreia",
+            "Korea",
+            "South Korea"
+          ],
+          "rarity": 8
+        },
+        {
+          "id": "japao",
+          "name": "Japão",
+          "aliases": [
+            "Japan"
+          ],
+          "rarity": 7
+        },
+        {
+          "id": "mexico",
+          "name": "México",
+          "aliases": [
+            "Mexico"
+          ],
+          "rarity": 7
+        },
+        {
+          "id": "china",
+          "name": "China",
+          "rarity": 6
+        },
+        {
+          "id": "reino-unido",
+          "name": "Reino Unido",
+          "aliases": [
+            "Inglaterra",
+            "Escocia",
+            "UK",
+            "United Kingdom"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "franca",
+          "name": "França",
+          "aliases": [
+            "France"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "alemanha",
+          "name": "Alemanha",
+          "aliases": [
+            "Germany"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "russia",
+          "name": "Rússia",
+          "aliases": [
+            "Russia"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "marrocos",
+          "name": "Marrocos",
+          "aliases": [
+            "Morocco"
+          ],
+          "rarity": 3
+        },
+        {
+          "id": "australia",
+          "name": "Austrália",
+          "aliases": [
+            "Australia"
+          ],
+          "rarity": 3
+        },
+        {
+          "id": "suecia",
+          "name": "Suécia",
+          "aliases": [
+            "Sweden"
+          ],
+          "rarity": 2
+        },
+        {
+          "id": "gana",
+          "name": "Gana",
+          "aliases": [
+            "Ghana"
+          ],
+          "rarity": 2
+        },
+        {
+          "id": "filipinas",
+          "name": "Filipinas",
+          "aliases": [
+            "Philippines"
+          ],
+          "rarity": 2
+        },
+        {
+          "id": "colombia",
+          "name": "Colômbia",
+          "aliases": [
+            "Colombia"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "turquia",
+          "name": "Turquia",
+          "aliases": [
+            "Turkey",
+            "Turkiye"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "india",
+          "name": "Índia",
+          "aliases": [
+            "India"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "noruega",
+          "name": "Noruega",
+          "aliases": [
+            "Norway"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "tailandia",
+          "name": "Tailândia",
+          "aliases": [
+            "Thailand"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "senegal",
+          "name": "Senegal",
+          "rarity": 0.5
+        },
+        {
+          "id": "croacia",
+          "name": "Croácia",
+          "aliases": [
+            "Croatia"
+          ],
+          "rarity": 0.5
+        }
+      ],
+      "note": "Omen, KAY/O e Vyse não têm país revelado. Escócia (Clove) e Inglaterra (Phoenix) contam como Reino Unido."
+    },
+    {
+      "id": "lore-06",
+      "question": "Cite o nome verdadeiro de um agente",
+      "hint": "Por trás do codinome tem gente com nome e sobrenome — a baiana, por exemplo, se chama Tayane.",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "tayane-alves",
+          "name": "Tayane Alves",
+          "aliases": [
+            "Tayane"
+          ],
+          "rarity": 15
+        },
+        {
+          "id": "liam-byrne",
+          "name": "Liam Byrne",
+          "aliases": [
+            "Liam",
+            "Byrne"
+          ],
+          "rarity": 12
+        },
+        {
+          "id": "sabine-callas",
+          "name": "Sabine Callas",
+          "aliases": [
+            "Sabine",
+            "Callas"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "klara-bohringer",
+          "name": "Klara Böhringer",
+          "aliases": [
+            "Klara",
+            "Bohringer"
+          ],
+          "rarity": 8
+        },
+        {
+          "id": "jamie-adeyemi",
+          "name": "Jamie Adeyemi",
+          "aliases": [
+            "Jamie",
+            "Adeyemi"
+          ],
+          "rarity": 8
+        },
+        {
+          "id": "amir-el-amari",
+          "name": "Amir El Amari",
+          "aliases": [
+            "Amir",
+            "El Amari"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "sasha-novikov",
+          "name": "Sasha Novikov",
+          "aliases": [
+            "Sasha",
+            "Novikov"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "zyanya-mondragon",
+          "name": "Zyanya Mondragón",
+          "aliases": [
+            "Zyanya",
+            "Mondragon"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "han-sunwoo",
+          "name": "Han Sunwoo",
+          "aliases": [
+            "Sunwoo"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "vincent-fabron",
+          "name": "Vincent Fabron",
+          "aliases": [
+            "Vincent",
+            "Fabron"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "erik-torsten",
+          "name": "Erik Torsten",
+          "aliases": [
+            "Erik",
+            "Torsten"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "kirra-foster",
+          "name": "Kirra Foster",
+          "aliases": [
+            "Kirra",
+            "Foster"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "ryo-kiritani",
+          "name": "Ryo Kiritani",
+          "aliases": [
+            "Ryo",
+            "Kiritani"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "efia-danso",
+          "name": "Efia Danso",
+          "aliases": [
+            "Efia",
+            "Danso"
+          ],
+          "rarity": 3
+        },
+        {
+          "id": "wei-ling-ying",
+          "name": "Wei Ling Ying",
+          "aliases": [
+            "Ling Ying",
+            "Wei"
+          ],
+          "rarity": 3
+        },
+        {
+          "id": "tala-nicole-dimaapi-valdez",
+          "name": "Tala Nicole Dimaapi Valdez",
+          "aliases": [
+            "Tala",
+            "Tala Valdez",
+            "Dimaapi"
+          ],
+          "rarity": 3
+        },
+        {
+          "id": "mateo-armendariz-de-la-fuente",
+          "name": "Mateo Armendáriz de la Fuente",
+          "aliases": [
+            "Mateo",
+            "Armendariz",
+            "Mateo Armendariz"
+          ],
+          "rarity": 3
+        },
+        {
+          "id": "hazal-eyletmez",
+          "name": "Hazal Eyletmez",
+          "aliases": [
+            "Hazal",
+            "Eyletmez"
+          ],
+          "rarity": 2
+        },
+        {
+          "id": "varun-batra",
+          "name": "Varun Batra",
+          "aliases": [
+            "Varun",
+            "Batra"
+          ],
+          "rarity": 2
+        },
+        {
+          "id": "li-zhao-yu",
+          "name": "Li Zhao Yu",
+          "aliases": [
+            "Zhao Yu"
+          ],
+          "rarity": 1
+        }
+      ],
+      "note": "Raze=Tayane Alves, Brimstone=Liam Byrne, Viper=Sabine Callas, Killjoy=Klara Böhringer, Phoenix=Jamie Adeyemi, Cypher=Amir El Amari, Sova=Sasha Novikov, Reyna=Zyanya Mondragón, Jett=Han Sunwoo, Chamber=Vincent Fabron, Breach=Erik Torsten, Skye=Kirra Foster, Yoru=Ryo Kiritani, Astra=Efia Danso, Sage=Wei Ling Ying, Neon=Tala Nicole Dimaapi Valdez, Gekko=Mateo Armendáriz de la Fuente, Fade=Hazal Eyletmez, Harbor=Varun Batra, Iso=Li Zhao Yu. Jett e Iso são os menos verificados (fontes secundárias); conferir."
+    },
+    {
+      "id": "lore-07",
+      "question": "Cite um agente Radiante (poderes vêm do próprio corpo, por causa da radianita)",
+      "hint": "Não vale quem depende de gadget, drone ou armadura: o poder está neles.",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "phoenix",
+          "name": "Phoenix",
+          "aliases": [
+            "Fenix"
+          ],
+          "rarity": 15
+        },
+        {
+          "id": "jett",
+          "name": "Jett",
+          "rarity": 15
+        },
+        {
+          "id": "sage",
+          "name": "Sage",
+          "rarity": 12
+        },
+        {
+          "id": "reyna",
+          "name": "Reyna",
+          "rarity": 12
+        },
+        {
+          "id": "omen",
+          "name": "Omen",
+          "rarity": 10
+        },
+        {
+          "id": "neon",
+          "name": "Neon",
+          "rarity": 6
+        },
+        {
+          "id": "yoru",
+          "name": "Yoru",
+          "rarity": 6
+        },
+        {
+          "id": "skye",
+          "name": "Skye",
+          "aliases": [
+            "Sky"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "astra",
+          "name": "Astra",
+          "rarity": 5
+        },
+        {
+          "id": "fade",
+          "name": "Fade",
+          "rarity": 4
+        },
+        {
+          "id": "iso",
+          "name": "Iso",
+          "rarity": 3
+        },
+        {
+          "id": "clove",
+          "name": "Clove",
+          "rarity": 3
+        },
+        {
+          "id": "waylay",
+          "name": "Waylay",
+          "rarity": 2
+        }
+      ],
+      "note": "Lista conservadora; Harbor (poder vem de artefato), Vyse e outros casos ambíguos ficaram de fora."
+    },
+    {
+      "id": "lore-08",
+      "question": "Cite um agente que NÃO é Radiante (luta com tecnologia, armas ou equipamento)",
+      "hint": "Robôs, drones, câmeras, explosivos, braços mecânicos...",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "killjoy",
+          "name": "Killjoy",
+          "aliases": [
+            "KJ"
+          ],
+          "rarity": 20
+        },
+        {
+          "id": "raze",
+          "name": "Raze",
+          "rarity": 15
+        },
+        {
+          "id": "cypher",
+          "name": "Cypher",
+          "aliases": [
+            "Cifra"
+          ],
+          "rarity": 12
+        },
+        {
+          "id": "brimstone",
+          "name": "Brimstone",
+          "aliases": [
+            "Brim"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "viper",
+          "name": "Viper",
+          "aliases": [
+            "Vaiper"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "kay-o",
+          "name": "KAY/O",
+          "aliases": [
+            "KAYO",
+            "Kay O",
+            "Kayo"
+          ],
+          "rarity": 8
+        },
+        {
+          "id": "sova",
+          "name": "Sova",
+          "rarity": 8
+        },
+        {
+          "id": "breach",
+          "name": "Breach",
+          "rarity": 7
+        },
+        {
+          "id": "chamber",
+          "name": "Chamber",
+          "rarity": 5
+        },
+        {
+          "id": "deadlock",
+          "name": "Deadlock",
+          "aliases": [
+            "DL"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "tejo",
+          "name": "Tejo",
+          "rarity": 3
+        }
+      ],
+      "note": "KAY/O é um robô construído justamente para suprimir Radiantes. Lista conservadora."
+    },
+    {
+      "id": "lore-09",
+      "question": "Cite um agente que já estava no jogo no lançamento (junho de 2020)",
+      "hint": "Eram 11. A Killjoy chegou só depois.",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "jett",
+          "name": "Jett",
+          "rarity": 14
+        },
+        {
+          "id": "phoenix",
+          "name": "Phoenix",
+          "aliases": [
+            "Fenix"
+          ],
+          "rarity": 12
+        },
+        {
+          "id": "sage",
+          "name": "Sage",
+          "rarity": 12
+        },
+        {
+          "id": "sova",
+          "name": "Sova",
+          "rarity": 10
+        },
+        {
+          "id": "brimstone",
+          "name": "Brimstone",
+          "aliases": [
+            "Brim"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "viper",
+          "name": "Viper",
+          "aliases": [
+            "Vaiper"
+          ],
+          "rarity": 9
+        },
+        {
+          "id": "omen",
+          "name": "Omen",
+          "rarity": 9
+        },
+        {
+          "id": "cypher",
+          "name": "Cypher",
+          "aliases": [
+            "Cifra"
+          ],
+          "rarity": 8
+        },
+        {
+          "id": "raze",
+          "name": "Raze",
+          "rarity": 8
+        },
+        {
+          "id": "reyna",
+          "name": "Reyna",
+          "rarity": 7
+        },
+        {
+          "id": "breach",
+          "name": "Breach",
+          "rarity": 5
+        }
+      ]
+    },
+    {
+      "id": "lore-10",
+      "question": "Cite um modo de jogo do VALORANT (atual ou que já passou pelo jogo)",
+      "hint": "Além do ranqueado tem modo de treino, modo rápido, modo de mira e alguns temporários bem malucos.",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "competitivo",
+          "name": "Competitivo",
+          "aliases": [
+            "Ranked",
+            "Ranqueada",
+            "Rankeada",
+            "Ranqueado"
+          ],
+          "rarity": 25
+        },
+        {
+          "id": "sem-classificacao",
+          "name": "Sem Classificação",
+          "aliases": [
+            "Unrated",
+            "Normal",
+            "Sem Rank"
+          ],
+          "rarity": 15
+        },
+        {
+          "id": "mata-mata-tct",
+          "name": "Mata-Mata TCT",
+          "aliases": [
+            "Mata-Mata",
+            "Deathmatch",
+            "DM",
+            "TCT",
+            "Todos Contra Todos"
+          ],
+          "rarity": 15
+        },
+        {
+          "id": "disputa-da-spike",
+          "name": "Disputa da Spike",
+          "aliases": [
+            "Spike Rush"
+          ],
+          "rarity": 12
+        },
+        {
+          "id": "mata-mata-em-equipe",
+          "name": "Mata-Mata em Equipe",
+          "aliases": [
+            "Team Deathmatch",
+            "TDM"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "swiftplay",
+          "name": "Swiftplay",
+          "rarity": 6
+        },
+        {
+          "id": "premier",
+          "name": "Premier",
+          "rarity": 4
+        },
+        {
+          "id": "personalizada",
+          "name": "Personalizada",
+          "aliases": [
+            "Custom",
+            "Partida Personalizada"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "disparada",
+          "name": "Disparada",
+          "aliases": [
+            "Escalation"
+          ],
+          "rarity": 3
+        },
+        {
+          "id": "replicacao",
+          "name": "Replicação",
+          "aliases": [
+            "Replication"
+          ],
+          "rarity": 3
+        },
+        {
+          "id": "retake",
+          "name": "Retake",
+          "rarity": 2
+        }
+      ],
+      "note": "Nomes PT-BR confirmados em playvalorant.com/pt-br e suporte Riot: 'Disputa da Spike' (Spike Rush), 'Disparada' (Escalation!), 'Replicação', 'Mata-Mata em Equipe', 'Mata-Mata TCT'. Nome PT-BR do Swiftplay não confirmado. Retake (3v3) chegou no Ato 4 de 2026."
+    },
+    {
+      "id": "lore-11",
+      "question": "Cite um conceito ou organização da lore do VALORANT",
+      "hint": "O mineral que dá poderes, o evento que mudou o mundo, a empresa que lucra com tudo...",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "radianita",
+          "name": "Radianita",
+          "aliases": [
+            "Radianite"
+          ],
+          "rarity": 25
+        },
+        {
+          "id": "protocolo-valorant",
+          "name": "Protocolo VALORANT",
+          "aliases": [
+            "Protocolo",
+            "VALORANT Protocol",
+            "Protocol"
+          ],
+          "rarity": 15
+        },
+        {
+          "id": "primeiro-raio",
+          "name": "Primeiro Raio",
+          "aliases": [
+            "First Light"
+          ],
+          "rarity": 15
+        },
+        {
+          "id": "kingdom",
+          "name": "Kingdom",
+          "aliases": [
+            "Kingdom Corporation",
+            "Kingdom Corp",
+            "Kingdom Industries"
+          ],
+          "rarity": 12
+        },
+        {
+          "id": "terra-omega",
+          "name": "Terra Ômega",
+          "aliases": [
+            "Omega Earth",
+            "Terra Espelhada",
+            "Mirror Earth"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "radiantes",
+          "name": "Radiantes",
+          "aliases": [
+            "Radiants",
+            "Radiante"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "terra-alfa",
+          "name": "Terra Alfa",
+          "aliases": [
+            "Alpha Earth"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "spike",
+          "name": "Spike",
+          "aliases": [
+            "Bomba"
+          ],
+          "rarity": 5
+        }
+      ],
+      "note": "Primeiro Raio = evento que espalhou radianita e criou os Radiantes. Terra Alfa/Ômega = as duas Terras paralelas. A Spike é um dispositivo de radianita."
+    },
+    {
+      "id": "lore-12",
+      "question": "Cite o codinome interno (nome nos arquivos do jogo) de algum agente",
+      "hint": "Datamines revelaram apelidos internos: a Jett era tratada como arte marcial chinesa, a Viper como uma doença global...",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "wushu",
+          "name": "Wushu",
+          "rarity": 20
+        },
+        {
+          "id": "pandemic",
+          "name": "Pandemic",
+          "aliases": [
+            "Pandemia"
+          ],
+          "rarity": 15
+        },
+        {
+          "id": "wraith",
+          "name": "Wraith",
+          "rarity": 12
+        },
+        {
+          "id": "thorne",
+          "name": "Thorne",
+          "rarity": 10
+        },
+        {
+          "id": "gumshoe",
+          "name": "Gumshoe",
+          "rarity": 8
+        },
+        {
+          "id": "hunter",
+          "name": "Hunter",
+          "rarity": 8
+        },
+        {
+          "id": "sarge",
+          "name": "Sarge",
+          "rarity": 6
+        },
+        {
+          "id": "vampire",
+          "name": "Vampire",
+          "aliases": [
+            "Vampiro"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "deadeye",
+          "name": "Deadeye",
+          "rarity": 4
+        },
+        {
+          "id": "grenadier",
+          "name": "Grenadier",
+          "rarity": 3
+        },
+        {
+          "id": "rift",
+          "name": "Rift",
+          "rarity": 3
+        },
+        {
+          "id": "clay",
+          "name": "Clay",
+          "rarity": 3
+        },
+        {
+          "id": "smonk",
+          "name": "Smonk",
+          "rarity": 2
+        },
+        {
+          "id": "stealth",
+          "name": "Stealth",
+          "rarity": 2
+        },
+        {
+          "id": "guide",
+          "name": "Guide",
+          "rarity": 2
+        },
+        {
+          "id": "sprinter",
+          "name": "Sprinter",
+          "rarity": 1
+        },
+        {
+          "id": "aggrobot",
+          "name": "Aggrobot",
+          "rarity": 1
+        }
+      ],
+      "note": "Confirmados em reportagem: Wushu (Jett), Pandemic (Viper), Wraith (Omen), Thorne (Sage), Gumshoe (Cypher), Hunter (Sova). Os demais vêm de datamines conhecidos: Sarge (Brimstone), Vampire (Reyna), Deadeye (Chamber), Grenadier (KAY/O), Rift (Astra), Clay (Raze), Smonk (Clove), Stealth (Yoru), Guide (Skye), Sprinter (Neon), Aggrobot (Gekko) — menos certos."
+    },
+    {
+      "id": "lore-13",
+      "question": "Cite um agente lançado de 2024 para cá",
+      "hint": "Uma controladora escocesa, uma sentinela metálica, um colombiano, uma tailandesa...",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "clove",
+          "name": "Clove",
+          "rarity": 18
+        },
+        {
+          "id": "vyse",
+          "name": "Vyse",
+          "rarity": 18
+        },
+        {
+          "id": "tejo",
+          "name": "Tejo",
+          "rarity": 18
+        },
+        {
+          "id": "waylay",
+          "name": "Waylay",
+          "rarity": 15
+        },
+        {
+          "id": "veto",
+          "name": "Veto",
+          "rarity": 12
+        },
+        {
+          "id": "miks",
+          "name": "Miks",
+          "rarity": 10
+        },
+        {
+          "id": "hush",
+          "name": "Hush",
+          "rarity": 5
+        }
+      ],
+      "note": "Clove (mar/2024), Vyse (ago/2024), Tejo (jan/2025), Waylay (mar/2025), Veto (2025), Miks (mar/2026, Controlador, Croácia), Hush (Duelista, out/2026 segundo fonte secundária — conferir)."
+    },
+    {
+      "id": "lore-14",
+      "question": "Cite uma moeda ou tipo de ponto do VALORANT",
+      "hint": "Tem a que você compra com dinheiro de verdade, a que melhora skin, a da loja de agentes e a que você gasta no round.",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "pontos-valorant",
+          "name": "Pontos VALORANT",
+          "aliases": [
+            "VP",
+            "Valorant Points"
+          ],
+          "rarity": 35
+        },
+        {
+          "id": "pontos-radianita",
+          "name": "Pontos Radianita",
+          "aliases": [
+            "RP",
+            "Radianite Points",
+            "Radianita"
+          ],
+          "rarity": 25
+        },
+        {
+          "id": "creditos-kingdom",
+          "name": "Créditos Kingdom",
+          "aliases": [
+            "Kingdom Credits",
+            "KC",
+            "Creditos da Kingdom"
+          ],
+          "rarity": 15
+        },
+        {
+          "id": "creditos",
+          "name": "Créditos",
+          "aliases": [
+            "Credits",
+            "Grana",
+            "Creditos da partida"
+          ],
+          "rarity": 12
+        },
+        {
+          "id": "pontos-de-ultimate",
+          "name": "Pontos de Ultimate",
+          "aliases": [
+            "Ult Points",
+            "Orbes",
+            "Orbes de Ultimate"
+          ],
+          "rarity": 3
+        }
+      ],
+      "note": "Nome PT-BR exato de Kingdom Credits no cliente não confirmado."
+    }
+  ]
+}

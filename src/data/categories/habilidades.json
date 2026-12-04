@@ -1,0 +1,1151 @@
+{
+  "id": "habilidades",
+  "name": "Habilidades",
+  "description": "Habilidades e ultimates com os nomes oficiais do cliente em português.",
+  "emoji": "✨",
+  "prompts": [
+    {
+      "id": "habilidades-01",
+      "question": "Cite uma habilidade que cura",
+      "hint": "Não precisa ser só de aliado: tem quem se cure sozinho.",
+      "rarity_estimated": true,
+      "note": "Labareda e Mãos Quentes curam o Phoenix; Devorar cura a Reyna; Pulso M (Miks) tem modo de cura.",
+      "answers": [
+        {
+          "id": "orbe-curativo",
+          "name": "Orbe Curativo",
+          "aliases": [
+            "Healing Orb",
+            "Cura da Sage"
+          ],
+          "rarity": 40
+        },
+        {
+          "id": "reflorescer",
+          "name": "Reflorescer",
+          "aliases": [
+            "Regrowth",
+            "Cura da Skye"
+          ],
+          "rarity": 15
+        },
+        {
+          "id": "maos-quentes",
+          "name": "Mãos Quentes",
+          "aliases": [
+            "Hot Hands",
+            "Molotov do Phoenix"
+          ],
+          "rarity": 12
+        },
+        {
+          "id": "devorar",
+          "name": "Devorar",
+          "aliases": [
+            "Devour"
+          ],
+          "rarity": 15
+        },
+        {
+          "id": "revitalizar",
+          "name": "Revitalizar",
+          "aliases": [
+            "Pick-me-up"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "pulso-m",
+          "name": "Pulso M",
+          "aliases": [
+            "M-pulse"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "labareda",
+          "name": "Labareda",
+          "aliases": [
+            "Blaze",
+            "Parede de Fogo"
+          ],
+          "rarity": 3
+        }
+      ]
+    },
+    {
+      "id": "habilidades-02",
+      "question": "Cite uma ultimate que revela inimigos",
+      "hint": "Ultimates que mostram onde o inimigo está.",
+      "rarity_estimated": true,
+      "note": "Rastreadores (Skye) localiza e persegue os inimigos mais próximos; aceita.",
+      "answers": [
+        {
+          "id": "furia-do-cacador",
+          "name": "Fúria do Caçador",
+          "aliases": [
+            "Hunter's Fury",
+            "Ult do Sova"
+          ],
+          "rarity": 45
+        },
+        {
+          "id": "assalto-neural",
+          "name": "Assalto Neural",
+          "aliases": [
+            "Neural Theft"
+          ],
+          "rarity": 25
+        },
+        {
+          "id": "veu-da-noite",
+          "name": "Véu da Noite",
+          "aliases": [
+            "Nightfall"
+          ],
+          "rarity": 15
+        },
+        {
+          "id": "rastreadores",
+          "name": "Rastreadores",
+          "aliases": [
+            "Seekers"
+          ],
+          "rarity": 15
+        }
+      ]
+    },
+    {
+      "id": "habilidades-03",
+      "question": "Cite uma habilidade que cega (flash)",
+      "hint": "Pense nas habilidades que fazem o inimigo virar a cara.",
+      "rarity_estimated": true,
+      "note": "Olhar Voraz e Paranoia são \"miopia\", mas a comunidade chama de flash.",
+      "answers": [
+        {
+          "id": "bola-curva",
+          "name": "Bola Curva",
+          "aliases": [
+            "Curveball",
+            "Flash do Phoenix"
+          ],
+          "rarity": 22
+        },
+        {
+          "id": "luz-desbravadora",
+          "name": "Luz Desbravadora",
+          "aliases": [
+            "Guiding Light",
+            "Passarinho da Skye"
+          ],
+          "rarity": 14
+        },
+        {
+          "id": "estopim",
+          "name": "Estopim",
+          "aliases": [
+            "Flashpoint",
+            "Flash do Breach"
+          ],
+          "rarity": 12
+        },
+        {
+          "id": "granada-clarao",
+          "name": "GRANADA/clarão",
+          "aliases": [
+            "FLASH/drive",
+            "Flash do KAYO"
+          ],
+          "rarity": 14
+        },
+        {
+          "id": "ponto-cego",
+          "name": "Ponto Cego",
+          "aliases": [
+            "Blindside"
+          ],
+          "rarity": 8
+        },
+        {
+          "id": "olhar-voraz",
+          "name": "Olhar Voraz",
+          "aliases": [
+            "Leer",
+            "Olho da Reyna"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "dizzy",
+          "name": "Dizzy",
+          "rarity": 8
+        },
+        {
+          "id": "paranoia",
+          "name": "Paranoia",
+          "rarity": 7
+        },
+        {
+          "id": "lampejo",
+          "name": "Lampejo",
+          "aliases": [
+            "Flashbulb"
+          ],
+          "rarity": 3
+        }
+      ]
+    },
+    {
+      "id": "habilidades-04",
+      "question": "Cite uma ultimate de Duelista",
+      "hint": "Facas, lança-foguetes, renascer...",
+      "rarity_estimated": true,
+      "note": "Lista conferida com dados do cliente (valorant-api.com, pt-BR) de nov/2026, até a Hush (out/2026). Revisar quando sair agente novo.",
+      "answers": [
+        {
+          "id": "tormenta-de-aco",
+          "name": "Tormenta de Aço",
+          "aliases": [
+            "Blade Storm",
+            "Tempestade de Lâminas",
+            "Facas da Jett"
+          ],
+          "rarity": 32
+        },
+        {
+          "id": "estraga-prazeres",
+          "name": "Estraga-prazeres",
+          "aliases": [
+            "Showstopper",
+            "Bazuca da Raze",
+            "Lança-foguetes"
+          ],
+          "rarity": 18
+        },
+        {
+          "id": "renascimento",
+          "name": "Renascimento",
+          "aliases": [
+            "Run it Back"
+          ],
+          "rarity": 15
+        },
+        {
+          "id": "imperatriz",
+          "name": "Imperatriz",
+          "aliases": [
+            "Empress"
+          ],
+          "rarity": 15
+        },
+        {
+          "id": "espionagem-dimensional",
+          "name": "Espionagem Dimensional",
+          "aliases": [
+            "Dimensional Drift"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "sobrecarga",
+          "name": "Sobrecarga",
+          "aliases": [
+            "Overdrive"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "contrato-de-abate",
+          "name": "Contrato de Abate",
+          "aliases": [
+            "Kill Contract"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "caminhos-convergentes",
+          "name": "Caminhos Convergentes",
+          "aliases": [
+            "Convergent Paths"
+          ],
+          "rarity": 3
+        },
+        {
+          "id": "suspensao",
+          "name": "Suspensão",
+          "aliases": [
+            "Suspension"
+          ],
+          "rarity": 2
+        }
+      ]
+    },
+    {
+      "id": "habilidades-05",
+      "question": "Cite uma ultimate de Controlador",
+      "hint": "Bombardeio, viagem pelas sombras, poço de veneno...",
+      "rarity_estimated": true,
+      "note": "Lista conferida com dados do cliente (valorant-api.com, pt-BR) de nov/2026, até a Hush (out/2026). Revisar quando sair agente novo.",
+      "answers": [
+        {
+          "id": "ataque-orbital",
+          "name": "Ataque Orbital",
+          "aliases": [
+            "Orbital Strike"
+          ],
+          "rarity": 25
+        },
+        {
+          "id": "salto-das-sombras",
+          "name": "Salto das Sombras",
+          "aliases": [
+            "From the Shadows"
+          ],
+          "rarity": 25
+        },
+        {
+          "id": "poco-peconhento",
+          "name": "Poço Peçonhento",
+          "aliases": [
+            "Viper's Pit"
+          ],
+          "rarity": 20
+        },
+        {
+          "id": "divisa-cosmica",
+          "name": "Divisa Cósmica",
+          "aliases": [
+            "Cosmic Divide",
+            "Divisão Cósmica"
+          ],
+          "rarity": 8
+        },
+        {
+          "id": "acerto-de-contas",
+          "name": "Acerto de Contas",
+          "aliases": [
+            "Reckoning"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "ainda-nao-morri",
+          "name": "Ainda Não Morri",
+          "aliases": [
+            "Not Dead Yet"
+          ],
+          "rarity": 12
+        },
+        {
+          "id": "melodia-sismica",
+          "name": "Melodia Sísmica",
+          "aliases": [
+            "Bassquake"
+          ],
+          "rarity": 5
+        }
+      ]
+    },
+    {
+      "id": "habilidades-06",
+      "question": "Cite uma ultimate de Sentinela",
+      "hint": "Tem uma que traz aliado de volta à vida.",
+      "rarity_estimated": true,
+      "note": "Lista conferida com dados do cliente (valorant-api.com, pt-BR) de nov/2026, até a Hush (out/2026). Revisar quando sair agente novo.",
+      "answers": [
+        {
+          "id": "ressurreicao",
+          "name": "Ressurreição",
+          "aliases": [
+            "Resurrection",
+            "Revive",
+            "Reviver"
+          ],
+          "rarity": 35
+        },
+        {
+          "id": "confinamento",
+          "name": "Confinamento",
+          "aliases": [
+            "Lockdown"
+          ],
+          "rarity": 20
+        },
+        {
+          "id": "assalto-neural",
+          "name": "Assalto Neural",
+          "aliases": [
+            "Neural Theft"
+          ],
+          "rarity": 15
+        },
+        {
+          "id": "tour-de-force",
+          "name": "Tour de Force",
+          "rarity": 12
+        },
+        {
+          "id": "aniquilacao",
+          "name": "Aniquilação",
+          "aliases": [
+            "Annihilation"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "jardim-de-aco",
+          "name": "Jardim de Aço",
+          "aliases": [
+            "Steel Garden"
+          ],
+          "rarity": 7
+        },
+        {
+          "id": "evolucao",
+          "name": "Evolução",
+          "aliases": [
+            "Evolution"
+          ],
+          "rarity": 5
+        }
+      ]
+    },
+    {
+      "id": "habilidades-07",
+      "question": "Cite uma ultimate de Iniciador",
+      "hint": "Arco, terremoto, criaturas, mísseis...",
+      "rarity_estimated": true,
+      "note": "Lista conferida com dados do cliente (valorant-api.com, pt-BR) de nov/2026, até a Hush (out/2026). Revisar quando sair agente novo.",
+      "answers": [
+        {
+          "id": "furia-do-cacador",
+          "name": "Fúria do Caçador",
+          "aliases": [
+            "Hunter's Fury",
+            "Ult do Sova"
+          ],
+          "rarity": 35
+        },
+        {
+          "id": "onda-trovejante",
+          "name": "Onda Trovejante",
+          "aliases": [
+            "Rolling Thunder"
+          ],
+          "rarity": 15
+        },
+        {
+          "id": "rastreadores",
+          "name": "Rastreadores",
+          "aliases": [
+            "Seekers"
+          ],
+          "rarity": 12
+        },
+        {
+          "id": "anular-cmd",
+          "name": "ANULAR/cmd",
+          "aliases": [
+            "NULL/cmd"
+          ],
+          "rarity": 12
+        },
+        {
+          "id": "veu-da-noite",
+          "name": "Véu da Noite",
+          "aliases": [
+            "Nightfall"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "thrash",
+          "name": "Thrash",
+          "rarity": 9
+        },
+        {
+          "id": "armagedom",
+          "name": "Armagedom",
+          "aliases": [
+            "Armageddon"
+          ],
+          "rarity": 7
+        }
+      ]
+    },
+    {
+      "id": "habilidades-08",
+      "question": "Cite uma habilidade de smoke",
+      "hint": "Qualquer habilidade que bloqueia a visão com fumaça (ou algo parecido).",
+      "rarity_estimated": true,
+      "note": "Inclui as fumaças do Miks (Ressonância) e a Maré Alta da Harbor, que bloqueia visão.",
+      "answers": [
+        {
+          "id": "manto-sombrio",
+          "name": "Manto Sombrio",
+          "aliases": [
+            "Dark Cover",
+            "Smoke do Omen"
+          ],
+          "rarity": 25
+        },
+        {
+          "id": "fumaca-celeste",
+          "name": "Fumaça Celeste",
+          "aliases": [
+            "Sky Smoke",
+            "Smoke do Brim"
+          ],
+          "rarity": 20
+        },
+        {
+          "id": "nuvem-venenosa",
+          "name": "Nuvem Venenosa",
+          "aliases": [
+            "Poison Cloud",
+            "Orbe da Viper"
+          ],
+          "rarity": 8
+        },
+        {
+          "id": "cortina-toxica",
+          "name": "Cortina Tóxica",
+          "aliases": [
+            "Toxic Screen",
+            "Parede da Viper"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "nebulosa",
+          "name": "Nebulosa",
+          "aliases": [
+            "Nebula"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "erupcao-das-brumas",
+          "name": "Erupção das Brumas",
+          "aliases": [
+            "Cloudburst",
+            "Smoke da Jett"
+          ],
+          "rarity": 12
+        },
+        {
+          "id": "artimanha",
+          "name": "Artimanha",
+          "aliases": [
+            "Ruse"
+          ],
+          "rarity": 8
+        },
+        {
+          "id": "enseada",
+          "name": "Enseada",
+          "aliases": [
+            "Cove"
+          ],
+          "rarity": 3
+        },
+        {
+          "id": "mare-alta",
+          "name": "Maré Alta",
+          "aliases": [
+            "High Tide"
+          ],
+          "rarity": 2
+        },
+        {
+          "id": "ressonancia",
+          "name": "Ressonância",
+          "aliases": [
+            "Waveform"
+          ],
+          "rarity": 3
+        },
+        {
+          "id": "poco-peconhento",
+          "name": "Poço Peçonhento",
+          "aliases": [
+            "Viper's Pit"
+          ],
+          "rarity": 3
+        }
+      ]
+    },
+    {
+      "id": "habilidades-09",
+      "question": "Cite uma habilidade que causa concussão (atordoa)",
+      "hint": "O inimigo fica tonto, com a mira tremendo.",
+      "rarity_estimated": true,
+      "note": "Pulso M (Miks) no modo concussão; Wingman concussiona quando não tem bomba para plantar/desarmar.",
+      "answers": [
+        {
+          "id": "falha-tectonica",
+          "name": "Falha Tectônica",
+          "aliases": [
+            "Fault Line",
+            "Stun do Breach"
+          ],
+          "rarity": 35
+        },
+        {
+          "id": "onda-trovejante",
+          "name": "Onda Trovejante",
+          "aliases": [
+            "Rolling Thunder"
+          ],
+          "rarity": 20
+        },
+        {
+          "id": "pulso-nova",
+          "name": "Pulso Nova",
+          "aliases": [
+            "Nova Pulse"
+          ],
+          "rarity": 15
+        },
+        {
+          "id": "sensor-sonico",
+          "name": "Sensor Sônico",
+          "aliases": [
+            "Sonic Sensor"
+          ],
+          "rarity": 12
+        },
+        {
+          "id": "wingman",
+          "name": "Wingman",
+          "rarity": 10
+        },
+        {
+          "id": "pulso-m",
+          "name": "Pulso M",
+          "aliases": [
+            "M-pulse"
+          ],
+          "rarity": 8
+        }
+      ]
+    },
+    {
+      "id": "habilidades-10",
+      "question": "Cite uma habilidade que deixa o inimigo lento",
+      "hint": "Pense em gelo, armadilhas e redes.",
+      "rarity_estimated": true,
+      "note": "Saturação (Waylay) aplica \"obstrução\", que inclui lentidão; Melodia Sísmica (Miks) também deixa lento. Conferir se houver rework.",
+      "answers": [
+        {
+          "id": "orbe-de-lentidao",
+          "name": "Orbe de Lentidão",
+          "aliases": [
+            "Slow Orb",
+            "Slow da Sage"
+          ],
+          "rarity": 50
+        },
+        {
+          "id": "marca-registrada",
+          "name": "Marca Registrada",
+          "aliases": [
+            "Trademark"
+          ],
+          "rarity": 20
+        },
+        {
+          "id": "gravnet",
+          "name": "GravNet",
+          "aliases": [
+            "Rede Gravitacional"
+          ],
+          "rarity": 15
+        },
+        {
+          "id": "melodia-sismica",
+          "name": "Melodia Sísmica",
+          "aliases": [
+            "Bassquake"
+          ],
+          "rarity": 8
+        },
+        {
+          "id": "saturacao",
+          "name": "Saturação",
+          "aliases": [
+            "Saturate"
+          ],
+          "rarity": 7
+        }
+      ]
+    },
+    {
+      "id": "habilidades-11",
+      "question": "Cite uma habilidade que explode ou queima causando dano",
+      "hint": "Granadas, molotovs, robôs explosivos, mísseis...",
+      "rarity_estimated": true,
+      "note": "Ultimates também valem. Carga de Explosivos (Raze) ficou de fora: hoje serve para mobilidade, sem dano confiável a inimigos (conferir).",
+      "answers": [
+        {
+          "id": "cartuchos-de-tinta",
+          "name": "Cartuchos de Tinta",
+          "aliases": [
+            "Paint Shells",
+            "Granada da Raze"
+          ],
+          "rarity": 15
+        },
+        {
+          "id": "bumba",
+          "name": "Bumba",
+          "aliases": [
+            "Boom Bot",
+            "Bumbot",
+            "Robozinho da Raze"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "incendiario",
+          "name": "Incendiário",
+          "aliases": [
+            "Incendiary",
+            "Molly do Brim",
+            "Molotov do Brim"
+          ],
+          "rarity": 12
+        },
+        {
+          "id": "nanoenxame",
+          "name": "Nanoenxame",
+          "aliases": [
+            "Nanoswarm",
+            "Nano"
+          ],
+          "rarity": 12
+        },
+        {
+          "id": "estraga-prazeres",
+          "name": "Estraga-prazeres",
+          "aliases": [
+            "Showstopper",
+            "Bazuca da Raze",
+            "Lança-foguetes"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "ataque-orbital",
+          "name": "Ataque Orbital",
+          "aliases": [
+            "Orbital Strike"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "veneno-de-cobra",
+          "name": "Veneno de Cobra",
+          "aliases": [
+            "Snake Bite",
+            "Molly da Viper"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "maos-quentes",
+          "name": "Mãos Quentes",
+          "aliases": [
+            "Hot Hands",
+            "Molotov do Phoenix"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "flecha-de-choque",
+          "name": "Flecha de Choque",
+          "aliases": [
+            "Shock Bolt",
+            "Shock Dart"
+          ],
+          "rarity": 7
+        },
+        {
+          "id": "frag-mento",
+          "name": "FRAG/mento",
+          "aliases": [
+            "FRAG/ment"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "pos-choque",
+          "name": "Pós-choque",
+          "aliases": [
+            "Aftershock"
+          ],
+          "rarity": 3
+        },
+        {
+          "id": "mosh-pit",
+          "name": "Mosh Pit",
+          "rarity": 3
+        },
+        {
+          "id": "rajada-guiada",
+          "name": "Rajada Guiada",
+          "aliases": [
+            "Guided Salvo"
+          ],
+          "rarity": 2
+        },
+        {
+          "id": "armagedom",
+          "name": "Armagedom",
+          "aliases": [
+            "Armageddon"
+          ],
+          "rarity": 2
+        },
+        {
+          "id": "labareda",
+          "name": "Labareda",
+          "aliases": [
+            "Blaze",
+            "Parede de Fogo"
+          ],
+          "rarity": 2
+        }
+      ]
+    },
+    {
+      "id": "habilidades-12",
+      "question": "Cite uma habilidade que manteve o nome em inglês no cliente brasileiro",
+      "hint": "Os bichinhos de um certo iniciador de Los Angeles ajudam muito aqui.",
+      "rarity_estimated": true,
+      "note": "Conferido no cliente pt-BR (nov/2026). Tour de Force é expressão francesa, mas também não foi traduzida.",
+      "answers": [
+        {
+          "id": "wingman",
+          "name": "Wingman",
+          "rarity": 30
+        },
+        {
+          "id": "dizzy",
+          "name": "Dizzy",
+          "rarity": 20
+        },
+        {
+          "id": "mosh-pit",
+          "name": "Mosh Pit",
+          "rarity": 15
+        },
+        {
+          "id": "thrash",
+          "name": "Thrash",
+          "rarity": 15
+        },
+        {
+          "id": "gravnet",
+          "name": "GravNet",
+          "aliases": [
+            "Rede Gravitacional"
+          ],
+          "rarity": 8
+        },
+        {
+          "id": "rendezvous",
+          "name": "Rendezvous",
+          "aliases": [
+            "Teleporte do Chamber"
+          ],
+          "rarity": 7
+        },
+        {
+          "id": "tour-de-force",
+          "name": "Tour de Force",
+          "rarity": 5
+        }
+      ]
+    },
+    {
+      "id": "habilidades-13",
+      "question": "Cite uma habilidade da Jett",
+      "hint": "Vale a passiva e a ultimate também.",
+      "rarity_estimated": true,
+      "note": "Nomes oficiais pt-BR; \"Tempestade de Lâminas\" aceito como alias por ser tradução comum.",
+      "answers": [
+        {
+          "id": "tormenta-de-aco",
+          "name": "Tormenta de Aço",
+          "aliases": [
+            "Blade Storm",
+            "Tempestade de Lâminas",
+            "Facas da Jett"
+          ],
+          "rarity": 30
+        },
+        {
+          "id": "brisa-de-impulso",
+          "name": "Brisa de Impulso",
+          "aliases": [
+            "Tailwind",
+            "Dash da Jett"
+          ],
+          "rarity": 28
+        },
+        {
+          "id": "corrente-ascendente",
+          "name": "Corrente Ascendente",
+          "aliases": [
+            "Updraft"
+          ],
+          "rarity": 20
+        },
+        {
+          "id": "erupcao-das-brumas",
+          "name": "Erupção das Brumas",
+          "aliases": [
+            "Cloudburst",
+            "Smoke da Jett"
+          ],
+          "rarity": 18
+        },
+        {
+          "id": "deriva",
+          "name": "Deriva",
+          "aliases": [
+            "Drift"
+          ],
+          "rarity": 4
+        }
+      ]
+    },
+    {
+      "id": "habilidades-14",
+      "question": "Cite uma habilidade do Sova",
+      "hint": "Ele é arqueiro e tem um bicho voador.",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "flecha-rastreadora",
+          "name": "Flecha Rastreadora",
+          "aliases": [
+            "Recon Bolt",
+            "Recon",
+            "Flecha de Recon"
+          ],
+          "rarity": 35
+        },
+        {
+          "id": "drone-coruja",
+          "name": "Drone Coruja",
+          "aliases": [
+            "Owl Drone",
+            "Drone do Sova"
+          ],
+          "rarity": 25
+        },
+        {
+          "id": "furia-do-cacador",
+          "name": "Fúria do Caçador",
+          "aliases": [
+            "Hunter's Fury",
+            "Ult do Sova"
+          ],
+          "rarity": 25
+        },
+        {
+          "id": "flecha-de-choque",
+          "name": "Flecha de Choque",
+          "aliases": [
+            "Shock Bolt",
+            "Shock Dart"
+          ],
+          "rarity": 15
+        }
+      ]
+    },
+    {
+      "id": "habilidades-15",
+      "question": "Cite uma habilidade que funciona como armadilha",
+      "hint": "Algo que você deixa no chão e espera o inimigo pisar.",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "fio-armadilha",
+          "name": "Fio-armadilha",
+          "aliases": [
+            "Trapwire",
+            "Fio do Cypher"
+          ],
+          "rarity": 35
+        },
+        {
+          "id": "nanoenxame",
+          "name": "Nanoenxame",
+          "aliases": [
+            "Nanoswarm",
+            "Nano"
+          ],
+          "rarity": 15
+        },
+        {
+          "id": "robo-de-alarme",
+          "name": "Robô de Alarme",
+          "aliases": [
+            "Alarmbot"
+          ],
+          "rarity": 18
+        },
+        {
+          "id": "marca-registrada",
+          "name": "Marca Registrada",
+          "aliases": [
+            "Trademark"
+          ],
+          "rarity": 12
+        },
+        {
+          "id": "sensor-sonico",
+          "name": "Sensor Sônico",
+          "aliases": [
+            "Sonic Sensor"
+          ],
+          "rarity": 7
+        },
+        {
+          "id": "espinheiro-cortante",
+          "name": "Espinheiro Cortante",
+          "aliases": [
+            "Razorvine"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "cerca-viva",
+          "name": "Cerca-Viva",
+          "aliases": [
+            "Shear"
+          ],
+          "rarity": 3
+        },
+        {
+          "id": "imobilidade",
+          "name": "Imobilidade",
+          "aliases": [
+            "Chokehold"
+          ],
+          "rarity": 3
+        },
+        {
+          "id": "rosa-arcana",
+          "name": "Rosa Arcana",
+          "aliases": [
+            "Arc Rose"
+          ],
+          "rarity": 2
+        }
+      ]
+    },
+    {
+      "id": "habilidades-16",
+      "question": "Cite uma habilidade de teleporte",
+      "hint": "Sombras, fendas e âncoras.",
+      "rarity_estimated": true,
+      "note": "Travessia (Veto) e Refração (Waylay) incluídas; Refração te leva de volta ao ponto marcado.",
+      "answers": [
+        {
+          "id": "passos-tenebrosos",
+          "name": "Passos Tenebrosos",
+          "aliases": [
+            "Shrouded Step"
+          ],
+          "rarity": 30
+        },
+        {
+          "id": "salto-das-sombras",
+          "name": "Salto das Sombras",
+          "aliases": [
+            "From the Shadows"
+          ],
+          "rarity": 20
+        },
+        {
+          "id": "passagem-dimensional",
+          "name": "Passagem Dimensional",
+          "aliases": [
+            "Gatecrash"
+          ],
+          "rarity": 20
+        },
+        {
+          "id": "rendezvous",
+          "name": "Rendezvous",
+          "aliases": [
+            "Teleporte do Chamber"
+          ],
+          "rarity": 18
+        },
+        {
+          "id": "travessia",
+          "name": "Travessia",
+          "aliases": [
+            "Crosscut"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "refracao",
+          "name": "Refração",
+          "aliases": [
+            "Refract"
+          ],
+          "rarity": 6
+        }
+      ]
+    },
+    {
+      "id": "habilidades-17",
+      "question": "Cite uma ultimate que te dá uma arma especial",
+      "hint": "Facas, foguete, sniper... e um raio.",
+      "rarity_estimated": true,
+      "note": "Sobrecarga (Neon) dá um raio que dispara das mãos.",
+      "answers": [
+        {
+          "id": "tormenta-de-aco",
+          "name": "Tormenta de Aço",
+          "aliases": [
+            "Blade Storm",
+            "Tempestade de Lâminas",
+            "Facas da Jett"
+          ],
+          "rarity": 40
+        },
+        {
+          "id": "estraga-prazeres",
+          "name": "Estraga-prazeres",
+          "aliases": [
+            "Showstopper",
+            "Bazuca da Raze",
+            "Lança-foguetes"
+          ],
+          "rarity": 25
+        },
+        {
+          "id": "tour-de-force",
+          "name": "Tour de Force",
+          "rarity": 25
+        },
+        {
+          "id": "sobrecarga",
+          "name": "Sobrecarga",
+          "aliases": [
+            "Overdrive"
+          ],
+          "rarity": 10
+        }
+      ]
+    }
+  ]
+}
