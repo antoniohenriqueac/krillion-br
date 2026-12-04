@@ -1,5 +1,5 @@
 /**
- * Formato dos dados do Krillion BR.
+ * Formato dos dados do Trivia VLR.
  *
  * Cada categoria fica em um arquivo JSON em `src/data/categories/<id>.json`.
  * IMPORTANTE: todas as porcentagens de raridade são ESTIMATIVAS editoriais

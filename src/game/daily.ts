@@ -11,7 +11,7 @@
  */
 
 export const TIMEZONE = 'America/Sao_Paulo';
-/** Dia #1 do Krillion BR. */
+/** Dia #1 do Trivia VLR. */
 export const LAUNCH_DATE = '2026-12-01';
 
 export interface Pickable {
