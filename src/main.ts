@@ -48,7 +48,7 @@ function viewHome() {
     <section class="hero card">
       <p class="eyebrow">Trivia de respostas raras · Valorant em PT-BR</p>
       <h1>Pense no que <em>ninguém</em> pensou.</h1>
-      <p class="lead">${PROMPTS_PER_GAME} prompts, ${SECONDS_PER_PROMPT} segundos cada. Qualquer resposta certa vale — mas
+      <p class="lead">${PROMPTS_PER_GAME} rounds, ${SECONDS_PER_PROMPT} segundos cada. Qualquer resposta certa vale — mas
         as mais raras valem muito mais. Máximo de ${formatPoints(MAX_POINTS_PER_GAME)} pontos.</p>
       <div class="hero-actions">
         <a class="btn primary big" href="#/diaria">${
@@ -71,7 +71,7 @@ function viewHome() {
               <span class="cat-emoji" aria-hidden="true">${esc(c.emoji)}</span>
               <span class="cat-name">${esc(c.name)}</span>
               <span class="cat-desc">${esc(c.description)}</span>
-              <span class="cat-count">${c.prompts.length} prompts</span>
+              <span class="cat-count">${c.prompts.length} rounds</span>
             </a>`,
           )
           .join('')}
@@ -148,7 +148,7 @@ function startUnlimited() {
     mode: 'ilimitado',
     key: resuming ? ip!.key : String(Date.now()),
     title: 'Modo ilimitado',
-    subtitle: 'Prompts aleatórios de todas as categorias',
+    subtitle: 'Rounds aleatórios de todas as categorias',
     promptIds: resuming ? ip!.promptIds : pickRandom(allPrompts, PROMPTS_PER_GAME),
     onFinish: (rec) => {
       lastExtra = rec;
@@ -359,7 +359,7 @@ function viewStats() {
       <div class="stat"><b>${formatPoints(s.avgDaily)}</b><span>Média na diária</span></div>
       <div class="stat"><b>${formatPoints(s.bestDaily)}</b><span>Melhor diária</span></div>
       <div class="stat"><b>${s.totalGames}</b><span>Partidas no total</span></div>
-      <div class="stat"><b>${pct}%</b><span>Prompts acertados</span></div>
+      <div class="stat"><b>${pct}%</b><span>Rounds vencidos</span></div>
       <div class="stat"><b>${s.legendaries}</b><span>Respostas lendárias</span></div>
     </div>
     <h2>Distribuição das diárias</h2>
@@ -386,14 +386,14 @@ function viewHelp() {
   main.innerHTML = `<section class="card prose">
     <h1>Como jogar</h1>
     <ol>
-      <li>Cada partida tem <b>${PROMPTS_PER_GAME} prompts</b>, com <b>${SECONDS_PER_PROMPT} segundos</b> cada.</li>
+      <li>Cada partida tem <b>${PROMPTS_PER_GAME} rounds</b>, com <b>${SECONDS_PER_PROMPT} segundos</b> cada.</li>
       <li>Digite uma resposta válida. Errou? <b>Tente de novo</b> — o turno só acaba quando você acerta,
         desiste ou o tempo acaba.</li>
-      <li>Quanto <b>mais rara</b> a resposta aceita, mais pontos: até <b>1.000</b> por prompt e
+      <li>Quanto <b>mais rara</b> a resposta aceita, mais pontos: até <b>1.000</b> por round e
         <b>${formatPoints(MAX_POINTS_PER_GAME)}</b> na partida.</li>
       <li>Erros de digitação leves são perdoados, e se você chegar perto aparece um <b>“Você quis dizer…?”</b>.
         Apelidos e abreviações da comunidade também valem (KJ, Op, Sherif…).</li>
-      <li>Travou? Use a <b>💡 Dica</b> — ela custa 20% dos pontos daquele prompt.</li>
+      <li>Travou? Use a <b>💡 Dica</b> — ela custa 20% dos pontos daquele round.</li>
     </ol>
     <h2>Zonas de pontuação</h2>
     <p>A raridade é a porcentagem <b>estimada</b> de jogadores que dariam aquela resposta. Dentro de cada zona, os
@@ -406,7 +406,7 @@ function viewHelp() {
       <li><b>Diária:</b> a mesma partida para todo mundo, definida pela data no horário de Brasília
         (America/Sao_Paulo). Vira à meia-noite. Jogar todo dia aumenta sua 🔥 sequência.</li>
       <li><b>Ilimitado:</b> partidas aleatórias, quantas quiser.</li>
-      <li><b>Por categoria:</b> 7 prompts de uma categoria só.</li>
+      <li><b>Por categoria:</b> 7 rounds de uma categoria só.</li>
       <li><b>Arquivo:</b> jogue diárias anteriores (não contam para a sequência).</li>
     </ul>
     <h2>Compartilhar</h2>

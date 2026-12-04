@@ -4,9 +4,9 @@ Trivia diária de **respostas raras** sobre Valorant, em **português brasileiro
 
 🎮 **Jogue em:** https://antoniohenriqueac.github.io/krillion-br/
 
-Cada partida tem **7 prompts** ("Cite um agente Controlador", "Cite um time brasileiro que jogou um Champions"…),
+Cada partida tem **7 rounds** (perguntas) ("Cite um agente Controlador", "Cite um time brasileiro que jogou um Champions"…),
 com **30 segundos** cada. Qualquer resposta válida pontua, mas **quanto mais rara, mais pontos** — até
-**1.000 por prompt** e **7.000 por partida**. Errou? Tente de novo até acertar ou o tempo acabar.
+**1.000 por round** e **7.000 por partida**. Errou? Tente de novo até acertar ou o tempo acabar.
 
 > Projeto **fan-made**, gratuito, **não afiliado à Riot Games**. VALORANT e nomes relacionados são marcas da
 > Riot Games, Inc. O site não usa arte nem ícones oficiais.
@@ -17,7 +17,7 @@ com **30 segundos** cada. Qualquer resposta válida pontua, mas **quanto mais ra
 - **Modo ilimitado** e **jogar por categoria** (9 categorias).
 - **Arquivo** das diárias anteriores, com proteção contra spoiler (respostas só depois de jogar ou confirmando).
 - **Tolerância a typo**, sugestão **“Você quis dizer…?”** e **aliases/abreviações** da comunidade (KJ, Op, Sherif…).
-- **Dica** (custa 20% dos pontos do prompt).
+- **Dica** (custa 20% dos pontos do round).
 - **Faixas de raridade** e **zonas de pontuação** visíveis.
 - **Estatísticas e sequências** (🔥 streak) salvas no `localStorage` — sem login, sem backend.
 - **Card de compartilhamento sem spoiler** (pontuação, acertos, quadradinhos de raridade, data/modo).

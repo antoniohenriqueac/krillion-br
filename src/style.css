@@ -101,14 +101,14 @@ main { flex: 1; width: 100%; max-width: 880px; margin: 0 auto; padding: 4px 16px
 .resume { display: inline-block; margin-top: 10px; font-weight: 700; }
 .cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
 .cat {
-  display: grid; gap: 2px; padding: 14px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line);
+  display: flex; flex-direction: column; gap: 2px; padding: 14px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line);
   color: var(--text); text-decoration: none; transition: transform 0.12s, border-color 0.12s;
 }
 .cat:hover { border-color: var(--accent); transform: translateY(-2px); color: var(--text); }
 .cat-emoji { font-size: 1.6rem; }
 .cat-name { font-weight: 800; }
 .cat-desc { color: var(--muted); font-size: 0.85rem; }
-.cat-count { color: var(--accent-2); font-size: 0.78rem; font-weight: 700; margin-top: 4px; }
+.cat-count { color: var(--accent-2); font-size: 0.78rem; font-weight: 700; margin-top: auto; padding-top: 8px; }
 
 /* ---------- faixas ---------- */
 .tier { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 800; color: #111; vertical-align: middle; }

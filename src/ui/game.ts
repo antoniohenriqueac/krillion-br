@@ -76,15 +76,15 @@ export function mountGame(root: HTMLElement, store: Store, opts: GameOptions): (
       .map((_, i) => {
         const r = ip.results[i];
         let cls = 'dot';
-        let label = `Prompt ${i + 1}: ainda não jogado`;
+        let label = `Round ${i + 1}: ainda não jogado`;
         if (r) {
           if (r.answerId && r.rarity !== null) {
             const t = tierFor(r.rarity);
             cls += ` tier-dot-${t.id}`;
-            label = `Prompt ${i + 1}: ${t.name}, ${r.points} pontos`;
+            label = `Round ${i + 1}: ${t.name}, ${r.points} pontos`;
           } else {
             cls += ' miss';
-            label = `Prompt ${i + 1}: sem acerto`;
+            label = `Round ${i + 1}: sem acerto`;
           }
         } else if (i === ip.results.length) cls += ' now';
         return `<li class="${cls}" title="${esc(label)}"><span class="sr-only">${esc(label)}</span></li>`;
@@ -96,7 +96,7 @@ export function mountGame(root: HTMLElement, store: Store, opts: GameOptions): (
     const idx = revealed ? ip.results.length : Math.min(ip.results.length + 1, total);
     const p = prompts[idx - 1];
     return `<div class="game-head">
-      <span class="game-step">Prompt <b>${idx}</b>/${total}</span>
+      <span class="game-step">Round <b>${idx}</b>/${total}</span>
       <span class="game-cat">${esc(p.categoryEmoji)} ${esc(p.categoryName)}</span>
       <span class="game-score" aria-label="Pontuação">${formatPoints(scoreSoFar())} pts</span>
     </div>${dots()}`;
@@ -154,10 +154,10 @@ export function mountGame(root: HTMLElement, store: Store, opts: GameOptions): (
       <h1>${esc(opts.title)}</h1>
       ${
         first
-          ? `<p class="lead">${total} prompts · ${SECONDS_PER_PROMPT} segundos cada. Digite respostas válidas — quanto
-             mais rara, mais pontos (até 1.000 por prompt). Errou? Tente de novo até o tempo acabar.</p>
+          ? `<p class="lead">${total} rounds · ${SECONDS_PER_PROMPT} segundos cada. Digite respostas válidas — quanto
+             mais rara, mais pontos (até 1.000 por round). Errou? Tente de novo até o tempo acabar.</p>
              ${zonesLegend(true)}`
-          : `${head()}<p class="lead">Partida em andamento: você está no prompt ${ip.results.length + 1} de ${total}.</p>`
+          : `${head()}<p class="lead">Partida em andamento: você está no round ${ip.results.length + 1} de ${total}.</p>`
       }
       <button class="btn primary big" data-act="start" autofocus>${first ? 'Começar' : 'Continuar'} ▶</button>
     </section>`;
@@ -188,7 +188,7 @@ export function mountGame(root: HTMLElement, store: Store, opts: GameOptions): (
         <button class="btn ghost" type="button" data-act="giveup">Desistir</button>
       </div>
       <div class="giveup-confirm" role="alertdialog" aria-labelledby="giveup-title" aria-describedby="giveup-desc" hidden>
-        <p class="giveup-title" id="giveup-title">Desistir deste prompt?</p>
+        <p class="giveup-title" id="giveup-title">Desistir deste round?</p>
         <p class="giveup-desc" id="giveup-desc">Você fica com <b>0 pontos</b> nele e vê as respostas. O tempo continua correndo.</p>
         <div class="giveup-actions">
           <button class="btn danger" type="button" data-act="giveup-yes">Sim, desistir</button>
@@ -308,7 +308,7 @@ export function mountGame(root: HTMLElement, store: Store, opts: GameOptions): (
       <h1 class="question small">${esc(p.question)}</h1>
       ${box}
       ${answersTable(p, res.answerId, true)}
-      <button class="btn primary big" data-act="next">${last ? 'Ver resultado' : 'Próximo prompt'} ▶</button>
+      <button class="btn primary big" data-act="next">${last ? 'Ver resultado' : 'Próximo round'} ▶</button>
     </section>`;
     const next = root.querySelector<HTMLButtonElement>('[data-act="next"]')!;
     next.addEventListener('click', () => {
