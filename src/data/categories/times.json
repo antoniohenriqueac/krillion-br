@@ -1,0 +1,1214 @@
+{
+  "id": "times",
+  "name": "Times BR/LATAM e VCT",
+  "description": "Organizações do cenário brasileiro, latino-americano e do VCT internacional.",
+  "emoji": "🛡️",
+  "prompts": [
+    {
+      "id": "times-01",
+      "question": "Cite um time que já foi campeão mundial (VALORANT Champions)",
+      "hint": "Só existe um título por ano, desde 2021. Uma dessas organizações tem dois.",
+      "rarity_estimated": true,
+      "note": "Campeões: Acend 2021, LOUD 2022, Evil Geniuses 2023, EDward Gaming 2024, NRG 2025, LOUD 2026. Dados até dez/2026.",
+      "answers": [
+        {
+          "id": "loud",
+          "name": "LOUD",
+          "rarity": 55
+        },
+        {
+          "id": "evil-geniuses",
+          "name": "Evil Geniuses",
+          "aliases": [
+            "EG"
+          ],
+          "rarity": 14
+        },
+        {
+          "id": "edward-gaming",
+          "name": "EDward Gaming",
+          "aliases": [
+            "EDG",
+            "Edward"
+          ],
+          "rarity": 12
+        },
+        {
+          "id": "nrg",
+          "name": "NRG",
+          "aliases": [
+            "NRG Esports"
+          ],
+          "rarity": 11
+        },
+        {
+          "id": "acend",
+          "name": "Acend",
+          "rarity": 8
+        }
+      ]
+    },
+    {
+      "id": "times-02",
+      "question": "Cite um time que já venceu um VCT Masters",
+      "hint": "Reykjavík, Berlim, Copenhague, Tóquio, Madri, Xangai, Bangkok, Toronto, Santiago, Londres...",
+      "rarity_estimated": true,
+      "note": "Masters: Sentinels (Reykjavík 2021, Madri 2024), Gambit (Berlim 2021), OpTic (Reykjavík 2022), FPX (Copenhague 2022), Fnatic (Tóquio 2023), Gen.G (Xangai 2024), T1 (Bangkok 2025), Paper Rex (Toronto 2025), Nongshim RedForce (Santiago 2026), Leviatán (Londres 2026). LOCK//IN 2023 (Fnatic) não é Masters. Dados até dez/2026.",
+      "answers": [
+        {
+          "id": "sentinels",
+          "name": "Sentinels",
+          "aliases": [
+            "SEN"
+          ],
+          "rarity": 28
+        },
+        {
+          "id": "fnatic",
+          "name": "Fnatic",
+          "aliases": [
+            "FNC"
+          ],
+          "rarity": 16
+        },
+        {
+          "id": "optic",
+          "name": "OpTic Gaming",
+          "aliases": [
+            "OpTic"
+          ],
+          "rarity": 12
+        },
+        {
+          "id": "leviatan",
+          "name": "Leviatán",
+          "aliases": [
+            "LEV",
+            "Leviatan Esports"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "paper-rex",
+          "name": "Paper Rex",
+          "aliases": [
+            "PRX"
+          ],
+          "rarity": 9
+        },
+        {
+          "id": "gen-g",
+          "name": "Gen.G",
+          "aliases": [
+            "GenG",
+            "Gen G Esports"
+          ],
+          "rarity": 7
+        },
+        {
+          "id": "t1",
+          "name": "T1",
+          "rarity": 6
+        },
+        {
+          "id": "gambit",
+          "name": "Gambit Esports",
+          "aliases": [
+            "Gambit"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "fpx",
+          "name": "FunPlus Phoenix",
+          "aliases": [
+            "FPX"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "nongshim",
+          "name": "Nongshim RedForce",
+          "aliases": [
+            "NS",
+            "Nongshim",
+            "NS RedForce"
+          ],
+          "rarity": 3
+        }
+      ]
+    },
+    {
+      "id": "times-03",
+      "question": "Cite um time brasileiro que já jogou um VALORANT Champions",
+      "hint": "Vale qualquer edição de 2021 a 2026, inclusive as que entraram pelo Last Chance Qualifier.",
+      "rarity_estimated": true,
+      "note": "2021: Team Vikings, Vivo Keyd, FURIA. 2022: LOUD, FURIA. 2023: LOUD. 2024: nenhum. 2025: MIBR. 2026: LOUD. Dados até dez/2026.",
+      "answers": [
+        {
+          "id": "loud",
+          "name": "LOUD",
+          "rarity": 50
+        },
+        {
+          "id": "furia",
+          "name": "FURIA",
+          "aliases": [
+            "FURIA Esports"
+          ],
+          "rarity": 20
+        },
+        {
+          "id": "mibr",
+          "name": "MIBR",
+          "aliases": [
+            "Made in Brazil"
+          ],
+          "rarity": 18
+        },
+        {
+          "id": "vikings",
+          "name": "Team Vikings",
+          "aliases": [
+            "Vikings"
+          ],
+          "rarity": 7
+        },
+        {
+          "id": "keyd",
+          "name": "Vivo Keyd",
+          "aliases": [
+            "Keyd",
+            "Keyd Stars"
+          ],
+          "rarity": 5
+        }
+      ]
+    },
+    {
+      "id": "times-04",
+      "question": "Cite um time brasileiro que já disputou um VCT Masters",
+      "hint": "O Brasil já mandou times desde a Islândia em 2021. Vale time com elenco brasileiro de organização gringa.",
+      "rarity_estimated": true,
+      "note": "Reykjavík 2021: Vikings, Sharks. Berlim 2021: Vivo Keyd, Havan Liberty. Reykjavík 2022: LOUD (vice), NiP (elenco BR). Copenhague 2022: LOUD. Tóquio 2023 e Madri 2024: LOUD. Toronto 2025: MIBR. Santiago 2026: FURIA. LOCK//IN 2023 não contado. Dados até dez/2026.",
+      "answers": [
+        {
+          "id": "loud",
+          "name": "LOUD",
+          "rarity": 50
+        },
+        {
+          "id": "mibr",
+          "name": "MIBR",
+          "aliases": [
+            "Made in Brazil"
+          ],
+          "rarity": 14
+        },
+        {
+          "id": "furia",
+          "name": "FURIA",
+          "aliases": [
+            "FURIA Esports"
+          ],
+          "rarity": 14
+        },
+        {
+          "id": "vikings",
+          "name": "Team Vikings",
+          "aliases": [
+            "Vikings"
+          ],
+          "rarity": 7
+        },
+        {
+          "id": "keyd",
+          "name": "Vivo Keyd",
+          "aliases": [
+            "Keyd",
+            "Keyd Stars"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "nip",
+          "name": "Ninjas in Pyjamas",
+          "aliases": [
+            "NiP"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "sharks",
+          "name": "Sharks Esports",
+          "aliases": [
+            "Sharks"
+          ],
+          "rarity": 3
+        },
+        {
+          "id": "havan-liberty",
+          "name": "Havan Liberty",
+          "aliases": [
+            "Liberty"
+          ],
+          "rarity": 3
+        }
+      ]
+    },
+    {
+      "id": "times-05",
+      "question": "Cite um dos 10 times parceiros originais do VCT Américas (2023)",
+      "hint": "A primeira temporada franqueada teve 3 brasileiros, 2 hispânicos e 5 norte-americanos.",
+      "rarity_estimated": true,
+      "note": "Parceiros de 2023: LOUD, FURIA, MIBR, Sentinels, Cloud9, 100 Thieves, NRG, Evil Geniuses, KRÜ, Leviatán. G2, 2Game e ENVY vieram depois via Ascension.",
+      "answers": [
+        {
+          "id": "loud",
+          "name": "LOUD",
+          "rarity": 28
+        },
+        {
+          "id": "furia",
+          "name": "FURIA",
+          "aliases": [
+            "FURIA Esports"
+          ],
+          "rarity": 15
+        },
+        {
+          "id": "mibr",
+          "name": "MIBR",
+          "aliases": [
+            "Made in Brazil"
+          ],
+          "rarity": 13
+        },
+        {
+          "id": "sentinels",
+          "name": "Sentinels",
+          "aliases": [
+            "SEN"
+          ],
+          "rarity": 15
+        },
+        {
+          "id": "leviatan",
+          "name": "Leviatán",
+          "aliases": [
+            "LEV",
+            "Leviatan Esports"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "kru",
+          "name": "KRÜ Esports",
+          "aliases": [
+            "KRU",
+            "Kru Esports"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "cloud9",
+          "name": "Cloud9",
+          "aliases": [
+            "C9",
+            "Cloud 9"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "100-thieves",
+          "name": "100 Thieves",
+          "aliases": [
+            "100T"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "nrg",
+          "name": "NRG",
+          "aliases": [
+            "NRG Esports"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "evil-geniuses",
+          "name": "Evil Geniuses",
+          "aliases": [
+            "EG"
+          ],
+          "rarity": 5
+        }
+      ]
+    },
+    {
+      "id": "times-06",
+      "question": "Cite um time que perdeu a final de um VALORANT Champions",
+      "hint": "Os vices de 2021 a 2026 vêm de quatro regiões diferentes.",
+      "rarity_estimated": true,
+      "note": "Vices: Gambit 2021, OpTic 2022, Paper Rex 2023, Team Heretics 2024, Fnatic 2025, Team Vitality 2026. Dados até dez/2026.",
+      "answers": [
+        {
+          "id": "optic",
+          "name": "OpTic Gaming",
+          "aliases": [
+            "OpTic"
+          ],
+          "rarity": 30
+        },
+        {
+          "id": "fnatic",
+          "name": "Fnatic",
+          "aliases": [
+            "FNC"
+          ],
+          "rarity": 18
+        },
+        {
+          "id": "vitality",
+          "name": "Team Vitality",
+          "aliases": [
+            "Vitality",
+            "VIT"
+          ],
+          "rarity": 16
+        },
+        {
+          "id": "paper-rex",
+          "name": "Paper Rex",
+          "aliases": [
+            "PRX"
+          ],
+          "rarity": 14
+        },
+        {
+          "id": "heretics",
+          "name": "Team Heretics",
+          "aliases": [
+            "Heretics",
+            "TH"
+          ],
+          "rarity": 12
+        },
+        {
+          "id": "gambit",
+          "name": "Gambit Esports",
+          "aliases": [
+            "Gambit"
+          ],
+          "rarity": 6
+        }
+      ]
+    },
+    {
+      "id": "times-07",
+      "question": "Cite um time que perdeu a final de um VCT Masters",
+      "hint": "Inclui um brasileiro que chegou longe na Islândia em 2022.",
+      "rarity_estimated": true,
+      "note": "Vices de Masters: Fnatic (Reykjavík 2021, Toronto 2025), Team Envy (Berlim 2021), LOUD (Reykjavík 2022), Paper Rex (Copenhague 2022, Santiago 2026, Londres 2026), Evil Geniuses (Tóquio 2023), Gen.G (Madri 2024), Team Heretics (Xangai 2024), G2 (Bangkok 2025). Dados até dez/2026.",
+      "answers": [
+        {
+          "id": "loud",
+          "name": "LOUD",
+          "rarity": 30
+        },
+        {
+          "id": "paper-rex",
+          "name": "Paper Rex",
+          "aliases": [
+            "PRX"
+          ],
+          "rarity": 20
+        },
+        {
+          "id": "fnatic",
+          "name": "Fnatic",
+          "aliases": [
+            "FNC"
+          ],
+          "rarity": 15
+        },
+        {
+          "id": "g2",
+          "name": "G2 Esports",
+          "aliases": [
+            "G2"
+          ],
+          "rarity": 9
+        },
+        {
+          "id": "gen-g",
+          "name": "Gen.G",
+          "aliases": [
+            "GenG",
+            "Gen G Esports"
+          ],
+          "rarity": 8
+        },
+        {
+          "id": "evil-geniuses",
+          "name": "Evil Geniuses",
+          "aliases": [
+            "EG"
+          ],
+          "rarity": 7
+        },
+        {
+          "id": "heretics",
+          "name": "Team Heretics",
+          "aliases": [
+            "Heretics",
+            "TH"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "envy",
+          "name": "Team Envy",
+          "aliases": [
+            "Envy",
+            "ENVY"
+          ],
+          "rarity": 3
+        }
+      ]
+    },
+    {
+      "id": "times-08",
+      "question": "Cite um time que jogou a liga VCT Américas em 2025",
+      "hint": "Eram 12 times: os 10 parceiros originais mais dois que vieram da Ascension.",
+      "rarity_estimated": true,
+      "note": "2025: 100 Thieves, 2Game, Cloud9, Evil Geniuses, FURIA, G2, KRÜ, Leviatán, LOUD, MIBR, NRG, Sentinels. Em 2026 a ENVY entrou no lugar da 2Game.",
+      "answers": [
+        {
+          "id": "loud",
+          "name": "LOUD",
+          "rarity": 25
+        },
+        {
+          "id": "furia",
+          "name": "FURIA",
+          "aliases": [
+            "FURIA Esports"
+          ],
+          "rarity": 14
+        },
+        {
+          "id": "mibr",
+          "name": "MIBR",
+          "aliases": [
+            "Made in Brazil"
+          ],
+          "rarity": 14
+        },
+        {
+          "id": "sentinels",
+          "name": "Sentinels",
+          "aliases": [
+            "SEN"
+          ],
+          "rarity": 12
+        },
+        {
+          "id": "g2",
+          "name": "G2 Esports",
+          "aliases": [
+            "G2"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "leviatan",
+          "name": "Leviatán",
+          "aliases": [
+            "LEV",
+            "Leviatan Esports"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "kru",
+          "name": "KRÜ Esports",
+          "aliases": [
+            "KRU",
+            "Kru Esports"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "nrg",
+          "name": "NRG",
+          "aliases": [
+            "NRG Esports"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "cloud9",
+          "name": "Cloud9",
+          "aliases": [
+            "C9",
+            "Cloud 9"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "100-thieves",
+          "name": "100 Thieves",
+          "aliases": [
+            "100T"
+          ],
+          "rarity": 3
+        },
+        {
+          "id": "evil-geniuses",
+          "name": "Evil Geniuses",
+          "aliases": [
+            "EG"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "2game",
+          "name": "2Game Esports",
+          "aliases": [
+            "2G",
+            "2Game",
+            "2G Esports"
+          ],
+          "rarity": 3
+        }
+      ]
+    },
+    {
+      "id": "times-09",
+      "question": "Cite uma organização brasileira que já teve um time de VALORANT",
+      "hint": "Vale de parceiro do VCT até time que brilhou no Challengers ou no VCB.",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "loud",
+          "name": "LOUD",
+          "rarity": 35
+        },
+        {
+          "id": "furia",
+          "name": "FURIA",
+          "aliases": [
+            "FURIA Esports"
+          ],
+          "rarity": 20
+        },
+        {
+          "id": "mibr",
+          "name": "MIBR",
+          "aliases": [
+            "Made in Brazil"
+          ],
+          "rarity": 18
+        },
+        {
+          "id": "vikings",
+          "name": "Team Vikings",
+          "aliases": [
+            "Vikings"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "keyd",
+          "name": "Vivo Keyd",
+          "aliases": [
+            "Keyd",
+            "Keyd Stars"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "pain",
+          "name": "paiN Gaming",
+          "aliases": [
+            "paiN"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "2game",
+          "name": "2Game Esports",
+          "aliases": [
+            "2G",
+            "2Game",
+            "2G Esports"
+          ],
+          "rarity": 3
+        },
+        {
+          "id": "gamelanders",
+          "name": "Gamelanders",
+          "aliases": [
+            "GL"
+          ],
+          "rarity": 2
+        },
+        {
+          "id": "black-dragons",
+          "name": "Black Dragons",
+          "aliases": [
+            "BD"
+          ],
+          "rarity": 2
+        },
+        {
+          "id": "fluxo",
+          "name": "Fluxo",
+          "rarity": 2
+        },
+        {
+          "id": "sharks",
+          "name": "Sharks Esports",
+          "aliases": [
+            "Sharks"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "havan-liberty",
+          "name": "Havan Liberty",
+          "aliases": [
+            "Liberty"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "los-grandes",
+          "name": "Los Grandes",
+          "aliases": [
+            "LG"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "tbk",
+          "name": "TBK Esports",
+          "aliases": [
+            "TBK"
+          ],
+          "rarity": 1
+        }
+      ]
+    },
+    {
+      "id": "times-10",
+      "question": "Cite uma organização estrangeira que já teve jogador brasileiro no elenco titular do VCT",
+      "hint": "Pense em brasileiros que saíram do país: um foi campeão em Madri, outro foi para a Europa.",
+      "rarity_estimated": true,
+      "note": "Sentinels (Sacy, pANcada 2023; cortezia 2026), Leviatán (aspas 2024; Sato, spikezin, blowz 2026), KRÜ (Less, mwzera, silentzz 2026), Team Vitality (Less 2025), Evil Geniuses (dgzin 2026), Ninjas in Pyjamas (elenco BR em 2022, antes da franquia). Dados até dez/2026.",
+      "answers": [
+        {
+          "id": "sentinels",
+          "name": "Sentinels",
+          "aliases": [
+            "SEN"
+          ],
+          "rarity": 35
+        },
+        {
+          "id": "leviatan",
+          "name": "Leviatán",
+          "aliases": [
+            "LEV",
+            "Leviatan Esports"
+          ],
+          "rarity": 28
+        },
+        {
+          "id": "kru",
+          "name": "KRÜ Esports",
+          "aliases": [
+            "KRU",
+            "Kru Esports"
+          ],
+          "rarity": 12
+        },
+        {
+          "id": "vitality",
+          "name": "Team Vitality",
+          "aliases": [
+            "Vitality",
+            "VIT"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "nip",
+          "name": "Ninjas in Pyjamas",
+          "aliases": [
+            "NiP"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "evil-geniuses",
+          "name": "Evil Geniuses",
+          "aliases": [
+            "EG"
+          ],
+          "rarity": 4
+        }
+      ]
+    },
+    {
+      "id": "times-11",
+      "question": "Cite um time que já disputou a liga VCT China",
+      "hint": "A região que levou o título mundial de 2024.",
+      "rarity_estimated": true,
+      "note": "Parceiros iniciais: EDG, FPX, Bilibili, Titan Esports Club, Dragon Ranger Gaming, Wolves, JDG, Nova, Trace Esports, All Gamers. Depois entraram TYLOO e Xi Lai Gaming.",
+      "answers": [
+        {
+          "id": "edward-gaming",
+          "name": "EDward Gaming",
+          "aliases": [
+            "EDG",
+            "Edward"
+          ],
+          "rarity": 40
+        },
+        {
+          "id": "fpx",
+          "name": "FunPlus Phoenix",
+          "aliases": [
+            "FPX"
+          ],
+          "rarity": 18
+        },
+        {
+          "id": "bilibili",
+          "name": "Bilibili Gaming",
+          "aliases": [
+            "BLG",
+            "Bilibili"
+          ],
+          "rarity": 9
+        },
+        {
+          "id": "tyloo",
+          "name": "TYLOO",
+          "rarity": 6
+        },
+        {
+          "id": "jdg",
+          "name": "JD Gaming",
+          "aliases": [
+            "JDG"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "trace",
+          "name": "Trace Esports",
+          "aliases": [
+            "TE",
+            "Trace"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "drg",
+          "name": "Dragon Ranger Gaming",
+          "aliases": [
+            "DRG"
+          ],
+          "rarity": 3
+        },
+        {
+          "id": "wolves",
+          "name": "Wolves Esports",
+          "aliases": [
+            "Wolves"
+          ],
+          "rarity": 3
+        },
+        {
+          "id": "nova",
+          "name": "Nova Esports",
+          "aliases": [
+            "Nova"
+          ],
+          "rarity": 3
+        },
+        {
+          "id": "titan",
+          "name": "Titan Esports Club",
+          "aliases": [
+            "TEC",
+            "Titan"
+          ],
+          "rarity": 3
+        },
+        {
+          "id": "all-gamers",
+          "name": "All Gamers",
+          "aliases": [
+            "AG"
+          ],
+          "rarity": 2
+        },
+        {
+          "id": "xlg",
+          "name": "Xi Lai Gaming",
+          "aliases": [
+            "XLG"
+          ],
+          "rarity": 2
+        }
+      ]
+    },
+    {
+      "id": "times-12",
+      "question": "Cite um time que já disputou a liga VCT Pacífico",
+      "hint": "Coreia, Japão, Sudeste Asiático, Índia e Oceania na mesma liga.",
+      "rarity_estimated": true,
+      "note": "Parceiros iniciais: Paper Rex, DRX, Gen.G, T1, ZETA DIVISION, DetonatioN FocusMe, Team Secret, Global Esports, Talon Esports, Rex Regum Qeon. Entradas via Ascension incluem BLEED e Nongshim RedForce.",
+      "answers": [
+        {
+          "id": "paper-rex",
+          "name": "Paper Rex",
+          "aliases": [
+            "PRX"
+          ],
+          "rarity": 28
+        },
+        {
+          "id": "drx",
+          "name": "DRX",
+          "rarity": 17
+        },
+        {
+          "id": "t1",
+          "name": "T1",
+          "rarity": 12
+        },
+        {
+          "id": "gen-g",
+          "name": "Gen.G",
+          "aliases": [
+            "GenG",
+            "Gen G Esports"
+          ],
+          "rarity": 11
+        },
+        {
+          "id": "zeta",
+          "name": "ZETA DIVISION",
+          "aliases": [
+            "ZETA",
+            "ZETA DIV"
+          ],
+          "rarity": 8
+        },
+        {
+          "id": "rrq",
+          "name": "Rex Regum Qeon",
+          "aliases": [
+            "RRQ"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "talon",
+          "name": "Talon Esports",
+          "aliases": [
+            "Talon",
+            "TLN"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "team-secret",
+          "name": "Team Secret",
+          "aliases": [
+            "Secret",
+            "TS"
+          ],
+          "rarity": 3
+        },
+        {
+          "id": "global-esports",
+          "name": "Global Esports",
+          "aliases": [
+            "GE"
+          ],
+          "rarity": 3
+        },
+        {
+          "id": "dfm",
+          "name": "DetonatioN FocusMe",
+          "aliases": [
+            "DFM",
+            "DetonatioN"
+          ],
+          "rarity": 3
+        },
+        {
+          "id": "nongshim",
+          "name": "Nongshim RedForce",
+          "aliases": [
+            "NS",
+            "Nongshim",
+            "NS RedForce"
+          ],
+          "rarity": 3
+        },
+        {
+          "id": "bleed",
+          "name": "BLEED Esports",
+          "aliases": [
+            "BLEED"
+          ],
+          "rarity": 2
+        }
+      ]
+    },
+    {
+      "id": "times-13",
+      "question": "Cite um time que já disputou a liga VCT EMEA",
+      "hint": "Europa, Turquia, Oriente Médio e África. Tem time francês, espanhol, turco, ucraniano...",
+      "rarity_estimated": true,
+      "note": "Parceiros iniciais: Fnatic, Team Liquid, Team Heretics, Karmine Corp, Team Vitality, FUT Esports, BBL Esports, NAVI, Giants (GIANTX), KOI. Gentle Mates veio da Ascension 2024.",
+      "answers": [
+        {
+          "id": "fnatic",
+          "name": "Fnatic",
+          "aliases": [
+            "FNC"
+          ],
+          "rarity": 30
+        },
+        {
+          "id": "team-liquid",
+          "name": "Team Liquid",
+          "aliases": [
+            "Liquid",
+            "TL"
+          ],
+          "rarity": 15
+        },
+        {
+          "id": "heretics",
+          "name": "Team Heretics",
+          "aliases": [
+            "Heretics",
+            "TH"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "navi",
+          "name": "Natus Vincere",
+          "aliases": [
+            "NAVI",
+            "Na'Vi"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "vitality",
+          "name": "Team Vitality",
+          "aliases": [
+            "Vitality",
+            "VIT"
+          ],
+          "rarity": 9
+        },
+        {
+          "id": "karmine",
+          "name": "Karmine Corp",
+          "aliases": [
+            "KC",
+            "Karmine"
+          ],
+          "rarity": 8
+        },
+        {
+          "id": "koi",
+          "name": "KOI",
+          "aliases": [
+            "Movistar KOI"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "giants",
+          "name": "GIANTX",
+          "aliases": [
+            "Giants",
+            "Giants Gaming",
+            "GX"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "fut",
+          "name": "FUT Esports",
+          "aliases": [
+            "FUT"
+          ],
+          "rarity": 3
+        },
+        {
+          "id": "bbl",
+          "name": "BBL Esports",
+          "aliases": [
+            "BBL"
+          ],
+          "rarity": 3
+        },
+        {
+          "id": "gentle-mates",
+          "name": "Gentle Mates",
+          "aliases": [
+            "M8"
+          ],
+          "rarity": 2
+        }
+      ]
+    },
+    {
+      "id": "times-14",
+      "question": "Cite um time das Américas que jogou o Champions de 2024 (Seul) ou de 2025 (Paris)",
+      "hint": "Nenhum brasileiro foi a Seul. Em Paris, o Brasil teve um representante, e um time americano levantou a taça.",
+      "rarity_estimated": true,
+      "note": "Seul 2024: Leviatán, G2, KRÜ, Sentinels. Paris 2025: G2, Sentinels, MIBR, NRG.",
+      "answers": [
+        {
+          "id": "mibr",
+          "name": "MIBR",
+          "aliases": [
+            "Made in Brazil"
+          ],
+          "rarity": 25
+        },
+        {
+          "id": "sentinels",
+          "name": "Sentinels",
+          "aliases": [
+            "SEN"
+          ],
+          "rarity": 22
+        },
+        {
+          "id": "nrg",
+          "name": "NRG",
+          "aliases": [
+            "NRG Esports"
+          ],
+          "rarity": 15
+        },
+        {
+          "id": "g2",
+          "name": "G2 Esports",
+          "aliases": [
+            "G2"
+          ],
+          "rarity": 14
+        },
+        {
+          "id": "leviatan",
+          "name": "Leviatán",
+          "aliases": [
+            "LEV",
+            "Leviatan Esports"
+          ],
+          "rarity": 14
+        },
+        {
+          "id": "kru",
+          "name": "KRÜ Esports",
+          "aliases": [
+            "KRU",
+            "Kru Esports"
+          ],
+          "rarity": 6
+        }
+      ]
+    },
+    {
+      "id": "times-15",
+      "question": "Cite um dos 8 times que jogaram o Masters Madri 2024",
+      "hint": "Os dois melhores de cada liga no Kickoff. A final foi Américas contra Pacífico.",
+      "rarity_estimated": true,
+      "note": "Sentinels (campeão), Gen.G (vice), LOUD, Paper Rex, Karmine Corp, Team Heretics, EDward Gaming, FunPlus Phoenix.",
+      "answers": [
+        {
+          "id": "sentinels",
+          "name": "Sentinels",
+          "aliases": [
+            "SEN"
+          ],
+          "rarity": 30
+        },
+        {
+          "id": "loud",
+          "name": "LOUD",
+          "rarity": 28
+        },
+        {
+          "id": "gen-g",
+          "name": "Gen.G",
+          "aliases": [
+            "GenG",
+            "Gen G Esports"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "paper-rex",
+          "name": "Paper Rex",
+          "aliases": [
+            "PRX"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "karmine",
+          "name": "Karmine Corp",
+          "aliases": [
+            "KC",
+            "Karmine"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "heretics",
+          "name": "Team Heretics",
+          "aliases": [
+            "Heretics",
+            "TH"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "edward-gaming",
+          "name": "EDward Gaming",
+          "aliases": [
+            "EDG",
+            "Edward"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "fpx",
+          "name": "FunPlus Phoenix",
+          "aliases": [
+            "FPX"
+          ],
+          "rarity": 4
+        }
+      ]
+    }
+  ]
+}

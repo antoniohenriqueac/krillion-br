@@ -1,0 +1,1055 @@
+{
+  "id": "armas",
+  "name": "Armas",
+  "description": "Arsenal, preços, economia e atributos das armas do VALORANT.",
+  "emoji": "🔫",
+  "prompts": [
+    {
+      "id": "armas-01",
+      "question": "Cite um Fuzil",
+      "hint": "A categoria mais comprada em rodada full buy.",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "vandal",
+          "name": "Vandal",
+          "aliases": [
+            "Vandalzinha",
+            "Vândalo",
+            "Vandau"
+          ],
+          "rarity": 38
+        },
+        {
+          "id": "phantom",
+          "name": "Phantom",
+          "aliases": [
+            "Fantom",
+            "Phanton",
+            "Fantasma"
+          ],
+          "rarity": 32
+        },
+        {
+          "id": "bulldog",
+          "name": "Bulldog",
+          "aliases": [
+            "Buldogue",
+            "Bull"
+          ],
+          "rarity": 9
+        },
+        {
+          "id": "guardian",
+          "name": "Guardian",
+          "aliases": [
+            "Guardiã",
+            "Guardião",
+            "Guardin"
+          ],
+          "rarity": 9
+        },
+        {
+          "id": "warden",
+          "name": "Warden",
+          "aliases": [
+            "Uorden",
+            "Wardem"
+          ],
+          "rarity": 6
+        }
+      ],
+      "note": "Warden entrou no patch 13.06 (set/2026) como fuzil de 2.900."
+    },
+    {
+      "id": "armas-02",
+      "question": "Cite uma pistola (arma secundária)",
+      "hint": "Fica no slot 2 e é tudo o que você tem no pistol round.",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "classic",
+          "name": "Classic",
+          "aliases": [
+            "Clássica",
+            "Classico",
+            "Pistolinha"
+          ],
+          "rarity": 22
+        },
+        {
+          "id": "ghost",
+          "name": "Ghost",
+          "aliases": [
+            "Ghostzinha",
+            "Gost",
+            "Gosti"
+          ],
+          "rarity": 22
+        },
+        {
+          "id": "sheriff",
+          "name": "Sheriff",
+          "aliases": [
+            "Sherif",
+            "Xerife",
+            "Sheriffzinho",
+            "Xerif"
+          ],
+          "rarity": 25
+        },
+        {
+          "id": "frenzy",
+          "name": "Frenzy",
+          "aliases": [
+            "Frenzi",
+            "Frenesi"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "shorty",
+          "name": "Shorty",
+          "aliases": [
+            "Shortinha",
+            "Xorti"
+          ],
+          "rarity": 9
+        },
+        {
+          "id": "bandit",
+          "name": "Bandit",
+          "aliases": [
+            "Bandido",
+            "Bandi"
+          ],
+          "rarity": 5
+        }
+      ],
+      "note": "Bandit adicionada no patch 12.00 (jan/2026)."
+    },
+    {
+      "id": "armas-03",
+      "question": "Cite uma submetralhadora ou escopeta",
+      "hint": "Armas de curta distância, boas para eco e force buy.",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "spectre",
+          "name": "Spectre",
+          "aliases": [
+            "Specter",
+            "Spectro",
+            "Espectre"
+          ],
+          "rarity": 32
+        },
+        {
+          "id": "stinger",
+          "name": "Stinger",
+          "aliases": [
+            "Stinga",
+            "Stingue"
+          ],
+          "rarity": 16
+        },
+        {
+          "id": "judge",
+          "name": "Judge",
+          "aliases": [
+            "Juiz",
+            "Jadge",
+            "Jud"
+          ],
+          "rarity": 24
+        },
+        {
+          "id": "bucky",
+          "name": "Bucky",
+          "aliases": [
+            "Bucki",
+            "Buck"
+          ],
+          "rarity": 18
+        },
+        {
+          "id": "shorty",
+          "name": "Shorty",
+          "aliases": [
+            "Shortinha",
+            "Xorti"
+          ],
+          "rarity": 6
+        }
+      ],
+      "note": "Shorty é pistola, mas é uma escopeta de bolso; aceita como resposta rara."
+    },
+    {
+      "id": "armas-04",
+      "question": "Cite um Rifle de Precisão ou uma Metralhadora Pesada",
+      "hint": "Uma categoria tem luneta, a outra tem pente gigante.",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "operator",
+          "name": "Operator",
+          "aliases": [
+            "Op",
+            "Opera",
+            "Operador",
+            "AWP"
+          ],
+          "rarity": 38
+        },
+        {
+          "id": "marshal",
+          "name": "Marshal",
+          "aliases": [
+            "Marshall",
+            "Marechal",
+            "Marsha"
+          ],
+          "rarity": 18
+        },
+        {
+          "id": "outlaw",
+          "name": "Outlaw",
+          "aliases": [
+            "Outlau",
+            "Fora da Lei",
+            "Autlaw"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "odin",
+          "name": "Odin",
+          "aliases": [
+            "Odim",
+            "Odinzão"
+          ],
+          "rarity": 20
+        },
+        {
+          "id": "ares",
+          "name": "Ares",
+          "aliases": [
+            "Ari"
+          ],
+          "rarity": 14
+        }
+      ]
+    },
+    {
+      "id": "armas-05",
+      "question": "Cite uma arma que custa MENOS de 1.000 créditos",
+      "hint": "Pense no que dá pra comprar no pistol round ou num eco.",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "ghost",
+          "name": "Ghost",
+          "aliases": [
+            "Ghostzinha",
+            "Gost",
+            "Gosti"
+          ],
+          "rarity": 20
+        },
+        {
+          "id": "sheriff",
+          "name": "Sheriff",
+          "aliases": [
+            "Sherif",
+            "Xerife",
+            "Sheriffzinho",
+            "Xerif"
+          ],
+          "rarity": 22
+        },
+        {
+          "id": "shorty",
+          "name": "Shorty",
+          "aliases": [
+            "Shortinha",
+            "Xorti"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "frenzy",
+          "name": "Frenzy",
+          "aliases": [
+            "Frenzi",
+            "Frenesi"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "marshal",
+          "name": "Marshal",
+          "aliases": [
+            "Marshall",
+            "Marechal",
+            "Marsha"
+          ],
+          "rarity": 9
+        },
+        {
+          "id": "bucky",
+          "name": "Bucky",
+          "aliases": [
+            "Bucki",
+            "Buck"
+          ],
+          "rarity": 8
+        },
+        {
+          "id": "bandit",
+          "name": "Bandit",
+          "aliases": [
+            "Bandido",
+            "Bandi"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "classic",
+          "name": "Classic",
+          "aliases": [
+            "Clássica",
+            "Classico",
+            "Pistolinha"
+          ],
+          "rarity": 6
+        }
+      ],
+      "note": "Ghost 500, Sheriff 800, Shorty 300, Frenzy 450, Marshal 950, Bucky 850, Bandit 600; Classic é grátis (0). Preços/atributos conferidos até o patch 13.09 (out/2026)."
+    },
+    {
+      "id": "armas-06",
+      "question": "Cite uma arma que custa 2.000 créditos ou mais",
+      "hint": "Coisa de rodada com a economia cheia.",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "vandal",
+          "name": "Vandal",
+          "aliases": [
+            "Vandalzinha",
+            "Vândalo",
+            "Vandau"
+          ],
+          "rarity": 28
+        },
+        {
+          "id": "phantom",
+          "name": "Phantom",
+          "aliases": [
+            "Fantom",
+            "Phanton",
+            "Fantasma"
+          ],
+          "rarity": 22
+        },
+        {
+          "id": "operator",
+          "name": "Operator",
+          "aliases": [
+            "Op",
+            "Opera",
+            "Operador",
+            "AWP"
+          ],
+          "rarity": 20
+        },
+        {
+          "id": "odin",
+          "name": "Odin",
+          "aliases": [
+            "Odim",
+            "Odinzão"
+          ],
+          "rarity": 7
+        },
+        {
+          "id": "guardian",
+          "name": "Guardian",
+          "aliases": [
+            "Guardiã",
+            "Guardião",
+            "Guardin"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "bulldog",
+          "name": "Bulldog",
+          "aliases": [
+            "Buldogue",
+            "Bull"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "outlaw",
+          "name": "Outlaw",
+          "aliases": [
+            "Outlau",
+            "Fora da Lei",
+            "Autlaw"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "warden",
+          "name": "Warden",
+          "aliases": [
+            "Uorden",
+            "Wardem"
+          ],
+          "rarity": 4
+        }
+      ],
+      "note": "Bulldog 2.050, Guardian 2.250, Outlaw 2.400, Vandal/Phantom/Warden 2.900, Odin 3.200, Operator 4.700. Judge (1.850) fica de fora. Preços/atributos conferidos até o patch 13.09 (out/2026)."
+    },
+    {
+      "id": "armas-07",
+      "question": "Cite uma arma que custa entre 1.000 e 2.000 créditos",
+      "hint": "A faixa do force buy: nem eco, nem full buy.",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "spectre",
+          "name": "Spectre",
+          "aliases": [
+            "Specter",
+            "Spectro",
+            "Espectre"
+          ],
+          "rarity": 38
+        },
+        {
+          "id": "judge",
+          "name": "Judge",
+          "aliases": [
+            "Juiz",
+            "Jadge",
+            "Jud"
+          ],
+          "rarity": 24
+        },
+        {
+          "id": "stinger",
+          "name": "Stinger",
+          "aliases": [
+            "Stinga",
+            "Stingue"
+          ],
+          "rarity": 18
+        },
+        {
+          "id": "ares",
+          "name": "Ares",
+          "aliases": [
+            "Ari"
+          ],
+          "rarity": 16
+        }
+      ],
+      "note": "Stinger 1.100, Spectre 1.600, Ares 1.600, Judge 1.850. Preços/atributos conferidos até o patch 13.09 (out/2026)."
+    },
+    {
+      "id": "armas-08",
+      "question": "Cite uma arma com penetração em paredes ALTA",
+      "hint": "Ótima pra wallbang atravessando caixa e porta.",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "odin",
+          "name": "Odin",
+          "aliases": [
+            "Odim",
+            "Odinzão"
+          ],
+          "rarity": 26
+        },
+        {
+          "id": "ares",
+          "name": "Ares",
+          "aliases": [
+            "Ari"
+          ],
+          "rarity": 18
+        },
+        {
+          "id": "operator",
+          "name": "Operator",
+          "aliases": [
+            "Op",
+            "Opera",
+            "Operador",
+            "AWP"
+          ],
+          "rarity": 20
+        },
+        {
+          "id": "guardian",
+          "name": "Guardian",
+          "aliases": [
+            "Guardiã",
+            "Guardião",
+            "Guardin"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "sheriff",
+          "name": "Sheriff",
+          "aliases": [
+            "Sherif",
+            "Xerife",
+            "Sheriffzinho",
+            "Xerif"
+          ],
+          "rarity": 12
+        },
+        {
+          "id": "outlaw",
+          "name": "Outlaw",
+          "aliases": [
+            "Outlau",
+            "Fora da Lei",
+            "Autlaw"
+          ],
+          "rarity": 8
+        }
+      ],
+      "note": "Valores de penetração de longa data (Alta: Sheriff, Guardian, Outlaw, Operator, Ares, Odin). Penetração da Bandit e da Warden não verificada; adicionar se forem Alta."
+    },
+    {
+      "id": "armas-09",
+      "question": "Cite uma arma que tem zoom/mira no botão direito",
+      "hint": "Botão direito aproxima a visão em vez de fazer outra coisa.",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "vandal",
+          "name": "Vandal",
+          "aliases": [
+            "Vandalzinha",
+            "Vândalo",
+            "Vandau"
+          ],
+          "rarity": 22
+        },
+        {
+          "id": "phantom",
+          "name": "Phantom",
+          "aliases": [
+            "Fantom",
+            "Phanton",
+            "Fantasma"
+          ],
+          "rarity": 18
+        },
+        {
+          "id": "operator",
+          "name": "Operator",
+          "aliases": [
+            "Op",
+            "Opera",
+            "Operador",
+            "AWP"
+          ],
+          "rarity": 22
+        },
+        {
+          "id": "marshal",
+          "name": "Marshal",
+          "aliases": [
+            "Marshall",
+            "Marechal",
+            "Marsha"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "outlaw",
+          "name": "Outlaw",
+          "aliases": [
+            "Outlau",
+            "Fora da Lei",
+            "Autlaw"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "guardian",
+          "name": "Guardian",
+          "aliases": [
+            "Guardiã",
+            "Guardião",
+            "Guardin"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "spectre",
+          "name": "Spectre",
+          "aliases": [
+            "Specter",
+            "Spectro",
+            "Espectre"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "stinger",
+          "name": "Stinger",
+          "aliases": [
+            "Stinga",
+            "Stingue"
+          ],
+          "rarity": 3
+        },
+        {
+          "id": "bulldog",
+          "name": "Bulldog",
+          "aliases": [
+            "Buldogue",
+            "Bull"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "odin",
+          "name": "Odin",
+          "aliases": [
+            "Odim",
+            "Odinzão"
+          ],
+          "rarity": 3
+        },
+        {
+          "id": "ares",
+          "name": "Ares",
+          "aliases": [
+            "Ari"
+          ],
+          "rarity": 3
+        },
+        {
+          "id": "warden",
+          "name": "Warden",
+          "aliases": [
+            "Uorden",
+            "Wardem"
+          ],
+          "rarity": 3
+        }
+      ],
+      "note": "Warden: rifle de longa distância, assumido com mira (ADS). Bandit não verificada."
+    },
+    {
+      "id": "armas-10",
+      "question": "Cite uma arma cujo botão direito faz algo diferente de só dar zoom",
+      "hint": "Rajada, tiro especial... nem todo alt-fire é mira.",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "classic",
+          "name": "Classic",
+          "aliases": [
+            "Clássica",
+            "Classico",
+            "Pistolinha"
+          ],
+          "rarity": 40
+        },
+        {
+          "id": "bucky",
+          "name": "Bucky",
+          "aliases": [
+            "Bucki",
+            "Buck"
+          ],
+          "rarity": 22
+        },
+        {
+          "id": "bulldog",
+          "name": "Bulldog",
+          "aliases": [
+            "Buldogue",
+            "Bull"
+          ],
+          "rarity": 22
+        },
+        {
+          "id": "stinger",
+          "name": "Stinger",
+          "aliases": [
+            "Stinga",
+            "Stingue"
+          ],
+          "rarity": 16
+        }
+      ],
+      "note": "Classic: rajada de 3; Bucky: tiro de ar (projétil único); Bulldog: rajada na mira; Stinger: rajada de 4 na mira."
+    },
+    {
+      "id": "armas-11",
+      "question": "Cite uma arma totalmente automática",
+      "hint": "Segurou o clique, ela continua atirando.",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "vandal",
+          "name": "Vandal",
+          "aliases": [
+            "Vandalzinha",
+            "Vândalo",
+            "Vandau"
+          ],
+          "rarity": 26
+        },
+        {
+          "id": "phantom",
+          "name": "Phantom",
+          "aliases": [
+            "Fantom",
+            "Phanton",
+            "Fantasma"
+          ],
+          "rarity": 24
+        },
+        {
+          "id": "spectre",
+          "name": "Spectre",
+          "aliases": [
+            "Specter",
+            "Spectro",
+            "Espectre"
+          ],
+          "rarity": 14
+        },
+        {
+          "id": "odin",
+          "name": "Odin",
+          "aliases": [
+            "Odim",
+            "Odinzão"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "ares",
+          "name": "Ares",
+          "aliases": [
+            "Ari"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "stinger",
+          "name": "Stinger",
+          "aliases": [
+            "Stinga",
+            "Stingue"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "bulldog",
+          "name": "Bulldog",
+          "aliases": [
+            "Buldogue",
+            "Bull"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "frenzy",
+          "name": "Frenzy",
+          "aliases": [
+            "Frenzi",
+            "Frenesi"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "judge",
+          "name": "Judge",
+          "aliases": [
+            "Juiz",
+            "Jadge",
+            "Jud"
+          ],
+          "rarity": 4
+        }
+      ],
+      "note": "Judge é escopeta automática. Warden não incluída: fontes divergem sobre o modo de disparo."
+    },
+    {
+      "id": "armas-12",
+      "question": "Cite uma arma que mata com UM tiro na cabeça um inimigo de 150 de vida (100 + escudo pesado)",
+      "hint": "Headshot com escudo cheio e o cara cai na hora... pelo menos de perto.",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "vandal",
+          "name": "Vandal",
+          "aliases": [
+            "Vandalzinha",
+            "Vândalo",
+            "Vandau"
+          ],
+          "rarity": 40
+        },
+        {
+          "id": "operator",
+          "name": "Operator",
+          "aliases": [
+            "Op",
+            "Opera",
+            "Operador",
+            "AWP"
+          ],
+          "rarity": 15
+        },
+        {
+          "id": "sheriff",
+          "name": "Sheriff",
+          "aliases": [
+            "Sherif",
+            "Xerife",
+            "Sheriffzinho",
+            "Xerif"
+          ],
+          "rarity": 14
+        },
+        {
+          "id": "phantom",
+          "name": "Phantom",
+          "aliases": [
+            "Fantom",
+            "Phanton",
+            "Fantasma"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "guardian",
+          "name": "Guardian",
+          "aliases": [
+            "Guardiã",
+            "Guardião",
+            "Guardin"
+          ],
+          "rarity": 8
+        },
+        {
+          "id": "marshal",
+          "name": "Marshal",
+          "aliases": [
+            "Marshall",
+            "Marechal",
+            "Marsha"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "outlaw",
+          "name": "Outlaw",
+          "aliases": [
+            "Outlau",
+            "Fora da Lei",
+            "Autlaw"
+          ],
+          "rarity": 5
+        }
+      ],
+      "note": "Phantom e Sheriff só a curta/média distância (Phantom <15 m 156; Sheriff <30 m 159). Bandit e Warden não verificadas."
+    },
+    {
+      "id": "armas-13",
+      "question": "Cite uma arma cujo nome em inglês é uma profissão ou cargo",
+      "hint": "Xerife, juiz, guarda... traduza mentalmente.",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "sheriff",
+          "name": "Sheriff",
+          "aliases": [
+            "Sherif",
+            "Xerife",
+            "Sheriffzinho",
+            "Xerif"
+          ],
+          "rarity": 30
+        },
+        {
+          "id": "judge",
+          "name": "Judge",
+          "aliases": [
+            "Juiz",
+            "Jadge",
+            "Jud"
+          ],
+          "rarity": 22
+        },
+        {
+          "id": "guardian",
+          "name": "Guardian",
+          "aliases": [
+            "Guardiã",
+            "Guardião",
+            "Guardin"
+          ],
+          "rarity": 15
+        },
+        {
+          "id": "marshal",
+          "name": "Marshal",
+          "aliases": [
+            "Marshall",
+            "Marechal",
+            "Marsha"
+          ],
+          "rarity": 14
+        },
+        {
+          "id": "operator",
+          "name": "Operator",
+          "aliases": [
+            "Op",
+            "Opera",
+            "Operador",
+            "AWP"
+          ],
+          "rarity": 12
+        },
+        {
+          "id": "warden",
+          "name": "Warden",
+          "aliases": [
+            "Uorden",
+            "Wardem"
+          ],
+          "rarity": 7
+        }
+      ],
+      "note": "Sheriff = xerife, Judge = juiz, Guardian = guardião, Marshal = delegado federal, Operator = operador, Warden = diretor de presídio."
+    },
+    {
+      "id": "armas-14",
+      "question": "Cite uma arma com nome de deus, criatura sobrenatural ou animal",
+      "hint": "Mitologia grega, nórdica, assombração ou cachorro.",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "odin",
+          "name": "Odin",
+          "aliases": [
+            "Odim",
+            "Odinzão"
+          ],
+          "rarity": 30
+        },
+        {
+          "id": "ares",
+          "name": "Ares",
+          "aliases": [
+            "Ari"
+          ],
+          "rarity": 22
+        },
+        {
+          "id": "ghost",
+          "name": "Ghost",
+          "aliases": [
+            "Ghostzinha",
+            "Gost",
+            "Gosti"
+          ],
+          "rarity": 20
+        },
+        {
+          "id": "bulldog",
+          "name": "Bulldog",
+          "aliases": [
+            "Buldogue",
+            "Bull"
+          ],
+          "rarity": 16
+        },
+        {
+          "id": "spectre",
+          "name": "Spectre",
+          "aliases": [
+            "Specter",
+            "Spectro",
+            "Espectre"
+          ],
+          "rarity": 10
+        }
+      ]
+    },
+    {
+      "id": "armas-15",
+      "question": "Cite um item da loja que NÃO é arma de fogo",
+      "hint": "Proteção extra ou cargas para o kit do agente.",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "escudo-pesado",
+          "name": "Escudo Pesado",
+          "aliases": [
+            "Heavy Shield",
+            "Heavy Shields",
+            "Colete",
+            "Escudo Grande",
+            "Full"
+          ],
+          "rarity": 38
+        },
+        {
+          "id": "escudo-leve",
+          "name": "Escudo Leve",
+          "aliases": [
+            "Light Shield",
+            "Light Shields",
+            "Meio Escudo",
+            "Half",
+            "Escudo Pequeno"
+          ],
+          "rarity": 28
+        },
+        {
+          "id": "escudo-regenerativo",
+          "name": "Escudo Regenerativo",
+          "aliases": [
+            "Regen Shield",
+            "Escudo Regen",
+            "Regen"
+          ],
+          "rarity": 12
+        },
+        {
+          "id": "habilidades",
+          "name": "Habilidades",
+          "aliases": [
+            "Habilidade",
+            "Skills",
+            "Skill",
+            "Cargas",
+            "Utilitarios",
+            "Util"
+          ],
+          "rarity": 22
+        }
+      ],
+      "note": "Nomes PT-BR dos escudos não verificados no cliente; aliases em inglês incluídos. Escudo Regenerativo: patch 9.10."
+    }
+  ]
+}

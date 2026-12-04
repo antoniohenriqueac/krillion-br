@@ -1,0 +1,1315 @@
+{
+  "id": "skins",
+  "name": "Skins e Coleções",
+  "description": "Coleções, edições, facas e tudo que você gasta VP no VALORANT.",
+  "emoji": "💎",
+  "prompts": [
+    {
+      "id": "skins-01",
+      "question": "Cite uma coleção que tem skin de Vandal",
+      "hint": "A arma mais popular do jogo tem dezenas de visuais; pense nas que você mais vê no ranqueado.",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "prime",
+          "name": "Prime",
+          "rarity": 16,
+          "aliases": [
+            "Praime"
+          ]
+        },
+        {
+          "id": "reaver",
+          "name": "Saqueador",
+          "rarity": 15,
+          "aliases": [
+            "Reaver",
+            "Riva",
+            "Saqueadora"
+          ]
+        },
+        {
+          "id": "elderflame",
+          "name": "Elderflame",
+          "rarity": 11,
+          "aliases": [
+            "Dragão",
+            "Dragon",
+            "Eldeflame",
+            "Chama Ancestral"
+          ]
+        },
+        {
+          "id": "kuronami",
+          "name": "Kuronami",
+          "rarity": 8,
+          "aliases": [
+            "Kuronami no Yaiba",
+            "Kuro"
+          ]
+        },
+        {
+          "id": "glitchpop",
+          "name": "Glitchpop",
+          "rarity": 7,
+          "aliases": [
+            "Glitch Pop",
+            "Glitch"
+          ]
+        },
+        {
+          "id": "rgx",
+          "name": "RGX 11z Pro",
+          "rarity": 6,
+          "aliases": [
+            "RGX",
+            "RGX 11z",
+            "RGX 2.0"
+          ]
+        },
+        {
+          "id": "champions",
+          "name": "Champions",
+          "rarity": 6,
+          "aliases": [
+            "Champs",
+            "Champion",
+            "Coleção Champions"
+          ]
+        },
+        {
+          "id": "araxys",
+          "name": "Araxys",
+          "rarity": 5,
+          "aliases": [
+            "Araxis",
+            "Aracnis"
+          ]
+        },
+        {
+          "id": "ion",
+          "name": "Ion",
+          "rarity": 4,
+          "aliases": [
+            "Íon"
+          ]
+        },
+        {
+          "id": "sentinels",
+          "name": "Sentinels of Light",
+          "rarity": 3,
+          "aliases": [
+            "Sentinelas da Luz",
+            "Sentinelas",
+            "SoL"
+          ]
+        },
+        {
+          "id": "prelude",
+          "name": "Prelude to Chaos",
+          "rarity": 2.5,
+          "aliases": [
+            "Prelúdio do Caos",
+            "Prelude",
+            "Prelúdio"
+          ]
+        },
+        {
+          "id": "gaia",
+          "name": "Gaia's Vengeance",
+          "rarity": 2,
+          "aliases": [
+            "Vingança de Gaia",
+            "Gaia"
+          ]
+        },
+        {
+          "id": "forsaken",
+          "name": "Forsaken",
+          "rarity": 2,
+          "aliases": [
+            "Renegado"
+          ]
+        },
+        {
+          "id": "singularity",
+          "name": "Singularity",
+          "rarity": 1.5,
+          "aliases": [
+            "Singularidade"
+          ]
+        },
+        {
+          "id": "magepunk",
+          "name": "Magepunk",
+          "rarity": 1.5,
+          "aliases": [
+            "Mage Punk"
+          ]
+        },
+        {
+          "id": "origin",
+          "name": "Origem",
+          "rarity": 1.5,
+          "aliases": [
+            "Origin"
+          ]
+        },
+        {
+          "id": "xerofang",
+          "name": "Xerofang",
+          "rarity": 1,
+          "aliases": [
+            "Xero Fang",
+            "Xerofan"
+          ]
+        },
+        {
+          "id": "primordium",
+          "name": "Primordium",
+          "rarity": 1,
+          "aliases": [
+            "Primordio"
+          ]
+        },
+        {
+          "id": "valiant",
+          "name": "Valiant Hero",
+          "rarity": 0.5,
+          "aliases": [
+            "Herói Valente",
+            "Valiant"
+          ]
+        },
+        {
+          "id": "blackmarket",
+          "name": "Black.Market",
+          "rarity": 0.5,
+          "aliases": [
+            "Black Market",
+            "Mercado Negro"
+          ]
+        },
+        {
+          "id": "smite",
+          "name": "Smite",
+          "rarity": 0.5
+        },
+        {
+          "id": "silvanus",
+          "name": "Silvanus",
+          "rarity": 0.5
+        },
+        {
+          "id": "depths",
+          "name": "Depths",
+          "rarity": 0.5,
+          "aliases": [
+            "Profundezas"
+          ]
+        },
+        {
+          "id": "exe",
+          "name": "EXE",
+          "rarity": 0.5
+        },
+        {
+          "id": "immortalized",
+          "name": "Immortalized",
+          "rarity": 0.5,
+          "aliases": [
+            "Imortalizado",
+            "Imortalizada"
+          ]
+        },
+        {
+          "id": "torque",
+          "name": "Torque",
+          "rarity": 0.5
+        }
+      ],
+      "note": "Lista parcial (as mais conhecidas). Oni, Sovereign e Spectrum NÃO têm Vandal (têm Phantom/outras). Nomes PT-BR do cliente confirmados só para Saqueador (Reaver) e Origem (Origin); demais nomes traduzidos estão como alias por precaução. Corte: dez/2026."
+    },
+    {
+      "id": "skins-02",
+      "question": "Cite uma coleção famosa pela sua faca/arma corpo a corpo",
+      "hint": "Aquela que todo mundo fica inspecionando no começo da rodada.",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "reaver",
+          "name": "Saqueador",
+          "rarity": 22,
+          "aliases": [
+            "Reaver",
+            "Riva",
+            "Saqueadora",
+            "Karambit Saqueador",
+            "Karambit Reaver"
+          ]
+        },
+        {
+          "id": "elderflame",
+          "name": "Elderflame",
+          "rarity": 12,
+          "aliases": [
+            "Dragão",
+            "Dragon",
+            "Eldeflame",
+            "Chama Ancestral",
+            "Adaga Elderflame"
+          ]
+        },
+        {
+          "id": "prime",
+          "name": "Prime",
+          "rarity": 10,
+          "aliases": [
+            "Praime",
+            "Machado Prime",
+            "Prime Axe"
+          ]
+        },
+        {
+          "id": "champions",
+          "name": "Champions",
+          "rarity": 10,
+          "aliases": [
+            "Champs",
+            "Champion",
+            "Coleção Champions"
+          ]
+        },
+        {
+          "id": "glitchpop",
+          "name": "Glitchpop",
+          "rarity": 8,
+          "aliases": [
+            "Glitch Pop",
+            "Glitch"
+          ]
+        },
+        {
+          "id": "oni",
+          "name": "Oni",
+          "rarity": 6,
+          "aliases": [
+            "Oni 2.0",
+            "Garra Oni",
+            "Oni Claw"
+          ]
+        },
+        {
+          "id": "rgx",
+          "name": "RGX 11z Pro",
+          "rarity": 6,
+          "aliases": [
+            "RGX",
+            "RGX 11z",
+            "RGX 2.0"
+          ]
+        },
+        {
+          "id": "kuronami",
+          "name": "Kuronami",
+          "rarity": 6,
+          "aliases": [
+            "Kuronami no Yaiba",
+            "Kuro"
+          ]
+        },
+        {
+          "id": "ion",
+          "name": "Ion",
+          "rarity": 4,
+          "aliases": [
+            "Íon",
+            "Karambit Ion"
+          ]
+        },
+        {
+          "id": "sovereign",
+          "name": "Sovereign",
+          "rarity": 3,
+          "aliases": [
+            "Soberano",
+            "Soberana",
+            "Espada Sovereign",
+            "Sovereign Sword"
+          ]
+        },
+        {
+          "id": "spectrum",
+          "name": "Spectrum",
+          "rarity": 3,
+          "aliases": [
+            "Espectro",
+            "Zedd",
+            "Waveform"
+          ]
+        },
+        {
+          "id": "araxys",
+          "name": "Araxys",
+          "rarity": 3,
+          "aliases": [
+            "Araxis",
+            "Aracnis"
+          ]
+        },
+        {
+          "id": "singularity",
+          "name": "Singularity",
+          "rarity": 2,
+          "aliases": [
+            "Singularidade"
+          ]
+        },
+        {
+          "id": "forsaken",
+          "name": "Forsaken",
+          "rarity": 1.5,
+          "aliases": [
+            "Renegado"
+          ]
+        },
+        {
+          "id": "ruination",
+          "name": "Ruination",
+          "rarity": 1.5,
+          "aliases": [
+            "Ruína",
+            "Ruinação"
+          ]
+        },
+        {
+          "id": "prelude",
+          "name": "Prelude to Chaos",
+          "rarity": 1.5,
+          "aliases": [
+            "Prelúdio do Caos",
+            "Prelude",
+            "Prelúdio"
+          ]
+        },
+        {
+          "id": "xerofang",
+          "name": "Xerofang",
+          "rarity": 1,
+          "aliases": [
+            "Xero Fang",
+            "Xerofan"
+          ]
+        },
+        {
+          "id": "sentinels",
+          "name": "Sentinels of Light",
+          "rarity": 1,
+          "aliases": [
+            "Sentinelas da Luz",
+            "Sentinelas",
+            "SoL"
+          ]
+        }
+      ],
+      "note": "Aceita a coleção (ou 'faca + coleção' via aliases). Nomes PT-BR do cliente confirmados só para Saqueador (Reaver) e Origem (Origin); demais nomes traduzidos estão como alias por precaução. Corte: dez/2026."
+    },
+    {
+      "id": "skins-03",
+      "question": "Cite uma coleção de edição Ultra ou Exclusiva",
+      "hint": "As linhas mais caras da loja, com animações, finalizadores e várias variantes.",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "elderflame",
+          "name": "Elderflame",
+          "rarity": 22,
+          "aliases": [
+            "Dragão",
+            "Dragon",
+            "Eldeflame",
+            "Chama Ancestral"
+          ]
+        },
+        {
+          "id": "champions",
+          "name": "Champions",
+          "rarity": 14,
+          "aliases": [
+            "Champs",
+            "Champion",
+            "Coleção Champions"
+          ]
+        },
+        {
+          "id": "glitchpop",
+          "name": "Glitchpop",
+          "rarity": 10,
+          "aliases": [
+            "Glitch Pop",
+            "Glitch"
+          ]
+        },
+        {
+          "id": "spectrum",
+          "name": "Spectrum",
+          "rarity": 9,
+          "aliases": [
+            "Espectro",
+            "Zedd"
+          ]
+        },
+        {
+          "id": "rgx",
+          "name": "RGX 11z Pro",
+          "rarity": 9,
+          "aliases": [
+            "RGX",
+            "RGX 11z",
+            "RGX 2.0"
+          ]
+        },
+        {
+          "id": "oni",
+          "name": "Oni",
+          "rarity": 6,
+          "aliases": [
+            "Oni 2.0"
+          ]
+        },
+        {
+          "id": "kuronami",
+          "name": "Kuronami",
+          "rarity": 6,
+          "aliases": [
+            "Kuronami no Yaiba",
+            "Kuro"
+          ]
+        },
+        {
+          "id": "araxys",
+          "name": "Araxys",
+          "rarity": 5,
+          "aliases": [
+            "Araxis",
+            "Aracnis"
+          ]
+        },
+        {
+          "id": "singularity",
+          "name": "Singularity",
+          "rarity": 5,
+          "aliases": [
+            "Singularidade"
+          ]
+        },
+        {
+          "id": "prelude",
+          "name": "Prelude to Chaos",
+          "rarity": 4,
+          "aliases": [
+            "Prelúdio do Caos",
+            "Prelude",
+            "Prelúdio"
+          ]
+        },
+        {
+          "id": "ruination",
+          "name": "Ruination",
+          "rarity": 3,
+          "aliases": [
+            "Ruína",
+            "Ruinação"
+          ]
+        },
+        {
+          "id": "sentinels",
+          "name": "Sentinels of Light",
+          "rarity": 3,
+          "aliases": [
+            "Sentinelas da Luz",
+            "Sentinelas",
+            "SoL"
+          ]
+        },
+        {
+          "id": "primordium",
+          "name": "Primordium",
+          "rarity": 2,
+          "aliases": [
+            "Primordio"
+          ]
+        }
+      ],
+      "note": "Edição (Ultra/Exclusiva) estimada de memória; Kuronami, Primordium e Sentinels of Light conferir. Reaver/Prime/Ion são Premium e ficam de fora. Nomes PT-BR do cliente confirmados só para Saqueador (Reaver) e Origem (Origin); demais nomes traduzidos estão como alias por precaução. Corte: dez/2026."
+    },
+    {
+      "id": "skins-04",
+      "question": "Cite uma coleção de Champions (pelo ano)",
+      "hint": "Sai todo ano junto com o mundial, e parte da grana vai pros times.",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "champions-2021",
+          "name": "Champions 2021",
+          "aliases": [
+            "2021",
+            "Champions Berlim",
+            "Champions Berlin"
+          ],
+          "rarity": 28
+        },
+        {
+          "id": "champions-2022",
+          "name": "Champions 2022",
+          "aliases": [
+            "2022",
+            "Champions Istambul",
+            "Champions Istanbul"
+          ],
+          "rarity": 20
+        },
+        {
+          "id": "champions-2023",
+          "name": "Champions 2023",
+          "aliases": [
+            "2023",
+            "Champions Los Angeles",
+            "Champions LA"
+          ],
+          "rarity": 16
+        },
+        {
+          "id": "champions-2024",
+          "name": "Champions 2024",
+          "aliases": [
+            "2024",
+            "Champions Seul",
+            "Champions Seoul"
+          ],
+          "rarity": 14
+        },
+        {
+          "id": "champions-2025",
+          "name": "Champions 2025",
+          "aliases": [
+            "2025",
+            "Champions Paris"
+          ],
+          "rarity": 12
+        },
+        {
+          "id": "champions-2026",
+          "name": "Champions 2026",
+          "aliases": [
+            "2026",
+            "Champions Xangai",
+            "Champions Shanghai"
+          ],
+          "rarity": 8
+        }
+      ],
+      "note": "Sedes: Berlim 2021, Istambul 2022, LA 2023, Seul 2024, Paris 2025, Xangai 2026. Pacote de 2026 assumido como lançado (Champions Shanghai, set/2026) — conferir."
+    },
+    {
+      "id": "skins-05",
+      "question": "Cite uma coleção que ganhou versão 2.0 / continuação",
+      "hint": "A Riot gostou tanto que trouxe de volta com armas novas.",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "prime",
+          "name": "Prime",
+          "rarity": 22,
+          "aliases": [
+            "Praime"
+          ]
+        },
+        {
+          "id": "glitchpop",
+          "name": "Glitchpop",
+          "rarity": 18,
+          "aliases": [
+            "Glitch Pop",
+            "Glitch"
+          ]
+        },
+        {
+          "id": "reaver",
+          "name": "Saqueador",
+          "rarity": 18,
+          "aliases": [
+            "Reaver",
+            "Riva",
+            "Saqueadora"
+          ]
+        },
+        {
+          "id": "rgx",
+          "name": "RGX 11z Pro",
+          "rarity": 12,
+          "aliases": [
+            "RGX",
+            "RGX 11z",
+            "RGX 2.0"
+          ]
+        },
+        {
+          "id": "ion",
+          "name": "Ion",
+          "rarity": 10,
+          "aliases": [
+            "Íon"
+          ]
+        },
+        {
+          "id": "magepunk",
+          "name": "Magepunk",
+          "rarity": 8,
+          "aliases": [
+            "Mage Punk"
+          ]
+        },
+        {
+          "id": "oni",
+          "name": "Oni",
+          "rarity": 8,
+          "aliases": [
+            "Oni 2.0"
+          ]
+        }
+      ],
+      "note": "Prime 2.0, Glitchpop 2.0, Saqueador 2.0, RGX 11z Pro 2.0, Ion 2.0, Magepunk 2.0/3.0, Oni 2.0. Lista pode não estar completa. Nomes PT-BR do cliente confirmados só para Saqueador (Reaver) e Origem (Origin); demais nomes traduzidos estão como alias por precaução. Corte: dez/2026."
+    },
+    {
+      "id": "skins-06",
+      "question": "Cite uma coleção que tem uma Phantom famosa",
+      "hint": "A rival silenciosa da Vandal também tem suas skins queridinhas.",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "oni",
+          "name": "Oni",
+          "rarity": 18,
+          "aliases": [
+            "Oni 2.0"
+          ]
+        },
+        {
+          "id": "spectrum",
+          "name": "Spectrum",
+          "rarity": 14,
+          "aliases": [
+            "Espectro",
+            "Zedd"
+          ]
+        },
+        {
+          "id": "ion",
+          "name": "Ion",
+          "rarity": 12,
+          "aliases": [
+            "Íon"
+          ]
+        },
+        {
+          "id": "reaver",
+          "name": "Saqueador",
+          "rarity": 10,
+          "aliases": [
+            "Reaver",
+            "Riva",
+            "Saqueadora"
+          ]
+        },
+        {
+          "id": "singularity",
+          "name": "Singularity",
+          "rarity": 9,
+          "aliases": [
+            "Singularidade"
+          ]
+        },
+        {
+          "id": "ruination",
+          "name": "Ruination",
+          "rarity": 8,
+          "aliases": [
+            "Ruína",
+            "Ruinação"
+          ]
+        },
+        {
+          "id": "glitchpop",
+          "name": "Glitchpop",
+          "rarity": 6,
+          "aliases": [
+            "Glitch Pop",
+            "Glitch"
+          ]
+        },
+        {
+          "id": "champions",
+          "name": "Champions",
+          "rarity": 6,
+          "aliases": [
+            "Champs",
+            "Champion",
+            "Coleção Champions"
+          ]
+        },
+        {
+          "id": "protocol",
+          "name": "Protocol 781-A",
+          "rarity": 5,
+          "aliases": [
+            "Protocolo 781-A",
+            "Protocol",
+            "Protocolo",
+            "781-A",
+            "781A"
+          ]
+        },
+        {
+          "id": "blastx",
+          "name": "BlastX",
+          "rarity": 3,
+          "aliases": [
+            "Blast X"
+          ]
+        },
+        {
+          "id": "recon",
+          "name": "Recon",
+          "rarity": 3,
+          "aliases": [
+            "Reconhecimento"
+          ]
+        },
+        {
+          "id": "kingdom",
+          "name": "Kingdom",
+          "rarity": 2,
+          "aliases": [
+            "Reino"
+          ]
+        }
+      ],
+      "note": "Lista parcial. Nomes PT-BR do cliente confirmados só para Saqueador (Reaver) e Origem (Origin); demais nomes traduzidos estão como alias por precaução. Corte: dez/2026."
+    },
+    {
+      "id": "skins-07",
+      "question": "Cite uma coleção que tem skin de Operator",
+      "hint": "Quem é sniper gasta VP nisso primeiro.",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "elderflame",
+          "name": "Elderflame",
+          "rarity": 26,
+          "aliases": [
+            "Dragão",
+            "Dragon",
+            "Eldeflame",
+            "Chama Ancestral"
+          ]
+        },
+        {
+          "id": "reaver",
+          "name": "Saqueador",
+          "rarity": 18,
+          "aliases": [
+            "Reaver",
+            "Riva",
+            "Saqueadora"
+          ]
+        },
+        {
+          "id": "ion",
+          "name": "Ion",
+          "rarity": 14,
+          "aliases": [
+            "Íon"
+          ]
+        },
+        {
+          "id": "glitchpop",
+          "name": "Glitchpop",
+          "rarity": 9,
+          "aliases": [
+            "Glitch Pop",
+            "Glitch"
+          ]
+        },
+        {
+          "id": "rgx",
+          "name": "RGX 11z Pro",
+          "rarity": 8,
+          "aliases": [
+            "RGX",
+            "RGX 11z",
+            "RGX 2.0"
+          ]
+        },
+        {
+          "id": "araxys",
+          "name": "Araxys",
+          "rarity": 7,
+          "aliases": [
+            "Araxis",
+            "Aracnis"
+          ]
+        },
+        {
+          "id": "forsaken",
+          "name": "Forsaken",
+          "rarity": 6,
+          "aliases": [
+            "Renegado"
+          ]
+        },
+        {
+          "id": "spline",
+          "name": "Spline",
+          "rarity": 4
+        },
+        {
+          "id": "origin",
+          "name": "Origem",
+          "rarity": 3,
+          "aliases": [
+            "Origin"
+          ]
+        }
+      ],
+      "note": "Lista parcial e de memória; conferir Glitchpop/Araxys/Origem Operator. Nomes PT-BR do cliente confirmados só para Saqueador (Reaver) e Origem (Origin); demais nomes traduzidos estão como alias por precaução. Corte: dez/2026."
+    },
+    {
+      "id": "skins-08",
+      "question": "Cite uma coleção que tem skin de Sheriff",
+      "hint": "Pistola de one-tap também merece visual caro.",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "arcane",
+          "name": "Arcane",
+          "rarity": 22,
+          "aliases": [
+            "Arcane Sheriff"
+          ]
+        },
+        {
+          "id": "reaver",
+          "name": "Saqueador",
+          "rarity": 18,
+          "aliases": [
+            "Reaver",
+            "Riva",
+            "Saqueadora"
+          ]
+        },
+        {
+          "id": "ion",
+          "name": "Ion",
+          "rarity": 14,
+          "aliases": [
+            "Íon"
+          ]
+        },
+        {
+          "id": "sentinels",
+          "name": "Sentinels of Light",
+          "rarity": 14,
+          "aliases": [
+            "Sentinelas da Luz",
+            "Sentinelas",
+            "SoL"
+          ]
+        },
+        {
+          "id": "singularity",
+          "name": "Singularity",
+          "rarity": 10,
+          "aliases": [
+            "Singularidade"
+          ]
+        },
+        {
+          "id": "rgx",
+          "name": "RGX 11z Pro",
+          "rarity": 10,
+          "aliases": [
+            "RGX",
+            "RGX 11z",
+            "RGX 2.0"
+          ]
+        },
+        {
+          "id": "magepunk",
+          "name": "Magepunk",
+          "rarity": 8,
+          "aliases": [
+            "Mage Punk"
+          ]
+        }
+      ],
+      "note": "Lista parcial e de memória. Nomes PT-BR do cliente confirmados só para Saqueador (Reaver) e Origem (Origin); demais nomes traduzidos estão como alias por precaução. Corte: dez/2026."
+    },
+    {
+      "id": "skins-09",
+      "question": "Cite uma coleção ligada a outra obra da Riot ou a um artista convidado",
+      "hint": "Série animada, evento de outro jogo da Riot, DJ famoso...",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "arcane",
+          "name": "Arcane",
+          "rarity": 40,
+          "aliases": [
+            "Arcane Sheriff"
+          ]
+        },
+        {
+          "id": "sentinels",
+          "name": "Sentinels of Light",
+          "rarity": 22,
+          "aliases": [
+            "Sentinelas da Luz",
+            "Sentinelas",
+            "SoL"
+          ]
+        },
+        {
+          "id": "ruination",
+          "name": "Ruination",
+          "rarity": 18,
+          "aliases": [
+            "Ruína",
+            "Ruinação"
+          ]
+        },
+        {
+          "id": "spectrum",
+          "name": "Spectrum",
+          "rarity": 20,
+          "aliases": [
+            "Espectro",
+            "Zedd"
+          ]
+        }
+      ],
+      "note": "Arcane (série), Sentinels of Light e Ruination (eventos de League of Legends), Spectrum (feita com o DJ Zedd)."
+    },
+    {
+      "id": "skins-10",
+      "question": "Cite um formato de arma corpo a corpo que existe em skins",
+      "hint": "Não precisa ser 'faca': tem de tudo no slot 3.",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "karambit",
+          "name": "Karambit",
+          "aliases": [
+            "Carambit",
+            "Garra curva"
+          ],
+          "rarity": 30
+        },
+        {
+          "id": "borboleta",
+          "name": "Faca borboleta",
+          "aliases": [
+            "Butterfly",
+            "Balisong",
+            "Borboleta",
+            "Butterfly Knife"
+          ],
+          "rarity": 20
+        },
+        {
+          "id": "machado",
+          "name": "Machado",
+          "aliases": [
+            "Axe"
+          ],
+          "rarity": 14
+        },
+        {
+          "id": "espada",
+          "name": "Espada",
+          "aliases": [
+            "Sword",
+            "Espadão"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "katana",
+          "name": "Katana",
+          "aliases": [],
+          "rarity": 9
+        },
+        {
+          "id": "adaga",
+          "name": "Adaga",
+          "aliases": [
+            "Dagger",
+            "Punhal"
+          ],
+          "rarity": 9
+        },
+        {
+          "id": "garra",
+          "name": "Garra",
+          "aliases": [
+            "Claw",
+            "Garras"
+          ],
+          "rarity": 6
+        }
+      ],
+      "note": "Exemplos: Karambit (Saqueador, Champions 2021), borboleta (Champions 2022), machado (Prime), espada (Sovereign), adaga (Elderflame), garra (Oni)."
+    },
+    {
+      "id": "skins-11",
+      "question": "Cite uma edição (raridade) de skin",
+      "hint": "O símbolo colorido que aparece na loja e define o preço.",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "select",
+          "name": "Select",
+          "aliases": [
+            "Seleção",
+            "Selecionada"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "deluxe",
+          "name": "Deluxe",
+          "aliases": [
+            "Delux"
+          ],
+          "rarity": 14
+        },
+        {
+          "id": "premium",
+          "name": "Premium",
+          "aliases": [
+            "Premio"
+          ],
+          "rarity": 28
+        },
+        {
+          "id": "exclusive",
+          "name": "Exclusiva",
+          "aliases": [
+            "Exclusive",
+            "Exclusivo"
+          ],
+          "rarity": 20
+        },
+        {
+          "id": "ultra",
+          "name": "Ultra",
+          "aliases": [
+            "Ultra Edition"
+          ],
+          "rarity": 28
+        }
+      ],
+      "note": "Nomes PT-BR das edições não verificados; aliases em inglês incluídos."
+    },
+    {
+      "id": "skins-12",
+      "question": "Cite um item que vem num pacote (bundle) além das skins de arma",
+      "hint": "Coisas cosméticas que não atiram.",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "chaveiro",
+          "name": "Chaveiro",
+          "aliases": [
+            "Gun Buddy",
+            "Buddy",
+            "Chaveirinho"
+          ],
+          "rarity": 32
+        },
+        {
+          "id": "spray",
+          "name": "Spray",
+          "aliases": [
+            "Grafite",
+            "Pichação"
+          ],
+          "rarity": 28
+        },
+        {
+          "id": "cartao",
+          "name": "Cartão de Jogador",
+          "aliases": [
+            "Player Card",
+            "Card",
+            "Cartão",
+            "Banner"
+          ],
+          "rarity": 24
+        },
+        {
+          "id": "corpo-a-corpo",
+          "name": "Arma corpo a corpo",
+          "aliases": [
+            "Faca",
+            "Melee",
+            "Knife"
+          ],
+          "rarity": 16
+        }
+      ],
+      "note": "Títulos às vezes vêm em passes, mas raramente em bundles; não incluído."
+    },
+    {
+      "id": "skins-13",
+      "question": "Cite algo que você desbloqueia ao dar upgrade (níveis) em uma skin",
+      "hint": "Gastando Radianita a skin fica mais chamativa.",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "variantes",
+          "name": "Variantes de cor",
+          "aliases": [
+            "Variante",
+            "Variantes",
+            "Cores",
+            "Chroma",
+            "Cor"
+          ],
+          "rarity": 26
+        },
+        {
+          "id": "efeitos",
+          "name": "Efeitos visuais",
+          "aliases": [
+            "VFX",
+            "Efeitos",
+            "Efeito visual"
+          ],
+          "rarity": 22
+        },
+        {
+          "id": "som",
+          "name": "Sons",
+          "aliases": [
+            "Som",
+            "Áudio",
+            "Audio",
+            "SFX"
+          ],
+          "rarity": 16
+        },
+        {
+          "id": "animacao",
+          "name": "Animações",
+          "aliases": [
+            "Animação",
+            "Inspecionar",
+            "Inspect"
+          ],
+          "rarity": 14
+        },
+        {
+          "id": "finalizador",
+          "name": "Finalizador",
+          "aliases": [
+            "Finisher",
+            "Finalização"
+          ],
+          "rarity": 14
+        },
+        {
+          "id": "contador",
+          "name": "Contador de abates",
+          "aliases": [
+            "Kill Counter",
+            "Contador",
+            "Banner de abate",
+            "Efeito de abate",
+            "Kill banner"
+          ],
+          "rarity": 8
+        }
+      ]
+    },
+    {
+      "id": "skins-14",
+      "question": "Cite uma moeda ou lugar do jogo ligado a comprar ou melhorar skins",
+      "hint": "Tem dinheiro real, dinheiro de upgrade e uma loja que só abre às vezes.",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "vp",
+          "name": "VALORANT Points",
+          "aliases": [
+            "VP",
+            "Pontos Valorant",
+            "Valorant Point"
+          ],
+          "rarity": 34
+        },
+        {
+          "id": "radianita",
+          "name": "Pontos de Radianita",
+          "aliases": [
+            "Radianita",
+            "Radianite",
+            "RP"
+          ],
+          "rarity": 18
+        },
+        {
+          "id": "mercado-noturno",
+          "name": "Mercado Noturno",
+          "aliases": [
+            "Night Market",
+            "Mercado Noturno",
+            "Night"
+          ],
+          "rarity": 22
+        },
+        {
+          "id": "loja",
+          "name": "Loja",
+          "aliases": [
+            "Store",
+            "Shop",
+            "Loja diária"
+          ],
+          "rarity": 16
+        },
+        {
+          "id": "kingdom-credits",
+          "name": "Créditos Kingdom",
+          "aliases": [
+            "Kingdom Credits",
+            "KC",
+            "Créditos do Reino"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "passe",
+          "name": "Passe de Batalha",
+          "aliases": [
+            "Battle Pass",
+            "Passe",
+            "BP"
+          ],
+          "rarity": 5
+        }
+      ],
+      "note": "Créditos Kingdom: moeda gratuita (2024+) para itens de contratos/acessórios; nome PT-BR não verificado."
+    }
+  ]
+}

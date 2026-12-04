@@ -1,0 +1,151 @@
+import { addDays } from './daily';
+import { tierFor } from './scoring';
+
+/** Tudo fica só no navegador (localStorage). Sem login, sem backend. */
+
+export type Mode = 'diaria' | 'arquivo' | 'ilimitado' | 'categoria';
+
+export interface PromptResult {
+  promptId: string;
+  /** null = errou/pulou/tempo esgotado. */
+  answerId: string | null;
+  rarity: number | null;
+  points: number;
+  usedHint: boolean;
+  wrongGuesses: number;
+}
+
+export interface GameRecord {
+  mode: Mode;
+  /** Data da daily (diaria/arquivo) ou id da categoria. */
+  key: string;
+  promptIds: string[];
+  results: PromptResult[];
+  score: number;
+  finishedAt: number;
+}
+
+export interface InProgress {
+  gameId: string;
+  mode: Mode;
+  key: string;
+  promptIds: string[];
+  results: PromptResult[];
+  /** Momento (ms) em que o prompt atual acaba. null = ainda não começou. */
+  deadline: number | null;
+  usedHint: boolean;
+  wrongGuesses: number;
+  guesses: string[];
+}
+
+export interface Store {
+  version: 1;
+  /** Dailies jogadas no próprio dia (contam para a sequência). */
+  dailies: Record<string, GameRecord>;
+  /** Dailies antigas jogadas pelo arquivo. */
+  archive: Record<string, GameRecord>;
+  /** Partidas ilimitadas/por categoria (últimas 100). */
+  extras: GameRecord[];
+  /** Prompts vistos recentemente no modo ilimitado (evita repetição). */
+  recent: string[];
+  /** Datas do arquivo cujas respostas o jogador escolheu revelar. */
+  revealed: string[];
+  inProgress: InProgress | null;
+}
+
+const KEY = 'krillion-br:v1';
+
+export function emptyStore(): Store {
+  return { version: 1, dailies: {}, archive: {}, extras: [], recent: [], revealed: [], inProgress: null };
+}
+
+export function loadStore(storage: Pick<Storage, 'getItem'> | null = safeStorage()): Store {
+  try {
+    const raw = storage?.getItem(KEY);
+    if (!raw) return emptyStore();
+    const parsed = JSON.parse(raw) as Partial<Store>;
+    if (parsed.version !== 1) return emptyStore();
+    return { ...emptyStore(), ...parsed } as Store;
+  } catch {
+    return emptyStore();
+  }
+}
+
+export function saveStore(store: Store, storage: Pick<Storage, 'setItem'> | null = safeStorage()): void {
+  try {
+    storage?.setItem(KEY, JSON.stringify(store));
+  } catch {
+    /* modo privado / cota cheia: o jogo continua funcionando sem salvar */
+  }
+}
+
+function safeStorage(): Storage | null {
+  try {
+    return typeof localStorage !== 'undefined' ? localStorage : null;
+  } catch {
+    return null;
+  }
+}
+
+export function recordGame(store: Store, rec: GameRecord): void {
+  if (rec.mode === 'diaria') store.dailies[rec.key] = rec;
+  else if (rec.mode === 'arquivo') store.archive[rec.key] = rec;
+  else {
+    store.extras.unshift(rec);
+    store.extras = store.extras.slice(0, 100);
+  }
+}
+
+export interface Stats {
+  dailyPlayed: number;
+  currentStreak: number;
+  bestStreak: number;
+  bestDaily: number;
+  avgDaily: number;
+  totalGames: number;
+  totalCorrect: number;
+  totalPrompts: number;
+  legendaries: number;
+  /** Histograma de pontuação das dailies em faixas de 1000. */
+  histogram: number[];
+}
+
+export function computeStats(store: Store, todayKey: string): Stats {
+  const dailyKeys = Object.keys(store.dailies).sort();
+  const all = [...Object.values(store.dailies), ...Object.values(store.archive), ...store.extras];
+  const dailyScores = dailyKeys.map((k) => store.dailies[k].score);
+
+  // Sequência atual: termina hoje, ou ontem se hoje ainda não foi jogado.
+  let currentStreak = 0;
+  let cursor = store.dailies[todayKey] ? todayKey : addDays(todayKey, -1);
+  while (store.dailies[cursor]) {
+    currentStreak++;
+    cursor = addDays(cursor, -1);
+  }
+
+  let bestStreak = 0;
+  let run = 0;
+  let prev: string | null = null;
+  for (const k of dailyKeys) {
+    run = prev && addDays(prev, 1) === k ? run + 1 : 1;
+    bestStreak = Math.max(bestStreak, run);
+    prev = k;
+  }
+
+  const results = all.flatMap((g) => g.results);
+  const histogram = new Array(7).fill(0);
+  for (const s of dailyScores) histogram[Math.min(6, Math.floor(s / 1000))]++;
+
+  return {
+    dailyPlayed: dailyKeys.length,
+    currentStreak,
+    bestStreak,
+    bestDaily: dailyScores.length ? Math.max(...dailyScores) : 0,
+    avgDaily: dailyScores.length ? Math.round(dailyScores.reduce((a, b) => a + b, 0) / dailyScores.length) : 0,
+    totalGames: all.length,
+    totalCorrect: results.filter((r) => r.answerId).length,
+    totalPrompts: results.length,
+    legendaries: results.filter((r) => r.answerId && r.rarity !== null && tierFor(r.rarity).id === 'lendaria').length,
+    histogram,
+  };
+}

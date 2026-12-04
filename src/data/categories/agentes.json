@@ -1,0 +1,1080 @@
+{
+  "id": "agentes",
+  "name": "Agentes",
+  "description": "Os agentes do protocolo VALORANT: funções, origens, lançamentos e utilitárias.",
+  "emoji": "🧑‍🚀",
+  "prompts": [
+    {
+      "id": "agentes-01",
+      "question": "Cite um agente Sentinela",
+      "hint": "São os agentes que seguram o bomb e vigiam o flanco.",
+      "rarity_estimated": true,
+      "note": "Lista conferida com dados do cliente (valorant-api.com, pt-BR) de nov/2026, até a Hush (out/2026). Revisar quando sair agente novo.",
+      "answers": [
+        {
+          "id": "killjoy",
+          "name": "Killjoy",
+          "aliases": [
+            "KJ"
+          ],
+          "rarity": 30
+        },
+        {
+          "id": "cypher",
+          "name": "Cypher",
+          "aliases": [
+            "Saifer",
+            "Cifra",
+            "Cipher"
+          ],
+          "rarity": 22
+        },
+        {
+          "id": "sage",
+          "name": "Sage",
+          "rarity": 20
+        },
+        {
+          "id": "chamber",
+          "name": "Chamber",
+          "rarity": 10
+        },
+        {
+          "id": "deadlock",
+          "name": "Deadlock",
+          "aliases": [
+            "DL"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "vyse",
+          "name": "Vyse",
+          "aliases": [
+            "Vaise"
+          ],
+          "rarity": 7
+        },
+        {
+          "id": "veto",
+          "name": "Veto",
+          "rarity": 6
+        }
+      ]
+    },
+    {
+      "id": "agentes-02",
+      "question": "Cite um agente Duelista",
+      "hint": "É a função de quem entra primeiro no bomb.",
+      "rarity_estimated": true,
+      "note": "Lista conferida com dados do cliente (valorant-api.com, pt-BR) de nov/2026, até a Hush (out/2026). Revisar quando sair agente novo.",
+      "answers": [
+        {
+          "id": "jett",
+          "name": "Jett",
+          "aliases": [
+            "Jet"
+          ],
+          "rarity": 30
+        },
+        {
+          "id": "reyna",
+          "name": "Reyna",
+          "aliases": [
+            "Reina"
+          ],
+          "rarity": 25
+        },
+        {
+          "id": "phoenix",
+          "name": "Phoenix",
+          "aliases": [
+            "Fenix"
+          ],
+          "rarity": 12
+        },
+        {
+          "id": "raze",
+          "name": "Raze",
+          "rarity": 15
+        },
+        {
+          "id": "yoru",
+          "name": "Yoru",
+          "rarity": 5
+        },
+        {
+          "id": "neon",
+          "name": "Neon",
+          "rarity": 5
+        },
+        {
+          "id": "iso",
+          "name": "Iso",
+          "aliases": [
+            "Izo"
+          ],
+          "rarity": 3
+        },
+        {
+          "id": "waylay",
+          "name": "Waylay",
+          "aliases": [
+            "Weilei"
+          ],
+          "rarity": 3
+        },
+        {
+          "id": "hush",
+          "name": "Hush",
+          "rarity": 2
+        }
+      ]
+    },
+    {
+      "id": "agentes-03",
+      "question": "Cite um agente Controlador",
+      "hint": "A função de quem joga as smokes do time.",
+      "rarity_estimated": true,
+      "note": "Lista conferida com dados do cliente (valorant-api.com, pt-BR) de nov/2026, até a Hush (out/2026). Revisar quando sair agente novo.",
+      "answers": [
+        {
+          "id": "omen",
+          "name": "Omen",
+          "rarity": 30
+        },
+        {
+          "id": "brimstone",
+          "name": "Brimstone",
+          "aliases": [
+            "Brim"
+          ],
+          "rarity": 20
+        },
+        {
+          "id": "viper",
+          "name": "Viper",
+          "aliases": [
+            "Vaiper"
+          ],
+          "rarity": 18
+        },
+        {
+          "id": "astra",
+          "name": "Astra",
+          "rarity": 8
+        },
+        {
+          "id": "harbor",
+          "name": "Harbor",
+          "aliases": [
+            "Harbour"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "clove",
+          "name": "Clove",
+          "rarity": 15
+        },
+        {
+          "id": "miks",
+          "name": "Miks",
+          "aliases": [
+            "Mix"
+          ],
+          "rarity": 5
+        }
+      ]
+    },
+    {
+      "id": "agentes-04",
+      "question": "Cite um agente Iniciador",
+      "hint": "Agentes que abrem espaço com informação e utilitária antes do time entrar.",
+      "rarity_estimated": true,
+      "note": "Lista conferida com dados do cliente (valorant-api.com, pt-BR) de nov/2026, até a Hush (out/2026). Revisar quando sair agente novo.",
+      "answers": [
+        {
+          "id": "sova",
+          "name": "Sova",
+          "rarity": 32
+        },
+        {
+          "id": "skye",
+          "name": "Skye",
+          "aliases": [
+            "Sky",
+            "Skay"
+          ],
+          "rarity": 18
+        },
+        {
+          "id": "fade",
+          "name": "Fade",
+          "rarity": 14
+        },
+        {
+          "id": "breach",
+          "name": "Breach",
+          "aliases": [
+            "Brich"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "kayo",
+          "name": "KAY/O",
+          "aliases": [
+            "Kaio",
+            "KO"
+          ],
+          "rarity": 12
+        },
+        {
+          "id": "gekko",
+          "name": "Gekko",
+          "aliases": [
+            "Gecko"
+          ],
+          "rarity": 9
+        },
+        {
+          "id": "tejo",
+          "name": "Tejo",
+          "rarity": 5
+        }
+      ]
+    },
+    {
+      "id": "agentes-05",
+      "question": "Cite um agente que tem flash",
+      "hint": "Pense em quem \"cega\" o inimigo antes de entrar.",
+      "rarity_estimated": true,
+      "note": "Aceitamos Reyna (Olhar Voraz) e Omen (Paranoia) porque a comunidade chama de flash, mesmo sendo miopia. Hush entra pelo Lampejo (out/2026).",
+      "answers": [
+        {
+          "id": "phoenix",
+          "name": "Phoenix",
+          "aliases": [
+            "Fenix"
+          ],
+          "rarity": 22
+        },
+        {
+          "id": "skye",
+          "name": "Skye",
+          "aliases": [
+            "Sky",
+            "Skay"
+          ],
+          "rarity": 15
+        },
+        {
+          "id": "breach",
+          "name": "Breach",
+          "aliases": [
+            "Brich"
+          ],
+          "rarity": 12
+        },
+        {
+          "id": "kayo",
+          "name": "KAY/O",
+          "aliases": [
+            "Kaio",
+            "KO"
+          ],
+          "rarity": 14
+        },
+        {
+          "id": "yoru",
+          "name": "Yoru",
+          "rarity": 8
+        },
+        {
+          "id": "reyna",
+          "name": "Reyna",
+          "aliases": [
+            "Reina"
+          ],
+          "rarity": 7
+        },
+        {
+          "id": "gekko",
+          "name": "Gekko",
+          "aliases": [
+            "Gecko"
+          ],
+          "rarity": 8
+        },
+        {
+          "id": "omen",
+          "name": "Omen",
+          "rarity": 6
+        },
+        {
+          "id": "hush",
+          "name": "Hush",
+          "rarity": 3
+        }
+      ]
+    },
+    {
+      "id": "agentes-06",
+      "question": "Cite um agente com smoke",
+      "hint": "Não são só os controladores: tem uma duelista que solta fumaça também.",
+      "rarity_estimated": true,
+      "note": "Jett conta pela Erupção das Brumas. Lista conferida com dados do cliente (valorant-api.com, pt-BR) de nov/2026, até a Hush (out/2026). Revisar quando sair agente novo.",
+      "answers": [
+        {
+          "id": "omen",
+          "name": "Omen",
+          "rarity": 28
+        },
+        {
+          "id": "brimstone",
+          "name": "Brimstone",
+          "aliases": [
+            "Brim"
+          ],
+          "rarity": 20
+        },
+        {
+          "id": "viper",
+          "name": "Viper",
+          "aliases": [
+            "Vaiper"
+          ],
+          "rarity": 14
+        },
+        {
+          "id": "astra",
+          "name": "Astra",
+          "rarity": 6
+        },
+        {
+          "id": "harbor",
+          "name": "Harbor",
+          "aliases": [
+            "Harbour"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "clove",
+          "name": "Clove",
+          "rarity": 10
+        },
+        {
+          "id": "miks",
+          "name": "Miks",
+          "aliases": [
+            "Mix"
+          ],
+          "rarity": 3
+        },
+        {
+          "id": "jett",
+          "name": "Jett",
+          "aliases": [
+            "Jet"
+          ],
+          "rarity": 15
+        }
+      ]
+    },
+    {
+      "id": "agentes-07",
+      "question": "Cite um agente que consegue curar (a si mesmo ou aos aliados)",
+      "hint": "Tem orbe, tem passarinho... e tem quem se cure no próprio fogo.",
+      "rarity_estimated": true,
+      "note": "Clove conta pelo Revitalizar (vida temporária ao absorver a alma de inimigo abatido). Miks cura com o modo de cura do Pulso M.",
+      "answers": [
+        {
+          "id": "sage",
+          "name": "Sage",
+          "rarity": 45
+        },
+        {
+          "id": "skye",
+          "name": "Skye",
+          "aliases": [
+            "Sky",
+            "Skay"
+          ],
+          "rarity": 15
+        },
+        {
+          "id": "phoenix",
+          "name": "Phoenix",
+          "aliases": [
+            "Fenix"
+          ],
+          "rarity": 15
+        },
+        {
+          "id": "reyna",
+          "name": "Reyna",
+          "aliases": [
+            "Reina"
+          ],
+          "rarity": 15
+        },
+        {
+          "id": "clove",
+          "name": "Clove",
+          "rarity": 5
+        },
+        {
+          "id": "miks",
+          "name": "Miks",
+          "aliases": [
+            "Mix"
+          ],
+          "rarity": 5
+        }
+      ]
+    },
+    {
+      "id": "agentes-08",
+      "question": "Cite um agente que vem das Américas",
+      "hint": "Do Alasca à Patagônia — inclusive daqui de casa.",
+      "rarity_estimated": true,
+      "note": "Raze (Brasil), Reyna (México), Tejo (Colômbia), Brimstone, Viper e Gekko (EUA). Origens segundo a lore oficial; revisar com agentes novos.",
+      "answers": [
+        {
+          "id": "raze",
+          "name": "Raze",
+          "rarity": 35
+        },
+        {
+          "id": "reyna",
+          "name": "Reyna",
+          "aliases": [
+            "Reina"
+          ],
+          "rarity": 25
+        },
+        {
+          "id": "tejo",
+          "name": "Tejo",
+          "rarity": 10
+        },
+        {
+          "id": "brimstone",
+          "name": "Brimstone",
+          "aliases": [
+            "Brim"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "viper",
+          "name": "Viper",
+          "aliases": [
+            "Vaiper"
+          ],
+          "rarity": 8
+        },
+        {
+          "id": "gekko",
+          "name": "Gekko",
+          "aliases": [
+            "Gecko"
+          ],
+          "rarity": 8
+        }
+      ]
+    },
+    {
+      "id": "agentes-09",
+      "question": "Cite um agente europeu",
+      "hint": "Pense em Reino Unido, Alemanha, França, Suécia...",
+      "rarity_estimated": true,
+      "note": "Phoenix (Inglaterra), Killjoy (Alemanha), Chamber (França), Breach (Suécia), Sova (Rússia), Deadlock (Noruega), Clove (Escócia), Miks (Croácia). Fade (Turquia, país transcontinental) é aceita aqui e em Ásia.",
+      "answers": [
+        {
+          "id": "phoenix",
+          "name": "Phoenix",
+          "aliases": [
+            "Fenix"
+          ],
+          "rarity": 20
+        },
+        {
+          "id": "killjoy",
+          "name": "Killjoy",
+          "aliases": [
+            "KJ"
+          ],
+          "rarity": 22
+        },
+        {
+          "id": "chamber",
+          "name": "Chamber",
+          "rarity": 18
+        },
+        {
+          "id": "breach",
+          "name": "Breach",
+          "aliases": [
+            "Brich"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "sova",
+          "name": "Sova",
+          "rarity": 12
+        },
+        {
+          "id": "deadlock",
+          "name": "Deadlock",
+          "aliases": [
+            "DL"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "clove",
+          "name": "Clove",
+          "rarity": 6
+        },
+        {
+          "id": "miks",
+          "name": "Miks",
+          "aliases": [
+            "Mix"
+          ],
+          "rarity": 3
+        },
+        {
+          "id": "fade",
+          "name": "Fade",
+          "rarity": 3
+        }
+      ]
+    },
+    {
+      "id": "agentes-10",
+      "question": "Cite um agente asiático",
+      "hint": "Coreia, Japão, China, Índia, Filipinas...",
+      "rarity_estimated": true,
+      "note": "Jett (Coreia do Sul), Sage, Iso e Hush (China), Yoru (Japão), Neon (Filipinas), Harbor (Índia), Waylay (Tailândia). Fade (Turquia) aceita por ser transcontinental.",
+      "answers": [
+        {
+          "id": "jett",
+          "name": "Jett",
+          "aliases": [
+            "Jet"
+          ],
+          "rarity": 30
+        },
+        {
+          "id": "sage",
+          "name": "Sage",
+          "rarity": 18
+        },
+        {
+          "id": "yoru",
+          "name": "Yoru",
+          "rarity": 15
+        },
+        {
+          "id": "neon",
+          "name": "Neon",
+          "rarity": 8
+        },
+        {
+          "id": "harbor",
+          "name": "Harbor",
+          "aliases": [
+            "Harbour"
+          ],
+          "rarity": 7
+        },
+        {
+          "id": "iso",
+          "name": "Iso",
+          "aliases": [
+            "Izo"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "waylay",
+          "name": "Waylay",
+          "aliases": [
+            "Weilei"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "hush",
+          "name": "Hush",
+          "rarity": 4
+        },
+        {
+          "id": "fade",
+          "name": "Fade",
+          "rarity": 2
+        }
+      ]
+    },
+    {
+      "id": "agentes-11",
+      "question": "Cite um agente lançado de 2023 para cá",
+      "hint": "Os mais novos do protocolo. Ou seja, nada de 2022 pra trás.",
+      "rarity_estimated": true,
+      "note": "Gekko (mar/2023), Deadlock (jun/2023), Iso (out/2023), Clove (mar/2024), Vyse (ago/2024), Tejo (jan/2025), Waylay (mar/2025), Veto (out/2025), Miks (mar/2026), Hush (out/2026). Lista conferida com dados do cliente (valorant-api.com, pt-BR) de nov/2026, até a Hush (out/2026). Revisar quando sair agente novo.",
+      "answers": [
+        {
+          "id": "clove",
+          "name": "Clove",
+          "rarity": 18
+        },
+        {
+          "id": "gekko",
+          "name": "Gekko",
+          "aliases": [
+            "Gecko"
+          ],
+          "rarity": 15
+        },
+        {
+          "id": "iso",
+          "name": "Iso",
+          "aliases": [
+            "Izo"
+          ],
+          "rarity": 12
+        },
+        {
+          "id": "deadlock",
+          "name": "Deadlock",
+          "aliases": [
+            "DL"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "vyse",
+          "name": "Vyse",
+          "aliases": [
+            "Vaise"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "tejo",
+          "name": "Tejo",
+          "rarity": 9
+        },
+        {
+          "id": "waylay",
+          "name": "Waylay",
+          "aliases": [
+            "Weilei"
+          ],
+          "rarity": 8
+        },
+        {
+          "id": "veto",
+          "name": "Veto",
+          "rarity": 7
+        },
+        {
+          "id": "miks",
+          "name": "Miks",
+          "aliases": [
+            "Mix"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "hush",
+          "name": "Hush",
+          "rarity": 5
+        }
+      ]
+    },
+    {
+      "id": "agentes-12",
+      "question": "Cite um agente que já estava no lançamento oficial do jogo (junho de 2020)",
+      "hint": "Eram 11 agentes no dia 1. Killjoy e Skye chegaram depois.",
+      "rarity_estimated": true,
+      "note": "Os 11 do lançamento: Brimstone, Breach, Cypher, Jett, Omen, Phoenix, Raze, Reyna, Sage, Sova e Viper.",
+      "answers": [
+        {
+          "id": "jett",
+          "name": "Jett",
+          "aliases": [
+            "Jet"
+          ],
+          "rarity": 18
+        },
+        {
+          "id": "sage",
+          "name": "Sage",
+          "rarity": 14
+        },
+        {
+          "id": "phoenix",
+          "name": "Phoenix",
+          "aliases": [
+            "Fenix"
+          ],
+          "rarity": 12
+        },
+        {
+          "id": "sova",
+          "name": "Sova",
+          "rarity": 10
+        },
+        {
+          "id": "reyna",
+          "name": "Reyna",
+          "aliases": [
+            "Reina"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "brimstone",
+          "name": "Brimstone",
+          "aliases": [
+            "Brim"
+          ],
+          "rarity": 8
+        },
+        {
+          "id": "omen",
+          "name": "Omen",
+          "rarity": 8
+        },
+        {
+          "id": "raze",
+          "name": "Raze",
+          "rarity": 8
+        },
+        {
+          "id": "cypher",
+          "name": "Cypher",
+          "aliases": [
+            "Saifer",
+            "Cifra",
+            "Cipher"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "viper",
+          "name": "Viper",
+          "aliases": [
+            "Vaiper"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "breach",
+          "name": "Breach",
+          "aliases": [
+            "Brich"
+          ],
+          "rarity": 2
+        }
+      ]
+    },
+    {
+      "id": "agentes-13",
+      "question": "Cite um agente que consegue se teleportar",
+      "hint": "Sombras, fendas dimensionais e âncoras de teleporte.",
+      "rarity_estimated": true,
+      "note": "Veto pela Travessia e Waylay pela Refração (volta para a posição marcada).",
+      "answers": [
+        {
+          "id": "omen",
+          "name": "Omen",
+          "rarity": 40
+        },
+        {
+          "id": "yoru",
+          "name": "Yoru",
+          "rarity": 28
+        },
+        {
+          "id": "chamber",
+          "name": "Chamber",
+          "rarity": 18
+        },
+        {
+          "id": "veto",
+          "name": "Veto",
+          "rarity": 7
+        },
+        {
+          "id": "waylay",
+          "name": "Waylay",
+          "aliases": [
+            "Weilei"
+          ],
+          "rarity": 7
+        }
+      ]
+    },
+    {
+      "id": "agentes-14",
+      "question": "Cite um agente cujo nome tem exatamente 4 letras",
+      "hint": "Conte nos dedos: J-E-T-T serve.",
+      "rarity_estimated": true,
+      "note": "Lista conferida com dados do cliente (valorant-api.com, pt-BR) de nov/2026, até a Hush (out/2026). Revisar quando sair agente novo.",
+      "answers": [
+        {
+          "id": "jett",
+          "name": "Jett",
+          "aliases": [
+            "Jet"
+          ],
+          "rarity": 22
+        },
+        {
+          "id": "sage",
+          "name": "Sage",
+          "rarity": 14
+        },
+        {
+          "id": "sova",
+          "name": "Sova",
+          "rarity": 12
+        },
+        {
+          "id": "omen",
+          "name": "Omen",
+          "rarity": 12
+        },
+        {
+          "id": "raze",
+          "name": "Raze",
+          "rarity": 10
+        },
+        {
+          "id": "skye",
+          "name": "Skye",
+          "aliases": [
+            "Sky",
+            "Skay"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "yoru",
+          "name": "Yoru",
+          "rarity": 6
+        },
+        {
+          "id": "neon",
+          "name": "Neon",
+          "rarity": 5
+        },
+        {
+          "id": "fade",
+          "name": "Fade",
+          "rarity": 5
+        },
+        {
+          "id": "tejo",
+          "name": "Tejo",
+          "rarity": 2
+        },
+        {
+          "id": "vyse",
+          "name": "Vyse",
+          "aliases": [
+            "Vaise"
+          ],
+          "rarity": 2
+        },
+        {
+          "id": "veto",
+          "name": "Veto",
+          "rarity": 2
+        },
+        {
+          "id": "miks",
+          "name": "Miks",
+          "aliases": [
+            "Mix"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "hush",
+          "name": "Hush",
+          "rarity": 1.5
+        }
+      ]
+    },
+    {
+      "id": "agentes-15",
+      "question": "Cite um agente que controla um drone, bicho ou robô",
+      "hint": "Coruja, tigre, criaturinhas fofas...",
+      "rarity_estimated": true,
+      "note": "Sova (Drone Coruja), Skye (Predador Explosivo), Gekko (Wingman, Dizzy, Thrash), Fade (Espreitador), Tejo (Drone Furtivo), Raze (Bumba, que anda sozinho).",
+      "answers": [
+        {
+          "id": "sova",
+          "name": "Sova",
+          "rarity": 30
+        },
+        {
+          "id": "skye",
+          "name": "Skye",
+          "aliases": [
+            "Sky",
+            "Skay"
+          ],
+          "rarity": 25
+        },
+        {
+          "id": "gekko",
+          "name": "Gekko",
+          "aliases": [
+            "Gecko"
+          ],
+          "rarity": 25
+        },
+        {
+          "id": "fade",
+          "name": "Fade",
+          "rarity": 10
+        },
+        {
+          "id": "tejo",
+          "name": "Tejo",
+          "rarity": 7
+        },
+        {
+          "id": "raze",
+          "name": "Raze",
+          "rarity": 3
+        }
+      ]
+    },
+    {
+      "id": "agentes-16",
+      "question": "Cite um agente que revela a posição dos inimigos",
+      "hint": "Flechas, câmeras, drones e pesadelos.",
+      "rarity_estimated": true,
+      "note": "Sova (Flecha Rastreadora/ult), Fade (Assombrar), Cypher (Câmera/ult), Skye (Rastreadores), KAY/O (PONTO/zero), Tejo (Drone Furtivo).",
+      "answers": [
+        {
+          "id": "sova",
+          "name": "Sova",
+          "rarity": 40
+        },
+        {
+          "id": "fade",
+          "name": "Fade",
+          "rarity": 18
+        },
+        {
+          "id": "cypher",
+          "name": "Cypher",
+          "aliases": [
+            "Saifer",
+            "Cifra",
+            "Cipher"
+          ],
+          "rarity": 18
+        },
+        {
+          "id": "skye",
+          "name": "Skye",
+          "aliases": [
+            "Sky",
+            "Skay"
+          ],
+          "rarity": 8
+        },
+        {
+          "id": "kayo",
+          "name": "KAY/O",
+          "aliases": [
+            "Kaio",
+            "KO"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "tejo",
+          "name": "Tejo",
+          "rarity": 6
+        }
+      ]
+    },
+    {
+      "id": "agentes-17",
+      "question": "Cite um agente que cria parede ou barreira",
+      "hint": "Gelo, fogo, água, veneno...",
+      "rarity_estimated": true,
+      "note": "Sage (Orbe de Barreira), Viper (Cortina Tóxica), Phoenix (Labareda), Harbor (Maré Alta), Astra (Divisa Cósmica), Neon (Via Expressa), Deadlock (Barreira de Contenção), Vyse (Cerca-Viva).",
+      "answers": [
+        {
+          "id": "sage",
+          "name": "Sage",
+          "rarity": 35
+        },
+        {
+          "id": "viper",
+          "name": "Viper",
+          "aliases": [
+            "Vaiper"
+          ],
+          "rarity": 20
+        },
+        {
+          "id": "phoenix",
+          "name": "Phoenix",
+          "aliases": [
+            "Fenix"
+          ],
+          "rarity": 12
+        },
+        {
+          "id": "harbor",
+          "name": "Harbor",
+          "aliases": [
+            "Harbour"
+          ],
+          "rarity": 8
+        },
+        {
+          "id": "astra",
+          "name": "Astra",
+          "rarity": 6
+        },
+        {
+          "id": "neon",
+          "name": "Neon",
+          "rarity": 5
+        },
+        {
+          "id": "deadlock",
+          "name": "Deadlock",
+          "aliases": [
+            "DL"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "vyse",
+          "name": "Vyse",
+          "aliases": [
+            "Vaise"
+          ],
+          "rarity": 5
+        }
+      ]
+    }
+  ]
+}

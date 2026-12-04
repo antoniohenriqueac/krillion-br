@@ -1,0 +1,1446 @@
+{
+  "id": "mapas",
+  "name": "Mapas e Callouts",
+  "description": "Mapas do VALORANT, onde ficam no mundo e os callouts que a galera BR usa.",
+  "emoji": "🗺️",
+  "prompts": [
+    {
+      "id": "mapas-01",
+      "question": "Cite um mapa do modo padrão (plantar e defender a Spike)",
+      "hint": "São 13 mapas até o fim de 2026: do Marrocos a um mosteiro na China.",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "ascent",
+          "name": "Ascent",
+          "rarity": 14
+        },
+        {
+          "id": "bind",
+          "name": "Bind",
+          "rarity": 14
+        },
+        {
+          "id": "haven",
+          "name": "Haven",
+          "rarity": 13
+        },
+        {
+          "id": "split",
+          "name": "Split",
+          "rarity": 12
+        },
+        {
+          "id": "icebox",
+          "name": "Icebox",
+          "rarity": 8
+        },
+        {
+          "id": "breeze",
+          "name": "Breeze",
+          "rarity": 7
+        },
+        {
+          "id": "lotus",
+          "name": "Lotus",
+          "rarity": 7
+        },
+        {
+          "id": "sunset",
+          "name": "Sunset",
+          "rarity": 6
+        },
+        {
+          "id": "pearl",
+          "name": "Pearl",
+          "rarity": 5
+        },
+        {
+          "id": "fracture",
+          "name": "Fracture",
+          "rarity": 5
+        },
+        {
+          "id": "abyss",
+          "name": "Abyss",
+          "rarity": 4
+        },
+        {
+          "id": "corrode",
+          "name": "Corrode",
+          "rarity": 3
+        },
+        {
+          "id": "summit",
+          "name": "Summit",
+          "rarity": 2
+        }
+      ],
+      "note": "Lista até a Temporada 2026 (Summit chegou no Ato 4, jun/2026). Não inclui mapas exclusivos de Mata-Mata."
+    },
+    {
+      "id": "mapas-02",
+      "question": "Cite um mapa que tem uma mecânica interativa (teleporte, porta, corda, tirolesa, parede móvel...)",
+      "hint": "Pense em tudo que te leva de um lugar a outro ou bloqueia uma passagem sem precisar de habilidade.",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "bind",
+          "name": "Bind",
+          "aliases": [
+            "teleportes"
+          ],
+          "rarity": 25
+        },
+        {
+          "id": "split",
+          "name": "Split",
+          "aliases": [
+            "cordas"
+          ],
+          "rarity": 15
+        },
+        {
+          "id": "ascent",
+          "name": "Ascent",
+          "aliases": [
+            "portas"
+          ],
+          "rarity": 15
+        },
+        {
+          "id": "icebox",
+          "name": "Icebox",
+          "aliases": [
+            "tirolesas"
+          ],
+          "rarity": 12
+        },
+        {
+          "id": "lotus",
+          "name": "Lotus",
+          "aliases": [
+            "portas giratorias"
+          ],
+          "rarity": 13
+        },
+        {
+          "id": "fracture",
+          "name": "Fracture",
+          "rarity": 8
+        },
+        {
+          "id": "summit",
+          "name": "Summit",
+          "aliases": [
+            "paredes retrateis"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "breeze",
+          "name": "Breeze",
+          "rarity": 4
+        }
+      ],
+      "note": "Bind: teleportes de mão única; Split: cordas; Ascent: portas mecânicas nos bombs; Icebox e Fracture: tirolesas; Lotus: portas giratórias; Summit: paredes retráteis com interruptor; Breeze: porta de metal do A com interruptor (conferir se ainda existe após reworks)."
+    },
+    {
+      "id": "mapas-03",
+      "question": "Cite um mapa ambientado na Ásia",
+      "hint": "Templos, metrópoles, ruínas e até a Sibéria contam.",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "split",
+          "name": "Split",
+          "aliases": [
+            "Toquio",
+            "Japao"
+          ],
+          "rarity": 30
+        },
+        {
+          "id": "haven",
+          "name": "Haven",
+          "aliases": [
+            "Butao",
+            "Thimphu",
+            "Timbu"
+          ],
+          "rarity": 28
+        },
+        {
+          "id": "lotus",
+          "name": "Lotus",
+          "aliases": [
+            "India"
+          ],
+          "rarity": 20
+        },
+        {
+          "id": "summit",
+          "name": "Summit",
+          "aliases": [
+            "China"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "icebox",
+          "name": "Icebox",
+          "aliases": [
+            "Russia",
+            "Siberia"
+          ],
+          "rarity": 8
+        }
+      ],
+      "note": "Icebox fica na Ilha Bennett (arquipélago De Long, Sibéria russa) — Ásia geograficamente. Lotus: Gates Ocidentais, Índia (Terra Ômega). Summit: mosteiro nas montanhas da China."
+    },
+    {
+      "id": "mapas-04",
+      "question": "Cite um mapa ambientado na Europa",
+      "hint": "Canais, cidades submersas, castelos à beira-mar e ilhas no Ártico.",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "ascent",
+          "name": "Ascent",
+          "aliases": [
+            "Veneza",
+            "Italia"
+          ],
+          "rarity": 40
+        },
+        {
+          "id": "pearl",
+          "name": "Pearl",
+          "aliases": [
+            "Lisboa",
+            "Portugal"
+          ],
+          "rarity": 30
+        },
+        {
+          "id": "corrode",
+          "name": "Corrode",
+          "aliases": [
+            "Franca",
+            "Normandia",
+            "Mont Saint Michel"
+          ],
+          "rarity": 15
+        },
+        {
+          "id": "abyss",
+          "name": "Abyss",
+          "aliases": [
+            "Noruega",
+            "Jan Mayen"
+          ],
+          "rarity": 8
+        }
+      ],
+      "note": "Abyss: a maioria das fontes aponta Jan Mayen (Noruega); algumas dizem 'ilha perto da Islândia'. Pearl e Corrode ficam na Terra Ômega."
+    },
+    {
+      "id": "mapas-05",
+      "question": "Cite um país onde fica algum mapa do VALORANT",
+      "hint": "Mapas de plantar Spike ficam em quatro continentes — e um no meio do oceano.",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "marrocos",
+          "name": "Marrocos",
+          "aliases": [
+            "Morocco"
+          ],
+          "rarity": 15
+        },
+        {
+          "id": "italia",
+          "name": "Itália",
+          "aliases": [
+            "Italy"
+          ],
+          "rarity": 15
+        },
+        {
+          "id": "japao",
+          "name": "Japão",
+          "aliases": [
+            "Japan"
+          ],
+          "rarity": 14
+        },
+        {
+          "id": "portugal",
+          "name": "Portugal",
+          "rarity": 12
+        },
+        {
+          "id": "estados-unidos",
+          "name": "Estados Unidos",
+          "aliases": [
+            "EUA",
+            "USA",
+            "United States"
+          ],
+          "rarity": 12
+        },
+        {
+          "id": "india",
+          "name": "Índia",
+          "aliases": [
+            "India"
+          ],
+          "rarity": 8
+        },
+        {
+          "id": "russia",
+          "name": "Rússia",
+          "aliases": [
+            "Russia"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "butao",
+          "name": "Butão",
+          "aliases": [
+            "Bhutan"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "franca",
+          "name": "França",
+          "aliases": [
+            "France"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "china",
+          "name": "China",
+          "rarity": 4
+        },
+        {
+          "id": "noruega",
+          "name": "Noruega",
+          "aliases": [
+            "Norway"
+          ],
+          "rarity": 2
+        }
+      ],
+      "note": "Bind=Marrocos (Rabat), Ascent=Itália (Veneza), Split=Japão (Tóquio), Pearl=Portugal (Lisboa), Fracture=EUA (Santa Fé, Novo México), Sunset=EUA (Los Angeles), Lotus=Índia, Icebox=Rússia, Haven=Butão, Corrode=França, Summit=China, Abyss=Noruega (disputado). Breeze fica no Triângulo das Bermudas (não é país)."
+    },
+    {
+      "id": "mapas-06",
+      "question": "Cite um mapa lançado em 2020, o primeiro ano do jogo",
+      "hint": "O jogo saiu em junho de 2020 com quatro mapas; mais um chegou em outubro.",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "bind",
+          "name": "Bind",
+          "rarity": 25
+        },
+        {
+          "id": "haven",
+          "name": "Haven",
+          "rarity": 25
+        },
+        {
+          "id": "split",
+          "name": "Split",
+          "rarity": 20
+        },
+        {
+          "id": "ascent",
+          "name": "Ascent",
+          "rarity": 20
+        },
+        {
+          "id": "icebox",
+          "name": "Icebox",
+          "rarity": 8
+        }
+      ]
+    },
+    {
+      "id": "mapas-07",
+      "question": "Cite um mapa lançado de 2022 em diante",
+      "hint": "Um por ano, mais ou menos — da cidade submersa ao mosteiro na montanha.",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "lotus",
+          "name": "Lotus",
+          "rarity": 20
+        },
+        {
+          "id": "sunset",
+          "name": "Sunset",
+          "rarity": 20
+        },
+        {
+          "id": "abyss",
+          "name": "Abyss",
+          "rarity": 18
+        },
+        {
+          "id": "pearl",
+          "name": "Pearl",
+          "rarity": 15
+        },
+        {
+          "id": "corrode",
+          "name": "Corrode",
+          "rarity": 15
+        },
+        {
+          "id": "summit",
+          "name": "Summit",
+          "rarity": 12
+        }
+      ],
+      "note": "Pearl (jun/2022), Lotus (jan/2023), Sunset (ago/2023), Abyss (jun/2024), Corrode (jun/2025), Summit (jun/2026)."
+    },
+    {
+      "id": "mapas-08",
+      "question": "Cite um mapa exclusivo do Mata-Mata em Equipe",
+      "hint": "São mapas menores, feitos só para o modo de 100 abates.",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "piazza",
+          "name": "Piazza",
+          "rarity": 30
+        },
+        {
+          "id": "district",
+          "name": "District",
+          "rarity": 25
+        },
+        {
+          "id": "kasbah",
+          "name": "Kasbah",
+          "rarity": 22
+        },
+        {
+          "id": "drift",
+          "name": "Drift",
+          "rarity": 13
+        },
+        {
+          "id": "glitch",
+          "name": "Glitch",
+          "rarity": 8
+        }
+      ],
+      "note": "Piazza, District e Kasbah vieram com o modo (7.0, jun/2023); Drift e Glitch depois. Conferir se surgiram outros em 2025/2026."
+    },
+    {
+      "id": "mapas-09",
+      "question": "Cite um callout que aparece em vários mapas diferentes",
+      "hint": "Termos genéricos: pedaços de corredor, entradas e alturas que todo mapa tem.",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "meio",
+          "name": "Meio",
+          "aliases": [
+            "Mid",
+            "Middle"
+          ],
+          "rarity": 25
+        },
+        {
+          "id": "ceu",
+          "name": "Céu",
+          "aliases": [
+            "Heaven",
+            "Ceuzinho"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "longo",
+          "name": "Longo",
+          "aliases": [
+            "Long"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "curto",
+          "name": "Curto",
+          "aliases": [
+            "Short"
+          ],
+          "rarity": 8
+        },
+        {
+          "id": "saguao",
+          "name": "Saguão",
+          "aliases": [
+            "Lobby"
+          ],
+          "rarity": 8
+        },
+        {
+          "id": "bomb",
+          "name": "Bomb",
+          "aliases": [
+            "Site",
+            "Bombsite",
+            "Ponto",
+            "Bomb A",
+            "Bomb B",
+            "Site A",
+            "Site B"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "principal",
+          "name": "Principal",
+          "aliases": [
+            "Main"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "base",
+          "name": "Base",
+          "aliases": [
+            "Spawn",
+            "TR",
+            "CT"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "janela",
+          "name": "Janela",
+          "aliases": [
+            "Window"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "link",
+          "name": "Link",
+          "aliases": [
+            "Conector"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "default",
+          "name": "Default",
+          "aliases": [
+            "Padrao"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "inferno",
+          "name": "Inferno",
+          "aliases": [
+            "Hell"
+          ],
+          "rarity": 3
+        },
+        {
+          "id": "nicho",
+          "name": "Nicho",
+          "aliases": [
+            "Cubby"
+          ],
+          "rarity": 3
+        },
+        {
+          "id": "cotovelo",
+          "name": "Cotovelo",
+          "aliases": [
+            "Elbow"
+          ],
+          "rarity": 3
+        }
+      ],
+      "note": "Mistura nomes oficiais traduzidos do cliente (Saguão, Principal, Nicho...) e gírias da comunidade em inglês."
+    },
+    {
+      "id": "mapas-10",
+      "question": "Cite um callout da Bind",
+      "hint": "Lembre do mapa com portais e da sala com 'fumacinha' perto do B.",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "banheiro",
+          "name": "Banheiro",
+          "aliases": [
+            "Chuveiro",
+            "Banho",
+            "Bath",
+            "Showers",
+            "A Bath"
+          ],
+          "rarity": 20
+        },
+        {
+          "id": "narguile",
+          "name": "Narguilé",
+          "aliases": [
+            "Hookah",
+            "Hooka",
+            "Narga"
+          ],
+          "rarity": 20
+        },
+        {
+          "id": "teleporte",
+          "name": "Teleporte",
+          "aliases": [
+            "TP",
+            "Teleportador",
+            "Teleporter",
+            "Portal"
+          ],
+          "rarity": 18
+        },
+        {
+          "id": "curto-a",
+          "name": "Curto A",
+          "aliases": [
+            "A Short"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "longo-b",
+          "name": "Longo B",
+          "aliases": [
+            "B Long"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "janela-b",
+          "name": "Janela B",
+          "aliases": [
+            "B Window",
+            "Janela"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "jardim-b",
+          "name": "Jardim B",
+          "aliases": [
+            "B Garden",
+            "Jardim",
+            "Garden"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "luzes-a",
+          "name": "Luzes A",
+          "aliases": [
+            "A Lamps",
+            "Lamps",
+            "Lampadas",
+            "U Hall"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "torre-a",
+          "name": "Torre A",
+          "aliases": [
+            "A Tower",
+            "Torre",
+            "Tower"
+          ],
+          "rarity": 3
+        },
+        {
+          "id": "saguao",
+          "name": "Saguão",
+          "aliases": [
+            "Lobby",
+            "Saguao A",
+            "Saguao B"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "cotovelo-b",
+          "name": "Cotovelo B",
+          "aliases": [
+            "B Elbow",
+            "Elbow",
+            "Cotovelo"
+          ],
+          "rarity": 2
+        }
+      ],
+      "note": "Nomes PT (Banheiro, Curto A, Longo B, Janela B) aparecem no guia do Mais Esports; 'Hooka/Hookah' é como a comunidade BR fala o Narguilé."
+    },
+    {
+      "id": "mapas-11",
+      "question": "Cite um callout da Ascent",
+      "hint": "Pense no meio aberto, na passarela de cima e no que fica no caminho para o B.",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "mercado",
+          "name": "Mercado",
+          "aliases": [
+            "Market"
+          ],
+          "rarity": 22
+        },
+        {
+          "id": "arvore",
+          "name": "Árvore",
+          "aliases": [
+            "Tree"
+          ],
+          "rarity": 15
+        },
+        {
+          "id": "catwalk",
+          "name": "Catwalk",
+          "aliases": [
+            "Passarela",
+            "Varanda",
+            "Cat"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "patio",
+          "name": "Pátio",
+          "aliases": [
+            "Courtyard"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "pizza",
+          "name": "Pizza",
+          "rarity": 6
+        },
+        {
+          "id": "ceu",
+          "name": "Céu",
+          "aliases": [
+            "Heaven"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "jardim",
+          "name": "Jardim",
+          "aliases": [
+            "Garden"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "inferno",
+          "name": "Inferno",
+          "aliases": [
+            "Hell"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "gerador",
+          "name": "Gerador",
+          "aliases": [
+            "Generator",
+            "Gen"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "janela",
+          "name": "Janela",
+          "aliases": [
+            "Window"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "barco",
+          "name": "Barco",
+          "aliases": [
+            "Boathouse",
+            "Boat House"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "link",
+          "name": "Link",
+          "rarity": 4
+        },
+        {
+          "id": "rafters",
+          "name": "Rafters",
+          "aliases": [
+            "Vigas"
+          ],
+          "rarity": 3
+        },
+        {
+          "id": "vinho",
+          "name": "Vinho",
+          "aliases": [
+            "Wine"
+          ],
+          "rarity": 3
+        },
+        {
+          "id": "nicho",
+          "name": "Nicho",
+          "aliases": [
+            "Cubby"
+          ],
+          "rarity": 2
+        }
+      ],
+      "note": "Mercado/Barco/Varanda/Jardim/Gerador/Céu aparecem em listas do Mais Esports e TechTudo. 'Barco' é como alguns BR chamam a área do B (Boathouse) — conferir."
+    },
+    {
+      "id": "mapas-12",
+      "question": "Cite um callout da Haven",
+      "hint": "O único mapa clássico com A, B e C — pense na passagem entre o meio e o C.",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "garagem",
+          "name": "Garagem",
+          "aliases": [
+            "Garage",
+            "Garagem C"
+          ],
+          "rarity": 25
+        },
+        {
+          "id": "janela",
+          "name": "Janela",
+          "aliases": [
+            "Window",
+            "Janela C",
+            "Janela Meio"
+          ],
+          "rarity": 12
+        },
+        {
+          "id": "esgoto",
+          "name": "Esgoto",
+          "aliases": [
+            "Sewer",
+            "Esgoto A"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "longo",
+          "name": "Longo",
+          "aliases": [
+            "Long",
+            "Longo A",
+            "Longo C",
+            "A Long",
+            "C Long"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "patio",
+          "name": "Pátio",
+          "aliases": [
+            "Courtyard",
+            "Patio Meio"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "portas-do-meio",
+          "name": "Portas do Meio",
+          "aliases": [
+            "Mid Doors",
+            "Double Doors",
+            "Portas",
+            "Porta Dupla"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "link",
+          "name": "Link",
+          "aliases": [
+            "A Link",
+            "C Link",
+            "Link A",
+            "Link C"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "torre",
+          "name": "Torre",
+          "aliases": [
+            "Tower",
+            "Torre A",
+            "A Tower"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "saguao",
+          "name": "Saguão",
+          "aliases": [
+            "Lobby",
+            "Saguao A",
+            "Saguao C"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "curto-a",
+          "name": "Curto A",
+          "aliases": [
+            "A Short"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "nicho",
+          "name": "Nicho",
+          "aliases": [
+            "Cubby",
+            "Nicho C"
+          ],
+          "rarity": 3
+        },
+        {
+          "id": "traseira-b",
+          "name": "Traseira B",
+          "aliases": [
+            "B Back",
+            "Fundo B",
+            "Back B"
+          ],
+          "rarity": 3
+        },
+        {
+          "id": "jardim",
+          "name": "Jardim",
+          "aliases": [
+            "Garden",
+            "Jardim A"
+          ],
+          "rarity": 3
+        }
+      ],
+      "note": "Base: lista oficial (Liquipedia) + nomes PT do Mais Esports. 'A Short' é apelido comunitário para o Esgoto/entrada curta do A."
+    },
+    {
+      "id": "mapas-13",
+      "question": "Cite um callout da Split",
+      "hint": "Mapa vertical: pense no que fica em cima, embaixo e no que você escala.",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "ceu",
+          "name": "Céu",
+          "aliases": [
+            "Heaven",
+            "Ceu A",
+            "Ceu B"
+          ],
+          "rarity": 18
+        },
+        {
+          "id": "cordas",
+          "name": "Cordas",
+          "aliases": [
+            "Ropes",
+            "Corda"
+          ],
+          "rarity": 12
+        },
+        {
+          "id": "meio",
+          "name": "Meio",
+          "aliases": [
+            "Mid",
+            "Topo Meio",
+            "Baixo Meio"
+          ],
+          "rarity": 8
+        },
+        {
+          "id": "inferno",
+          "name": "Inferno",
+          "aliases": [
+            "Hell"
+          ],
+          "rarity": 8
+        },
+        {
+          "id": "esgoto",
+          "name": "Esgoto",
+          "aliases": [
+            "Sewer",
+            "Esgoto A"
+          ],
+          "rarity": 8
+        },
+        {
+          "id": "duto",
+          "name": "Duto",
+          "aliases": [
+            "Vent",
+            "Ventilacao",
+            "Duto Meio"
+          ],
+          "rarity": 8
+        },
+        {
+          "id": "rampas",
+          "name": "Rampas",
+          "aliases": [
+            "Ramps",
+            "Rampa"
+          ],
+          "rarity": 8
+        },
+        {
+          "id": "telas",
+          "name": "Telas",
+          "aliases": [
+            "Screens"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "torre",
+          "name": "Torre",
+          "aliases": [
+            "Tower",
+            "Torre B"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "cotovelo",
+          "name": "Cotovelo",
+          "aliases": [
+            "Elbow"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "garagem",
+          "name": "Garagem",
+          "aliases": [
+            "Garage",
+            "Garagem B"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "saguao",
+          "name": "Saguão",
+          "aliases": [
+            "Lobby"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "nicho",
+          "name": "Nicho",
+          "aliases": [
+            "Cubby"
+          ],
+          "rarity": 3
+        },
+        {
+          "id": "rafters",
+          "name": "Rafters",
+          "aliases": [
+            "Vigas"
+          ],
+          "rarity": 3
+        }
+      ],
+      "note": "Nomes PT (Saguão, Esgoto, Torre B, Topo/Baixo Meio, Duto) seguem o guia do Mais Esports; os demais são callouts em inglês usados no BR."
+    },
+    {
+      "id": "mapas-14",
+      "question": "Cite um callout da Icebox",
+      "hint": "Contêineres coloridos, tirolesas e uma área com nome de cômodo da casa.",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "cozinha",
+          "name": "Cozinha",
+          "aliases": [
+            "Kitchen"
+          ],
+          "rarity": 15
+        },
+        {
+          "id": "canos",
+          "name": "Canos",
+          "aliases": [
+            "Pipes",
+            "Canos A"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "ninho",
+          "name": "Ninho",
+          "aliases": [
+            "Nest",
+            "Ninho A"
+          ],
+          "rarity": 8
+        },
+        {
+          "id": "esteira",
+          "name": "Esteira",
+          "aliases": [
+            "Belt",
+            "Esteira A"
+          ],
+          "rarity": 8
+        },
+        {
+          "id": "rafters",
+          "name": "Rafters",
+          "aliases": [
+            "Vigas"
+          ],
+          "rarity": 8
+        },
+        {
+          "id": "amarelo",
+          "name": "Amarelo",
+          "aliases": [
+            "Yellow"
+          ],
+          "rarity": 8
+        },
+        {
+          "id": "verde",
+          "name": "Verde",
+          "aliases": [
+            "Green"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "caldeira",
+          "name": "Caldeira",
+          "aliases": [
+            "Boiler"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "tubo",
+          "name": "Tubo",
+          "aliases": [
+            "Tube"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "garagem",
+          "name": "Garagem",
+          "aliases": [
+            "Garage"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "laranja",
+          "name": "Laranja",
+          "aliases": [
+            "Orange"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "azul",
+          "name": "Azul",
+          "aliases": [
+            "Blue"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "cabana",
+          "name": "Cabana",
+          "aliases": [
+            "Hut"
+          ],
+          "rarity": 4
+        }
+      ],
+      "note": "Esteira A / Ninho A / Canos A aparecem em guia PT (esports.net). Cores dos contêineres e Hut/Tube vêm dos callouts em inglês — conferir nomes exatos do cliente PT-BR."
+    },
+    {
+      "id": "mapas-15",
+      "question": "Cite um callout da Breeze",
+      "hint": "Mapa enorme e aberto no Caribe: pense no meio com pilastra e no caminho escuro até o A.",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "caverna",
+          "name": "Caverna",
+          "aliases": [
+            "Cave"
+          ],
+          "rarity": 12
+        },
+        {
+          "id": "pilar",
+          "name": "Pilar",
+          "aliases": [
+            "Pillar"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "ninho",
+          "name": "Ninho",
+          "aliases": [
+            "Nest"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "hall",
+          "name": "Hall",
+          "aliases": [
+            "A Hall"
+          ],
+          "rarity": 7
+        },
+        {
+          "id": "tunel",
+          "name": "Túnel",
+          "aliases": [
+            "Tunnel"
+          ],
+          "rarity": 8
+        },
+        {
+          "id": "ponte",
+          "name": "Ponte",
+          "aliases": [
+            "Bridge"
+          ],
+          "rarity": 8
+        },
+        {
+          "id": "piramides",
+          "name": "Pirâmides",
+          "aliases": [
+            "Pyramids"
+          ],
+          "rarity": 8
+        },
+        {
+          "id": "portas-de-metal",
+          "name": "Portas de Metal",
+          "aliases": [
+            "Metal Doors"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "janela",
+          "name": "Janela",
+          "aliases": [
+            "Window"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "saguao",
+          "name": "Saguão",
+          "aliases": [
+            "Lobby"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "cotovelo",
+          "name": "Cotovelo",
+          "aliases": [
+            "Elbow"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "loja",
+          "name": "Loja",
+          "aliases": [
+            "Shop"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "portas-de-madeira",
+          "name": "Portas de Madeira",
+          "aliases": [
+            "Wood Doors"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "interruptor",
+          "name": "Interruptor",
+          "aliases": [
+            "Switch"
+          ],
+          "rarity": 3
+        }
+      ],
+      "note": "Ninho, Saguão e Pilar confirmados em guia TechTudo (2026); o resto segue callouts oficiais em inglês traduzidos."
+    },
+    {
+      "id": "mapas-16",
+      "question": "Cite um callout da Lotus",
+      "hint": "Ruínas com três bombs, água caindo e portas que giram.",
+      "rarity_estimated": true,
+      "answers": [
+        {
+          "id": "porta-giratoria",
+          "name": "Porta Giratória",
+          "aliases": [
+            "Rotating Door",
+            "Porta",
+            "Door"
+          ],
+          "rarity": 15
+        },
+        {
+          "id": "cascata",
+          "name": "Cascata",
+          "aliases": [
+            "Waterfall",
+            "Cachoeira"
+          ],
+          "rarity": 12
+        },
+        {
+          "id": "arvore",
+          "name": "Árvore",
+          "aliases": [
+            "Tree"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "monte",
+          "name": "Monte",
+          "aliases": [
+            "Mound"
+          ],
+          "rarity": 8
+        },
+        {
+          "id": "raiz",
+          "name": "Raiz",
+          "aliases": [
+            "Root"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "escombros",
+          "name": "Escombros",
+          "aliases": [
+            "Rubble"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "drop",
+          "name": "Drop",
+          "aliases": [
+            "Queda"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "escadas",
+          "name": "Escadas",
+          "aliases": [
+            "Stairs",
+            "Escada"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "pilares",
+          "name": "Pilares",
+          "aliases": [
+            "Pillars"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "cabana",
+          "name": "Cabana",
+          "aliases": [
+            "Hut"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "curva",
+          "name": "Curva",
+          "aliases": [
+            "Bend"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "cascalho",
+          "name": "Cascalho",
+          "aliases": [
+            "Gravel"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "superior-b",
+          "name": "Superior B",
+          "aliases": [
+            "B Upper",
+            "Upper"
+          ],
+          "rarity": 4
+        }
+      ],
+      "note": "Baseado nos callouts oficiais em inglês (A Root, A Rubble, A Tree, C Mound, C Waterfall, C Bend, C Gravel, B Upper...); traduções PT são as mais naturais, não confirmadas no cliente."
+    }
+  ]
+}

@@ -1,2 +1,157 @@
-# krillion-br
-Krillion BR: trivia de respostas raras de Valorant em português
+# Krillion BR
+
+Trivia diária de **respostas raras** sobre Valorant, em **português brasileiro**.
+
+🎮 **Jogue em:** https://antoniohenriqueac.github.io/krillion-br/
+
+Cada partida tem **7 prompts** ("Cite um agente Controlador", "Cite um time brasileiro que jogou um Champions"…),
+com **30 segundos** cada. Qualquer resposta válida pontua, mas **quanto mais rara, mais pontos** — até
+**1.000 por prompt** e **7.000 por partida**. Errou? Tente de novo até acertar ou o tempo acabar.
+
+> Projeto **fan-made**, gratuito, **não afiliado à Riot Games**. VALORANT e nomes relacionados são marcas da
+> Riot Games, Inc. O site não usa arte nem ícones oficiais.
+
+## Recursos
+
+- **Partida diária** igual para todo mundo (definida pela data em `America/Sao_Paulo`).
+- **Modo ilimitado** e **jogar por categoria** (9 categorias).
+- **Arquivo** das diárias anteriores, com proteção contra spoiler (respostas só depois de jogar ou confirmando).
+- **Tolerância a typo**, sugestão **“Você quis dizer…?”** e **aliases/abreviações** da comunidade (KJ, Op, Sherif…).
+- **Dica** (custa 20% dos pontos do prompt).
+- **Faixas de raridade** e **zonas de pontuação** visíveis.
+- **Estatísticas e sequências** (🔥 streak) salvas no `localStorage` — sem login, sem backend.
+- **Card de compartilhamento sem spoiler** (pontuação, acertos, quadradinhos de raridade, data/modo).
+- 100% estático, sem IA em runtime: custo zero para hospedar.
+
+## Rodando localmente
+
+Requer Node.js 20.19+ (recomendado 22).
+
+```bash
+npm install
+npm run dev        # servidor de desenvolvimento (http://localhost:5173/krillion-br/)
+npm test           # testes unitários (regras do jogo + validação dos dados)
+npm run validate   # só a validação dos arquivos de perguntas
+npm run build      # gera o site estático em dist/
+npm run preview    # serve o dist/ localmente
+```
+
+## Estrutura
+
+```
+src/
+  data/
+    types.ts              # schema dos dados (comentado)
+    index.ts              # carrega automaticamente categories/*.json
+    categories/*.json     # UMA categoria por arquivo — é aqui que se edita conteúdo
+  game/
+    match.ts              # normalização, typo (Damerau-Levenshtein), aliases, "Você quis dizer"
+    scoring.ts            # faixas de raridade e pontuação
+    daily.ts              # seleção determinística da diária, fuso America/Sao_Paulo, arquivo
+    storage.ts            # localStorage: partidas, estatísticas, sequências
+    share.ts              # texto de compartilhamento sem spoiler
+  ui/                     # telas (TypeScript puro, sem framework)
+  main.ts                 # roteador por hash (#/diaria, #/arquivo, …)
+tests/                    # Vitest
+```
+
+## Como editar e adicionar perguntas
+
+Todo o conteúdo fica em `src/data/categories/<categoria>.json`. Não é preciso mexer na UI.
+
+```json
+{
+  "id": "agentes",
+  "name": "Agentes",
+  "description": "Os agentes do protocolo VALORANT.",
+  "emoji": "🧑‍🚀",
+  "prompts": [
+    {
+      "id": "agentes-01",
+      "question": "Cite um agente Sentinela",
+      "hint": "São os agentes que seguram bomb e flanco.",
+      "rarity_estimated": true,
+      "note": "Lista atualizada até nov/2026.",
+      "answers": [
+        { "id": "killjoy", "name": "Killjoy", "aliases": ["KJ"], "rarity": 35 },
+        { "id": "cypher", "name": "Cypher", "aliases": ["Saifer"], "rarity": 25 },
+        { "id": "deadlock", "name": "Deadlock", "aliases": ["DL"], "rarity": 6 }
+      ]
+    }
+  ]
+}
+```
+
+Campos:
+
+| Campo | O que é |
+| --- | --- |
+| `id` (prompt) | Único no projeto, prefixado pela categoria (`agentes-18`). **Nunca reaproveite** um id. |
+| `question` | Enunciado em PT-BR. |
+| `hint` | Dica que ajuda sem entregar a resposta. |
+| `answers[].name` | Nome exibido (grafia oficial do cliente PT-BR, quando existir). |
+| `answers[].aliases` | Outras formas aceitas: nome em inglês, apelidos BR, abreviações, erros comuns. |
+| `answers[].rarity` | **% estimada** de jogadores que dariam essa resposta (0–100). Menor = mais pontos. A soma do prompt fica perto de 100. |
+| `rarity_estimated` | Sempre `true`: as raridades são **estimativas editoriais**, calibradas pelo que é óbvio ou obscuro para um jogador brasileiro. **Não** vêm de um dataset real de jogadores. |
+| `note` | Opcional: fontes, data de corte, ressalvas. |
+
+Dicas:
+
+- A comparação ignora maiúsculas, acentos, espaços e pontuação (`KAY/O` = `kayo`), e tolera 1–2 erros de digitação
+  em palavras maiores. Abreviações com até 3 letras (KJ, Op) precisam ser exatas.
+- Coloque o máximo possível de respostas válidas: uma resposta certa que não está na lista é rejeitada.
+- Para criar uma **categoria nova**, basta adicionar um novo `.json` na pasta (o `id` do arquivo vira o prefixo dos prompts).
+- Rode `npm run validate` depois de editar: ele confere ids, raridades, colisões de aliases e se cada alias casa.
+
+### Zonas de pontuação
+
+| Faixa | Raridade estimada | Pontos |
+| --- | --- | --- |
+| 🟨 Lendária | até 2% | 900–1.000 |
+| 🟪 Rara | 2–8% | 700–899 |
+| 🟦 Incomum | 8–20% | 400–699 |
+| 🟩 Comum | mais de 20% | 100–399 |
+
+Dentro de cada faixa os pontos caem linearmente. Usar a dica multiplica os pontos do prompt por 0,8.
+
+## Como a diária é escolhida
+
+1. A data é calculada no fuso **`America/Sao_Paulo`** (vira à meia-noite de Brasília), então todo mundo
+   joga a mesma partida no mesmo dia, em qualquer lugar.
+2. Para cada categoria e prompt calculamos um hash (`cyrb53`) de `data + id` e ficamos com os menores
+   ("rendezvous hashing"): 7 prompts de 7 categorias diferentes, em ordem também definida pelo hash.
+3. A diária #1 é `2026-12-01` (`LAUNCH_DATE` em `src/game/daily.ts`).
+
+Como a escolha depende só da data e dos ids, adicionar perguntas novas muda apenas os dias em que a pergunta nova
+"ganha" o sorteio — o resto do arquivo continua igual. Por isso **não renomeie ids existentes**.
+
+## Deploy
+
+### GitHub Pages (principal)
+
+O site é publicado em **https://antoniohenriqueac.github.io/krillion-br/** pelo workflow
+`.github/workflows/deploy.yml`:
+
+- Em **pull requests**: instala, roda os testes e faz o build (não publica nada).
+- Em **push na `main`**: faz o mesmo e publica o `dist/` no GitHub Pages.
+
+**Primeira vez:** habilite o Pages no repositório em **Settings → Pages → Build and deployment → Source:
+GitHub Actions**. Depois disso, todo merge na `main` publica automaticamente.
+
+O `base` do Vite é `/krillion-br/` (em `vite.config.ts`), necessário para os assets funcionarem no Pages.
+A navegação usa rotas com hash (`#/diaria`), então não há 404 ao recarregar a página.
+
+### Cloudflare Pages (opcional)
+
+Crie um projeto apontando para o repositório com:
+
+- Build command: `npm run build`
+- Output directory: `dist`
+- Variável de ambiente: `BASE_PATH=/` (o site fica na raiz do domínio `*.pages.dev`)
+
+## Aviso legal
+
+Krillion BR é um projeto de fã, gratuito e sem fins lucrativos. **Não é afiliado, endossado ou patrocinado pela
+Riot Games.** VALORANT, Riot Games e os nomes de agentes, habilidades, mapas, armas e skins são marcas registradas
+da Riot Games, Inc. Nomes de times, jogadores e profissionais pertencem aos respectivos titulares. O formato foi
+inspirado em jogos de trivia de "respostas raras"; perguntas e listas de respostas são originais.

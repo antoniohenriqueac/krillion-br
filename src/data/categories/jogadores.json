@@ -1,0 +1,292 @@
+{
+  "id": "jogadores",
+  "name": "Jogadores e Coaches",
+  "description": "Pro players e técnicos do cenário brasileiro, latino-americano e do VCT.",
+  "emoji": "🎮",
+  "prompts": [
+    {
+      "id": "jogadores-01",
+      "question": "Cite um jogador da LOUD campeã mundial de 2022 (Istambul)",
+      "hint": "Cinco titulares: quatro brasileiros e um IGL argentino.",
+      "rarity_estimated": true,
+      "note": "Elenco campeão do Champions 2022: aspas, Less, Sacy, Saadhak, pANcada (técnico bzkA). cauanzin e tuyz só chegaram em 2023.",
+      "answers": [
+        { "id": "aspas", "name": "aspas", "aliases": ["Erick Santos"], "rarity": 38 },
+        { "id": "less", "name": "Less", "aliases": ["Les", "Felipe Basso"], "rarity": 18 },
+        { "id": "saadhak", "name": "Saadhak", "aliases": ["Sadhak", "Matias Delipetro"], "rarity": 18 },
+        { "id": "sacy", "name": "Sacy", "aliases": ["Gustavo Rossi"], "rarity": 14 },
+        { "id": "pancada", "name": "pANcada", "aliases": ["Bryan Luna"], "rarity": 12 }
+      ]
+    },
+    {
+      "id": "jogadores-02",
+      "question": "Cite um jogador da LOUD que disputou o Champions 2023 (Los Angeles)",
+      "hint": "O time terminou em 3º e tinha dois reforços novos vindos para o lugar de Sacy e pANcada.",
+      "rarity_estimated": true,
+      "note": "Titulares no Champions 2023: Saadhak, aspas, Less, cauanzin, tuyz. qck (Quick) também estava no elenco de 2023 como reserva.",
+      "answers": [
+        { "id": "aspas", "name": "aspas", "aliases": ["Erick Santos"], "rarity": 35 },
+        { "id": "less", "name": "Less", "aliases": ["Les", "Felipe Basso"], "rarity": 18 },
+        { "id": "saadhak", "name": "Saadhak", "aliases": ["Sadhak", "Matias Delipetro"], "rarity": 17 },
+        { "id": "cauanzin", "name": "cauanzin", "aliases": ["Cauan", "Cauan Pereira"], "rarity": 14 },
+        { "id": "tuyz", "name": "tuyz", "aliases": ["Arthur Vieira"], "rarity": 13 },
+        { "id": "qck", "name": "qck", "aliases": ["Quick", "Gabriel Lima"], "rarity": 3 }
+      ]
+    },
+    {
+      "id": "jogadores-03",
+      "question": "Cite um jogador da LOUD campeã do Champions 2026 (Xangai)",
+      "hint": "Um elenco jovem e multinacional, com um controlador colombiano e o MVP do torneio.",
+      "rarity_estimated": true,
+      "note": "Elenco campeão em Xangai (out/2026): erde (MVP), lukxo, DaviH, Darker, tkzin (emprestado); técnico Romanilly. Dados até dez/2026.",
+      "answers": [
+        { "id": "erde", "name": "erde", "aliases": ["Roberto Lobos"], "rarity": 30 },
+        { "id": "lukxo", "name": "lukxo", "aliases": ["Lucca Travaioli"], "rarity": 22 },
+        { "id": "tkzin", "name": "tkzin", "aliases": ["Enzo Zimiani"], "rarity": 18 },
+        { "id": "davih", "name": "DaviH", "aliases": ["David Cruz"], "rarity": 15 },
+        { "id": "darker", "name": "Darker", "aliases": ["Sebastian Castro"], "rarity": 15 }
+      ]
+    },
+    {
+      "id": "jogadores-04",
+      "question": "Cite um jogador que já foi campeão do VALORANT Champions",
+      "hint": "Acend, LOUD, EG, EDG e NRG levantaram a taça. Vale jogador de qualquer um desses elencos campeões.",
+      "rarity_estimated": true,
+      "note": "Acend 2021: cNed, zeek, BONECOLD, starxo, Kiles. LOUD 2022: aspas, Less, Sacy, Saadhak, pANcada. EG 2023: Boostio, C0M, Demon1, Ethan, jawgemo. EDG 2024: ZmjjKK, nobody, Smoggy, CHICHOO, S1Mon. NRG 2025: brawk, Ethan, mada, s0m, skuba. LOUD 2026: erde, lukxo, DaviH, Darker, tkzin. Ethan é o único bicampeão com times diferentes.",
+      "answers": [
+        { "id": "aspas", "name": "aspas", "aliases": ["Erick Santos"], "rarity": 22 },
+        { "id": "less", "name": "Less", "aliases": ["Les", "Felipe Basso"], "rarity": 9 },
+        { "id": "saadhak", "name": "Saadhak", "aliases": ["Sadhak"], "rarity": 8 },
+        { "id": "sacy", "name": "Sacy", "rarity": 7 },
+        { "id": "pancada", "name": "pANcada", "rarity": 6 },
+        { "id": "demon1", "name": "Demon1", "aliases": ["Demon"], "rarity": 6 },
+        { "id": "cned", "name": "cNed", "rarity": 5 },
+        { "id": "erde", "name": "erde", "rarity": 4 },
+        { "id": "ethan", "name": "Ethan", "rarity": 3 },
+        { "id": "zmjjkk", "name": "ZmjjKK", "aliases": ["Kangkang"], "rarity": 3 },
+        { "id": "boostio", "name": "Boostio", "rarity": 2 },
+        { "id": "brawk", "name": "brawk", "rarity": 2 },
+        { "id": "lukxo", "name": "lukxo", "rarity": 2 },
+        { "id": "tkzin", "name": "tkzin", "rarity": 1.5 },
+        { "id": "davih", "name": "DaviH", "rarity": 1 },
+        { "id": "darker", "name": "Darker", "rarity": 1 },
+        { "id": "c0m", "name": "C0M", "aliases": ["Com"], "rarity": 1 },
+        { "id": "jawgemo", "name": "jawgemo", "rarity": 1 },
+        { "id": "s0m", "name": "s0m", "aliases": ["Som"], "rarity": 1 },
+        { "id": "mada", "name": "mada", "rarity": 1 },
+        { "id": "skuba", "name": "skuba", "rarity": 1 },
+        { "id": "zeek", "name": "zeek", "rarity": 1 },
+        { "id": "bonecold", "name": "BONECOLD", "rarity": 0.5 },
+        { "id": "starxo", "name": "starxo", "rarity": 0.5 },
+        { "id": "kiles", "name": "Kiles", "rarity": 0.5 },
+        { "id": "nobody", "name": "nobody", "rarity": 0.5 },
+        { "id": "smoggy", "name": "Smoggy", "rarity": 0.5 },
+        { "id": "chichoo", "name": "CHICHOO", "rarity": 0.5 },
+        { "id": "s1mon", "name": "S1Mon", "aliases": ["Simon"], "rarity": 0.5 }
+      ]
+    },
+    {
+      "id": "jogadores-05",
+      "question": "Cite um jogador brasileiro que foi titular em uma organização estrangeira do VCT",
+      "hint": "Sentinels, Leviatán, KRÜ, Vitality e Evil Geniuses já tiveram brasileiros.",
+      "rarity_estimated": true,
+      "note": "Sacy e pANcada (Sentinels 2023), aspas (Leviatán 2024), Less (Vitality 2025, KRÜ 2026), mwzera e silentzz (KRÜ 2026), dgzin (EG 2026), cortezia (Sentinels 2026), Sato, spikezin e blowz (Leviatán 2026). Saadhak é argentino, por isso não conta. Dados até dez/2026.",
+      "answers": [
+        { "id": "sacy", "name": "Sacy", "aliases": ["Gustavo Rossi"], "rarity": 28 },
+        { "id": "aspas", "name": "aspas", "aliases": ["Erick Santos"], "rarity": 25 },
+        { "id": "pancada", "name": "pANcada", "aliases": ["Bryan Luna"], "rarity": 16 },
+        { "id": "less", "name": "Less", "aliases": ["Les", "Felipe Basso"], "rarity": 12 },
+        { "id": "mwzera", "name": "mwzera", "aliases": ["mw"], "rarity": 4 },
+        { "id": "cortezia", "name": "cortezia", "rarity": 3 },
+        { "id": "dgzin", "name": "dgzin", "rarity": 3 },
+        { "id": "sato", "name": "Sato", "rarity": 3 },
+        { "id": "spikezin", "name": "spikezin", "aliases": ["spike"], "rarity": 2 },
+        { "id": "blowz", "name": "blowz", "rarity": 2 },
+        { "id": "silentzz", "name": "silentzz", "aliases": ["silentz"], "rarity": 2 }
+      ]
+    },
+    {
+      "id": "jogadores-06",
+      "question": "Cite um jogador do Team Vikings de 2021",
+      "hint": "O time que representou o Brasil no primeiro Masters da história, na Islândia.",
+      "rarity_estimated": true,
+      "note": "Elenco de 2021: Sacy, Saadhak, frz, gtn, sutecas. Há divergência nas fontes sobre sutecas estar no Masters Reykjavík; ele estava no elenco do fim de 2021.",
+      "answers": [
+        { "id": "sacy", "name": "Sacy", "aliases": ["Gustavo Rossi"], "rarity": 32 },
+        { "id": "saadhak", "name": "Saadhak", "aliases": ["Sadhak", "Matias Delipetro"], "rarity": 28 },
+        { "id": "frz", "name": "frz", "aliases": ["Leandro Gomes"], "rarity": 22 },
+        { "id": "gtn", "name": "gtn", "aliases": ["gtnziN", "Gustavo Moura"], "rarity": 12 },
+        { "id": "sutecas", "name": "sutecas", "aliases": ["Gabriel Dias"], "rarity": 6 }
+      ]
+    },
+    {
+      "id": "jogadores-07",
+      "question": "Cite um jogador da Vivo Keyd em 2021 (Masters Berlim ou Champions)",
+      "hint": "Para o Mundial, o time pegou emprestado um duelista da Gamelanders.",
+      "rarity_estimated": true,
+      "note": "Champions 2021: mwzera (emprestado da Gamelanders), JhoW, heat, murizzz, v1xen; técnico Koy. ntk jogou o Masters Berlim e saiu para a entrada do mwzera.",
+      "answers": [
+        { "id": "mwzera", "name": "mwzera", "aliases": ["mw"], "rarity": 35 },
+        { "id": "heat", "name": "heat", "aliases": ["Olavo Marcelo"], "rarity": 25 },
+        { "id": "jhow", "name": "JhoW", "rarity": 14 },
+        { "id": "murizzz", "name": "murizzz", "aliases": ["murizz"], "rarity": 10 },
+        { "id": "v1xen", "name": "v1xen", "aliases": ["vixen"], "rarity": 9 },
+        { "id": "ntk", "name": "ntk", "rarity": 7 }
+      ]
+    },
+    {
+      "id": "jogadores-08",
+      "question": "Cite um jogador que defendeu a FURIA no VALORANT em 2021 ou 2022",
+      "hint": "Foram os dois anos em que a pantera foi ao Champions.",
+      "rarity_estimated": true,
+      "note": "2021: Quick, Khalil, nzr, xand, txddy (saiu em maio), mazin (entrou em junho). 2022: ableJ entrou no lugar de xand; dgzin entrou para o LCQ que classificou o time para Istambul.",
+      "answers": [
+        { "id": "quick", "name": "Quick", "aliases": ["qck", "Gabriel Lima"], "rarity": 22 },
+        { "id": "mazin", "name": "mazin", "rarity": 18 },
+        { "id": "xand", "name": "xand", "rarity": 16 },
+        { "id": "khalil", "name": "Khalil", "aliases": ["Khalil Schmidt"], "rarity": 14 },
+        { "id": "nzr", "name": "nzr", "rarity": 12 },
+        { "id": "dgzin", "name": "dgzin", "rarity": 9 },
+        { "id": "ablej", "name": "ableJ", "rarity": 6 },
+        { "id": "txddy", "name": "txddy", "rarity": 3 }
+      ]
+    },
+    {
+      "id": "jogadores-09",
+      "question": "Cite um jogador que foi titular do MIBR no VCT em 2025 ou 2026",
+      "hint": "Em 2025 o time foi o único brasileiro em Paris; para 2026 chegaram três estrangeiros.",
+      "rarity_estimated": true,
+      "note": "Champions 2025: aspas, Verno, cortezia, artzin, xenom (técnico fRoD). Início de 2026: aspas, Verno, zekken, Mazino, tex. Dados até dez/2026.",
+      "answers": [
+        { "id": "aspas", "name": "aspas", "aliases": ["Erick Santos"], "rarity": 50 },
+        { "id": "zekken", "name": "zekken", "rarity": 12 },
+        { "id": "verno", "name": "Verno", "rarity": 8 },
+        { "id": "cortezia", "name": "cortezia", "rarity": 8 },
+        { "id": "mazino", "name": "Mazino", "rarity": 6 },
+        { "id": "tex", "name": "tex", "rarity": 5 },
+        { "id": "artzin", "name": "artzin", "rarity": 6 },
+        { "id": "xenom", "name": "xenom", "rarity": 5 }
+      ]
+    },
+    {
+      "id": "jogadores-10",
+      "question": "Cite um jogador da Sentinels campeã do Masters Madri 2024",
+      "hint": "Tinha um brasileiro no time, que venceu a Gen.G na final.",
+      "rarity_estimated": true,
+      "note": "Final contra a Gen.G: TenZ, zekken, Sacy, Zellsis, johnqt. pANcada estava no banco desde fevereiro de 2024.",
+      "answers": [
+        { "id": "tenz", "name": "TenZ", "aliases": ["Tyson Ngo"], "rarity": 38 },
+        { "id": "sacy", "name": "Sacy", "aliases": ["Gustavo Rossi"], "rarity": 30 },
+        { "id": "zekken", "name": "zekken", "rarity": 15 },
+        { "id": "zellsis", "name": "Zellsis", "rarity": 10 },
+        { "id": "johnqt", "name": "johnqt", "aliases": ["john"], "rarity": 7 }
+      ]
+    },
+    {
+      "id": "jogadores-11",
+      "question": "Cite um jogador titular da Leviatán em 2026",
+      "hint": "O time que venceu o Masters de Londres tinha três brasileiros e um IGL chileno veterano.",
+      "rarity_estimated": true,
+      "note": "Elenco 2026: kiNgg, Sato, spikezin, blowz, Neon (MVP de Londres). Para 2027 saíram kiNgg e Sato. Dados até dez/2026.",
+      "answers": [
+        { "id": "kingg", "name": "kiNgg", "aliases": ["King", "Francisco Aravena"], "rarity": 35 },
+        { "id": "sato", "name": "Sato", "rarity": 20 },
+        { "id": "spikezin", "name": "spikezin", "aliases": ["spike"], "rarity": 17 },
+        { "id": "neon", "name": "Neon", "aliases": ["Bruno Rodriguez"], "rarity": 15 },
+        { "id": "blowz", "name": "blowz", "rarity": 13 }
+      ]
+    },
+    {
+      "id": "jogadores-12",
+      "question": "Cite um técnico (head coach) que comandou LOUD, FURIA ou MIBR no VCT",
+      "hint": "Tem um campeão mundial brasileiro, uma lenda americana do CS e o técnico do segundo título mundial da LOUD.",
+      "rarity_estimated": true,
+      "note": "bzkA (LOUD 2022, MIBR 2023), fRoD (LOUD, MIBR 2025-26), Romanilly (LOUD 2026, campeão em Xangai), Leader (LOUD 2025), Carlão (FURIA 2021-23), Koy (FURIA 2024), shaW (FURIA 2025), peu (FURIA). Dados até dez/2026.",
+      "answers": [
+        { "id": "bzka", "name": "bzkA", "aliases": ["Bzka", "Matheus Tarasconi"], "rarity": 40 },
+        { "id": "frod", "name": "fRoD", "aliases": ["Daniel Montaner"], "rarity": 25 },
+        { "id": "romanilly", "name": "Romanilly", "aliases": ["Gonzalo Manzano"], "rarity": 12 },
+        { "id": "carlao", "name": "Carlão", "aliases": ["Carlao"], "rarity": 6 },
+        { "id": "peu", "name": "peu", "rarity": 5 },
+        { "id": "koy", "name": "Koy", "rarity": 4 },
+        { "id": "shaw", "name": "shaW", "aliases": ["Ian Jardim"], "rarity": 4 },
+        { "id": "leader", "name": "Leader", "rarity": 4 }
+      ]
+    },
+    {
+      "id": "jogadores-13",
+      "question": "Cite um jogador estrangeiro que foi titular de um time brasileiro no VCT",
+      "hint": "Argentinos, americanos, chilenos e até um colombiano já vestiram camisa de time BR.",
+      "rarity_estimated": true,
+      "note": "Saadhak (ARG, LOUD), nzr (ARG, FURIA), Verno (EUA, MIBR 2025-26), zekken e tex (EUA, MIBR 2026), Mazino (CHI, MIBR 2026), Darker (COL, LOUD 2026). Dados até dez/2026.",
+      "answers": [
+        { "id": "saadhak", "name": "Saadhak", "aliases": ["Sadhak", "Matias Delipetro"], "rarity": 45 },
+        { "id": "zekken", "name": "zekken", "rarity": 15 },
+        { "id": "nzr", "name": "nzr", "rarity": 12 },
+        { "id": "verno", "name": "Verno", "rarity": 8 },
+        { "id": "mazino", "name": "Mazino", "rarity": 7 },
+        { "id": "tex", "name": "tex", "rarity": 5 },
+        { "id": "darker", "name": "Darker", "rarity": 5 }
+      ]
+    },
+    {
+      "id": "jogadores-14",
+      "question": "Cite um jogador chileno conhecido no VALORANT competitivo",
+      "hint": "O Chile é celeiro de talentos para KRÜ e Leviatán.",
+      "rarity_estimated": true,
+      "answers": [
+        { "id": "kingg", "name": "kiNgg", "aliases": ["King", "Francisco Aravena"], "rarity": 30 },
+        { "id": "mazino", "name": "Mazino", "rarity": 20 },
+        { "id": "tacolilla", "name": "Tacolilla", "aliases": ["Taco"], "rarity": 14 },
+        { "id": "shyy", "name": "Shyy", "rarity": 10 },
+        { "id": "melser", "name": "Melser", "rarity": 9 },
+        { "id": "nagz", "name": "NagZ", "rarity": 7 },
+        { "id": "keznit", "name": "keznit", "rarity": 6 },
+        { "id": "adverso", "name": "adverso", "rarity": 4 }
+      ]
+    },
+    {
+      "id": "jogadores-15",
+      "question": "Cite um jogador profissional da América do Norte (EUA ou Canadá)",
+      "hint": "Pense em Sentinels, EG, NRG, Cloud9, 100 Thieves e OpTic.",
+      "rarity_estimated": true,
+      "answers": [
+        { "id": "tenz", "name": "TenZ", "aliases": ["Tyson Ngo"], "rarity": 40 },
+        { "id": "demon1", "name": "Demon1", "aliases": ["Demon"], "rarity": 10 },
+        { "id": "zekken", "name": "zekken", "rarity": 8 },
+        { "id": "shahzam", "name": "ShahZaM", "aliases": ["Shahzam"], "rarity": 5 },
+        { "id": "yay", "name": "yay", "rarity": 5 },
+        { "id": "zellsis", "name": "Zellsis", "rarity": 4 },
+        { "id": "sick", "name": "SicK", "rarity": 3 },
+        { "id": "boostio", "name": "Boostio", "rarity": 3 },
+        { "id": "ethan", "name": "Ethan", "rarity": 3 },
+        { "id": "s0m", "name": "s0m", "aliases": ["Som"], "rarity": 3 },
+        { "id": "brawk", "name": "brawk", "rarity": 3 },
+        { "id": "marved", "name": "Marved", "rarity": 3 },
+        { "id": "fns", "name": "FNS", "rarity": 2 },
+        { "id": "crashies", "name": "crashies", "rarity": 2 },
+        { "id": "victor", "name": "Victor", "rarity": 2 },
+        { "id": "asuna", "name": "Asuna", "rarity": 2 },
+        { "id": "verno", "name": "Verno", "rarity": 1 },
+        { "id": "c0m", "name": "C0M", "aliases": ["Com"], "rarity": 1 },
+        { "id": "leaf", "name": "leaf", "rarity": 1 },
+        { "id": "tex", "name": "tex", "rarity": 1 }
+      ]
+    },
+    {
+      "id": "jogadores-16",
+      "question": "Cite um jogador que já foi titular da Paper Rex",
+      "hint": "O time de Singapura famoso pelo estilo caótico e agressivo, o 'W gaming'.",
+      "rarity_estimated": true,
+      "answers": [
+        { "id": "f0rsaken", "name": "f0rsakeN", "aliases": ["forsaken"], "rarity": 32 },
+        { "id": "jinggg", "name": "Jinggg", "aliases": ["Jing"], "rarity": 25 },
+        { "id": "d4v41", "name": "d4v41", "aliases": ["davai"], "rarity": 13 },
+        { "id": "something", "name": "something", "rarity": 12 },
+        { "id": "mindfreak", "name": "mindfreak", "rarity": 9 },
+        { "id": "benkai", "name": "Benkai", "rarity": 5 },
+        { "id": "invy", "name": "invy", "rarity": 4 }
+      ]
+    }
+  ]
+}

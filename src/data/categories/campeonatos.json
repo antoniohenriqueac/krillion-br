@@ -1,0 +1,763 @@
+{
+  "id": "campeonatos",
+  "name": "Campeonatos, Narradores e Casters",
+  "description": "VCT, Masters, Champions, Game Changers, campeões, MVPs e quem narra e transmite tudo isso em PT-BR.",
+  "emoji": "🏆",
+  "prompts": [
+    {
+      "id": "campeonatos-01",
+      "question": "Cite uma cidade que já recebeu um Masters de VALORANT (vale o LOCK//IN) entre 2021 e 2026",
+      "hint": "Teve Masters na Europa, na Ásia e nas Américas; uma das cidades recebeu dois.",
+      "rarity_estimated": true,
+      "note": "Dados até dez/2026. Masters: Reykjavík (2021 e 2022), Berlim (2021), Copenhague (2022), Tóquio (2023), Madri e Xangai (2024), Bangkok e Toronto (2025), Santiago e Londres (2026). LOCK//IN 2023 em São Paulo.",
+      "answers": [
+        {
+          "id": "reykjavik",
+          "name": "Reykjavík",
+          "aliases": [
+            "Reikiavik",
+            "Reiquiavique"
+          ],
+          "rarity": 14
+        },
+        {
+          "id": "berlim",
+          "name": "Berlim",
+          "aliases": [
+            "Berlin"
+          ],
+          "rarity": 8
+        },
+        {
+          "id": "copenhague",
+          "name": "Copenhague",
+          "aliases": [
+            "Copenhagen",
+            "Kobenhavn"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "toquio",
+          "name": "Tóquio",
+          "aliases": [
+            "Tokyo",
+            "Tokio"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "madri",
+          "name": "Madri",
+          "aliases": [
+            "Madrid"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "xangai",
+          "name": "Xangai",
+          "aliases": [
+            "Shanghai"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "bangkok",
+          "name": "Bangkok",
+          "aliases": [
+            "Banguecoque"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "toronto",
+          "name": "Toronto",
+          "rarity": 7
+        },
+        {
+          "id": "santiago",
+          "name": "Santiago",
+          "aliases": [
+            "Santiago do Chile"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "londres",
+          "name": "Londres",
+          "aliases": [
+            "London"
+          ],
+          "rarity": 7
+        },
+        {
+          "id": "sao-paulo",
+          "name": "São Paulo",
+          "aliases": [
+            "SP",
+            "Sampa"
+          ],
+          "rarity": 21
+        }
+      ]
+    },
+    {
+      "id": "campeonatos-02",
+      "question": "Cite uma cidade que já sediou o VALORANT Champions (2021–2026)",
+      "hint": "É o mundial do fim de temporada; teve edição na Europa, nos EUA e na Ásia.",
+      "rarity_estimated": true,
+      "note": "Dados até dez/2026. Berlim 2021, Istambul 2022, Los Angeles 2023, Seul 2024, Paris 2025, Xangai 2026. (Austin, 2027, ainda não aconteceu.)",
+      "answers": [
+        {
+          "id": "berlim",
+          "name": "Berlim",
+          "aliases": [
+            "Berlin"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "istambul",
+          "name": "Istambul",
+          "aliases": [
+            "Istanbul",
+            "Constantinopla"
+          ],
+          "rarity": 30
+        },
+        {
+          "id": "los-angeles",
+          "name": "Los Angeles",
+          "aliases": [
+            "LA"
+          ],
+          "rarity": 16
+        },
+        {
+          "id": "seul",
+          "name": "Seul",
+          "aliases": [
+            "Seoul"
+          ],
+          "rarity": 12
+        },
+        {
+          "id": "paris",
+          "name": "Paris",
+          "rarity": 14
+        },
+        {
+          "id": "xangai",
+          "name": "Xangai",
+          "aliases": [
+            "Shanghai"
+          ],
+          "rarity": 18
+        }
+      ]
+    },
+    {
+      "id": "campeonatos-03",
+      "question": "Cite um país que já recebeu um Masters, o LOCK//IN ou um Champions (até 2026)",
+      "hint": "Pense nas cidades-sede e descubra o país de cada uma.",
+      "rarity_estimated": true,
+      "note": "Dados até dez/2026. Islândia, Alemanha, Dinamarca, Turquia, Brasil, Japão, EUA, Espanha, China, Coreia do Sul, Tailândia, Canadá, França, Chile, Reino Unido.",
+      "answers": [
+        {
+          "id": "brasil",
+          "name": "Brasil",
+          "aliases": [
+            "Brazil"
+          ],
+          "rarity": 22
+        },
+        {
+          "id": "islandia",
+          "name": "Islândia",
+          "aliases": [
+            "Iceland"
+          ],
+          "rarity": 8
+        },
+        {
+          "id": "alemanha",
+          "name": "Alemanha",
+          "aliases": [
+            "Germany"
+          ],
+          "rarity": 7
+        },
+        {
+          "id": "dinamarca",
+          "name": "Dinamarca",
+          "aliases": [
+            "Denmark"
+          ],
+          "rarity": 3
+        },
+        {
+          "id": "turquia",
+          "name": "Turquia",
+          "aliases": [
+            "Turkey",
+            "Turkiye"
+          ],
+          "rarity": 9
+        },
+        {
+          "id": "japao",
+          "name": "Japão",
+          "aliases": [
+            "Japan"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "eua",
+          "name": "Estados Unidos",
+          "aliases": [
+            "EUA",
+            "USA",
+            "America"
+          ],
+          "rarity": 9
+        },
+        {
+          "id": "espanha",
+          "name": "Espanha",
+          "aliases": [
+            "Spain"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "china",
+          "name": "China",
+          "rarity": 7
+        },
+        {
+          "id": "coreia-do-sul",
+          "name": "Coreia do Sul",
+          "aliases": [
+            "Coreia",
+            "Korea",
+            "South Korea"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "tailandia",
+          "name": "Tailândia",
+          "aliases": [
+            "Thailand"
+          ],
+          "rarity": 3
+        },
+        {
+          "id": "canada",
+          "name": "Canadá",
+          "aliases": [
+            "Canada"
+          ],
+          "rarity": 3
+        },
+        {
+          "id": "franca",
+          "name": "França",
+          "aliases": [
+            "France"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "chile",
+          "name": "Chile",
+          "rarity": 3
+        },
+        {
+          "id": "reino-unido",
+          "name": "Reino Unido",
+          "aliases": [
+            "Inglaterra",
+            "UK",
+            "England"
+          ],
+          "rarity": 3
+        }
+      ]
+    },
+    {
+      "id": "campeonatos-06",
+      "question": "Cite um jogador eleito MVP de um VALORANT Champions (até 2026)",
+      "hint": "Dois deles jogavam pela LOUD quando ganharam o prêmio.",
+      "rarity_estimated": true,
+      "note": "Dados até dez/2026. zeek (Acend, 2021), aspas (LOUD, 2022), Demon1 (EG, 2023), ZmjjKK (EDG, 2024), brawk (NRG, 2025), erde (LOUD, 2026).",
+      "answers": [
+        {
+          "id": "aspas",
+          "name": "aspas",
+          "aliases": [
+            "Erick Santos"
+          ],
+          "rarity": 45
+        },
+        {
+          "id": "zeek",
+          "name": "zeek",
+          "aliases": [
+            "Aleksander Zygmunt"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "demon1",
+          "name": "Demon1",
+          "aliases": [
+            "Demon",
+            "Max Mazanov"
+          ],
+          "rarity": 14
+        },
+        {
+          "id": "zmjjkk",
+          "name": "ZmjjKK",
+          "aliases": [
+            "Kangkang",
+            "Zheng Yongkang"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "brawk",
+          "name": "brawk",
+          "aliases": [
+            "Brock Somerhalder"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "erde",
+          "name": "erde",
+          "aliases": [
+            "Roberto Lobos"
+          ],
+          "rarity": 21
+        }
+      ]
+    },
+    {
+      "id": "campeonatos-07",
+      "question": "Cite alguém que já narrou, comentou ou apresentou a transmissão oficial em português do VCT",
+      "hint": "Quase todo mundo é conhecido pelo apelido: tem até nome de fruta.",
+      "rarity_estimated": true,
+      "note": "Nomes creditados pela Riot/VALORANT Esports BR e Liquipedia entre 2023 e 2025 (elenco de 2025: xrm, napeR, vecet, spacca, tayhuhu, Melão, Nyang, Tonello). Babi Micheletto, Let Motta, BiDa, Nicolino, Belle, Maah Lopez e Tixinha aparecem em temporadas anteriores. O elenco de 2026 não foi confirmado nas fontes consultadas.",
+      "answers": [
+        {
+          "id": "melao",
+          "name": "Melão",
+          "aliases": [
+            "Gustavo Ruzza",
+            "Gustavo Melao"
+          ],
+          "rarity": 22
+        },
+        {
+          "id": "nyang",
+          "name": "Nyang",
+          "aliases": [
+            "Guilherme Coelho"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "xrm",
+          "name": "xrm",
+          "aliases": [
+            "Pablo Oliveira"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "naper",
+          "name": "napeR",
+          "aliases": [
+            "Camila Naper"
+          ],
+          "rarity": 7
+        },
+        {
+          "id": "vecet",
+          "name": "vecet",
+          "aliases": [
+            "Arthur Nogueira",
+            "Artur Nogueira"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "spacca",
+          "name": "spacca",
+          "aliases": [
+            "Guilherme Spacca"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "tayhuhu",
+          "name": "tayhuhu",
+          "aliases": [
+            "Taynah Yukimi",
+            "Tay"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "tonello",
+          "name": "Tonello",
+          "aliases": [
+            "Felipe Tonello"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "bida",
+          "name": "BiDa",
+          "aliases": [
+            "Bernardo Moura"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "babi",
+          "name": "Babi Micheletto",
+          "aliases": [
+            "Babi",
+            "Barbara Micheletto"
+          ],
+          "rarity": 9
+        },
+        {
+          "id": "let",
+          "name": "Let Motta",
+          "aliases": [
+            "Leticia Motta",
+            "Let"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "nicolino",
+          "name": "Nicolino",
+          "rarity": 8
+        },
+        {
+          "id": "belle",
+          "name": "Belle",
+          "rarity": 2
+        },
+        {
+          "id": "maah-lopez",
+          "name": "Maah Lopez",
+          "aliases": [
+            "Maah"
+          ],
+          "rarity": 2
+        },
+        {
+          "id": "tixinha",
+          "name": "Tixinha",
+          "rarity": 3
+        }
+      ]
+    },
+    {
+      "id": "campeonatos-08",
+      "question": "Cite um streamer brasileiro que já foi co-streamer (watch party) oficial do VCT",
+      "hint": "A Riot divulga a lista antes de cada evento; um dos nomes fixos tem só três letras.",
+      "rarity_estimated": true,
+      "note": "Listas oficiais divulgadas para o Champions 2022/2023, VCT Americas e Game Changers Championship 2023 (VALORANT Esports BR). Só entram nomes confirmados nessas listas; outras pessoas podem ter feito co-stream em outros eventos.",
+      "answers": [
+        {
+          "id": "mch",
+          "name": "mch",
+          "aliases": [
+            "Jean Michel"
+          ],
+          "rarity": 26
+        },
+        {
+          "id": "coreano",
+          "name": "Coreano",
+          "rarity": 20
+        },
+        {
+          "id": "danny-jones",
+          "name": "Danny Jones",
+          "rarity": 6
+        },
+        {
+          "id": "drakonz",
+          "name": "Drakonz",
+          "rarity": 5
+        },
+        {
+          "id": "frttt",
+          "name": "FRTTT",
+          "aliases": [
+            "frt",
+            "frtfps"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "otsuka",
+          "name": "Otsuka",
+          "rarity": 6
+        },
+        {
+          "id": "paula-nobre",
+          "name": "Paula Nobre",
+          "aliases": [
+            "Paulanobrez"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "tck",
+          "name": "TCK",
+          "rarity": 5
+        },
+        {
+          "id": "tteuw",
+          "name": "TTEUW",
+          "rarity": 4
+        },
+        {
+          "id": "xarola",
+          "name": "Xarola",
+          "aliases": [
+            "Xarolao"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "belky",
+          "name": "Belky",
+          "rarity": 2
+        },
+        {
+          "id": "caroline-durso",
+          "name": "Caroline Durso",
+          "rarity": 2
+        },
+        {
+          "id": "nuuh",
+          "name": "Nuuh",
+          "rarity": 2
+        },
+        {
+          "id": "steph-vieira",
+          "name": "Steph Vieira",
+          "rarity": 2
+        },
+        {
+          "id": "pannshi",
+          "name": "Pannshi",
+          "rarity": 2
+        }
+      ]
+    },
+    {
+      "id": "campeonatos-12",
+      "question": "Cite uma etapa ou competição que já fez parte do calendário oficial do VCT",
+      "hint": "Tem a fase que abre o ano, as etapas da liga, os torneios internacionais e os circuitos de acesso.",
+      "rarity_estimated": true,
+      "note": "Kickoff, Stage 1/2 (e Stage 3 em 2021), Masters, Champions, Last Chance Qualifier, LOCK//IN (2023), Challengers, Ascension e Game Changers.",
+      "answers": [
+        {
+          "id": "champions",
+          "name": "Champions",
+          "aliases": [
+            "Mundial"
+          ],
+          "rarity": 30
+        },
+        {
+          "id": "masters",
+          "name": "Masters",
+          "rarity": 25
+        },
+        {
+          "id": "kickoff",
+          "name": "Kickoff",
+          "aliases": [
+            "Kick-off"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "stage-1",
+          "name": "Stage 1",
+          "aliases": [
+            "Etapa 1"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "stage-2",
+          "name": "Stage 2",
+          "aliases": [
+            "Etapa 2"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "stage-3",
+          "name": "Stage 3",
+          "aliases": [
+            "Etapa 3"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "lcq",
+          "name": "Last Chance Qualifier",
+          "aliases": [
+            "LCQ"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "lock-in",
+          "name": "LOCK//IN",
+          "aliases": [
+            "Lock In"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "challengers",
+          "name": "Challengers",
+          "aliases": [
+            "VCT Challengers",
+            "VCL"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "ascension",
+          "name": "Ascension",
+          "aliases": [
+            "Ascensao"
+          ],
+          "rarity": 3
+        },
+        {
+          "id": "game-changers",
+          "name": "Game Changers",
+          "aliases": [
+            "GC"
+          ],
+          "rarity": 6
+        }
+      ]
+    },
+    {
+      "id": "campeonatos-13",
+      "question": "Cite um time campeão do Game Changers Championship, o mundial do Game Changers (2022–2026)",
+      "hint": "Teve um bicampeão norte-americano, um time europeu, um brasileiro e um latino.",
+      "rarity_estimated": true,
+      "note": "Dados até dez/2026. G2 Gozen (2022, Berlim), Shopify Rebellion (2023 em São Paulo e 2024 em Berlim), Team Liquid Brazil (2025, Seul), KRÜ Blaze (2026, São Paulo).",
+      "answers": [
+        {
+          "id": "liquid",
+          "name": "Team Liquid Brazil",
+          "aliases": [
+            "Team Liquid",
+            "Liquid",
+            "TL"
+          ],
+          "rarity": 40
+        },
+        {
+          "id": "shopify",
+          "name": "Shopify Rebellion",
+          "aliases": [
+            "Shopify",
+            "SR"
+          ],
+          "rarity": 25
+        },
+        {
+          "id": "g2-gozen",
+          "name": "G2 Gozen",
+          "aliases": [
+            "G2",
+            "Gozen"
+          ],
+          "rarity": 18
+        },
+        {
+          "id": "kru-blaze",
+          "name": "KRÜ Blaze",
+          "aliases": [
+            "KRU",
+            "Kru Esports"
+          ],
+          "rarity": 12
+        }
+      ]
+    },
+    {
+      "id": "campeonatos-15",
+      "question": "Cite um evento internacional (Masters, LOCK//IN ou Champions) que teve time brasileiro na grande final",
+      "hint": "Foi sempre o mesmo time brasileiro: duas taças e duas pratas.",
+      "rarity_estimated": true,
+      "note": "Dados até dez/2026. Todos com a LOUD: Masters Reykjavík 2022 (vice), Champions 2022 em Istambul (campeã), LOCK//IN São Paulo 2023 (vice), Champions 2026 em Xangai (campeã).",
+      "answers": [
+        {
+          "id": "champions-2022",
+          "name": "Champions 2022",
+          "aliases": [
+            "Champions Istambul",
+            "Istambul",
+            "Istanbul"
+          ],
+          "rarity": 40
+        },
+        {
+          "id": "champions-2026",
+          "name": "Champions 2026",
+          "aliases": [
+            "Champions Xangai",
+            "Xangai",
+            "Shanghai"
+          ],
+          "rarity": 30
+        },
+        {
+          "id": "lock-in",
+          "name": "LOCK//IN São Paulo",
+          "aliases": [
+            "LOCK//IN",
+            "Lock In",
+            "São Paulo",
+            "LOCK IN 2023"
+          ],
+          "rarity": 18
+        },
+        {
+          "id": "reykjavik-2022",
+          "name": "Masters Reykjavík 2022",
+          "aliases": [
+            "Reykjavík 2022",
+            "Reykjavík",
+            "Masters Reykjavík"
+          ],
+          "rarity": 12
+        }
+      ]
+    }
+  ]
+}
