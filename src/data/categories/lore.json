@@ -673,9 +673,20 @@
           "id": "retake",
           "name": "Retake",
           "rarity": 2
+        },
+        {
+          "id": "snowball",
+          "name": "Snowball Fight",
+          "aliases": [
+            "Guerra de Bolas de Neve",
+            "Guerra de Bola de Neve",
+            "Bola de Neve",
+            "Snowball"
+          ],
+          "rarity": 3
         }
       ],
-      "note": "Nomes PT-BR confirmados em playvalorant.com/pt-br e suporte Riot: 'Disputa da Spike' (Spike Rush), 'Disparada' (Escalation!), 'Replicação', 'Mata-Mata em Equipe', 'Mata-Mata TCT'. Nome PT-BR do Swiftplay não confirmado. Retake (3v3) chegou no Ato 4 de 2026."
+      "note": "Nomes PT-BR confirmados em playvalorant.com/pt-br e suporte Riot: 'Disputa da Spike' (Spike Rush), 'Disparada' (Escalation!), 'Replicação', 'Mata-Mata em Equipe', 'Mata-Mata TCT'. Nome PT-BR do Swiftplay não confirmado. Retake (3v3) chegou no Ato 4 de 2026. Snowball Fight: modo de fim de ano (2020, 2021, 2025); nome PT-BR não confirmado, aceitamos variações."
     },
     {
       "id": "lore-11",
@@ -753,9 +764,18 @@
             "Bomba"
           ],
           "rarity": 5
+        },
+        {
+          "id": "radivoros",
+          "name": "Radívoros",
+          "aliases": [
+            "Radivores",
+            "Radivoro"
+          ],
+          "rarity": 3
         }
       ],
-      "note": "Primeiro Raio = evento que espalhou radianita e criou os Radiantes. Terra Alfa/Ômega = as duas Terras paralelas. A Spike é um dispositivo de radianita."
+      "note": "Primeiro Raio = evento que espalhou radianita e criou os Radiantes. Terra Alfa/Ômega = as duas Terras paralelas. A Spike é um dispositivo de radianita. Radívoros = criaturas que se alimentam de radianita (Gekko, Fade)."
     },
     {
       "id": "lore-12",
@@ -766,7 +786,7 @@
         {
           "id": "wushu",
           "name": "Wushu",
-          "rarity": 20
+          "rarity": 18
         },
         {
           "id": "pandemic",
@@ -774,32 +794,32 @@
           "aliases": [
             "Pandemia"
           ],
-          "rarity": 15
+          "rarity": 13.5
         },
         {
           "id": "wraith",
           "name": "Wraith",
-          "rarity": 12
+          "rarity": 11
         },
         {
           "id": "thorne",
           "name": "Thorne",
-          "rarity": 10
+          "rarity": 9
         },
         {
           "id": "gumshoe",
           "name": "Gumshoe",
-          "rarity": 8
+          "rarity": 7
         },
         {
           "id": "hunter",
           "name": "Hunter",
-          "rarity": 8
+          "rarity": 7
         },
         {
           "id": "sarge",
           "name": "Sarge",
-          "rarity": 6
+          "rarity": 5.5
         },
         {
           "id": "vampire",
@@ -807,27 +827,27 @@
           "aliases": [
             "Vampiro"
           ],
-          "rarity": 5
+          "rarity": 4.5
         },
         {
           "id": "deadeye",
           "name": "Deadeye",
-          "rarity": 4
+          "rarity": 3.5
         },
         {
           "id": "grenadier",
           "name": "Grenadier",
-          "rarity": 3
+          "rarity": 2.5
         },
         {
           "id": "rift",
           "name": "Rift",
-          "rarity": 3
+          "rarity": 2.5
         },
         {
           "id": "clay",
           "name": "Clay",
-          "rarity": 3
+          "rarity": 2.5
         },
         {
           "id": "smonk",
@@ -853,9 +873,32 @@
           "id": "aggrobot",
           "name": "Aggrobot",
           "rarity": 1
+        },
+        {
+          "id": "bountyhunter",
+          "name": "BountyHunter",
+          "aliases": [
+            "Bounty Hunter"
+          ],
+          "rarity": 2
+        },
+        {
+          "id": "mage",
+          "name": "Mage",
+          "rarity": 1.5
+        },
+        {
+          "id": "cable",
+          "name": "Cable",
+          "rarity": 1.5
+        },
+        {
+          "id": "sequoia",
+          "name": "Sequoia",
+          "rarity": 1
         }
       ],
-      "note": "Confirmados em reportagem: Wushu (Jett), Pandemic (Viper), Wraith (Omen), Thorne (Sage), Gumshoe (Cypher), Hunter (Sova). Os demais vêm de datamines conhecidos: Sarge (Brimstone), Vampire (Reyna), Deadeye (Chamber), Grenadier (KAY/O), Rift (Astra), Clay (Raze), Smonk (Clove), Stealth (Yoru), Guide (Skye), Sprinter (Neon), Aggrobot (Gekko) — menos certos."
+      "note": "Confirmados em reportagem: Wushu (Jett), Pandemic (Viper), Wraith (Omen), Thorne (Sage), Gumshoe (Cypher), Hunter (Sova). Os demais vêm de datamines conhecidos: Sarge (Brimstone), Vampire (Reyna), Deadeye (Chamber), Grenadier (KAY/O), Rift (Astra), Clay (Raze), Smonk (Clove), Stealth (Yoru), Guide (Skye), Sprinter (Neon), Aggrobot (Gekko) — menos certos. Também do datamine (developerName na valorant-api): BountyHunter (Fade), Mage (Harbor), Cable (Deadlock), Sequoia (Iso)."
     },
     {
       "id": "lore-14",
@@ -911,9 +954,31 @@
             "Orbes de Ultimate"
           ],
           "rarity": 3
+        },
+        {
+          "id": "rr",
+          "name": "Pontos de Classificação",
+          "aliases": [
+            "RR",
+            "Ranked Rating",
+            "PDL",
+            "Pontos de Rank",
+            "Pontos de Ranqueada"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "xp",
+          "name": "Experiência",
+          "aliases": [
+            "XP",
+            "EXP",
+            "Pontos de Experiencia"
+          ],
+          "rarity": 4
         }
       ],
-      "note": "Nome PT-BR exato de Kingdom Credits no cliente não confirmado."
+      "note": "Nome PT-BR exato de Kingdom Credits no cliente não confirmado. RR (pontos de classificação da ranqueada) e XP também aceitos; nome PT-BR exato do RR no cliente não confirmado."
     }
   ]
 }

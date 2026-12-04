@@ -218,7 +218,7 @@
       "question": "Cite um jogador estrangeiro que foi titular de um time brasileiro no VCT",
       "hint": "Argentinos, americanos, chilenos e até um colombiano já vestiram camisa de time BR.",
       "rarity_estimated": true,
-      "note": "Saadhak (ARG, LOUD), nzr (ARG, FURIA), Verno (EUA, MIBR 2025-26), zekken e tex (EUA, MIBR 2026), Mazino (CHI, MIBR 2026), Darker (COL, LOUD 2026). Dados até dez/2026.",
+      "note": "Saadhak (ARG, LOUD), nzr (ARG, FURIA), Verno (EUA, MIBR 2025-26), zekken e tex (EUA, MIBR 2026), Mazino (CHI, MIBR 2026), Darker (COL, LOUD 2026). Dados até dez/2026. FURIA 2026 (fontes: Liquipedia/VLR/Sheep Esports): koalanoob e eeiu (CAN), alym (Quirguistão), C0M (EUA) e Shyy (CHI, a partir do Stage 2).",
       "answers": [
         { "id": "saadhak", "name": "Saadhak", "aliases": ["Sadhak", "Matias Delipetro"], "rarity": 45 },
         { "id": "zekken", "name": "zekken", "rarity": 15 },
@@ -226,7 +226,12 @@
         { "id": "verno", "name": "Verno", "rarity": 8 },
         { "id": "mazino", "name": "Mazino", "rarity": 7 },
         { "id": "tex", "name": "tex", "rarity": 5 },
-        { "id": "darker", "name": "Darker", "rarity": 5 }
+        { "id": "darker", "name": "Darker", "rarity": 5 },
+        { "id": "koalanoob", "name": "koalanoob", "aliases": ["koala"], "rarity": 2 },
+        { "id": "eeiu", "name": "eeiu", "rarity": 1.5 },
+        { "id": "alym", "name": "alym", "rarity": 1 },
+        { "id": "shyy", "name": "Shyy", "aliases": ["Shy"], "rarity": 2 },
+        { "id": "c0m", "name": "C0M", "aliases": ["Com"], "rarity": 1.5 }
       ]
     },
     {
@@ -251,26 +256,36 @@
       "hint": "Pense em Sentinels, EG, NRG, Cloud9, 100 Thieves e OpTic.",
       "rarity_estimated": true,
       "answers": [
-        { "id": "tenz", "name": "TenZ", "aliases": ["Tyson Ngo"], "rarity": 40 },
-        { "id": "demon1", "name": "Demon1", "aliases": ["Demon"], "rarity": 10 },
-        { "id": "zekken", "name": "zekken", "rarity": 8 },
-        { "id": "shahzam", "name": "ShahZaM", "aliases": ["Shahzam"], "rarity": 5 },
-        { "id": "yay", "name": "yay", "rarity": 5 },
-        { "id": "zellsis", "name": "Zellsis", "rarity": 4 },
-        { "id": "sick", "name": "SicK", "rarity": 3 },
-        { "id": "boostio", "name": "Boostio", "rarity": 3 },
-        { "id": "ethan", "name": "Ethan", "rarity": 3 },
-        { "id": "s0m", "name": "s0m", "aliases": ["Som"], "rarity": 3 },
-        { "id": "brawk", "name": "brawk", "rarity": 3 },
-        { "id": "marved", "name": "Marved", "rarity": 3 },
-        { "id": "fns", "name": "FNS", "rarity": 2 },
-        { "id": "crashies", "name": "crashies", "rarity": 2 },
-        { "id": "victor", "name": "Victor", "rarity": 2 },
-        { "id": "asuna", "name": "Asuna", "rarity": 2 },
+        { "id": "tenz", "name": "TenZ", "aliases": ["Tyson Ngo"], "rarity": 34.5 },
+        { "id": "demon1", "name": "Demon1", "aliases": ["Demon"], "rarity": 8.5 },
+        { "id": "zekken", "name": "zekken", "rarity": 7 },
+        { "id": "shahzam", "name": "ShahZaM", "aliases": ["Shahzam"], "rarity": 4.5 },
+        { "id": "yay", "name": "yay", "rarity": 4.5 },
+        { "id": "zellsis", "name": "Zellsis", "rarity": 3.5 },
+        { "id": "sick", "name": "SicK", "rarity": 2.5 },
+        { "id": "boostio", "name": "Boostio", "rarity": 2.5 },
+        { "id": "ethan", "name": "Ethan", "rarity": 2.5 },
+        { "id": "s0m", "name": "s0m", "aliases": ["Som"], "rarity": 2.5 },
+        { "id": "brawk", "name": "brawk", "rarity": 2.5 },
+        { "id": "marved", "name": "Marved", "rarity": 2.5 },
+        { "id": "fns", "name": "FNS", "rarity": 1.5 },
+        { "id": "crashies", "name": "crashies", "rarity": 1.5 },
+        { "id": "victor", "name": "Victor", "rarity": 1.5 },
+        { "id": "asuna", "name": "Asuna", "rarity": 1.5 },
         { "id": "verno", "name": "Verno", "rarity": 1 },
         { "id": "c0m", "name": "C0M", "aliases": ["Com"], "rarity": 1 },
         { "id": "leaf", "name": "leaf", "rarity": 1 },
-        { "id": "tex", "name": "tex", "rarity": 1 }
+        { "id": "tex", "name": "tex", "rarity": 1 },
+        { "id": "sinatraa", "name": "Sinatraa", "aliases": ["Sinatra"], "rarity": 3.5 },
+        { "id": "hiko", "name": "Hiko", "rarity": 1.5 },
+        { "id": "subroza", "name": "Subroza", "rarity": 1.5 },
+        { "id": "dapr", "name": "dapr", "rarity": 1 },
+        { "id": "wardell", "name": "Wardell", "rarity": 1 },
+        { "id": "jawgemo", "name": "jawgemo", "rarity": 1 },
+        { "id": "cryocells", "name": "Cryocells", "rarity": 1 },
+        { "id": "trent", "name": "Trent", "rarity": 1 },
+        { "id": "oxy", "name": "OXY", "rarity": 1 },
+        { "id": "bang", "name": "bang", "rarity": 1 }
       ]
     },
     {
@@ -285,8 +300,10 @@
         { "id": "something", "name": "something", "rarity": 12 },
         { "id": "mindfreak", "name": "mindfreak", "rarity": 9 },
         { "id": "benkai", "name": "Benkai", "rarity": 5 },
-        { "id": "invy", "name": "invy", "rarity": 4 }
-      ]
+        { "id": "invy", "name": "invy", "rarity": 4 },
+        { "id": "cgrs", "name": "CGRS", "rarity": 2 }
+      ],
+      "note": "CGRS (Patiphan Posri) saiu em set/2023 (contrato não renovado)."
     }
   ]
 }

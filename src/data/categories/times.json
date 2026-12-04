@@ -698,8 +698,31 @@
             "TBK"
           ],
           "rarity": 1
+        },
+        {
+          "id": "intz",
+          "name": "INTZ",
+          "rarity": 1.5
+        },
+        {
+          "id": "red-canids",
+          "name": "RED Canids",
+          "aliases": [
+            "Red Canids Kalunga",
+            "Red"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "team-solid",
+          "name": "Team Solid",
+          "aliases": [
+            "Solid"
+          ],
+          "rarity": 1
         }
-      ]
+      ],
+      "note": "INTZ (2020–21 e de volta em 2026), RED Canids e Team Solid disputaram o Challengers Brasil (fontes: THESPIKE, VLR, 2026)."
     },
     {
       "id": "times-10",
@@ -872,7 +895,7 @@
       "question": "Cite um time que já disputou a liga VCT Pacífico",
       "hint": "Coreia, Japão, Sudeste Asiático, Índia e Oceania na mesma liga.",
       "rarity_estimated": true,
-      "note": "Parceiros iniciais: Paper Rex, DRX, Gen.G, T1, ZETA DIVISION, DetonatioN FocusMe, Team Secret, Global Esports, Talon Esports, Rex Regum Qeon. Entradas via Ascension incluem BLEED e Nongshim RedForce.",
+      "note": "Parceiros iniciais: Paper Rex, DRX, Gen.G, T1, ZETA DIVISION, DetonatioN FocusMe, Team Secret, Global Esports, Talon Esports, Rex Regum Qeon. Entradas via Ascension incluem BLEED e Nongshim RedForce. SLT Seongnam e Nongshim RedForce subiram pela Ascension Pacífico 2025 para a liga de 2026.",
       "answers": [
         {
           "id": "paper-rex",
@@ -970,6 +993,14 @@
             "BLEED"
           ],
           "rarity": 2
+        },
+        {
+          "id": "slt",
+          "name": "SLT Seongnam",
+          "aliases": [
+            "SLT"
+          ],
+          "rarity": 1
         }
       ]
     },
@@ -978,7 +1009,7 @@
       "question": "Cite um time que já disputou a liga VCT EMEA",
       "hint": "Europa, Turquia, Oriente Médio e África. Tem time francês, espanhol, turco, ucraniano...",
       "rarity_estimated": true,
-      "note": "Parceiros iniciais: Fnatic, Team Liquid, Team Heretics, Karmine Corp, Team Vitality, FUT Esports, BBL Esports, NAVI, Giants (GIANTX), KOI. Gentle Mates veio da Ascension 2024.",
+      "note": "Parceiros iniciais: Fnatic, Team Liquid, Team Heretics, Karmine Corp, Team Vitality, FUT Esports, BBL Esports, NAVI, Giants (GIANTX), KOI. Gentle Mates veio da Ascension 2024. Apeks jogou em 2025 (rebaixada); ULF Esports e BBL PCIFIC subiram pela Ascension EMEA 2025 para 2026.",
       "answers": [
         {
           "id": "fnatic",
@@ -1074,6 +1105,27 @@
             "M8"
           ],
           "rarity": 2
+        },
+        {
+          "id": "apeks",
+          "name": "Apeks",
+          "rarity": 2
+        },
+        {
+          "id": "ulf",
+          "name": "ULF Esports",
+          "aliases": [
+            "ULF"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "bbl-pcific",
+          "name": "BBL PCIFIC",
+          "aliases": [
+            "PCIFIC"
+          ],
+          "rarity": 1
         }
       ]
     },

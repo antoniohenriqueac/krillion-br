@@ -13,7 +13,7 @@
         {
           "id": "prime",
           "name": "Prime",
-          "rarity": 15,
+          "rarity": 13.5,
           "aliases": [
             "Praime"
           ]
@@ -21,7 +21,7 @@
         {
           "id": "reaver",
           "name": "Saqueador",
-          "rarity": 14,
+          "rarity": 12.5,
           "aliases": [
             "Reaver",
             "Riva",
@@ -29,20 +29,9 @@
           ]
         },
         {
-          "id": "elderflame",
-          "name": "Elderflame",
-          "rarity": 11,
-          "aliases": [
-            "Dragão",
-            "Dragon",
-            "Eldeflame",
-            "Chama Ancestral"
-          ]
-        },
-        {
           "id": "kuronami",
           "name": "Kuronami",
-          "rarity": 12,
+          "rarity": 10.5,
           "aliases": [
             "Kuronami no Yaiba",
             "Kuro",
@@ -51,9 +40,20 @@
           ]
         },
         {
+          "id": "elderflame",
+          "name": "Elderflame",
+          "rarity": 10,
+          "aliases": [
+            "Dragão",
+            "Dragon",
+            "Eldeflame",
+            "Chama Ancestral"
+          ]
+        },
+        {
           "id": "glitchpop",
           "name": "Glitchpop",
-          "rarity": 7,
+          "rarity": 6,
           "aliases": [
             "Glitch Pop",
             "Glitch"
@@ -62,7 +62,7 @@
         {
           "id": "rgx",
           "name": "RGX 11z Pro",
-          "rarity": 6,
+          "rarity": 5.5,
           "aliases": [
             "RGX",
             "RGX 11z",
@@ -72,7 +72,7 @@
         {
           "id": "champions",
           "name": "Champions",
-          "rarity": 6,
+          "rarity": 5.5,
           "aliases": [
             "Champs",
             "Champion",
@@ -80,9 +80,17 @@
           ]
         },
         {
+          "id": "oni",
+          "name": "Oni",
+          "aliases": [
+            "Oni 2.0"
+          ],
+          "rarity": 5.5
+        },
+        {
           "id": "araxys",
           "name": "Araxys",
-          "rarity": 5,
+          "rarity": 4.5,
           "aliases": [
             "Araxis",
             "Aracnis"
@@ -91,7 +99,7 @@
         {
           "id": "ion",
           "name": "Ion",
-          "rarity": 4,
+          "rarity": 3.5,
           "aliases": [
             "Íon"
           ]
@@ -99,7 +107,7 @@
         {
           "id": "sentinels",
           "name": "Sentinels of Light",
-          "rarity": 3,
+          "rarity": 2.5,
           "aliases": [
             "Sentinelas da Luz",
             "Sentinelas",
@@ -109,7 +117,7 @@
         {
           "id": "prelude",
           "name": "Prelude to Chaos",
-          "rarity": 2.5,
+          "rarity": 2,
           "aliases": [
             "Prelúdio do Caos",
             "Prelude",
@@ -158,6 +166,20 @@
           ]
         },
         {
+          "id": "sakura",
+          "name": "Sakura",
+          "rarity": 1.5
+        },
+        {
+          "id": "chronovoid",
+          "name": "ChronoVoid",
+          "aliases": [
+            "Chrono Void",
+            "Cronovoid"
+          ],
+          "rarity": 1.5
+        },
+        {
           "id": "xerofang",
           "name": "Xerofang",
           "rarity": 1,
@@ -173,6 +195,30 @@
           "aliases": [
             "Primordio"
           ]
+        },
+        {
+          "id": "neptune",
+          "name": "Neptune",
+          "aliases": [
+            "Netuno"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "evori-dreamwings",
+          "name": "Evori Dreamwings",
+          "aliases": [
+            "Evori"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "mystbloom",
+          "name": "Mystbloom",
+          "aliases": [
+            "Myst Bloom"
+          ],
+          "rarity": 1
         },
         {
           "id": "valiant",
@@ -230,7 +276,7 @@
           "rarity": 0.5
         }
       ],
-      "note": "Lista parcial (as mais conhecidas). Oni, Sovereign e Spectrum NÃO têm Vandal (têm Phantom/outras). Nomes PT-BR do cliente confirmados só para Saqueador (Reaver) e Origem (Origin); demais nomes traduzidos estão como alias por precaução. Corte: dez/2026."
+      "note": "Lista parcial (as mais conhecidas). Sovereign e Spectrum NÃO têm Vandal; Oni tem (Oni 2.0 Vandal) (têm Phantom/outras). Nomes PT-BR do cliente confirmados só para Saqueador (Reaver) e Origem (Origin); demais nomes traduzidos estão como alias por precaução. Corte: dez/2026. Oni 2.0, Sakura, Neptune, ChronoVoid, Evori Dreamwings e Mystbloom Vandal conferidos em listas de skins (dez/2026)."
     },
     {
       "id": "skins-02",
@@ -241,7 +287,7 @@
         {
           "id": "reaver",
           "name": "Saqueador",
-          "rarity": 22,
+          "rarity": 20,
           "aliases": [
             "Reaver",
             "Riva",
@@ -253,7 +299,7 @@
         {
           "id": "elderflame",
           "name": "Elderflame",
-          "rarity": 12,
+          "rarity": 11,
           "aliases": [
             "Dragão",
             "Dragon",
@@ -265,7 +311,7 @@
         {
           "id": "prime",
           "name": "Prime",
-          "rarity": 10,
+          "rarity": 9,
           "aliases": [
             "Praime",
             "Machado Prime",
@@ -275,7 +321,7 @@
         {
           "id": "champions",
           "name": "Champions",
-          "rarity": 10,
+          "rarity": 9,
           "aliases": [
             "Champs",
             "Champion",
@@ -285,7 +331,7 @@
         {
           "id": "glitchpop",
           "name": "Glitchpop",
-          "rarity": 8,
+          "rarity": 7.5,
           "aliases": [
             "Glitch Pop",
             "Glitch"
@@ -294,7 +340,7 @@
         {
           "id": "oni",
           "name": "Oni",
-          "rarity": 6,
+          "rarity": 5.5,
           "aliases": [
             "Oni 2.0",
             "Garra Oni",
@@ -304,7 +350,7 @@
         {
           "id": "rgx",
           "name": "RGX 11z Pro",
-          "rarity": 6,
+          "rarity": 5.5,
           "aliases": [
             "RGX",
             "RGX 11z",
@@ -314,7 +360,7 @@
         {
           "id": "kuronami",
           "name": "Kuronami",
-          "rarity": 6,
+          "rarity": 5.5,
           "aliases": [
             "Kuronami no Yaiba",
             "Kuro",
@@ -325,16 +371,27 @@
         {
           "id": "ion",
           "name": "Ion",
-          "rarity": 4,
+          "rarity": 3.5,
           "aliases": [
             "Íon",
             "Karambit Ion"
           ]
         },
         {
+          "id": "res",
+          "name": "Radiant Entertainment System",
+          "aliases": [
+            "RES",
+            "Power Fist",
+            "Soco do RES",
+            "Luva do RES"
+          ],
+          "rarity": 3.5
+        },
+        {
           "id": "sovereign",
           "name": "Sovereign",
-          "rarity": 3,
+          "rarity": 2.5,
           "aliases": [
             "Soberano",
             "Soberana",
@@ -345,7 +402,7 @@
         {
           "id": "spectrum",
           "name": "Spectrum",
-          "rarity": 3,
+          "rarity": 2.5,
           "aliases": [
             "Espectro",
             "Zedd",
@@ -355,7 +412,7 @@
         {
           "id": "araxys",
           "name": "Araxys",
-          "rarity": 3,
+          "rarity": 2.5,
           "aliases": [
             "Araxis",
             "Aracnis"
@@ -368,6 +425,25 @@
           "aliases": [
             "Singularidade"
           ]
+        },
+        {
+          "id": "recon",
+          "name": "Recon",
+          "aliases": [
+            "Reconhecimento",
+            "Balisong Recon",
+            "Recon Balisong"
+          ],
+          "rarity": 2
+        },
+        {
+          "id": "origem",
+          "name": "Origem",
+          "aliases": [
+            "Origin",
+            "Crescent Blade"
+          ],
+          "rarity": 2
         },
         {
           "id": "forsaken",
@@ -416,7 +492,7 @@
           ]
         }
       ],
-      "note": "Aceita a coleção (ou 'faca + coleção' via aliases). Nomes PT-BR do cliente confirmados só para Saqueador (Reaver) e Origem (Origin); demais nomes traduzidos estão como alias por precaução. Corte: dez/2026."
+      "note": "Aceita a coleção (ou 'faca + coleção' via aliases). Nomes PT-BR do cliente confirmados só para Saqueador (Reaver) e Origem (Origin); demais nomes traduzidos estão como alias por precaução. Corte: dez/2026. Radiant Entertainment System (Power Fist, a luva mais cara do jogo), Recon (Balisong) e Origem (Crescent Blade) adicionadas."
     },
     {
       "id": "skins-03",
@@ -474,14 +550,6 @@
           ]
         },
         {
-          "id": "oni",
-          "name": "Oni",
-          "rarity": 6,
-          "aliases": [
-            "Oni 2.0"
-          ]
-        },
-        {
           "id": "kuronami",
           "name": "Kuronami",
           "rarity": 6,
@@ -508,6 +576,15 @@
           "aliases": [
             "Singularidade"
           ]
+        },
+        {
+          "id": "res",
+          "name": "Radiant Entertainment System",
+          "aliases": [
+            "RES",
+            "Power Fist"
+          ],
+          "rarity": 5
         },
         {
           "id": "prelude",
@@ -545,9 +622,17 @@
           "aliases": [
             "Primordio"
           ]
+        },
+        {
+          "id": "mystbloom",
+          "name": "Mystbloom",
+          "aliases": [
+            "Myst Bloom"
+          ],
+          "rarity": 2
         }
       ],
-      "note": "Edição (Ultra/Exclusiva) estimada de memória; Kuronami, Primordium e Sentinels of Light conferir. Reaver/Prime/Ion são Premium e ficam de fora. Nomes PT-BR do cliente confirmados só para Saqueador (Reaver) e Origem (Origin); demais nomes traduzidos estão como alias por precaução. Corte: dez/2026."
+      "note": "Edição (Ultra/Exclusiva) estimada de memória; Kuronami, Primordium e Sentinels of Light conferir. Reaver/Prime/Ion são Premium e ficam de fora. Nomes PT-BR do cliente confirmados só para Saqueador (Reaver) e Origem (Origin); demais nomes traduzidos estão como alias por precaução. Corte: dez/2026. Oni removida: é Premium (1.775 VP por arma). Radiant Entertainment System (Ultra, 2.975 VP por arma) e Mystbloom (Exclusiva) conferidas em guias de skins."
     },
     {
       "id": "skins-04",
@@ -683,9 +768,30 @@
           "aliases": [
             "Oni 2.0"
           ]
+        },
+        {
+          "id": "kuronami",
+          "name": "Kuronami",
+          "aliases": [
+            "Kuronami 2.0",
+            "Curonami",
+            "Kuro"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "sentinels-of-light",
+          "name": "Sentinels of Light",
+          "aliases": [
+            "Sentinelas da Luz",
+            "Sentinelas",
+            "SoL",
+            "SoL 2.0"
+          ],
+          "rarity": 4
         }
       ],
-      "note": "Prime 2.0, Glitchpop 2.0, Saqueador 2.0, RGX 11z Pro 2.0, Ion 2.0, Magepunk 2.0/3.0, Oni 2.0. Lista pode não estar completa. Nomes PT-BR do cliente confirmados só para Saqueador (Reaver) e Origem (Origin); demais nomes traduzidos estão como alias por precaução. Corte: dez/2026."
+      "note": "Prime 2.0, Glitchpop 2.0, Saqueador 2.0, RGX 11z Pro 2.0, Ion 2.0, Magepunk 2.0/3.0, Oni 2.0. Lista pode não estar completa. Nomes PT-BR do cliente confirmados só para Saqueador (Reaver) e Origem (Origin); demais nomes traduzidos estão como alias por precaução. Corte: dez/2026. Kuronami 2.0 e Sentinels of Light 2.0 também existem."
     },
     {
       "id": "skins-06",

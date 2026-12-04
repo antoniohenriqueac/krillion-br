@@ -704,7 +704,7 @@
           "aliases": [
             "Market"
           ],
-          "rarity": 22
+          "rarity": 19.5
         },
         {
           "id": "arvore",
@@ -712,7 +712,7 @@
           "aliases": [
             "Tree"
           ],
-          "rarity": 15
+          "rarity": 13
         },
         {
           "id": "catwalk",
@@ -722,7 +722,7 @@
             "Varanda",
             "Cat"
           ],
-          "rarity": 10
+          "rarity": 9
         },
         {
           "id": "patio",
@@ -730,12 +730,12 @@
           "aliases": [
             "Courtyard"
           ],
-          "rarity": 6
+          "rarity": 5.5
         },
         {
           "id": "pizza",
           "name": "Pizza",
-          "rarity": 6
+          "rarity": 5.5
         },
         {
           "id": "ceu",
@@ -743,7 +743,7 @@
           "aliases": [
             "Heaven"
           ],
-          "rarity": 6
+          "rarity": 5.5
         },
         {
           "id": "jardim",
@@ -751,7 +751,7 @@
           "aliases": [
             "Garden"
           ],
-          "rarity": 5
+          "rarity": 4.5
         },
         {
           "id": "inferno",
@@ -759,7 +759,7 @@
           "aliases": [
             "Hell"
           ],
-          "rarity": 4
+          "rarity": 3.5
         },
         {
           "id": "gerador",
@@ -768,7 +768,7 @@
             "Generator",
             "Gen"
           ],
-          "rarity": 4
+          "rarity": 3.5
         },
         {
           "id": "janela",
@@ -776,7 +776,7 @@
           "aliases": [
             "Window"
           ],
-          "rarity": 4
+          "rarity": 3.5
         },
         {
           "id": "barco",
@@ -785,12 +785,12 @@
             "Boathouse",
             "Boat House"
           ],
-          "rarity": 4
+          "rarity": 3.5
         },
         {
           "id": "link",
           "name": "Link",
-          "rarity": 4
+          "rarity": 3.5
         },
         {
           "id": "rafters",
@@ -798,7 +798,7 @@
           "aliases": [
             "Vigas"
           ],
-          "rarity": 3
+          "rarity": 2.5
         },
         {
           "id": "vinho",
@@ -806,7 +806,7 @@
           "aliases": [
             "Wine"
           ],
-          "rarity": 3
+          "rarity": 2.5
         },
         {
           "id": "nicho",
@@ -815,6 +815,40 @@
             "Cubby"
           ],
           "rarity": 2
+        },
+        {
+          "id": "meio",
+          "name": "Meio",
+          "aliases": [
+            "Mid",
+            "Topo Meio",
+            "Baixo Meio",
+            "Top Mid",
+            "Bottom Mid"
+          ],
+          "rarity": 7
+        },
+        {
+          "id": "saguao",
+          "name": "Saguão",
+          "aliases": [
+            "Lobby",
+            "Saguao A",
+            "Saguao B",
+            "A Lobby",
+            "B Lobby"
+          ],
+          "rarity": 3.5
+        },
+        {
+          "id": "principal",
+          "name": "Principal",
+          "aliases": [
+            "Main",
+            "A Main",
+            "B Main"
+          ],
+          "rarity": 3.5
         }
       ],
       "note": "Mercado/Barco/Varanda/Jardim/Gerador/Céu aparecem em listas do Mais Esports e TechTudo. 'Barco' é como alguns BR chamam a área do B (Boathouse) — conferir."
@@ -951,6 +985,24 @@
             "Jardim A"
           ],
           "rarity": 3
+        },
+        {
+          "id": "meio",
+          "name": "Meio",
+          "aliases": [
+            "Mid"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "toras",
+          "name": "Toras",
+          "aliases": [
+            "Logs",
+            "C Logs",
+            "Toras C"
+          ],
+          "rarity": 2
         }
       ],
       "note": "Base: lista oficial (Liquipedia) + nomes PT do Mais Esports. 'A Short' é apelido comunitário para o Esgoto/entrada curta do A."
@@ -1083,6 +1135,25 @@
             "Vigas"
           ],
           "rarity": 3
+        },
+        {
+          "id": "principal",
+          "name": "Principal",
+          "aliases": [
+            "Main",
+            "A Main",
+            "B Main"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "correio",
+          "name": "Correio",
+          "aliases": [
+            "Mail",
+            "Mid Mail"
+          ],
+          "rarity": 2
         }
       ],
       "note": "Nomes PT (Saguão, Esgoto, Torre B, Topo/Baixo Meio, Duto) seguem o guia do Mais Esports; os demais são callouts em inglês usados no BR."
@@ -1199,6 +1270,24 @@
             "Hut"
           ],
           "rarity": 4
+        },
+        {
+          "id": "meio",
+          "name": "Meio",
+          "aliases": [
+            "Mid"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "principal",
+          "name": "Principal",
+          "aliases": [
+            "Main",
+            "A Main",
+            "B Main"
+          ],
+          "rarity": 3
         }
       ],
       "note": "Esteira A / Ninho A / Canos A aparecem em guia PT (esports.net). Cores dos contêineres e Hut/Tube vêm dos callouts em inglês — conferir nomes exatos do cliente PT-BR."
@@ -1320,6 +1409,26 @@
             "Switch"
           ],
           "rarity": 3
+        },
+        {
+          "id": "meio",
+          "name": "Meio",
+          "aliases": [
+            "Mid",
+            "Top Mid",
+            "Bottom Mid"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "principal",
+          "name": "Principal",
+          "aliases": [
+            "Main",
+            "A Main",
+            "B Main"
+          ],
+          "rarity": 3
         }
       ],
       "note": "Ninho, Saguão e Pilar confirmados em guia TechTudo (2026); o resto segue callouts oficiais em inglês traduzidos."
@@ -1438,6 +1547,36 @@
             "Upper"
           ],
           "rarity": 4
+        },
+        {
+          "id": "principal",
+          "name": "Principal",
+          "aliases": [
+            "Main",
+            "A Main",
+            "B Main",
+            "C Main"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "link",
+          "name": "Link",
+          "aliases": [
+            "A Link",
+            "C Link"
+          ],
+          "rarity": 3
+        },
+        {
+          "id": "saguao",
+          "name": "Saguão",
+          "aliases": [
+            "Lobby",
+            "A Lobby",
+            "C Lobby"
+          ],
+          "rarity": 3
         }
       ],
       "note": "Baseado nos callouts oficiais em inglês (A Root, A Rubble, A Tree, C Mound, C Waterfall, C Bend, C Gravel, B Upper...); traduções PT são as mais naturais, não confirmadas no cliente."
