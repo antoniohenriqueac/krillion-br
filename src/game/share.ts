@@ -17,10 +17,10 @@ export function shareText(rec: GameRecord, categoryName?: string): string {
   const legend = rec.results.filter((r) => r.answerId && r.rarity !== null && tierFor(r.rarity).id === 'lendaria').length;
 
   let title: string;
-  if (rec.mode === 'diaria') title = `Krillion BR #${dailyNumber(rec.key)} · ${formatDateBR(rec.key)}`;
-  else if (rec.mode === 'arquivo') title = `Krillion BR #${dailyNumber(rec.key)} (arquivo) · ${formatDateBR(rec.key)}`;
-  else if (rec.mode === 'categoria') title = `Krillion BR · ${categoryName ?? rec.key}`;
-  else title = 'Krillion BR · Ilimitado';
+  if (rec.mode === 'diaria') title = `Trivia VLR #${dailyNumber(rec.key)} · ${formatDateBR(rec.key)}`;
+  else if (rec.mode === 'arquivo') title = `Trivia VLR #${dailyNumber(rec.key)} (arquivo) · ${formatDateBR(rec.key)}`;
+  else if (rec.mode === 'categoria') title = `Trivia VLR · ${categoryName ?? rec.key}`;
+  else title = 'Trivia VLR · Ilimitado';
 
   const extras = [`${hits}/${rec.results.length} acertos`];
   if (legend) extras.push(`${legend} lendária${legend > 1 ? 's' : ''}`);

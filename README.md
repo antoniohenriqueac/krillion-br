@@ -1,4 +1,4 @@
-# Krillion BR
+# Trivia VLR
 
 Trivia diária de **respostas raras** sobre Valorant, em **português brasileiro**.
 
@@ -141,6 +141,11 @@ GitHub Actions**. Depois disso, todo merge na `main` publica automaticamente.
 O `base` do Vite é `/krillion-br/` (em `vite.config.ts`), necessário para os assets funcionarem no Pages.
 A navegação usa rotas com hash (`#/diaria`), então não há 404 ao recarregar a página.
 
+> **Renomeando o repositório** (ex.: para `trivia-vlr`): o endereço do Pages passa a ser
+> `https://antoniohenriqueac.github.io/<novo-nome>/`. Atualize o `base` em `vite.config.ts` e o `SITE_URL`
+> em `src/game/share.ts` para o novo caminho. As chaves internas (`krillion-br:v1` no localStorage e o sal do
+> hash da diária) devem continuar iguais, para não apagar estatísticas nem mudar as diárias já publicadas.
+
 ### Cloudflare Pages (opcional)
 
 Crie um projeto apontando para o repositório com:
@@ -151,7 +156,7 @@ Crie um projeto apontando para o repositório com:
 
 ## Aviso legal
 
-Krillion BR é um projeto de fã, gratuito e sem fins lucrativos. **Não é afiliado, endossado ou patrocinado pela
+Trivia VLR é um projeto de fã, gratuito e sem fins lucrativos. **Não é afiliado, endossado ou patrocinado pela
 Riot Games.** VALORANT, Riot Games e os nomes de agentes, habilidades, mapas, armas e skins são marcas registradas
 da Riot Games, Inc. Nomes de times, jogadores e profissionais pertencem aos respectivos titulares. O formato foi
 inspirado em jogos de trivia de "respostas raras"; perguntas e listas de respostas são originais.

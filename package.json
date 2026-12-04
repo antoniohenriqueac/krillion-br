@@ -1,8 +1,8 @@
 {
-  "name": "krillion-br",
+  "name": "trivia-vlr",
   "private": true,
   "version": "1.0.0",
-  "description": "Krillion BR: trivia de respostas raras de Valorant em português (fan-made)",
+  "description": "Trivia VLR: trivia de respostas raras de Valorant em português (fan-made)",
   "type": "module",
   "scripts": {
     "dev": "vite",

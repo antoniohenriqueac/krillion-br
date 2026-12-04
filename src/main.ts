@@ -24,7 +24,7 @@ const today = () => dateKeyInSaoPaulo();
 const dailyIds = (key: string) => pickDaily(key, allPrompts, PROMPTS_PER_GAME).map((p) => p.id);
 
 function setTitle(t: string) {
-  document.title = t ? `${t} · Krillion BR` : 'Krillion BR — trivia de respostas raras de Valorant';
+  document.title = t ? `${t} · Trivia VLR` : 'Trivia VLR — trivia de respostas raras de Valorant';
 }
 
 function go(hash: string) {
@@ -296,7 +296,7 @@ function viewArchive() {
           </li>`;
         })
         .join('')
-    : '<li class="muted">Ainda não há dailies anteriores — o Krillion BR começou hoje! Volte amanhã.</li>';
+    : '<li class="muted">Ainda não há dailies anteriores — o Trivia VLR começou hoje! Volte amanhã.</li>';
   main.innerHTML = `<section class="card">
     <h1>Arquivo de dailies</h1>
     <p>Jogue as diárias que você perdeu. Partidas do arquivo entram nas estatísticas, mas <b>não contam
