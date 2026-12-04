@@ -10,9 +10,9 @@ export function tierBadge(rarity: number): string {
   return `<span class="tier tier-${t.id}">${t.name}</span>`;
 }
 
-/** Tabela com todas as respostas de um prompt, da mais rara para a mais comum. */
+/** Tabela com todas as respostas de um prompt, das mais comuns (mais óbvias) para as mais raras. */
 export function answersTable(prompt: PromptWithCategory, highlightId: string | null, open = false): string {
-  const sorted = [...prompt.answers].sort((a, b) => a.rarity - b.rarity);
+  const sorted = [...prompt.answers].sort((a, b) => b.rarity - a.rarity);
   const rows = sorted
     .map((a) => {
       const t = tierFor(a.rarity);

@@ -13,7 +13,7 @@
         {
           "id": "prime",
           "name": "Prime",
-          "rarity": 16,
+          "rarity": 15,
           "aliases": [
             "Praime"
           ]
@@ -21,7 +21,7 @@
         {
           "id": "reaver",
           "name": "Saqueador",
-          "rarity": 15,
+          "rarity": 14,
           "aliases": [
             "Reaver",
             "Riva",
@@ -42,10 +42,12 @@
         {
           "id": "kuronami",
           "name": "Kuronami",
-          "rarity": 8,
+          "rarity": 12,
           "aliases": [
             "Kuronami no Yaiba",
-            "Kuro"
+            "Kuro",
+            "Curonami",
+            "Kuronami 2.0"
           ]
         },
         {
@@ -315,7 +317,9 @@
           "rarity": 6,
           "aliases": [
             "Kuronami no Yaiba",
-            "Kuro"
+            "Kuro",
+            "Curonami",
+            "Kuronami 2.0"
           ]
         },
         {
@@ -483,7 +487,9 @@
           "rarity": 6,
           "aliases": [
             "Kuronami no Yaiba",
-            "Kuro"
+            "Kuro",
+            "Curonami",
+            "Kuronami 2.0"
           ]
         },
         {
@@ -690,7 +696,7 @@
         {
           "id": "oni",
           "name": "Oni",
-          "rarity": 18,
+          "rarity": 16,
           "aliases": [
             "Oni 2.0"
           ]
@@ -698,7 +704,7 @@
         {
           "id": "spectrum",
           "name": "Spectrum",
-          "rarity": 14,
+          "rarity": 13,
           "aliases": [
             "Espectro",
             "Zedd"
@@ -707,7 +713,7 @@
         {
           "id": "ion",
           "name": "Ion",
-          "rarity": 12,
+          "rarity": 11,
           "aliases": [
             "Íon"
           ]
@@ -793,6 +799,15 @@
           "aliases": [
             "Reino"
           ]
+        },
+        {
+          "id": "kuronami",
+          "name": "Kuronami 2.0",
+          "aliases": [
+            "Kuronami",
+            "Curonami"
+          ],
+          "rarity": 8
         }
       ],
       "note": "Lista parcial. Nomes PT-BR do cliente confirmados só para Saqueador (Reaver) e Origem (Origin); demais nomes traduzidos estão como alias por precaução. Corte: dez/2026."
@@ -806,7 +821,7 @@
         {
           "id": "elderflame",
           "name": "Elderflame",
-          "rarity": 26,
+          "rarity": 24,
           "aliases": [
             "Dragão",
             "Dragon",
@@ -817,7 +832,7 @@
         {
           "id": "reaver",
           "name": "Saqueador",
-          "rarity": 18,
+          "rarity": 17,
           "aliases": [
             "Reaver",
             "Riva",
@@ -880,6 +895,15 @@
           "aliases": [
             "Origin"
           ]
+        },
+        {
+          "id": "kuronami",
+          "name": "Kuronami 2.0",
+          "aliases": [
+            "Kuronami",
+            "Curonami"
+          ],
+          "rarity": 7
         }
       ],
       "note": "Lista parcial e de memória; conferir Glitchpop/Araxys/Origem Operator. Nomes PT-BR do cliente confirmados só para Saqueador (Reaver) e Origem (Origin); demais nomes traduzidos estão como alias por precaução. Corte: dez/2026."
@@ -893,7 +917,7 @@
         {
           "id": "arcane",
           "name": "Arcane",
-          "rarity": 22,
+          "rarity": 16,
           "aliases": [
             "Arcane Sheriff"
           ]
@@ -901,7 +925,7 @@
         {
           "id": "reaver",
           "name": "Saqueador",
-          "rarity": 18,
+          "rarity": 15,
           "aliases": [
             "Reaver",
             "Riva",
@@ -911,7 +935,7 @@
         {
           "id": "ion",
           "name": "Ion",
-          "rarity": 14,
+          "rarity": 12,
           "aliases": [
             "Íon"
           ]
@@ -919,7 +943,7 @@
         {
           "id": "sentinels",
           "name": "Sentinels of Light",
-          "rarity": 14,
+          "rarity": 10,
           "aliases": [
             "Sentinelas da Luz",
             "Sentinelas",
@@ -929,7 +953,7 @@
         {
           "id": "singularity",
           "name": "Singularity",
-          "rarity": 10,
+          "rarity": 6,
           "aliases": [
             "Singularidade"
           ]
@@ -937,7 +961,7 @@
         {
           "id": "rgx",
           "name": "RGX 11z Pro",
-          "rarity": 10,
+          "rarity": 6,
           "aliases": [
             "RGX",
             "RGX 11z",
@@ -947,13 +971,38 @@
         {
           "id": "magepunk",
           "name": "Magepunk",
-          "rarity": 8,
+          "rarity": 4,
           "aliases": [
             "Mage Punk"
           ]
+        },
+        {
+          "id": "kuronami",
+          "name": "Kuronami",
+          "aliases": [
+            "Curonami"
+          ],
+          "rarity": 24
+        },
+        {
+          "id": "neofrontier",
+          "name": "Neo Frontier",
+          "aliases": [
+            "Neo Fronteira"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "chronovoid",
+          "name": "ChronoVoid",
+          "aliases": [
+            "Chrono Void",
+            "Cronovoid"
+          ],
+          "rarity": 3
         }
       ],
-      "note": "Lista parcial e de memória. Nomes PT-BR do cliente confirmados só para Saqueador (Reaver) e Origem (Origin); demais nomes traduzidos estão como alias por precaução. Corte: dez/2026."
+      "note": "Lista parcial e de memória. Nomes PT-BR do cliente confirmados só para Saqueador (Reaver) e Origem (Origin); demais nomes traduzidos estão como alias por precaução. Corte: dez/2026. Kuronami (Sheriff/Marshal/Spectre/Vandal), Neo Frontier e ChronoVoid conferidos em guias de skins (dez/2026)."
     },
     {
       "id": "skins-09",
@@ -1013,7 +1062,7 @@
             "Carambit",
             "Garra curva"
           ],
-          "rarity": 30
+          "rarity": 27
         },
         {
           "id": "borboleta",
@@ -1024,7 +1073,7 @@
             "Borboleta",
             "Butterfly Knife"
           ],
-          "rarity": 20
+          "rarity": 18
         },
         {
           "id": "machado",
@@ -1032,7 +1081,7 @@
           "aliases": [
             "Axe"
           ],
-          "rarity": 14
+          "rarity": 12
         },
         {
           "id": "espada",
@@ -1041,13 +1090,13 @@
             "Sword",
             "Espadão"
           ],
-          "rarity": 10
+          "rarity": 9
         },
         {
           "id": "katana",
           "name": "Katana",
           "aliases": [],
-          "rarity": 9
+          "rarity": 8
         },
         {
           "id": "adaga",
@@ -1056,7 +1105,7 @@
             "Dagger",
             "Punhal"
           ],
-          "rarity": 9
+          "rarity": 8
         },
         {
           "id": "garra",
@@ -1065,10 +1114,42 @@
             "Claw",
             "Garras"
           ],
+          "rarity": 5
+        },
+        {
+          "id": "luvas",
+          "name": "Luvas",
+          "aliases": [
+            "Luva",
+            "Luva de boxe",
+            "Luvas de boxe",
+            "Gloves",
+            "Manopla",
+            "Manoplas",
+            "Gauntlet"
+          ],
           "rarity": 6
+        },
+        {
+          "id": "soco",
+          "name": "Soco-inglês",
+          "aliases": [
+            "Soco ingles",
+            "Knuckles",
+            "Soqueira"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "kunai",
+          "name": "Kunai",
+          "aliases": [
+            "Kunais"
+          ],
+          "rarity": 3
         }
       ],
-      "note": "Exemplos: Karambit (Saqueador, Champions 2021), borboleta (Champions 2022), machado (Prime), espada (Sovereign), adaga (Elderflame), garra (Oni)."
+      "note": "Exemplos: Karambit (Saqueador, Champions 2021), borboleta (Champions 2022), machado (Prime), espada (Sovereign), adaga (Elderflame), garra (Oni). Luvas (ex.: SplashX Gloves) e soco-inglês (ex.: Nanomight Knuckles) adicionados em dez/2026."
     },
     {
       "id": "skins-11",
