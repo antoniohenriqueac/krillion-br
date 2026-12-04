@@ -979,6 +979,481 @@
         }
       ],
       "note": "Nome PT-BR exato de Kingdom Credits no cliente não confirmado. RR (pontos de classificação da ranqueada) e XP também aceitos; nome PT-BR exato do RR no cliente não confirmado."
+    },
+    {
+      "id": "lore-15",
+      "question": "Cite uma patente (elo) do modo Competitivo",
+      "hint": "São nove, do metal mais barato até o topo da ladeira.",
+      "rarity_estimated": true,
+      "note": "Dados até dez/2026. Nomes oficiais do cliente PT-BR: Ferro, Bronze, Prata, Ouro, Platina, Diamante, Ascendente (adicionada em 2022), Imortal, Radiante. Aliases em inglês aceitos.",
+      "answers": [
+        {
+          "id": "ferro",
+          "name": "Ferro",
+          "aliases": [
+            "Iron"
+          ],
+          "rarity": 15
+        },
+        {
+          "id": "bronze",
+          "name": "Bronze",
+          "rarity": 10
+        },
+        {
+          "id": "prata",
+          "name": "Prata",
+          "aliases": [
+            "Silver"
+          ],
+          "rarity": 12
+        },
+        {
+          "id": "ouro",
+          "name": "Ouro",
+          "aliases": [
+            "Gold"
+          ],
+          "rarity": 12
+        },
+        {
+          "id": "platina",
+          "name": "Platina",
+          "aliases": [
+            "Platinum",
+            "Plat"
+          ],
+          "rarity": 9
+        },
+        {
+          "id": "diamante",
+          "name": "Diamante",
+          "aliases": [
+            "Diamond",
+            "Dima"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "ascendente",
+          "name": "Ascendente",
+          "aliases": [
+            "Ascendant",
+            "Asc"
+          ],
+          "rarity": 8
+        },
+        {
+          "id": "imortal",
+          "name": "Imortal",
+          "aliases": [
+            "Immortal",
+            "Imo"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "radiante",
+          "name": "Radiante",
+          "aliases": [
+            "Radiant",
+            "Radi"
+          ],
+          "rarity": 16
+        }
+      ]
+    },
+    {
+      "id": "lore-16",
+      "question": "Cite o nome de um Episódio do VALORANT (2020–2024)",
+      "hint": "Foram nove, cada um com um nome em inglês de uma palavra só; em 2025 viraram Temporadas.",
+      "rarity_estimated": true,
+      "note": "Dados até dez/2026. Episódios 1–9: Ignition, Formation, Reflection, Disruption, Dimension, Revelation, Evolution, Defiance, Collision (fontes: afkgaming, destructoid, bo3.gg, Strafe, playvalorant). A partir de 2025 a Riot trocou Episódios por Temporadas anuais (V25, V26) com Atos numerados, sem nomes. Tradução PT aceita como alias.",
+      "answers": [
+        {
+          "id": "ignition",
+          "name": "Ignition",
+          "aliases": [
+            "Ignição",
+            "Ignicao"
+          ],
+          "rarity": 22
+        },
+        {
+          "id": "formation",
+          "name": "Formation",
+          "aliases": [
+            "Formação"
+          ],
+          "rarity": 8
+        },
+        {
+          "id": "reflection",
+          "name": "Reflection",
+          "aliases": [
+            "Reflexão",
+            "Reflexo"
+          ],
+          "rarity": 9
+        },
+        {
+          "id": "disruption",
+          "name": "Disruption",
+          "aliases": [
+            "Ruptura",
+            "Disrupção"
+          ],
+          "rarity": 7
+        },
+        {
+          "id": "dimension",
+          "name": "Dimension",
+          "aliases": [
+            "Dimensão"
+          ],
+          "rarity": 8
+        },
+        {
+          "id": "revelation",
+          "name": "Revelation",
+          "aliases": [
+            "Revelação"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "evolution",
+          "name": "Evolution",
+          "aliases": [
+            "Evolução"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "defiance",
+          "name": "Defiance",
+          "aliases": [
+            "Desafio",
+            "Rebeldia"
+          ],
+          "rarity": 12
+        },
+        {
+          "id": "collision",
+          "name": "Collision",
+          "aliases": [
+            "Colisão"
+          ],
+          "rarity": 10
+        }
+      ]
+    },
+    {
+      "id": "lore-17",
+      "question": "Cite uma cinemática oficial de lore do VALORANT (vídeo de episódio ou aniversário)",
+      "hint": "Os títulos são em inglês e quase sempre saem na virada de episódio; uma delas mostra o outro lado do espelho.",
+      "rarity_estimated": true,
+      "note": "Dados até dez/2026. Duelists (jun/2020), Retake (jan/2021), Duality (jun/2021), Warm Up (jan/2022), Shattered (jun/2022), Revelation (Ep. 6, jan/2023), Unmade (Ep. 7, jun/2023), Why We Fight ('Por que Resistimos', 5º aniversário, jun/2025). Fontes: playvalorant, win.gg, sportskeeda, esports.gg, invenglobal, einerd. Fora (dúvida): cinemática de abertura de 2026 (título divergente: 'Welcome to My World' x 'Why We Fight Back') e os nomes das cinemáticas dos Eps. 8 e 9 (fonte única). Cinemáticas de Masters/Champions não contam.",
+      "answers": [
+        {
+          "id": "duelists",
+          "name": "Duelists",
+          "aliases": [
+            "Duelistas"
+          ],
+          "rarity": 25
+        },
+        {
+          "id": "duality",
+          "name": "Duality",
+          "aliases": [
+            "Dualidade"
+          ],
+          "rarity": 22
+        },
+        {
+          "id": "retake",
+          "name": "Retake",
+          "rarity": 15
+        },
+        {
+          "id": "warm-up",
+          "name": "Warm Up",
+          "aliases": [
+            "Aquecimento",
+            "Warmup"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "why-we-fight",
+          "name": "Why We Fight",
+          "aliases": [
+            "Por que Resistimos",
+            "Por que Lutamos"
+          ],
+          "rarity": 12
+        },
+        {
+          "id": "revelation",
+          "name": "Revelation",
+          "aliases": [
+            "Revelação"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "shattered",
+          "name": "Shattered",
+          "aliases": [
+            "Estilhaçado"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "unmade",
+          "name": "Unmade",
+          "rarity": 3
+        }
+      ]
+    },
+    {
+      "id": "lore-18",
+      "question": "Cite um agente cujo nome é uma palavra que existe no dicionário inglês",
+      "hint": "Pense nos codinomes que dá pra traduzir pro português. Jett e Skye não valem: a grafia não é de dicionário.",
+      "rarity_estimated": true,
+      "note": "Dados até dez/2026 (agentes até a Hush, out/2026). Palavras: Phoenix (fênix), Viper (víbora), Sage (sábio/sálvia), Omen (presságio), Killjoy (estraga-prazeres), Breach (brecha), Brimstone (enxofre), Raze (arrasar), Cypher (cifra), Chamber (câmara), Harbor (porto), Deadlock (impasse), Fade (desvanecer), Neon (néon), Clove (cravo), Veto (veto), Hush (silêncio), Waylay (emboscar). Não valem: Jett, Skye, Gekko, Iso, Astra, Reyna, Sova, Yoru, KAY/O, Vyse, Tejo, Miks.",
+      "answers": [
+        {
+          "id": "phoenix",
+          "name": "Phoenix",
+          "aliases": [
+            "Fênix"
+          ],
+          "rarity": 15
+        },
+        {
+          "id": "viper",
+          "name": "Viper",
+          "rarity": 12
+        },
+        {
+          "id": "sage",
+          "name": "Sage",
+          "rarity": 10
+        },
+        {
+          "id": "omen",
+          "name": "Omen",
+          "rarity": 8
+        },
+        {
+          "id": "killjoy",
+          "name": "Killjoy",
+          "aliases": [
+            "KJ"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "breach",
+          "name": "Breach",
+          "rarity": 6
+        },
+        {
+          "id": "brimstone",
+          "name": "Brimstone",
+          "aliases": [
+            "Brim"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "raze",
+          "name": "Raze",
+          "rarity": 5
+        },
+        {
+          "id": "cypher",
+          "name": "Cypher",
+          "rarity": 5
+        },
+        {
+          "id": "chamber",
+          "name": "Chamber",
+          "rarity": 5
+        },
+        {
+          "id": "harbor",
+          "name": "Harbor",
+          "rarity": 4
+        },
+        {
+          "id": "deadlock",
+          "name": "Deadlock",
+          "aliases": [
+            "DL"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "fade",
+          "name": "Fade",
+          "rarity": 4
+        },
+        {
+          "id": "neon",
+          "name": "Neon",
+          "rarity": 4
+        },
+        {
+          "id": "clove",
+          "name": "Clove",
+          "rarity": 3
+        },
+        {
+          "id": "veto",
+          "name": "Veto",
+          "rarity": 3
+        },
+        {
+          "id": "hush",
+          "name": "Hush",
+          "rarity": 2
+        },
+        {
+          "id": "waylay",
+          "name": "Waylay",
+          "rarity": 2
+        }
+      ]
+    },
+    {
+      "id": "lore-19",
+      "question": "Cite alguém da Riot que trabalha ou trabalhou no desenvolvimento ou no esports do VALORANT",
+      "hint": "Tem a chefe do estúdio, diretores de jogo, um ex-pro de CS que virou designer e um brasileiro que comanda o esports global.",
+      "rarity_estimated": true,
+      "note": "Dados até dez/2026. Anna Donlon (ex-produtora executiva, chefe do estúdio), Joe Ziegler (diretor de jogo até 2024), Andy Ho (diretor/produtor executivo), Joe Lee (diretor de jogo, out/2026), David Nottingham (diretor), Trevor Romleski e Salvatore Garozzo (designers), John Goscicki (produtor de personagens), Max Grossman (design), Leo Faria (chefe global do esports de VALORANT). Fontes: riotgames.com (liderança), playvalorant, esports.gg, esportsinsider, Wikipedia (mirror), Windows Central, MobyGames.",
+      "answers": [
+        {
+          "id": "anna-donlon",
+          "name": "Anna Donlon",
+          "aliases": [
+            "Donlon"
+          ],
+          "rarity": 20
+        },
+        {
+          "id": "joe-ziegler",
+          "name": "Joe Ziegler",
+          "aliases": [
+            "Ziegler"
+          ],
+          "rarity": 18
+        },
+        {
+          "id": "leo-faria",
+          "name": "Leo Faria",
+          "aliases": [
+            "Leonardo Faria"
+          ],
+          "rarity": 15
+        },
+        {
+          "id": "andy-ho",
+          "name": "Andy Ho",
+          "rarity": 10
+        },
+        {
+          "id": "salvatore-garozzo",
+          "name": "Salvatore Garozzo",
+          "aliases": [
+            "Sal Garozzo",
+            "Garozzo"
+          ],
+          "rarity": 8
+        },
+        {
+          "id": "trevor-romleski",
+          "name": "Trevor Romleski",
+          "aliases": [
+            "Romleski"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "david-nottingham",
+          "name": "David Nottingham",
+          "aliases": [
+            "Nottingham"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "john-goscicki",
+          "name": "John Goscicki",
+          "aliases": [
+            "Goscicki"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "max-grossman",
+          "name": "Max Grossman",
+          "aliases": [
+            "Grossman"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "joe-lee",
+          "name": "Joe Lee",
+          "rarity": 3
+        }
+      ]
+    },
+    {
+      "id": "lore-20",
+      "question": "Cite um dos agentes que já vêm liberados numa conta nova do VALORANT",
+      "hint": "São cinco, todos do lançamento de 2020, e cobrem as quatro funções.",
+      "rarity_estimated": true,
+      "note": "Dados até dez/2026. Conta nova começa com Brimstone, Jett, Phoenix, Sage e Sova; os demais saem com Créditos Kingdom, VP ou tokens do passe inicial (fontes: esports.net/br, PlayNews, playvalorant 'Guia para Iniciantes').",
+      "answers": [
+        {
+          "id": "jett",
+          "name": "Jett",
+          "aliases": [
+            "Jet"
+          ],
+          "rarity": 25
+        },
+        {
+          "id": "phoenix",
+          "name": "Phoenix",
+          "aliases": [
+            "Fênix"
+          ],
+          "rarity": 22
+        },
+        {
+          "id": "sage",
+          "name": "Sage",
+          "rarity": 20
+        },
+        {
+          "id": "sova",
+          "name": "Sova",
+          "rarity": 15
+        },
+        {
+          "id": "brimstone",
+          "name": "Brimstone",
+          "aliases": [
+            "Brim"
+          ],
+          "rarity": 15
+        }
+      ]
     }
   ]
 }

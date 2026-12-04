@@ -858,6 +858,521 @@
           "rarity": 12
         }
       ]
+    },
+    {
+      "id": "campeonatos-17",
+      "question": "Cite um hino (música-tema oficial) do VALORANT Champions",
+      "hint": "Um produtor aparece em quase todos; teve até participação de K-pop e de banda de metalcore.",
+      "rarity_estimated": true,
+      "note": "Dados até dez/2026. 2021 Die For You (Grabbitz), 2022 Fire Again (Ashnikko), 2023 Ticking Away (Grabbitz & bbno$), 2024 SUPERPOWER (Mark Tuan e KISS OF LIFE), 2025 Last Shot, 2026 If The Sun Burns Out Tonight (Grabbitz, Oli Sykes e Courtney LaPlante). Fontes: playvalorant, pley.gg, exitlag, gosugamers, pcgamesn, dexerto.",
+      "answers": [
+        {
+          "id": "die-for-you",
+          "name": "Die For You",
+          "rarity": 35
+        },
+        {
+          "id": "fire-again",
+          "name": "Fire Again",
+          "rarity": 18
+        },
+        {
+          "id": "ticking-away",
+          "name": "Ticking Away",
+          "rarity": 15
+        },
+        {
+          "id": "superpower",
+          "name": "SUPERPOWER",
+          "aliases": [
+            "Super Power"
+          ],
+          "rarity": 12
+        },
+        {
+          "id": "last-shot",
+          "name": "Last Shot",
+          "rarity": 10
+        },
+        {
+          "id": "if-the-sun-burns-out-tonight",
+          "name": "If The Sun Burns Out Tonight",
+          "aliases": [
+            "If the Sun Burns Out"
+          ],
+          "rarity": 8
+        }
+      ]
+    },
+    {
+      "id": "campeonatos-18",
+      "question": "Cite um time que já foi campeão de uma etapa da liga VCT Américas (2023–2026, vale Kickoff)",
+      "hint": "Dois são brasileiros; um time europeu de nome de grupo musical ganhou quatro.",
+      "rarity_estimated": true,
+      "note": "Dados até dez/2026. 2023 Liga: LOUD; 2024 Kickoff Sentinels, Stage 1 100 Thieves, Stage 2 Leviatán; 2025 Kickoff, Stage 1 e Stage 2: G2; 2026 Kickoff FURIA, Stage 1 G2, Stage 2 100 Thieves. Fontes: fragster, ESPN, esports.gg, Strafe, thespike, hotspawn, gosugamers, vlr.",
+      "answers": [
+        {
+          "id": "loud",
+          "name": "LOUD",
+          "rarity": 28
+        },
+        {
+          "id": "sentinels",
+          "name": "Sentinels",
+          "aliases": [
+            "SEN"
+          ],
+          "rarity": 18
+        },
+        {
+          "id": "g2",
+          "name": "G2 Esports",
+          "aliases": [
+            "G2"
+          ],
+          "rarity": 18
+        },
+        {
+          "id": "furia",
+          "name": "FURIA",
+          "aliases": [
+            "Fúria"
+          ],
+          "rarity": 14
+        },
+        {
+          "id": "leviatan",
+          "name": "Leviatán",
+          "aliases": [
+            "Leviatan",
+            "LEV"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "100-thieves",
+          "name": "100 Thieves",
+          "aliases": [
+            "100T"
+          ],
+          "rarity": 8
+        }
+      ]
+    },
+    {
+      "id": "campeonatos-19",
+      "question": "Cite um time que já foi campeão de uma etapa da liga VCT EMEA (2023–2026, vale Kickoff)",
+      "hint": "Tem time francês, inglês, turco, espanhol e o 'Cavalaria' que você conhece.",
+      "rarity_estimated": true,
+      "note": "Dados até dez/2026. 2023 Liga: Team Liquid; 2024 Kickoff Karmine Corp, Stage 1 e 2 Fnatic; 2025 Kickoff Team Vitality, Stage 1 Fnatic, Stage 2 Team Liquid; 2026 Kickoff BBL Esports, Stage 1 Team Heretics, Stage 2 Karmine Corp. Fontes: gosugamers, gfinity, Dot Esports, talkesport, sheepesports, vlr, Insider Gaming.",
+      "answers": [
+        {
+          "id": "fnatic",
+          "name": "Fnatic",
+          "aliases": [
+            "FNC"
+          ],
+          "rarity": 30
+        },
+        {
+          "id": "team-liquid",
+          "name": "Team Liquid",
+          "aliases": [
+            "Liquid",
+            "TL"
+          ],
+          "rarity": 20
+        },
+        {
+          "id": "karmine-corp",
+          "name": "Karmine Corp",
+          "aliases": [
+            "KC",
+            "Karmine"
+          ],
+          "rarity": 15
+        },
+        {
+          "id": "team-heretics",
+          "name": "Team Heretics",
+          "aliases": [
+            "Heretics",
+            "TH"
+          ],
+          "rarity": 12
+        },
+        {
+          "id": "team-vitality",
+          "name": "Team Vitality",
+          "aliases": [
+            "Vitality",
+            "VIT"
+          ],
+          "rarity": 12
+        },
+        {
+          "id": "bbl",
+          "name": "BBL Esports",
+          "aliases": [
+            "BBL"
+          ],
+          "rarity": 6
+        }
+      ]
+    },
+    {
+      "id": "campeonatos-20",
+      "question": "Cite um time que já foi campeão de uma etapa da liga VCT Pacífico (2023–2026, vale Kickoff)",
+      "hint": "Três coreanos, um de Singapura que é tetra, um indonésio e um indiano.",
+      "rarity_estimated": true,
+      "note": "Dados até dez/2026. 2023 Liga: Paper Rex; 2024 Kickoff Gen.G, Stage 1 Paper Rex, Stage 2 Gen.G; 2025 Kickoff DRX, Stage 1 Rex Regum Qeon, Stage 2 Paper Rex; 2026 Kickoff Nongshim RedForce, Stage 1 Paper Rex, Stage 2 Global Esports. Fontes: Yahoo/Strafe/Dexerto (Kickoff 24), vlr, gosugamers, oneesports, bo3.gg, abs-cbn, inquirer, invenglobal.",
+      "answers": [
+        {
+          "id": "paper-rex",
+          "name": "Paper Rex",
+          "aliases": [
+            "PRX"
+          ],
+          "rarity": 32
+        },
+        {
+          "id": "gen-g",
+          "name": "Gen.G",
+          "aliases": [
+            "GenG",
+            "Gen G"
+          ],
+          "rarity": 18
+        },
+        {
+          "id": "drx",
+          "name": "DRX",
+          "rarity": 16
+        },
+        {
+          "id": "rrq",
+          "name": "Rex Regum Qeon",
+          "aliases": [
+            "RRQ"
+          ],
+          "rarity": 8
+        },
+        {
+          "id": "nongshim",
+          "name": "Nongshim RedForce",
+          "aliases": [
+            "NS",
+            "Nongshim",
+            "NS RedForce"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "global-esports",
+          "name": "Global Esports",
+          "aliases": [
+            "GE"
+          ],
+          "rarity": 6
+        }
+      ]
+    },
+    {
+      "id": "campeonatos-21",
+      "question": "Cite um time que já foi campeão de uma etapa da liga VCT China (2024–2026, vale Kickoff)",
+      "hint": "O campeão mundial de 2024 venceu várias; os outros têm siglas de três letras ou nome de time de CS.",
+      "rarity_estimated": true,
+      "note": "Dados até dez/2026. 2024 Kickoff e Stage 1 EDward Gaming (Stage 2 2024 provavelmente EDG — não confirmado em 2 fontes); 2025 Kickoff EDG, Stage 1 Xi Lai Gaming, Stage 2 Bilibili Gaming; 2026 Kickoff All Gamers, Stage 1 EDG, Stage 2 TYLOO. Fontes: bo3.gg, vlr, valo2asia, thespike, talkesport, vpesports.",
+      "answers": [
+        {
+          "id": "edg",
+          "name": "EDward Gaming",
+          "aliases": [
+            "EDG",
+            "Edward Gaming"
+          ],
+          "rarity": 50
+        },
+        {
+          "id": "blg",
+          "name": "Bilibili Gaming",
+          "aliases": [
+            "BLG",
+            "Bilibili"
+          ],
+          "rarity": 15
+        },
+        {
+          "id": "xlg",
+          "name": "Xi Lai Gaming",
+          "aliases": [
+            "XLG"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "tyloo",
+          "name": "TYLOO",
+          "rarity": 12
+        },
+        {
+          "id": "all-gamers",
+          "name": "All Gamers",
+          "aliases": [
+            "AG"
+          ],
+          "rarity": 8
+        }
+      ]
+    },
+    {
+      "id": "campeonatos-22",
+      "question": "Cite um time que disputou o VALORANT Champions 2026, em Xangai",
+      "hint": "16 times, quatro de cada liga; o campeão você sabe qual é.",
+      "rarity_estimated": true,
+      "note": "Dados até dez/2026. Américas: LOUD (campeã), 100 Thieves, G2, NRG; EMEA: Team Vitality (vice), Karmine Corp, Team Liquid, FUT Esports; Pacífico: Paper Rex, Nongshim RedForce, Global Esports, T1; China: EDward Gaming, TYLOO, JD Gaming, Xi Lai Gaming. Fontes: sheepesports (grupos), vlr, Dot Esports, esports.gg, exitlag.",
+      "answers": [
+        {
+          "id": "loud",
+          "name": "LOUD",
+          "rarity": 30
+        },
+        {
+          "id": "g2",
+          "name": "G2 Esports",
+          "aliases": [
+            "G2"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "nrg",
+          "name": "NRG",
+          "rarity": 6
+        },
+        {
+          "id": "100-thieves",
+          "name": "100 Thieves",
+          "aliases": [
+            "100T"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "vitality",
+          "name": "Team Vitality",
+          "aliases": [
+            "Vitality",
+            "VIT"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "team-liquid",
+          "name": "Team Liquid",
+          "aliases": [
+            "Liquid",
+            "TL"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "karmine-corp",
+          "name": "Karmine Corp",
+          "aliases": [
+            "KC",
+            "Karmine"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "fut",
+          "name": "FUT Esports",
+          "aliases": [
+            "FUT"
+          ],
+          "rarity": 3
+        },
+        {
+          "id": "paper-rex",
+          "name": "Paper Rex",
+          "aliases": [
+            "PRX"
+          ],
+          "rarity": 8
+        },
+        {
+          "id": "t1",
+          "name": "T1",
+          "rarity": 5
+        },
+        {
+          "id": "nongshim",
+          "name": "Nongshim RedForce",
+          "aliases": [
+            "NS",
+            "Nongshim"
+          ],
+          "rarity": 3
+        },
+        {
+          "id": "global-esports",
+          "name": "Global Esports",
+          "aliases": [
+            "GE"
+          ],
+          "rarity": 2
+        },
+        {
+          "id": "edg",
+          "name": "EDward Gaming",
+          "aliases": [
+            "EDG",
+            "Edward Gaming"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "tyloo",
+          "name": "TYLOO",
+          "rarity": 2
+        },
+        {
+          "id": "jdg",
+          "name": "JD Gaming",
+          "aliases": [
+            "JDG"
+          ],
+          "rarity": 2
+        },
+        {
+          "id": "xlg",
+          "name": "Xi Lai Gaming",
+          "aliases": [
+            "XLG"
+          ],
+          "rarity": 2
+        }
+      ]
+    },
+    {
+      "id": "campeonatos-23",
+      "question": "Cite uma cidade anunciada como sede de algum evento do VCT 2027 (Kickoff, Cup, Masters ou Champions)",
+      "hint": "São 15 sedes; tem duas no Brasil, o Champions é no Texas e um Masters é na Espanha.",
+      "rarity_estimated": true,
+      "note": "Dados até dez/2026 (anúncio da Riot em out/2026). Masters Seul e Masters València; Champions Austin; Cup 2: Rio de Janeiro, Istambul, Tóquio, Xangai; Kickoff/Cup 1: São Paulo, Berlim, Bangkok, Cidade do México, Varsóvia, Manila, Hangzhou, Wuhan (fontes divergem em qual etapa fica Manila/Hangzhou/Wuhan, mas todas listam como sedes). Fontes: vlr ('15 VCT 2027 host locations'), Insider Gaming, Strafe, sheepesports, esports.gg, thespike.",
+      "answers": [
+        {
+          "id": "sao-paulo",
+          "name": "São Paulo",
+          "aliases": [
+            "SP",
+            "Sampa"
+          ],
+          "rarity": 22
+        },
+        {
+          "id": "rio",
+          "name": "Rio de Janeiro",
+          "aliases": [
+            "Rio"
+          ],
+          "rarity": 18
+        },
+        {
+          "id": "austin",
+          "name": "Austin",
+          "rarity": 8
+        },
+        {
+          "id": "seul",
+          "name": "Seul",
+          "aliases": [
+            "Seoul"
+          ],
+          "rarity": 8
+        },
+        {
+          "id": "valencia",
+          "name": "València",
+          "aliases": [
+            "Valencia"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "toquio",
+          "name": "Tóquio",
+          "aliases": [
+            "Tokyo"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "xangai",
+          "name": "Xangai",
+          "aliases": [
+            "Shanghai"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "berlim",
+          "name": "Berlim",
+          "aliases": [
+            "Berlin"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "istambul",
+          "name": "Istambul",
+          "aliases": [
+            "Istanbul"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "cidade-do-mexico",
+          "name": "Cidade do México",
+          "aliases": [
+            "Mexico City",
+            "CDMX"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "bangkok",
+          "name": "Bangkok",
+          "aliases": [
+            "Banguecoque"
+          ],
+          "rarity": 3
+        },
+        {
+          "id": "varsovia",
+          "name": "Varsóvia",
+          "aliases": [
+            "Warsaw"
+          ],
+          "rarity": 2
+        },
+        {
+          "id": "manila",
+          "name": "Manila",
+          "rarity": 2
+        },
+        {
+          "id": "hangzhou",
+          "name": "Hangzhou",
+          "rarity": 1
+        },
+        {
+          "id": "wuhan",
+          "name": "Wuhan",
+          "rarity": 1
+        }
+      ]
     }
   ]
 }
