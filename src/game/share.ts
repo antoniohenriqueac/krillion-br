@@ -2,7 +2,7 @@ import { dailyNumber, formatDateBR } from './daily';
 import { MAX_POINTS_PER_GAME, MISS_EMOJI, formatPoints, tierFor } from './scoring';
 import type { GameRecord } from './storage';
 
-export const SITE_URL = 'https://antoniohenriqueac.github.io/krillion-br/';
+export const SITE_URL = 'https://antoniohenriqueac.github.io/trivia-vlr/';
 
 /**
  * Texto de compartilhamento SEM spoiler: pontuação, acertos, faixas

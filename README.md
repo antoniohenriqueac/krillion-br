@@ -2,7 +2,7 @@
 
 Trivia diária de **respostas raras** sobre Valorant, em **português brasileiro**.
 
-🎮 **Jogue em:** https://antoniohenriqueac.github.io/krillion-br/
+🎮 **Jogue em:** https://antoniohenriqueac.github.io/trivia-vlr/
 
 Cada partida tem **7 rounds** (perguntas) ("Cite um agente Controlador", "Cite um time brasileiro que jogou um Champions"…),
 com **30 segundos** cada. Qualquer resposta válida pontua, mas **quanto mais rara, mais pontos** — até
@@ -29,7 +29,7 @@ Requer Node.js 20.19+ (recomendado 22).
 
 ```bash
 npm install
-npm run dev        # servidor de desenvolvimento (http://localhost:5173/krillion-br/)
+npm run dev        # servidor de desenvolvimento (http://localhost:5173/trivia-vlr/)
 npm test           # testes unitários (regras do jogo + validação dos dados)
 npm run validate   # só a validação dos arquivos de perguntas
 npm run build      # gera o site estático em dist/
@@ -129,7 +129,7 @@ Como a escolha depende só da data e dos ids, adicionar perguntas novas muda ape
 
 ### GitHub Pages (principal)
 
-O site é publicado em **https://antoniohenriqueac.github.io/krillion-br/** pelo workflow
+O site é publicado em **https://antoniohenriqueac.github.io/trivia-vlr/** pelo workflow
 `.github/workflows/deploy.yml`:
 
 - Em **pull requests**: instala, roda os testes e faz o build (não publica nada).
@@ -138,13 +138,13 @@ O site é publicado em **https://antoniohenriqueac.github.io/krillion-br/** pelo
 **Primeira vez:** habilite o Pages no repositório em **Settings → Pages → Build and deployment → Source:
 GitHub Actions**. Depois disso, todo merge na `main` publica automaticamente.
 
-O `base` do Vite é `/krillion-br/` (em `vite.config.ts`), necessário para os assets funcionarem no Pages.
+O `base` do Vite é `/trivia-vlr/` (em `vite.config.ts`), necessário para os assets funcionarem no Pages.
 A navegação usa rotas com hash (`#/diaria`), então não há 404 ao recarregar a página.
 
-> **Renomeando o repositório** (ex.: para `trivia-vlr`): o endereço do Pages passa a ser
-> `https://antoniohenriqueac.github.io/<novo-nome>/`. Atualize o `base` em `vite.config.ts` e o `SITE_URL`
-> em `src/game/share.ts` para o novo caminho. As chaves internas (`krillion-br:v1` no localStorage e o sal do
-> hash da diária) devem continuar iguais, para não apagar estatísticas nem mudar as diárias já publicadas.
+> **Nome do repositório:** o caminho `/trivia-vlr/` só funciona se o repositório no GitHub se chamar
+> `trivia-vlr` (Settings → General → Repository name). Se um dia renomear de novo, atualize o `base` em
+> `vite.config.ts` e o `SITE_URL` em `src/game/share.ts`. As chaves internas (`krillion-br:v1` no localStorage e o
+> sal do hash da diária) devem continuar iguais, para não apagar estatísticas nem mudar as diárias já publicadas.
 
 ### Cloudflare Pages (opcional)
 
