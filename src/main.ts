@@ -7,6 +7,7 @@ import {
   formatDateBR,
   LAUNCH_DATE,
   pickDaily,
+  hashString,
 } from './game/daily';
 import { MAX_POINTS_PER_GAME, PROMPTS_PER_GAME, SECONDS_PER_PROMPT, formatPoints, tierFor } from './game/scoring';
 import { computeStats, loadStore, saveStore, type GameRecord, type Store } from './game/storage';
@@ -42,49 +43,83 @@ function viewHome() {
   const inProg = store.inProgress;
   const resume =
     inProg && inProg.mode !== 'diaria'
-      ? `<a class="resume" href="${resumeHref(inProg.mode, inProg.key)}">▶ Continuar partida em andamento (${inProg.results.length}/${inProg.promptIds.length})</a>`
+      ? `<a class="resume" href="${resumeHref(inProg.mode, inProg.key)}">
+          <span class="resume-dot" aria-hidden="true"></span>
+          Partida em andamento · round ${inProg.results.length + 1} de ${inProg.promptIds.length}
+          <span class="resume-go">Continuar →</span></a>`
       : '';
   main.innerHTML = `
-    <section class="hero card">
-      <p class="eyebrow">Trivia de respostas raras · Valorant em PT-BR</p>
+    <section class="hero">
+      <p class="pill"><span class="pill-dot" aria-hidden="true"></span>Diária #${dailyNumber(t)} · ${formatDateBR(t)}</p>
       <h1>Pense no que <em>ninguém</em> pensou.</h1>
-      <p class="lead">${PROMPTS_PER_GAME} rounds, ${SECONDS_PER_PROMPT} segundos cada. Qualquer resposta certa vale — mas
-        as mais raras valem muito mais. Máximo de ${formatPoints(MAX_POINTS_PER_GAME)} pontos.</p>
+      <p class="lead">${PROMPTS_PER_GAME} rounds de ${SECONDS_PER_PROMPT} segundos. Qualquer resposta certa vale —
+        mas as mais raras valem muito mais.</p>
       <div class="hero-actions">
-        <a class="btn primary big" href="#/diaria">${
-          done ? `Ver resultado da diária #${dailyNumber(t)}` : `Jogar a diária #${dailyNumber(t)}`
-        }</a>
+        <a class="btn primary big" href="#/diaria">${done ? 'Ver meu resultado de hoje' : 'Jogar a diária'} <span aria-hidden="true">→</span></a>
         <a class="btn big" href="#/ilimitado">Modo ilimitado</a>
       </div>
-      ${done ? `<p class="done-line">Hoje: <b>${formatPoints(done.score)}</b> pts ${squares(done)}</p>` : ''}
-      <p class="streak">🔥 Sequência: <b>${stats.currentStreak}</b> dia${stats.currentStreak === 1 ? '' : 's'}
-        · Recorde: <b>${stats.bestStreak}</b></p>
       ${resume}
+      <div class="tiles">
+        ${
+          done
+            ? `<div class="tile tile-accent"><span class="tile-label">Hoje</span><b>${formatPoints(done.score)}</b>
+                <span class="tile-sub">${squares(done)}</span></div>`
+            : `<div class="tile"><span class="tile-label">Máximo</span><b>${formatPoints(MAX_POINTS_PER_GAME)}</b>
+                <span class="tile-sub">pontos por partida</span></div>`
+        }
+        <div class="tile"><span class="tile-label">🔥 Sequência</span><b>${stats.currentStreak}</b>
+          <span class="tile-sub">recorde: ${stats.bestStreak}</span></div>
+        <div class="tile"><span class="tile-label">Próxima diária</span><b data-countdown>--:--:--</b>
+          <span class="tile-sub">meia-noite de Brasília</span></div>
+      </div>
     </section>
 
-    <section class="card">
-      <h2>Jogar por categoria</h2>
+    <section class="section">
+      <div class="section-head">
+        <h2>Zonas de pontuação</h2>
+        <p>Raridade = % estimada de jogadores que dariam aquela resposta. Menor %, mais pontos.
+          <a href="#/como-jogar">Regras completas →</a></p>
+      </div>
+      ${zonesLegend()}
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Jogar por categoria</h2>
+        <p>${categories.length} categorias · ${allPrompts.length} rounds no total</p>
+      </div>
       <div class="cat-grid">
         ${categories
           .map(
-            (c) => `<a class="cat" href="#/categoria/${esc(c.id)}">
+            (c) => `<a class="cat" href="#/categoria/${esc(c.id)}" style="--hue:${hashString(c.id) % 360}">
               <span class="cat-emoji" aria-hidden="true">${esc(c.emoji)}</span>
               <span class="cat-name">${esc(c.name)}</span>
               <span class="cat-desc">${esc(c.description)}</span>
-              <span class="cat-count">${c.prompts.length} rounds</span>
+              <span class="cat-foot"><span class="cat-count">${c.prompts.length} rounds</span><span class="cat-go" aria-hidden="true">→</span></span>
             </a>`,
           )
           .join('')}
       </div>
-    </section>
-
-    <section class="card">
-      <h2>Zonas de pontuação</h2>
-      <p>Cada resposta tem uma raridade: a % estimada de jogadores que dariam aquela resposta.
-        Quanto menor a %, mais pontos.</p>
-      ${zonesLegend()}
-      <p><a href="#/como-jogar">Regras completas →</a></p>
     </section>`;
+
+  const cd = main.querySelector<HTMLElement>('[data-countdown]')!;
+  const tick = () => {
+    const ms = msUntilNextDaily();
+    const h = Math.floor(ms / 3600000);
+    const m = Math.floor((ms % 3600000) / 60000);
+    const sec = Math.floor((ms % 60000) / 1000);
+    cd.textContent = [h, m, sec].map((n) => String(n).padStart(2, '0')).join(':');
+    if (ms <= 1000) window.setTimeout(route, 1500);
+  };
+  tick();
+  const id = window.setInterval(tick, 1000);
+  cleanup = () => window.clearInterval(id);
+}
+
+/** Milissegundos até a próxima meia-noite em America/Sao_Paulo (UTC−3, sem horário de verão desde 2019). */
+function msUntilNextDaily(): number {
+  const [y, m, d] = today().split('-').map(Number);
+  return Math.max(0, Date.UTC(y, m - 1, d + 1, 3) - Date.now());
 }
 
 function resumeHref(mode: string, key: string): string {

@@ -149,17 +149,27 @@ export function mountGame(root: HTMLElement, store: Store, opts: GameOptions): (
 
   function renderReady() {
     const first = ip.results.length === 0;
+    const body = first
+      ? `<div class="ready-facts">
+          <div class="fact"><b>${total}</b><span>rounds</span></div>
+          <div class="fact"><b>${SECONDS_PER_PROMPT}s</b><span>por round</span></div>
+          <div class="fact"><b>${formatPoints(total * 1000)}</b><span>pontos máx.</span></div>
+        </div>
+        <p class="lead">Digite qualquer resposta válida — quanto <b>mais rara</b>, mais pontos. Errou? Tente de novo
+          até o tempo acabar.</p>
+        ${zonesLegend(true)}`
+      : `<div class="resume-card">
+          <p class="resume-big">Round <b>${ip.results.length + 1}</b> <span>de ${total}</span></p>
+          <p class="resume-meta"><span class="chip-cat">${esc(current().categoryEmoji)} ${esc(current().categoryName)}</span>
+            <span class="resume-score">${formatPoints(scoreSoFar())} pts até agora</span></p>
+          ${dots()}
+        </div>
+        <p class="lead">Sua partida ficou salva. O cronômetro do próximo round começa quando você continuar.</p>`;
     root.innerHTML = `<section class="card game ready">
-      <p class="eyebrow">${esc(opts.subtitle ?? '')}</p>
-      <h1>${esc(opts.title)}</h1>
-      ${
-        first
-          ? `<p class="lead">${total} rounds · ${SECONDS_PER_PROMPT} segundos cada. Digite respostas válidas — quanto
-             mais rara, mais pontos (até 1.000 por round). Errou? Tente de novo até o tempo acabar.</p>
-             ${zonesLegend(true)}`
-          : `${head()}<p class="lead">Partida em andamento: você está no round ${ip.results.length + 1} de ${total}.</p>`
-      }
-      <button class="btn primary big" data-act="start" autofocus>${first ? 'Começar' : 'Continuar'} ▶</button>
+      <p class="pill"><span class="pill-dot" aria-hidden="true"></span>${esc(opts.subtitle ?? '')}</p>
+      <h1 class="ready-title">${esc(opts.title)}</h1>
+      ${body}
+      <button class="btn primary big" data-act="start" autofocus>${first ? 'Começar partida' : 'Continuar'} <span aria-hidden="true">→</span></button>
     </section>`;
     const btn = root.querySelector<HTMLButtonElement>('[data-act="start"]')!;
     btn.addEventListener('click', startPrompt);
@@ -170,8 +180,10 @@ export function mountGame(root: HTMLElement, store: Store, opts: GameOptions): (
     const p = current();
     root.innerHTML = `<section class="card game">
       ${head()}
-      <div class="timer" aria-hidden="true"><div class="timer-bar"></div></div>
-      <p class="timer-num"><span class="sr-only">Tempo restante: </span><span data-sec>${SECONDS_PER_PROMPT}</span>s</p>
+      <div class="timer-row">
+        <div class="timer" aria-hidden="true"><div class="timer-bar"></div></div>
+        <p class="timer-num"><span class="sr-only">Tempo restante: </span><span data-sec>${SECONDS_PER_PROMPT}</span>s</p>
+      </div>
       <h1 class="question">${esc(p.question)}</h1>
       <p class="meta">${p.answers.length} respostas válidas · raridade estimada</p>
       <form class="guess" autocomplete="off">
@@ -203,7 +215,7 @@ export function mountGame(root: HTMLElement, store: Store, opts: GameOptions): (
     const guessesEl = root.querySelector<HTMLUListElement>('.guesses')!;
     const bar = root.querySelector<HTMLElement>('.timer-bar')!;
     const secEl = root.querySelector<HTMLElement>('[data-sec]')!;
-    const timerWrap = root.querySelector<HTMLElement>('.timer')!;
+    const timerWrap = root.querySelector<HTMLElement>('.timer-row')!;
 
     const drawGuesses = () => {
       guessesEl.innerHTML = ip.guesses.map((g) => `<li>${esc(g)}</li>`).join('');
