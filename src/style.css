@@ -347,6 +347,8 @@ main { flex: 1; width: 100%; max-width: 960px; margin: 0 auto; padding: 24px 16p
 .res-a { margin: 6px 0 0 22px; }
 .res-row .answers { margin: 6px 0 0 22px; }
 .chip { font-size: 0.75rem; color: var(--warn); }
+.report { color: var(--faint); font-size: 0.85rem; margin: 4px 0 16px; }
+.res-row .report { margin: 6px 0 0 22px; }
 
 /* ---------- arquivo / stats ---------- */
 .arc-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }

@@ -45,3 +45,24 @@ export function zonesLegend(compact = false): string {
   }).join('');
   return `<ul class="zones${compact ? ' compact' : ''}" aria-label="Zonas de pontuação">${items}</ul>`;
 }
+
+export const REPO_URL = 'https://github.com/antoniohenriqueac/trivia-vlr';
+
+/**
+ * Link "Faltou uma resposta?" que abre um issue no GitHub já preenchido com a
+ * pergunta e o que o jogador digitou. Assim as listas vão sendo completadas com o uso.
+ */
+export function reportLink(prompt: PromptWithCategory, guesses: string[]): string {
+  const title = `Resposta faltando: ${prompt.id}`;
+  const body = [
+    `**Pergunta:** ${prompt.question} (\`${prompt.id}\`)`,
+    '',
+    `**O que eu digitei:** ${guesses.length ? guesses.map((g) => `\`${g}\``).join(', ') : '(escreva aqui)'}`,
+    '',
+    '**Por que deveria valer (fonte, se tiver):**',
+    '',
+  ].join('\n');
+  const url = `${REPO_URL}/issues/new?${new URLSearchParams({ title, body, labels: 'resposta-faltando' })}`;
+  return `<p class="report">Achou que sua resposta devia valer?
+    <a href="${esc(url)}" target="_blank" rel="noopener">Avise aqui</a> — a lista é atualizada.</p>`;
+}

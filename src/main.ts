@@ -13,7 +13,7 @@ import { MAX_POINTS_PER_GAME, PROMPTS_PER_GAME, SECONDS_PER_PROMPT, formatPoints
 import { computeStats, loadStore, saveStore, type GameRecord, type Store } from './game/storage';
 import { shareText } from './game/share';
 import { mountGame, squares } from './ui/game';
-import { answersTable, esc, zonesLegend } from './ui/html';
+import { answersTable, esc, reportLink, zonesLegend } from './ui/html';
 
 const main = document.getElementById('main')!;
 let store: Store = loadStore();
@@ -256,6 +256,7 @@ function viewResult(rec: GameRecord) {
             : '<span class="muted">Sem acerto</span>'
         }</div>
         ${answersTable(p, r.answerId)}
+        ${reportLink(p, r.guesses ?? [])}
       </li>`;
     })
     .join('');
