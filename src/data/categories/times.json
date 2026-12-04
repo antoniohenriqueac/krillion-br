@@ -593,7 +593,7 @@
         {
           "id": "loud",
           "name": "LOUD",
-          "rarity": 35
+          "rarity": 31.6
         },
         {
           "id": "furia",
@@ -601,7 +601,7 @@
           "aliases": [
             "FURIA Esports"
           ],
-          "rarity": 20
+          "rarity": 18.1
         },
         {
           "id": "mibr",
@@ -609,7 +609,7 @@
           "aliases": [
             "Made in Brazil"
           ],
-          "rarity": 18
+          "rarity": 16.3
         },
         {
           "id": "vikings",
@@ -617,7 +617,7 @@
           "aliases": [
             "Vikings"
           ],
-          "rarity": 4
+          "rarity": 3.6
         },
         {
           "id": "keyd",
@@ -626,7 +626,7 @@
             "Keyd",
             "Keyd Stars"
           ],
-          "rarity": 4
+          "rarity": 3.6
         },
         {
           "id": "pain",
@@ -634,7 +634,7 @@
           "aliases": [
             "paiN"
           ],
-          "rarity": 4
+          "rarity": 3.6
         },
         {
           "id": "2game",
@@ -644,7 +644,7 @@
             "2Game",
             "2G Esports"
           ],
-          "rarity": 3
+          "rarity": 2.7
         },
         {
           "id": "gamelanders",
@@ -652,7 +652,7 @@
           "aliases": [
             "GL"
           ],
-          "rarity": 2
+          "rarity": 1.8
         },
         {
           "id": "black-dragons",
@@ -660,12 +660,12 @@
           "aliases": [
             "BD"
           ],
-          "rarity": 2
+          "rarity": 1.8
         },
         {
           "id": "fluxo",
           "name": "Fluxo",
-          "rarity": 2
+          "rarity": 1.8
         },
         {
           "id": "sharks",
@@ -673,7 +673,7 @@
           "aliases": [
             "Sharks"
           ],
-          "rarity": 1.5
+          "rarity": 1.4
         },
         {
           "id": "havan-liberty",
@@ -681,15 +681,16 @@
           "aliases": [
             "Liberty"
           ],
-          "rarity": 1.5
+          "rarity": 1.4
         },
         {
           "id": "los-grandes",
           "name": "Los Grandes",
           "aliases": [
-            "LG"
+            "LG",
+            "LOS"
           ],
-          "rarity": 1
+          "rarity": 0.9
         },
         {
           "id": "tbk",
@@ -697,12 +698,12 @@
           "aliases": [
             "TBK"
           ],
-          "rarity": 1
+          "rarity": 0.9
         },
         {
           "id": "intz",
           "name": "INTZ",
-          "rarity": 1.5
+          "rarity": 1.4
         },
         {
           "id": "red-canids",
@@ -711,7 +712,7 @@
             "Red Canids Kalunga",
             "Red"
           ],
-          "rarity": 1.5
+          "rarity": 1.4
         },
         {
           "id": "team-solid",
@@ -719,10 +720,126 @@
           "aliases": [
             "Solid"
           ],
-          "rarity": 1
+          "rarity": 0.9
+        },
+        {
+          "id": "corinthians",
+          "name": "Corinthians Esports",
+          "aliases": [
+            "Corinthians",
+            "SCCP"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "gremio",
+          "name": "Grêmio Esports",
+          "aliases": [
+            "Gremio"
+          ],
+          "rarity": 0.5
+        },
+        {
+          "id": "paysandu",
+          "name": "Paysandu E-Sports",
+          "aliases": [
+            "Paysandu"
+          ],
+          "rarity": 0.4
+        },
+        {
+          "id": "oddik",
+          "name": "ODDIK",
+          "rarity": 0.5
+        },
+        {
+          "id": "the-union",
+          "name": "The Union",
+          "rarity": 0.4
+        },
+        {
+          "id": "hero-base",
+          "name": "Hero Base",
+          "rarity": 0.4
+        },
+        {
+          "id": "stellae",
+          "name": "Stellae Gaming",
+          "aliases": [
+            "Stellae"
+          ],
+          "rarity": 0.4
+        },
+        {
+          "id": "vila-do-zana",
+          "name": "Vila do Zana",
+          "rarity": 0.4
+        },
+        {
+          "id": "peek",
+          "name": "PEEK",
+          "rarity": 0.4
+        },
+        {
+          "id": "f4tality",
+          "name": "F4TALITY",
+          "aliases": [
+            "Fatality",
+            "F4TALITY eSports"
+          ],
+          "rarity": 0.3
+        },
+        {
+          "id": "ingaming",
+          "name": "INGAMING Esports",
+          "aliases": [
+            "Ingaming"
+          ],
+          "rarity": 0.4
+        },
+        {
+          "id": "agropesca",
+          "name": "Agropesca Jacaré",
+          "aliases": [
+            "Agropesca"
+          ],
+          "rarity": 0.3
+        },
+        {
+          "id": "sagaz",
+          "name": "SAGAZ",
+          "rarity": 0.3
+        },
+        {
+          "id": "elevate",
+          "name": "ELEVATE",
+          "rarity": 0.3
+        },
+        {
+          "id": "legacy",
+          "name": "Legacy",
+          "rarity": 0.3
+        },
+        {
+          "id": "academicos-do-tucuruvi",
+          "name": "Acadêmicos do Tucuruvi",
+          "aliases": [
+            "Tucuruvi"
+          ],
+          "rarity": 0.3
+        },
+        {
+          "id": "tropicaos",
+          "name": "TropiCaos",
+          "rarity": 0.3
+        },
+        {
+          "id": "tropa-do-avanco",
+          "name": "Tropa do Avanço",
+          "rarity": 0.3
         }
       ],
-      "note": "INTZ (2020–21 e de volta em 2026), RED Canids e Team Solid disputaram o Challengers Brasil (fontes: THESPIKE, VLR, 2026)."
+      "note": "Dados até dez/2026. Orgs BR com time em VCT/Challengers Brasil (fontes: VALORANT Esports, Liquipedia, Pichau Arena, THESPIKE). Além das grandes (LOUD, FURIA, MIBR) e das de 2021–22 (Vikings, Keyd, Sharks, Havan Liberty, Gamelanders, paiN, Black Dragons, INGAMING): Challengers 2023 (ODDIK, The Union, Acadêmicos do Tucuruvi, TropiCaos), 2024 (Hero Base, Legacy, Tropa do Avanço, 2GAME), 2025 (Corinthians, Stellae, Vila do Zana, LOS/Los Grandes, Agropesca Jacaré, SAGAZ, PEEK, F4TALITY, Grêmio) e 2026 (Team Solid, RED Canids, TBK, INTZ, ELEVATE, Paysandu). Fora: Team Liquid Brazil (org estrangeira); La Masia, EGO e Abacatudos não confirmados como orgs brasileiras."
     },
     {
       "id": "times-10",
@@ -895,7 +1012,7 @@
       "question": "Cite um time que já disputou a liga VCT Pacífico",
       "hint": "Coreia, Japão, Sudeste Asiático, Índia e Oceania na mesma liga.",
       "rarity_estimated": true,
-      "note": "Parceiros iniciais: Paper Rex, DRX, Gen.G, T1, ZETA DIVISION, DetonatioN FocusMe, Team Secret, Global Esports, Talon Esports, Rex Regum Qeon. Entradas via Ascension incluem BLEED e Nongshim RedForce. SLT Seongnam e Nongshim RedForce subiram pela Ascension Pacífico 2025 para a liga de 2026.",
+      "note": "Dados até dez/2026. Parceiros iniciais: Paper Rex, DRX, Gen.G, T1, ZETA DIVISION, DetonatioN FocusMe, Team Secret, Global Esports, Talon Esports, Rex Regum Qeon. Entradas via Ascension incluem BLEED e Nongshim RedForce. Em 2026: SLT Seongnam (campeã da Ascension Pacífico 2025, joga como VARREL) e Nongshim RedForce subiram; FULL SENSE entrou no lugar da Talon. Times de Challengers que só jogaram o play-in do Stage 2 de 2026 não foram contados.",
       "answers": [
         {
           "id": "paper-rex",
@@ -996,9 +1113,20 @@
         },
         {
           "id": "slt",
-          "name": "SLT Seongnam",
+          "name": "VARREL",
           "aliases": [
-            "SLT"
+            "SLT",
+            "SLT Seongnam",
+            "VL"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "full-sense",
+          "name": "FULL SENSE",
+          "aliases": [
+            "FS",
+            "Full Sense Esports"
           ],
           "rarity": 1
         }
