@@ -13,20 +13,33 @@ export function tierBadge(rarity: number): string {
 /** Tabela com todas as respostas de um prompt, das mais comuns (mais óbvias) para as mais raras. */
 export function answersTable(prompt: PromptWithCategory, highlightId: string | null, open = false): string {
   const sorted = [...prompt.answers].sort((a, b) => b.rarity - a.rarity);
-  const rows = sorted
-    .map((a) => {
-      const t = tierFor(a.rarity);
-      const mine = a.id === highlightId;
-      return `<li class="ans tier-bg-${t.id}${mine ? ' mine' : ''}">
+  const row = (a: (typeof sorted)[number]) => {
+    const t = tierFor(a.rarity);
+    const mine = a.id === highlightId;
+    return `<li class="ans tier-bg-${t.id}${mine ? ' mine' : ''}">
         <span class="ans-name">${esc(a.name)}${mine ? ' <span class="you">você</span>' : ''}</span>
         <span class="ans-meta"><span class="ans-pct">${formatRarity(a.rarity)}</span>
         <span class="ans-pts">${formatPoints(pointsForRarity(a.rarity))}</span></span>
       </li>`;
-    })
-    .join('');
+  };
+  // Listas grandes (ex.: skins com 100+ coleções): mostra as 20 mais comuns
+  // (mais a resposta do jogador, se estiver fora delas) e esconde o resto.
+  const LIMIT = 20;
+  let visible = sorted;
+  let hidden: typeof sorted = [];
+  if (sorted.length > LIMIT + 4) {
+    visible = sorted.slice(0, LIMIT);
+    hidden = sorted.slice(LIMIT);
+    const mineIdx = hidden.findIndex((a) => a.id === highlightId);
+    if (mineIdx !== -1) visible = [...visible, ...hidden.splice(mineIdx, 1)];
+  }
+  const more = hidden.length
+    ? `<details class="ans-more"><summary>Mostrar mais ${hidden.length} respostas (mais raras)</summary>
+        <ul class="ans-list">${hidden.map(row).join('')}</ul></details>`
+    : '';
   return `<details class="answers"${open ? ' open' : ''}>
     <summary>Ver todas as ${prompt.answers.length} respostas válidas</summary>
-    <ul class="ans-list">${rows}</ul>
+    <ul class="ans-list">${visible.map(row).join('')}</ul>${more}
     <p class="fine">% = estimativa de quantos jogadores dariam essa resposta (não é dado real).</p>
   </details>`;
 }
