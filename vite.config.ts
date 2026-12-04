@@ -1,8 +1,8 @@
 import { defineConfig } from 'vite';
 
-// O site é publicado em https://antoniohenriqueac.github.io/trivia-vlr/
-// Para Cloudflare Pages (ou outro host na raiz), rode o build com BASE_PATH=/
+// O site é publicado em https://triviavlr.com.br (raiz do domínio, via GitHub Pages).
+// Para servir em um subcaminho (ex.: https://<usuario>.github.io/trivia-vlr/), rode o build com BASE_PATH=/trivia-vlr/
 export default defineConfig({
-  base: process.env.BASE_PATH ?? '/trivia-vlr/',
+  base: process.env.BASE_PATH ?? '/',
   build: { target: 'es2020' },
 });
