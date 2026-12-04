@@ -324,7 +324,7 @@
       "question": "Cite um agente com smoke",
       "hint": "Não são só os controladores: tem uma duelista que solta fumaça também.",
       "rarity_estimated": true,
-      "note": "Jett conta pela Erupção das Brumas. Lista conferida com dados do cliente (valorant-api.com, pt-BR) de nov/2026, até a Hush (out/2026). Revisar quando sair agente novo.",
+      "note": "Jett conta pela Erupção das Brumas. Lista conferida com dados do cliente (valorant-api.com, pt-BR) de nov/2026, até a Hush (out/2026). Revisar quando sair agente novo. Cypher conta pela Jaula Cibernética, que bloqueia a visão como uma smoke.",
       "answers": [
         {
           "id": "omen",
@@ -380,6 +380,16 @@
             "Jet"
           ],
           "rarity": 15
+        },
+        {
+          "id": "cypher",
+          "name": "Cypher",
+          "aliases": [
+            "Saifer",
+            "Cifra",
+            "Cipher"
+          ],
+          "rarity": 3
         }
       ]
     },
@@ -827,7 +837,7 @@
       "question": "Cite um agente cujo nome tem exatamente 4 letras",
       "hint": "Conte nos dedos: J-E-T-T serve.",
       "rarity_estimated": true,
-      "note": "Lista conferida com dados do cliente (valorant-api.com, pt-BR) de nov/2026, até a Hush (out/2026). Revisar quando sair agente novo.",
+      "note": "Lista conferida com dados do cliente (valorant-api.com, pt-BR) de nov/2026, até a Hush (out/2026). Revisar quando sair agente novo. KAY/O conta: sem a barra são 4 letras (K-A-Y-O).",
       "answers": [
         {
           "id": "jett",
@@ -911,6 +921,15 @@
           "id": "hush",
           "name": "Hush",
           "rarity": 1.5
+        },
+        {
+          "id": "kayo",
+          "name": "KAY/O",
+          "aliases": [
+            "Kaio",
+            "KO"
+          ],
+          "rarity": 3
         }
       ]
     },
@@ -919,12 +938,12 @@
       "question": "Cite um agente que controla um drone, bicho ou robô",
       "hint": "Coruja, tigre, criaturinhas fofas...",
       "rarity_estimated": true,
-      "note": "Sova (Drone Coruja), Skye (Predador Explosivo), Gekko (Wingman, Dizzy, Thrash), Fade (Espreitador), Tejo (Drone Furtivo), Raze (Bumba, que anda sozinho).",
+      "note": "Sova (Drone Coruja), Skye (Predador Explosivo), Gekko (Wingman, Dizzy, Thrash), Fade (Espreitador), Tejo (Drone Furtivo), Raze (Bumba, que anda sozinho). Killjoy conta pelos robôs (Robô de Alarme e Torreta).",
       "answers": [
         {
           "id": "sova",
           "name": "Sova",
-          "rarity": 30
+          "rarity": 27
         },
         {
           "id": "skye",
@@ -933,7 +952,7 @@
             "Sky",
             "Skay"
           ],
-          "rarity": 25
+          "rarity": 22.5
         },
         {
           "id": "gekko",
@@ -941,22 +960,30 @@
           "aliases": [
             "Gecko"
           ],
-          "rarity": 25
+          "rarity": 22.5
         },
         {
           "id": "fade",
           "name": "Fade",
-          "rarity": 10
+          "rarity": 9
         },
         {
           "id": "tejo",
           "name": "Tejo",
-          "rarity": 7
+          "rarity": 6
         },
         {
           "id": "raze",
           "name": "Raze",
-          "rarity": 3
+          "rarity": 2.5
+        },
+        {
+          "id": "killjoy",
+          "name": "Killjoy",
+          "aliases": [
+            "KJ"
+          ],
+          "rarity": 10.5
         }
       ]
     },
@@ -1017,7 +1044,7 @@
       "question": "Cite um agente que cria parede ou barreira",
       "hint": "Gelo, fogo, água, veneno...",
       "rarity_estimated": true,
-      "note": "Sage (Orbe de Barreira), Viper (Cortina Tóxica), Phoenix (Labareda), Harbor (Maré Alta), Astra (Divisa Cósmica), Neon (Via Expressa), Deadlock (Barreira de Contenção), Vyse (Cerca-Viva).",
+      "note": "Sage (Orbe de Barreira), Viper (Cortina Tóxica), Phoenix (Labareda), Harbor (Maré Alta), Astra (Divisa Cósmica), Neon (Via Expressa), Deadlock (Barreira de Contenção), Vyse (Cerca-Viva). Iso conta pela Contingência (parede que bloqueia tiros).",
       "answers": [
         {
           "id": "sage",
@@ -1073,6 +1100,14 @@
             "Vaise"
           ],
           "rarity": 5
+        },
+        {
+          "id": "iso",
+          "name": "Iso",
+          "aliases": [
+            "Izo"
+          ],
+          "rarity": 3
         }
       ]
     }

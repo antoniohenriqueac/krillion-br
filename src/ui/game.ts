@@ -18,7 +18,7 @@ import {
   type PromptResult,
   type Store,
 } from '../game/storage';
-import { answersTable, esc, tierBadge, zonesLegend } from './html';
+import { answersTable, esc, reportLink, tierBadge, zonesLegend } from './html';
 import type { Answer } from '../data/types';
 
 export interface GameOptions {
@@ -112,6 +112,7 @@ export function mountGame(root: HTMLElement, store: Store, opts: GameOptions): (
       points: answer ? scoreAnswer(answer.rarity, ip.usedHint) : 0,
       usedHint: ip.usedHint,
       wrongGuesses: ip.wrongGuesses,
+      guesses: [...ip.guesses],
     };
     ip.results.push(res);
     ip.deadline = null;
@@ -320,6 +321,7 @@ export function mountGame(root: HTMLElement, store: Store, opts: GameOptions): (
       <h1 class="question small">${esc(p.question)}</h1>
       ${box}
       ${answersTable(p, res.answerId, true)}
+      ${reportLink(p, res.guesses ?? [])}
       <button class="btn primary big" data-act="next">${last ? 'Ver resultado' : 'Próximo round'} ▶</button>
     </section>`;
     const next = root.querySelector<HTMLButtonElement>('[data-act="next"]')!;

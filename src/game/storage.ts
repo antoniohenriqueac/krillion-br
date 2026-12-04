@@ -13,6 +13,8 @@ export interface PromptResult {
   points: number;
   usedHint: boolean;
   wrongGuesses: number;
+  /** Tentativas que não valeram (para o botão "Avise"). */
+  guesses?: string[];
 }
 
 export interface GameRecord {

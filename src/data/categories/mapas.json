@@ -456,7 +456,7 @@
             "Mid",
             "Middle"
           ],
-          "rarity": 25
+          "rarity": 19.2
         },
         {
           "id": "ceu",
@@ -465,7 +465,7 @@
             "Heaven",
             "Ceuzinho"
           ],
-          "rarity": 10
+          "rarity": 7.7
         },
         {
           "id": "longo",
@@ -473,7 +473,7 @@
           "aliases": [
             "Long"
           ],
-          "rarity": 10
+          "rarity": 7.7
         },
         {
           "id": "curto",
@@ -481,7 +481,7 @@
           "aliases": [
             "Short"
           ],
-          "rarity": 8
+          "rarity": 6.2
         },
         {
           "id": "saguao",
@@ -489,7 +489,7 @@
           "aliases": [
             "Lobby"
           ],
-          "rarity": 8
+          "rarity": 6.2
         },
         {
           "id": "bomb",
@@ -503,7 +503,7 @@
             "Site A",
             "Site B"
           ],
-          "rarity": 6
+          "rarity": 4.6
         },
         {
           "id": "principal",
@@ -511,7 +511,7 @@
           "aliases": [
             "Main"
           ],
-          "rarity": 6
+          "rarity": 4.6
         },
         {
           "id": "base",
@@ -521,7 +521,7 @@
             "TR",
             "CT"
           ],
-          "rarity": 5
+          "rarity": 3.8
         },
         {
           "id": "janela",
@@ -529,7 +529,7 @@
           "aliases": [
             "Window"
           ],
-          "rarity": 5
+          "rarity": 3.8
         },
         {
           "id": "link",
@@ -537,7 +537,7 @@
           "aliases": [
             "Conector"
           ],
-          "rarity": 5
+          "rarity": 3.8
         },
         {
           "id": "default",
@@ -545,7 +545,7 @@
           "aliases": [
             "Padrao"
           ],
-          "rarity": 4
+          "rarity": 3.1
         },
         {
           "id": "inferno",
@@ -553,7 +553,7 @@
           "aliases": [
             "Hell"
           ],
-          "rarity": 3
+          "rarity": 2.3
         },
         {
           "id": "nicho",
@@ -561,7 +561,7 @@
           "aliases": [
             "Cubby"
           ],
-          "rarity": 3
+          "rarity": 2.3
         },
         {
           "id": "cotovelo",
@@ -569,10 +569,163 @@
           "aliases": [
             "Elbow"
           ],
-          "rarity": 3
+          "rarity": 2.3
+        },
+        {
+          "id": "torre",
+          "name": "Torre",
+          "aliases": [
+            "Tower"
+          ],
+          "rarity": 2.3
+        },
+        {
+          "id": "garagem",
+          "name": "Garagem",
+          "aliases": [
+            "Garage"
+          ],
+          "rarity": 2.3
+        },
+        {
+          "id": "rafters",
+          "name": "Rafters",
+          "aliases": [
+            "Vigas"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "arvore",
+          "name": "Árvore",
+          "aliases": [
+            "Tree"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "ninho",
+          "name": "Ninho",
+          "aliases": [
+            "Nest"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "esgoto",
+          "name": "Esgoto",
+          "aliases": [
+            "Sewer"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "jardim",
+          "name": "Jardim",
+          "aliases": [
+            "Garden"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "patio",
+          "name": "Pátio",
+          "aliases": [
+            "Courtyard"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "mercado",
+          "name": "Mercado",
+          "aliases": [
+            "Market"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "duto",
+          "name": "Duto",
+          "aliases": [
+            "Vent",
+            "Ventilacao"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "corda",
+          "name": "Corda",
+          "aliases": [
+            "Rope",
+            "Cordas",
+            "Ropes"
+          ],
+          "rarity": 0.8
+        },
+        {
+          "id": "drop",
+          "name": "Drop",
+          "aliases": [
+            "Queda"
+          ],
+          "rarity": 0.8
+        },
+        {
+          "id": "tela",
+          "name": "Tela",
+          "aliases": [
+            "Screen",
+            "Telas",
+            "Screens"
+          ],
+          "rarity": 0.8
+        },
+        {
+          "id": "ponte",
+          "name": "Ponte",
+          "aliases": [
+            "Bridge"
+          ],
+          "rarity": 0.8
+        },
+        {
+          "id": "hall",
+          "name": "Hall",
+          "aliases": [
+            "Corredor"
+          ],
+          "rarity": 0.8
+        },
+        {
+          "id": "tunel",
+          "name": "Túnel",
+          "aliases": [
+            "Tunnel"
+          ],
+          "rarity": 0.8
+        },
+        {
+          "id": "rampa",
+          "name": "Rampa",
+          "aliases": [
+            "Ramp",
+            "Rampas",
+            "Ramps"
+          ],
+          "rarity": 0.8
+        },
+        {
+          "id": "fundo",
+          "name": "Fundo",
+          "aliases": [
+            "Back Site",
+            "Backsite",
+            "Fundo do Bomb"
+          ],
+          "rarity": 0.8
         }
       ],
-      "note": "Mistura nomes oficiais traduzidos do cliente (Saguão, Principal, Nicho...) e gírias da comunidade em inglês."
+      "note": "Dados até dez/2026. Mistura nomes oficiais traduzidos do cliente (Saguão, Principal, Nicho...) e callouts em inglês usados no BR. Exemplos de repetição: Torre (Bind, Split, Haven, Fracture, Pearl, Abyss), Garagem (Haven, Split, Icebox), Ninho (Icebox, Breeze, Abyss), Mercado (Ascent, Sunset), Ponte (Breeze, Fracture, Abyss), Duto (Split, Abyss), Corda (Split, Fracture), Túnel (Breeze, Fracture, Pearl)."
     },
     {
       "id": "mapas-10",
@@ -665,7 +818,11 @@
           "aliases": [
             "A Tower",
             "Torre",
-            "Tower"
+            "Tower",
+            "Heaven",
+            "A Heaven",
+            "Céu A",
+            "Céu"
           ],
           "rarity": 3
         },
@@ -688,9 +845,48 @@
             "Cotovelo"
           ],
           "rarity": 2
+        },
+        {
+          "id": "nicho-a",
+          "name": "Nicho A",
+          "aliases": [
+            "A Cubby",
+            "Cubby",
+            "Nicho"
+          ],
+          "rarity": 2
+        },
+        {
+          "id": "caixa-a",
+          "name": "Caixa A",
+          "aliases": [
+            "A Box",
+            "Box",
+            "Caixa"
+          ],
+          "rarity": 2
+        },
+        {
+          "id": "saida-a",
+          "name": "Saída A",
+          "aliases": [
+            "A Exit",
+            "Exit",
+            "Saida"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "default",
+          "name": "Default",
+          "aliases": [
+            "A Default",
+            "Padrao"
+          ],
+          "rarity": 1.5
         }
       ],
-      "note": "Nomes PT (Banheiro, Curto A, Longo B, Janela B) aparecem no guia do Mais Esports; 'Hooka/Hookah' é como a comunidade BR fala o Narguilé."
+      "note": "Dados até dez/2026. Nomes PT (Banheiro, Curto A, Longo B, Janela B) aparecem no guia do Mais Esports; 'Hooka/Hookah' é como a comunidade BR fala o Narguilé. Nicho A, Saída A, Caixa A, Default e Torre A (Heaven) aparecem em guias em inglês (Beebom, Attack of the Fanboy, GamePressure)."
     },
     {
       "id": "mapas-11",
@@ -704,7 +900,7 @@
           "aliases": [
             "Market"
           ],
-          "rarity": 22
+          "rarity": 18.8
         },
         {
           "id": "arvore",
@@ -712,7 +908,7 @@
           "aliases": [
             "Tree"
           ],
-          "rarity": 15
+          "rarity": 12.6
         },
         {
           "id": "catwalk",
@@ -722,7 +918,7 @@
             "Varanda",
             "Cat"
           ],
-          "rarity": 10
+          "rarity": 8.7
         },
         {
           "id": "patio",
@@ -730,12 +926,12 @@
           "aliases": [
             "Courtyard"
           ],
-          "rarity": 6
+          "rarity": 5.3
         },
         {
           "id": "pizza",
           "name": "Pizza",
-          "rarity": 6
+          "rarity": 5.3
         },
         {
           "id": "ceu",
@@ -743,7 +939,7 @@
           "aliases": [
             "Heaven"
           ],
-          "rarity": 6
+          "rarity": 5.3
         },
         {
           "id": "jardim",
@@ -751,7 +947,7 @@
           "aliases": [
             "Garden"
           ],
-          "rarity": 5
+          "rarity": 4.3
         },
         {
           "id": "inferno",
@@ -759,7 +955,7 @@
           "aliases": [
             "Hell"
           ],
-          "rarity": 4
+          "rarity": 3.4
         },
         {
           "id": "gerador",
@@ -768,7 +964,7 @@
             "Generator",
             "Gen"
           ],
-          "rarity": 4
+          "rarity": 3.4
         },
         {
           "id": "janela",
@@ -776,7 +972,7 @@
           "aliases": [
             "Window"
           ],
-          "rarity": 4
+          "rarity": 3.4
         },
         {
           "id": "barco",
@@ -785,12 +981,12 @@
             "Boathouse",
             "Boat House"
           ],
-          "rarity": 4
+          "rarity": 3.4
         },
         {
           "id": "link",
           "name": "Link",
-          "rarity": 4
+          "rarity": 3.4
         },
         {
           "id": "rafters",
@@ -798,7 +994,7 @@
           "aliases": [
             "Vigas"
           ],
-          "rarity": 3
+          "rarity": 2.4
         },
         {
           "id": "vinho",
@@ -806,7 +1002,7 @@
           "aliases": [
             "Wine"
           ],
-          "rarity": 3
+          "rarity": 2.4
         },
         {
           "id": "nicho",
@@ -814,10 +1010,56 @@
           "aliases": [
             "Cubby"
           ],
-          "rarity": 2
+          "rarity": 1.9
+        },
+        {
+          "id": "meio",
+          "name": "Meio",
+          "aliases": [
+            "Mid",
+            "Topo Meio",
+            "Baixo Meio",
+            "Top Mid",
+            "Bottom Mid"
+          ],
+          "rarity": 6.8
+        },
+        {
+          "id": "saguao",
+          "name": "Saguão",
+          "aliases": [
+            "Lobby",
+            "Saguao A",
+            "Saguao B",
+            "A Lobby",
+            "B Lobby"
+          ],
+          "rarity": 3.4
+        },
+        {
+          "id": "principal",
+          "name": "Principal",
+          "aliases": [
+            "Main",
+            "A Main",
+            "B Main"
+          ],
+          "rarity": 3.4
+        },
+        {
+          "id": "porta",
+          "name": "Porta",
+          "aliases": [
+            "Door",
+            "Portas",
+            "Porta A",
+            "Porta B",
+            "Doors"
+          ],
+          "rarity": 2.4
         }
       ],
-      "note": "Mercado/Barco/Varanda/Jardim/Gerador/Céu aparecem em listas do Mais Esports e TechTudo. 'Barco' é como alguns BR chamam a área do B (Boathouse) — conferir."
+      "note": "Dados até dez/2026. Mercado/Barco/Varanda/Jardim/Gerador/Céu aparecem em listas do Mais Esports e TechTudo. 'Barco' é como alguns BR chamam a área do B (Boathouse). Porta = portas mecânicas dos bombs A e B."
     },
     {
       "id": "mapas-12",
@@ -951,6 +1193,24 @@
             "Jardim A"
           ],
           "rarity": 3
+        },
+        {
+          "id": "meio",
+          "name": "Meio",
+          "aliases": [
+            "Mid"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "toras",
+          "name": "Toras",
+          "aliases": [
+            "Logs",
+            "C Logs",
+            "Toras C"
+          ],
+          "rarity": 2
         }
       ],
       "note": "Base: lista oficial (Liquipedia) + nomes PT do Mais Esports. 'A Short' é apelido comunitário para o Esgoto/entrada curta do A."
@@ -969,7 +1229,7 @@
             "Ceu A",
             "Ceu B"
           ],
-          "rarity": 18
+          "rarity": 16.6
         },
         {
           "id": "cordas",
@@ -978,7 +1238,7 @@
             "Ropes",
             "Corda"
           ],
-          "rarity": 12
+          "rarity": 11.1
         },
         {
           "id": "meio",
@@ -988,7 +1248,7 @@
             "Topo Meio",
             "Baixo Meio"
           ],
-          "rarity": 8
+          "rarity": 7.4
         },
         {
           "id": "inferno",
@@ -996,7 +1256,7 @@
           "aliases": [
             "Hell"
           ],
-          "rarity": 8
+          "rarity": 7.4
         },
         {
           "id": "esgoto",
@@ -1005,7 +1265,7 @@
             "Sewer",
             "Esgoto A"
           ],
-          "rarity": 8
+          "rarity": 7.4
         },
         {
           "id": "duto",
@@ -1015,7 +1275,7 @@
             "Ventilacao",
             "Duto Meio"
           ],
-          "rarity": 8
+          "rarity": 7.4
         },
         {
           "id": "rampas",
@@ -1024,7 +1284,7 @@
             "Ramps",
             "Rampa"
           ],
-          "rarity": 8
+          "rarity": 7.4
         },
         {
           "id": "telas",
@@ -1032,7 +1292,7 @@
           "aliases": [
             "Screens"
           ],
-          "rarity": 5
+          "rarity": 4.6
         },
         {
           "id": "torre",
@@ -1041,7 +1301,7 @@
             "Tower",
             "Torre B"
           ],
-          "rarity": 5
+          "rarity": 4.6
         },
         {
           "id": "cotovelo",
@@ -1049,7 +1309,7 @@
           "aliases": [
             "Elbow"
           ],
-          "rarity": 4
+          "rarity": 3.7
         },
         {
           "id": "garagem",
@@ -1058,7 +1318,7 @@
             "Garage",
             "Garagem B"
           ],
-          "rarity": 4
+          "rarity": 3.7
         },
         {
           "id": "saguao",
@@ -1066,7 +1326,7 @@
           "aliases": [
             "Lobby"
           ],
-          "rarity": 4
+          "rarity": 3.7
         },
         {
           "id": "nicho",
@@ -1074,7 +1334,7 @@
           "aliases": [
             "Cubby"
           ],
-          "rarity": 3
+          "rarity": 2.8
         },
         {
           "id": "rafters",
@@ -1082,10 +1342,49 @@
           "aliases": [
             "Vigas"
           ],
-          "rarity": 3
+          "rarity": 2.8
+        },
+        {
+          "id": "principal",
+          "name": "Principal",
+          "aliases": [
+            "Main",
+            "A Main",
+            "B Main"
+          ],
+          "rarity": 3.7
+        },
+        {
+          "id": "correio",
+          "name": "Correio",
+          "aliases": [
+            "Mail",
+            "Mid Mail"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "beco",
+          "name": "Beco",
+          "aliases": [
+            "Alley",
+            "B Alley",
+            "Beco B"
+          ],
+          "rarity": 2.8
+        },
+        {
+          "id": "fundo-b",
+          "name": "Fundo B",
+          "aliases": [
+            "B Back",
+            "Back Site",
+            "Fundo"
+          ],
+          "rarity": 1.4
         }
       ],
-      "note": "Nomes PT (Saguão, Esgoto, Torre B, Topo/Baixo Meio, Duto) seguem o guia do Mais Esports; os demais são callouts em inglês usados no BR."
+      "note": "Dados até dez/2026. Nomes PT (Saguão, Esgoto, Torre B, Topo/Baixo Meio, Duto) seguem o guia do Mais Esports; os demais são callouts em inglês usados no BR (B Alley, B Back incluídos)."
     },
     {
       "id": "mapas-14",
@@ -1099,7 +1398,7 @@
           "aliases": [
             "Kitchen"
           ],
-          "rarity": 15
+          "rarity": 14.2
         },
         {
           "id": "canos",
@@ -1108,7 +1407,7 @@
             "Pipes",
             "Canos A"
           ],
-          "rarity": 10
+          "rarity": 9.4
         },
         {
           "id": "ninho",
@@ -1117,7 +1416,7 @@
             "Nest",
             "Ninho A"
           ],
-          "rarity": 8
+          "rarity": 7.5
         },
         {
           "id": "esteira",
@@ -1126,7 +1425,7 @@
             "Belt",
             "Esteira A"
           ],
-          "rarity": 8
+          "rarity": 7.5
         },
         {
           "id": "rafters",
@@ -1134,7 +1433,7 @@
           "aliases": [
             "Vigas"
           ],
-          "rarity": 8
+          "rarity": 7.5
         },
         {
           "id": "amarelo",
@@ -1142,7 +1441,7 @@
           "aliases": [
             "Yellow"
           ],
-          "rarity": 8
+          "rarity": 7.5
         },
         {
           "id": "verde",
@@ -1150,7 +1449,7 @@
           "aliases": [
             "Green"
           ],
-          "rarity": 6
+          "rarity": 5.7
         },
         {
           "id": "caldeira",
@@ -1158,7 +1457,7 @@
           "aliases": [
             "Boiler"
           ],
-          "rarity": 5
+          "rarity": 4.7
         },
         {
           "id": "tubo",
@@ -1166,7 +1465,7 @@
           "aliases": [
             "Tube"
           ],
-          "rarity": 5
+          "rarity": 4.7
         },
         {
           "id": "garagem",
@@ -1174,7 +1473,7 @@
           "aliases": [
             "Garage"
           ],
-          "rarity": 5
+          "rarity": 4.7
         },
         {
           "id": "laranja",
@@ -1182,7 +1481,7 @@
           "aliases": [
             "Orange"
           ],
-          "rarity": 4
+          "rarity": 3.8
         },
         {
           "id": "azul",
@@ -1190,7 +1489,7 @@
           "aliases": [
             "Blue"
           ],
-          "rarity": 4
+          "rarity": 3.8
         },
         {
           "id": "cabana",
@@ -1198,10 +1497,58 @@
           "aliases": [
             "Hut"
           ],
-          "rarity": 4
+          "rarity": 3.8
+        },
+        {
+          "id": "meio",
+          "name": "Meio",
+          "aliases": [
+            "Mid"
+          ],
+          "rarity": 5.7
+        },
+        {
+          "id": "principal",
+          "name": "Principal",
+          "aliases": [
+            "Main",
+            "A Main",
+            "B Main"
+          ],
+          "rarity": 2.8
+        },
+        {
+          "id": "boneco-de-neve",
+          "name": "Boneco de Neve",
+          "aliases": [
+            "Snowman",
+            "Boneco"
+          ],
+          "rarity": 2.8
+        },
+        {
+          "id": "paletes",
+          "name": "Paletes",
+          "aliases": [
+            "Pallet",
+            "Pallets",
+            "Mid Pallet",
+            "Palete"
+          ],
+          "rarity": 1.9
+        },
+        {
+          "id": "tela",
+          "name": "Tela",
+          "aliases": [
+            "Screen",
+            "A Screen",
+            "Telas"
+          ],
+          "rarity": 1.9
         }
       ],
-      "note": "Esteira A / Ninho A / Canos A aparecem em guia PT (esports.net). Cores dos contêineres e Hut/Tube vêm dos callouts em inglês — conferir nomes exatos do cliente PT-BR."
+      "note": "Dados até dez/2026. Esteira A / Ninho A / Canos A aparecem em guia PT (esports.net). Cores dos contêineres, Hut/Tube, Pallet e Screen vêm dos callouts em inglês; Boneco de Neve (Snowman) é callout da comunidade no B."
     },
     {
       "id": "mapas-15",
@@ -1215,7 +1562,7 @@
           "aliases": [
             "Cave"
           ],
-          "rarity": 12
+          "rarity": 11.3
         },
         {
           "id": "pilar",
@@ -1223,7 +1570,7 @@
           "aliases": [
             "Pillar"
           ],
-          "rarity": 10
+          "rarity": 9.4
         },
         {
           "id": "ninho",
@@ -1231,7 +1578,7 @@
           "aliases": [
             "Nest"
           ],
-          "rarity": 10
+          "rarity": 9.4
         },
         {
           "id": "hall",
@@ -1239,7 +1586,7 @@
           "aliases": [
             "A Hall"
           ],
-          "rarity": 7
+          "rarity": 6.6
         },
         {
           "id": "tunel",
@@ -1247,7 +1594,7 @@
           "aliases": [
             "Tunnel"
           ],
-          "rarity": 8
+          "rarity": 7.5
         },
         {
           "id": "ponte",
@@ -1255,7 +1602,7 @@
           "aliases": [
             "Bridge"
           ],
-          "rarity": 8
+          "rarity": 7.5
         },
         {
           "id": "piramides",
@@ -1263,7 +1610,7 @@
           "aliases": [
             "Pyramids"
           ],
-          "rarity": 8
+          "rarity": 7.5
         },
         {
           "id": "portas-de-metal",
@@ -1271,7 +1618,7 @@
           "aliases": [
             "Metal Doors"
           ],
-          "rarity": 6
+          "rarity": 5.6
         },
         {
           "id": "janela",
@@ -1279,7 +1626,7 @@
           "aliases": [
             "Window"
           ],
-          "rarity": 6
+          "rarity": 5.6
         },
         {
           "id": "saguao",
@@ -1287,7 +1634,7 @@
           "aliases": [
             "Lobby"
           ],
-          "rarity": 5
+          "rarity": 4.7
         },
         {
           "id": "cotovelo",
@@ -1295,7 +1642,7 @@
           "aliases": [
             "Elbow"
           ],
-          "rarity": 5
+          "rarity": 4.7
         },
         {
           "id": "loja",
@@ -1303,7 +1650,7 @@
           "aliases": [
             "Shop"
           ],
-          "rarity": 4
+          "rarity": 3.8
         },
         {
           "id": "portas-de-madeira",
@@ -1311,7 +1658,7 @@
           "aliases": [
             "Wood Doors"
           ],
-          "rarity": 4
+          "rarity": 3.8
         },
         {
           "id": "interruptor",
@@ -1319,10 +1666,40 @@
           "aliases": [
             "Switch"
           ],
-          "rarity": 3
+          "rarity": 2.8
+        },
+        {
+          "id": "meio",
+          "name": "Meio",
+          "aliases": [
+            "Mid",
+            "Top Mid",
+            "Bottom Mid"
+          ],
+          "rarity": 5.6
+        },
+        {
+          "id": "principal",
+          "name": "Principal",
+          "aliases": [
+            "Main",
+            "A Main",
+            "B Main"
+          ],
+          "rarity": 2.8
+        },
+        {
+          "id": "fundo-b",
+          "name": "Fundo B",
+          "aliases": [
+            "B Back",
+            "Back Site",
+            "Fundo"
+          ],
+          "rarity": 1.4
         }
       ],
-      "note": "Ninho, Saguão e Pilar confirmados em guia TechTudo (2026); o resto segue callouts oficiais em inglês traduzidos."
+      "note": "Dados até dez/2026. Ninho, Saguão e Pilar confirmados em guia TechTudo (2026); o resto segue callouts oficiais em inglês traduzidos."
     },
     {
       "id": "mapas-16",
@@ -1438,9 +1815,657 @@
             "Upper"
           ],
           "rarity": 4
+        },
+        {
+          "id": "principal",
+          "name": "Principal",
+          "aliases": [
+            "Main",
+            "A Main",
+            "B Main",
+            "C Main"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "link",
+          "name": "Link",
+          "aliases": [
+            "A Link",
+            "C Link"
+          ],
+          "rarity": 3
+        },
+        {
+          "id": "saguao",
+          "name": "Saguão",
+          "aliases": [
+            "Lobby",
+            "A Lobby",
+            "C Lobby"
+          ],
+          "rarity": 3
+        },
+        {
+          "id": "hall-c",
+          "name": "Hall C",
+          "aliases": [
+            "C Hall",
+            "Hall",
+            "Corredor"
+          ],
+          "rarity": 2
         }
       ],
-      "note": "Baseado nos callouts oficiais em inglês (A Root, A Rubble, A Tree, C Mound, C Waterfall, C Bend, C Gravel, B Upper...); traduções PT são as mais naturais, não confirmadas no cliente."
+      "note": "Dados até dez/2026. Baseado nos callouts oficiais em inglês (A Root, A Rubble, A Tree, C Mound, C Waterfall, C Bend, C Gravel, C Hall, B Upper...); traduções PT são as mais naturais, não confirmadas no cliente."
+    },
+    {
+      "id": "mapas-17",
+      "question": "Cite um callout da Pearl",
+      "hint": "Lisboa da Terra Ômega: tem arte, flores, clube e uma praça no meio.",
+      "rarity_estimated": true,
+      "note": "Dados até dez/2026. Callouts oficiais em inglês (Valopeek/valorant-api, Liquipedia, Valorant Scout): A Art, A Dugout, A Flowers, A Link, A Main, A Restaurant, A Secret, B Club, B Hall, B Link, B Main, B Ramp, B Screen, B Tower, B Tunnel, Mid Connector, Mid Doors, Mid Plaza, Mid Shops, Mid Top. Traduções PT são as mais naturais, não confirmadas no cliente.",
+      "answers": [
+        {
+          "id": "flores",
+          "name": "Flores",
+          "aliases": [
+            "Flowers",
+            "A Flowers",
+            "Flower"
+          ],
+          "rarity": 12
+        },
+        {
+          "id": "arte",
+          "name": "Arte",
+          "aliases": [
+            "Art",
+            "A Art"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "clube",
+          "name": "Clube",
+          "aliases": [
+            "Club",
+            "B Club"
+          ],
+          "rarity": 10
+        },
+        {
+          "id": "praca",
+          "name": "Praça",
+          "aliases": [
+            "Plaza",
+            "Mid Plaza"
+          ],
+          "rarity": 9
+        },
+        {
+          "id": "dugout",
+          "name": "Dugout",
+          "aliases": [
+            "A Dugout"
+          ],
+          "rarity": 8
+        },
+        {
+          "id": "lojas",
+          "name": "Lojas",
+          "aliases": [
+            "Shops",
+            "Mid Shops",
+            "Loja"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "restaurante",
+          "name": "Restaurante",
+          "aliases": [
+            "Restaurant",
+            "A Restaurant"
+          ],
+          "rarity": 6
+        },
+        {
+          "id": "secret",
+          "name": "Secret",
+          "aliases": [
+            "Secreto",
+            "Segredo",
+            "A Secret"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "torre",
+          "name": "Torre",
+          "aliases": [
+            "Tower",
+            "B Tower",
+            "Torre B"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "hall",
+          "name": "Hall",
+          "aliases": [
+            "B Hall",
+            "Corredor"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "rampa",
+          "name": "Rampa",
+          "aliases": [
+            "Ramp",
+            "B Ramp"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "tela",
+          "name": "Tela",
+          "aliases": [
+            "Screen",
+            "B Screen"
+          ],
+          "rarity": 3
+        },
+        {
+          "id": "tunel",
+          "name": "Túnel",
+          "aliases": [
+            "Tunnel",
+            "B Tunnel"
+          ],
+          "rarity": 3
+        },
+        {
+          "id": "portas-do-meio",
+          "name": "Portas do Meio",
+          "aliases": [
+            "Mid Doors",
+            "Portas"
+          ],
+          "rarity": 3
+        },
+        {
+          "id": "conector",
+          "name": "Conector",
+          "aliases": [
+            "Connector",
+            "Mid Connector"
+          ],
+          "rarity": 2
+        },
+        {
+          "id": "topo-meio",
+          "name": "Topo Meio",
+          "aliases": [
+            "Mid Top",
+            "Top Mid"
+          ],
+          "rarity": 2
+        },
+        {
+          "id": "meio",
+          "name": "Meio",
+          "aliases": [
+            "Mid"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "principal",
+          "name": "Principal",
+          "aliases": [
+            "Main",
+            "A Main",
+            "B Main"
+          ],
+          "rarity": 2
+        },
+        {
+          "id": "link",
+          "name": "Link",
+          "aliases": [
+            "A Link",
+            "B Link"
+          ],
+          "rarity": 2
+        }
+      ]
+    },
+    {
+      "id": "mapas-18",
+      "question": "Cite um callout da Fracture",
+      "hint": "O mapa em forma de H onde o ataque nasce dos dois lados; tem antena, corda e fliperama.",
+      "rarity_estimated": true,
+      "note": "Dados até dez/2026. Callouts em inglês (Red Bull, Strafe, Sportskeeda, Valorant Scout): A Hall, A Door, A Main, A Rope, A Link, A Drop, A Dish, A Gate, B Main, B Tower, B Link, B Canteen, B Generator, B Arcade, B Tunnel, B Bench, Bridge. B Tree ficou de fora (só em parte das listas). Traduções PT seguem o guia do Mais Esports quando disponíveis.",
+      "answers": [
+        {
+          "id": "corda",
+          "name": "Corda",
+          "aliases": [
+            "Rope",
+            "A Rope",
+            "Cordas"
+          ],
+          "rarity": 13.8
+        },
+        {
+          "id": "antena",
+          "name": "Antena",
+          "aliases": [
+            "Dish",
+            "A Dish",
+            "Satelite",
+            "Parabolica"
+          ],
+          "rarity": 11.5
+        },
+        {
+          "id": "fliperama",
+          "name": "Fliperama",
+          "aliases": [
+            "Arcade",
+            "B Arcade"
+          ],
+          "rarity": 9.2
+        },
+        {
+          "id": "torre",
+          "name": "Torre",
+          "aliases": [
+            "Tower",
+            "B Tower",
+            "Torre B"
+          ],
+          "rarity": 9.2
+        },
+        {
+          "id": "gerador",
+          "name": "Gerador",
+          "aliases": [
+            "Generator",
+            "B Generator",
+            "Gen"
+          ],
+          "rarity": 8
+        },
+        {
+          "id": "cantina",
+          "name": "Cantina",
+          "aliases": [
+            "Canteen",
+            "B Canteen"
+          ],
+          "rarity": 6.9
+        },
+        {
+          "id": "drop",
+          "name": "Drop",
+          "aliases": [
+            "Queda",
+            "A Drop"
+          ],
+          "rarity": 6.9
+        },
+        {
+          "id": "ponte",
+          "name": "Ponte",
+          "aliases": [
+            "Bridge",
+            "Tirolesa"
+          ],
+          "rarity": 6.9
+        },
+        {
+          "id": "portao",
+          "name": "Portão",
+          "aliases": [
+            "Gate",
+            "A Gate"
+          ],
+          "rarity": 4.6
+        },
+        {
+          "id": "porta",
+          "name": "Porta",
+          "aliases": [
+            "Door",
+            "A Door"
+          ],
+          "rarity": 4.6
+        },
+        {
+          "id": "hall",
+          "name": "Hall",
+          "aliases": [
+            "A Hall",
+            "Corredor"
+          ],
+          "rarity": 4.6
+        },
+        {
+          "id": "tunel",
+          "name": "Túnel",
+          "aliases": [
+            "Tunnel",
+            "B Tunnel"
+          ],
+          "rarity": 4.6
+        },
+        {
+          "id": "banco",
+          "name": "Banco",
+          "aliases": [
+            "Bench",
+            "B Bench"
+          ],
+          "rarity": 2.3
+        },
+        {
+          "id": "principal",
+          "name": "Principal",
+          "aliases": [
+            "Main",
+            "A Main",
+            "B Main"
+          ],
+          "rarity": 3.4
+        },
+        {
+          "id": "link",
+          "name": "Link",
+          "aliases": [
+            "A Link",
+            "B Link"
+          ],
+          "rarity": 3.4
+        }
+      ]
+    },
+    {
+      "id": "mapas-19",
+      "question": "Cite um callout da Sunset",
+      "hint": "Los Angeles: tem mercado, loja de boba e um beco no A.",
+      "rarity_estimated": true,
+      "note": "Dados até dez/2026. 17 callouts oficiais (Valorant Scout, Guik, Red Bull, esports.net): A Lobby, A Main, A Link, A Site, A Elbow, A Alley, Mid Top, Mid Courtyard, Mid Bottom, Mid Tiles, B Lobby, B Main, B Site, B Market, B Boba e os spawns. 'Ladrilhos' (Tiles) aparece no guia PT do Guik.",
+      "answers": [
+        {
+          "id": "mercado",
+          "name": "Mercado",
+          "aliases": [
+            "Market",
+            "B Market"
+          ],
+          "rarity": 19.1
+        },
+        {
+          "id": "boba",
+          "name": "Boba",
+          "aliases": [
+            "B Boba"
+          ],
+          "rarity": 14.9
+        },
+        {
+          "id": "beco",
+          "name": "Beco",
+          "aliases": [
+            "Alley",
+            "A Alley"
+          ],
+          "rarity": 9.6
+        },
+        {
+          "id": "patio",
+          "name": "Pátio",
+          "aliases": [
+            "Courtyard",
+            "Mid Courtyard"
+          ],
+          "rarity": 9.6
+        },
+        {
+          "id": "cotovelo",
+          "name": "Cotovelo",
+          "aliases": [
+            "Elbow",
+            "A Elbow"
+          ],
+          "rarity": 7.4
+        },
+        {
+          "id": "ladrilhos",
+          "name": "Ladrilhos",
+          "aliases": [
+            "Tiles",
+            "Mid Tiles",
+            "Azulejos"
+          ],
+          "rarity": 5.3
+        },
+        {
+          "id": "topo-meio",
+          "name": "Topo Meio",
+          "aliases": [
+            "Mid Top",
+            "Top Mid"
+          ],
+          "rarity": 5.3
+        },
+        {
+          "id": "baixo-meio",
+          "name": "Baixo Meio",
+          "aliases": [
+            "Mid Bottom",
+            "Bottom Mid"
+          ],
+          "rarity": 4.3
+        },
+        {
+          "id": "meio",
+          "name": "Meio",
+          "aliases": [
+            "Mid"
+          ],
+          "rarity": 10.6
+        },
+        {
+          "id": "saguao",
+          "name": "Saguão",
+          "aliases": [
+            "Lobby",
+            "A Lobby",
+            "B Lobby"
+          ],
+          "rarity": 5.3
+        },
+        {
+          "id": "principal",
+          "name": "Principal",
+          "aliases": [
+            "Main",
+            "A Main",
+            "B Main"
+          ],
+          "rarity": 5.3
+        },
+        {
+          "id": "link",
+          "name": "Link",
+          "aliases": [
+            "A Link"
+          ],
+          "rarity": 3.2
+        }
+      ]
+    },
+    {
+      "id": "mapas-20",
+      "question": "Cite um callout da Abyss",
+      "hint": "O mapa sem paredes nas bordas: cair é morte. Tem biblioteca no meio.",
+      "rarity_estimated": true,
+      "note": "Dados até dez/2026. 23 callouts oficiais (PlayNews, Valopeek, Guik): A Bridge, A Link, A Lobby, A Main, A Secret, A Security, A Site, A Tower, A Vent; Mid Bend, Mid Bottom, Mid Catwalk, Mid Library, Mid Top; B Danger, B Link, B Lobby, B Main, B Nest, B Site, B Tower e os spawns. Ponte, Biblioteca, Segurança e Duto aparecem no guia PT do Guik; 'Perigo' é tradução natural de Danger.",
+      "answers": [
+        {
+          "id": "biblioteca",
+          "name": "Biblioteca",
+          "aliases": [
+            "Library",
+            "Mid Library"
+          ],
+          "rarity": 14.6
+        },
+        {
+          "id": "ponte",
+          "name": "Ponte",
+          "aliases": [
+            "Bridge",
+            "A Bridge"
+          ],
+          "rarity": 10.4
+        },
+        {
+          "id": "ninho",
+          "name": "Ninho",
+          "aliases": [
+            "Nest",
+            "B Nest"
+          ],
+          "rarity": 9.4
+        },
+        {
+          "id": "duto",
+          "name": "Duto",
+          "aliases": [
+            "Vent",
+            "A Vent",
+            "Ventilacao"
+          ],
+          "rarity": 8.3
+        },
+        {
+          "id": "perigo",
+          "name": "Perigo",
+          "aliases": [
+            "Danger",
+            "B Danger"
+          ],
+          "rarity": 6.2
+        },
+        {
+          "id": "torre",
+          "name": "Torre",
+          "aliases": [
+            "Tower",
+            "A Tower",
+            "B Tower"
+          ],
+          "rarity": 6.2
+        },
+        {
+          "id": "passarela",
+          "name": "Passarela",
+          "aliases": [
+            "Catwalk",
+            "Mid Catwalk",
+            "Cat"
+          ],
+          "rarity": 5.2
+        },
+        {
+          "id": "secret",
+          "name": "Secret",
+          "aliases": [
+            "Secreto",
+            "Segredo",
+            "A Secret"
+          ],
+          "rarity": 5.2
+        },
+        {
+          "id": "seguranca",
+          "name": "Segurança",
+          "aliases": [
+            "Security",
+            "A Security"
+          ],
+          "rarity": 4.2
+        },
+        {
+          "id": "curva",
+          "name": "Curva",
+          "aliases": [
+            "Bend",
+            "Mid Bend"
+          ],
+          "rarity": 4.2
+        },
+        {
+          "id": "topo-meio",
+          "name": "Topo Meio",
+          "aliases": [
+            "Mid Top",
+            "Top Mid"
+          ],
+          "rarity": 3.1
+        },
+        {
+          "id": "baixo-meio",
+          "name": "Baixo Meio",
+          "aliases": [
+            "Mid Bottom",
+            "Bottom Mid"
+          ],
+          "rarity": 3.1
+        },
+        {
+          "id": "meio",
+          "name": "Meio",
+          "aliases": [
+            "Mid"
+          ],
+          "rarity": 8.3
+        },
+        {
+          "id": "saguao",
+          "name": "Saguão",
+          "aliases": [
+            "Lobby",
+            "A Lobby",
+            "B Lobby"
+          ],
+          "rarity": 4.2
+        },
+        {
+          "id": "principal",
+          "name": "Principal",
+          "aliases": [
+            "Main",
+            "A Main",
+            "B Main"
+          ],
+          "rarity": 4.2
+        },
+        {
+          "id": "link",
+          "name": "Link",
+          "aliases": [
+            "A Link",
+            "B Link"
+          ],
+          "rarity": 3.1
+        }
+      ]
     }
   ]
 }

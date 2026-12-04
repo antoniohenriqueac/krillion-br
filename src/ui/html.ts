@@ -10,23 +10,36 @@ export function tierBadge(rarity: number): string {
   return `<span class="tier tier-${t.id}">${t.name}</span>`;
 }
 
-/** Tabela com todas as respostas de um prompt, da mais rara para a mais comum. */
+/** Tabela com todas as respostas de um prompt, das mais comuns (mais óbvias) para as mais raras. */
 export function answersTable(prompt: PromptWithCategory, highlightId: string | null, open = false): string {
-  const sorted = [...prompt.answers].sort((a, b) => a.rarity - b.rarity);
-  const rows = sorted
-    .map((a) => {
-      const t = tierFor(a.rarity);
-      const mine = a.id === highlightId;
-      return `<li class="ans tier-bg-${t.id}${mine ? ' mine' : ''}">
+  const sorted = [...prompt.answers].sort((a, b) => b.rarity - a.rarity);
+  const row = (a: (typeof sorted)[number]) => {
+    const t = tierFor(a.rarity);
+    const mine = a.id === highlightId;
+    return `<li class="ans tier-bg-${t.id}${mine ? ' mine' : ''}">
         <span class="ans-name">${esc(a.name)}${mine ? ' <span class="you">você</span>' : ''}</span>
         <span class="ans-meta"><span class="ans-pct">${formatRarity(a.rarity)}</span>
         <span class="ans-pts">${formatPoints(pointsForRarity(a.rarity))}</span></span>
       </li>`;
-    })
-    .join('');
+  };
+  // Listas grandes (ex.: skins com 100+ coleções): mostra as 20 mais comuns
+  // (mais a resposta do jogador, se estiver fora delas) e esconde o resto.
+  const LIMIT = 20;
+  let visible = sorted;
+  let hidden: typeof sorted = [];
+  if (sorted.length > LIMIT + 4) {
+    visible = sorted.slice(0, LIMIT);
+    hidden = sorted.slice(LIMIT);
+    const mineIdx = hidden.findIndex((a) => a.id === highlightId);
+    if (mineIdx !== -1) visible = [...visible, ...hidden.splice(mineIdx, 1)];
+  }
+  const more = hidden.length
+    ? `<details class="ans-more"><summary>Mostrar mais ${hidden.length} respostas (mais raras)</summary>
+        <ul class="ans-list">${hidden.map(row).join('')}</ul></details>`
+    : '';
   return `<details class="answers"${open ? ' open' : ''}>
     <summary>Ver todas as ${prompt.answers.length} respostas válidas</summary>
-    <ul class="ans-list">${rows}</ul>
+    <ul class="ans-list">${visible.map(row).join('')}</ul>${more}
     <p class="fine">% = estimativa de quantos jogadores dariam essa resposta (não é dado real).</p>
   </details>`;
 }
@@ -44,4 +57,25 @@ export function zonesLegend(compact = false): string {
     </li>`;
   }).join('');
   return `<ul class="zones${compact ? ' compact' : ''}" aria-label="Zonas de pontuação">${items}</ul>`;
+}
+
+export const REPO_URL = 'https://github.com/antoniohenriqueac/trivia-vlr';
+
+/**
+ * Link "Faltou uma resposta?" que abre um issue no GitHub já preenchido com a
+ * pergunta e o que o jogador digitou. Assim as listas vão sendo completadas com o uso.
+ */
+export function reportLink(prompt: PromptWithCategory, guesses: string[]): string {
+  const title = `Resposta faltando: ${prompt.id}`;
+  const body = [
+    `**Pergunta:** ${prompt.question} (\`${prompt.id}\`)`,
+    '',
+    `**O que eu digitei:** ${guesses.length ? guesses.map((g) => `\`${g}\``).join(', ') : '(escreva aqui)'}`,
+    '',
+    '**Por que deveria valer (fonte, se tiver):**',
+    '',
+  ].join('\n');
+  const url = `${REPO_URL}/issues/new?${new URLSearchParams({ title, body, labels: 'resposta-faltando' })}`;
+  return `<p class="report">Achou que sua resposta devia valer?
+    <a href="${esc(url)}" target="_blank" rel="noopener">Avise aqui</a> — a lista é atualizada.</p>`;
 }

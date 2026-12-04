@@ -351,7 +351,7 @@
       "question": "Cite alguém que já narrou, comentou ou apresentou a transmissão oficial em português do VCT",
       "hint": "Quase todo mundo é conhecido pelo apelido: tem até nome de fruta.",
       "rarity_estimated": true,
-      "note": "Nomes creditados pela Riot/VALORANT Esports BR e Liquipedia entre 2023 e 2025 (elenco de 2025: xrm, napeR, vecet, spacca, tayhuhu, Melão, Nyang, Tonello). Babi Micheletto, Let Motta, BiDa, Nicolino, Belle, Maah Lopez e Tixinha aparecem em temporadas anteriores. O elenco de 2026 não foi confirmado nas fontes consultadas.",
+      "note": "Dados até dez/2026. Nomes creditados pela Riot/VALORANT Esports BR e Liquipedia: elenco 2025 (xrm, napeR, vecet, spacca, tayhuhu, Melão, Nyang, Tonello); temporadas anteriores (Babi Micheletto, Let Motta, BiDa, Nicolino, Belle, Maah Lopez, tixinhadois). 2026 (Liquipedia): André Canedo, vecet e xrm narraram o VCT Americas Stage 2; Chun, glym, nat1, Bebesita, Canedo, Belle e napeR no Game Changers Brazil.",
       "answers": [
         {
           "id": "melao",
@@ -360,7 +360,7 @@
             "Gustavo Ruzza",
             "Gustavo Melao"
           ],
-          "rarity": 22
+          "rarity": 21.3
         },
         {
           "id": "nyang",
@@ -368,7 +368,7 @@
           "aliases": [
             "Guilherme Coelho"
           ],
-          "rarity": 10
+          "rarity": 9.7
         },
         {
           "id": "xrm",
@@ -376,7 +376,7 @@
           "aliases": [
             "Pablo Oliveira"
           ],
-          "rarity": 6
+          "rarity": 5.8
         },
         {
           "id": "naper",
@@ -384,7 +384,7 @@
           "aliases": [
             "Camila Naper"
           ],
-          "rarity": 7
+          "rarity": 6.8
         },
         {
           "id": "vecet",
@@ -393,7 +393,7 @@
             "Arthur Nogueira",
             "Artur Nogueira"
           ],
-          "rarity": 6
+          "rarity": 5.8
         },
         {
           "id": "spacca",
@@ -401,7 +401,7 @@
           "aliases": [
             "Guilherme Spacca"
           ],
-          "rarity": 5
+          "rarity": 4.8
         },
         {
           "id": "tayhuhu",
@@ -410,7 +410,7 @@
             "Taynah Yukimi",
             "Tay"
           ],
-          "rarity": 4
+          "rarity": 3.9
         },
         {
           "id": "tonello",
@@ -418,7 +418,7 @@
           "aliases": [
             "Felipe Tonello"
           ],
-          "rarity": 5
+          "rarity": 4.8
         },
         {
           "id": "bida",
@@ -426,7 +426,7 @@
           "aliases": [
             "Bernardo Moura"
           ],
-          "rarity": 6
+          "rarity": 5.8
         },
         {
           "id": "babi",
@@ -435,7 +435,7 @@
             "Babi",
             "Barbara Micheletto"
           ],
-          "rarity": 9
+          "rarity": 8.7
         },
         {
           "id": "let",
@@ -444,17 +444,17 @@
             "Leticia Motta",
             "Let"
           ],
-          "rarity": 5
+          "rarity": 4.8
         },
         {
           "id": "nicolino",
           "name": "Nicolino",
-          "rarity": 8
+          "rarity": 7.7
         },
         {
           "id": "belle",
           "name": "Belle",
-          "rarity": 2
+          "rarity": 1.9
         },
         {
           "id": "maah-lopez",
@@ -462,12 +462,57 @@
           "aliases": [
             "Maah"
           ],
-          "rarity": 2
+          "rarity": 1.9
         },
         {
           "id": "tixinha",
           "name": "Tixinha",
-          "rarity": 3
+          "aliases": [
+            "tixinhadois",
+            "Guilherme Cheida"
+          ],
+          "rarity": 2.9
+        },
+        {
+          "id": "canedo",
+          "name": "André Canedo",
+          "aliases": [
+            "Canedo",
+            "Andre Canedo"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "chun",
+          "name": "Chun",
+          "aliases": [
+            "Camila Curci"
+          ],
+          "rarity": 0.8
+        },
+        {
+          "id": "glym",
+          "name": "glym",
+          "aliases": [
+            "Lucas Glym"
+          ],
+          "rarity": 0.6
+        },
+        {
+          "id": "bebesita",
+          "name": "Bebesita",
+          "aliases": [
+            "Beatriz Hornes"
+          ],
+          "rarity": 0.5
+        },
+        {
+          "id": "nat1",
+          "name": "nat1",
+          "aliases": [
+            "Natalia Meneses"
+          ],
+          "rarity": 0.4
         }
       ]
     },
@@ -476,7 +521,7 @@
       "question": "Cite um streamer brasileiro que já foi co-streamer (watch party) oficial do VCT",
       "hint": "A Riot divulga a lista antes de cada evento; um dos nomes fixos tem só três letras.",
       "rarity_estimated": true,
-      "note": "Listas oficiais divulgadas para o Champions 2022/2023, VCT Americas e Game Changers Championship 2023 (VALORANT Esports BR). Só entram nomes confirmados nessas listas; outras pessoas podem ter feito co-stream em outros eventos.",
+      "note": "Dados até dez/2026. Listas oficiais/noticiadas de watch party: Masters Reykjavík e Berlim 2021 (Gaules, Coreano, mch, Paula Nobre), LOCK//IN 2023 (inclui Coringa, Pava, Lari Basgal), Champions 2022/2023, VCT Americas 2023 (fixos e rotativos, inclui Naoshii e cremosa) e Game Changers Championship 2023. Outras pessoas podem ter feito co-stream em outros eventos.",
       "answers": [
         {
           "id": "mch",
@@ -484,22 +529,22 @@
           "aliases": [
             "Jean Michel"
           ],
-          "rarity": 26
+          "rarity": 23
         },
         {
           "id": "coreano",
           "name": "Coreano",
-          "rarity": 20
+          "rarity": 17.7
         },
         {
           "id": "danny-jones",
           "name": "Danny Jones",
-          "rarity": 6
+          "rarity": 5.3
         },
         {
           "id": "drakonz",
           "name": "Drakonz",
-          "rarity": 5
+          "rarity": 4.4
         },
         {
           "id": "frttt",
@@ -508,12 +553,12 @@
             "frt",
             "frtfps"
           ],
-          "rarity": 6
+          "rarity": 5.3
         },
         {
           "id": "otsuka",
           "name": "Otsuka",
-          "rarity": 6
+          "rarity": 5.3
         },
         {
           "id": "paula-nobre",
@@ -521,17 +566,17 @@
           "aliases": [
             "Paulanobrez"
           ],
-          "rarity": 4
+          "rarity": 3.5
         },
         {
           "id": "tck",
           "name": "TCK",
-          "rarity": 5
+          "rarity": 4.4
         },
         {
           "id": "tteuw",
           "name": "TTEUW",
-          "rarity": 4
+          "rarity": 3.5
         },
         {
           "id": "xarola",
@@ -539,32 +584,77 @@
           "aliases": [
             "Xarolao"
           ],
-          "rarity": 6
+          "rarity": 5.3
         },
         {
           "id": "belky",
           "name": "Belky",
-          "rarity": 2
+          "rarity": 1.8
         },
         {
           "id": "caroline-durso",
           "name": "Caroline Durso",
-          "rarity": 2
+          "rarity": 1.8
         },
         {
           "id": "nuuh",
           "name": "Nuuh",
-          "rarity": 2
+          "rarity": 1.8
         },
         {
           "id": "steph-vieira",
           "name": "Steph Vieira",
-          "rarity": 2
+          "rarity": 1.8
         },
         {
           "id": "pannshi",
           "name": "Pannshi",
-          "rarity": 2
+          "rarity": 1.8
+        },
+        {
+          "id": "gaules",
+          "name": "Gaules",
+          "aliases": [
+            "Alexandre Borba"
+          ],
+          "rarity": 8.8
+        },
+        {
+          "id": "coringa",
+          "name": "Coringa",
+          "rarity": 1.8
+        },
+        {
+          "id": "lari-basgal",
+          "name": "Lari Basgal",
+          "aliases": [
+            "laribasgal",
+            "Larissa Basgal"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "pava",
+          "name": "Pava",
+          "rarity": 0.5
+        },
+        {
+          "id": "naoshii",
+          "name": "Naoshii",
+          "rarity": 0.4
+        },
+        {
+          "id": "cremosa",
+          "name": "cremosa",
+          "rarity": 0.4
+        },
+        {
+          "id": "dyenffny",
+          "name": "Dyenffny",
+          "aliases": [
+            "DyenffnyM"
+          ],
+          "rarity": 0.4
         }
       ]
     },
@@ -573,7 +663,7 @@
       "question": "Cite uma etapa ou competição que já fez parte do calendário oficial do VCT",
       "hint": "Tem a fase que abre o ano, as etapas da liga, os torneios internacionais e os circuitos de acesso.",
       "rarity_estimated": true,
-      "note": "Kickoff, Stage 1/2 (e Stage 3 em 2021), Masters, Champions, Last Chance Qualifier, LOCK//IN (2023), Challengers, Ascension e Game Changers.",
+      "note": "Dados até dez/2026. Kickoff, Stage 1/2 (e Stage 3 em 2021), Masters, Champions, Last Chance Qualifier, LOCK//IN (2023), Challengers, Ascension, Game Changers e as qualificatórias abertas do VCT 2027 (nov/2026).",
       "answers": [
         {
           "id": "champions",
@@ -660,6 +750,16 @@
             "GC"
           ],
           "rarity": 6
+        },
+        {
+          "id": "open-qualifier",
+          "name": "Qualificatória Aberta",
+          "aliases": [
+            "Open Qualifier",
+            "Qualificatoria",
+            "Open Qualifiers"
+          ],
+          "rarity": 1.5
         }
       ]
     },

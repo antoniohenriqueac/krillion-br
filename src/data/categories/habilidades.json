@@ -478,7 +478,7 @@
       "question": "Cite uma habilidade de smoke",
       "hint": "Qualquer habilidade que bloqueia a visão com fumaça (ou algo parecido).",
       "rarity_estimated": true,
-      "note": "Inclui as fumaças do Miks (Ressonância) e a Maré Alta da Harbor, que bloqueia visão.",
+      "note": "Inclui as fumaças do Miks (Ressonância) e a Maré Alta da Harbor, que bloqueia visão. Jaula Cibernética (Cypher) e Cascata (Harbor) também bloqueiam a visão.",
       "answers": [
         {
           "id": "manto-sombrio",
@@ -572,6 +572,25 @@
             "Viper's Pit"
           ],
           "rarity": 3
+        },
+        {
+          "id": "jaula-cibernetica",
+          "name": "Jaula Cibernética",
+          "aliases": [
+            "Cyber Cage",
+            "Cage do Cypher",
+            "Smoke do Cypher",
+            "Jaula"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "cascata",
+          "name": "Cascata",
+          "aliases": [
+            "Cascade"
+          ],
+          "rarity": 2
         }
       ]
     },
@@ -580,7 +599,7 @@
       "question": "Cite uma habilidade que causa concussão (atordoa)",
       "hint": "O inimigo fica tonto, com a mira tremendo.",
       "rarity_estimated": true,
-      "note": "Pulso M (Miks) no modo concussão; Wingman concussiona quando não tem bomba para plantar/desarmar.",
+      "note": "Pulso M (Miks) no modo concussão; Wingman concussiona quando não tem bomba para plantar/desarmar. Entrega Especial (Tejo): granada adesiva que causa concussão.",
       "answers": [
         {
           "id": "falha-tectonica",
@@ -627,6 +646,15 @@
             "M-pulse"
           ],
           "rarity": 8
+        },
+        {
+          "id": "entrega-especial",
+          "name": "Entrega Especial",
+          "aliases": [
+            "Special Delivery",
+            "Granada do Tejo"
+          ],
+          "rarity": 4
         }
       ]
     },
@@ -635,7 +663,7 @@
       "question": "Cite uma habilidade que deixa o inimigo lento",
       "hint": "Pense em gelo, armadilhas e redes.",
       "rarity_estimated": true,
-      "note": "Saturação (Waylay) aplica \"obstrução\", que inclui lentidão; Melodia Sísmica (Miks) também deixa lento. Conferir se houver rework.",
+      "note": "Saturação (Waylay) aplica \"obstrução\", que inclui lentidão; Melodia Sísmica (Miks) também deixa lento. Conferir se houver rework. Maré Alta e Cascata (Harbor) deixam lento quem atravessa a água; Espinheiro Cortante (Vyse) deixa lento e causa dano.",
       "answers": [
         {
           "id": "orbe-de-lentidao",
@@ -644,7 +672,7 @@
             "Slow Orb",
             "Slow da Sage"
           ],
-          "rarity": 50
+          "rarity": 46
         },
         {
           "id": "marca-registrada",
@@ -652,7 +680,7 @@
           "aliases": [
             "Trademark"
           ],
-          "rarity": 20
+          "rarity": 18.5
         },
         {
           "id": "gravnet",
@@ -660,7 +688,7 @@
           "aliases": [
             "Rede Gravitacional"
           ],
-          "rarity": 15
+          "rarity": 14
         },
         {
           "id": "melodia-sismica",
@@ -668,7 +696,7 @@
           "aliases": [
             "Bassquake"
           ],
-          "rarity": 8
+          "rarity": 7.5
         },
         {
           "id": "saturacao",
@@ -676,7 +704,31 @@
           "aliases": [
             "Saturate"
           ],
-          "rarity": 7
+          "rarity": 6.5
+        },
+        {
+          "id": "mare-alta",
+          "name": "Maré Alta",
+          "aliases": [
+            "High Tide"
+          ],
+          "rarity": 3.5
+        },
+        {
+          "id": "cascata",
+          "name": "Cascata",
+          "aliases": [
+            "Cascade"
+          ],
+          "rarity": 2
+        },
+        {
+          "id": "espinheiro-cortante",
+          "name": "Espinheiro Cortante",
+          "aliases": [
+            "Razorvine"
+          ],
+          "rarity": 3
         }
       ]
     },

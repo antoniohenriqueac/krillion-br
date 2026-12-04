@@ -693,9 +693,21 @@
             "Stingue"
           ],
           "rarity": 16
+        },
+        {
+          "id": "faca",
+          "name": "Faca",
+          "aliases": [
+            "Confronto",
+            "Arma corpo a corpo",
+            "Melee",
+            "Knife",
+            "Faquinha"
+          ],
+          "rarity": 8
         }
       ],
-      "note": "Classic: rajada de 3; Bucky: tiro de ar (projétil único); Bulldog: rajada na mira; Stinger: rajada de 4 na mira."
+      "note": "Classic: rajada de 3; Bucky: tiro de ar (projétil único); Bulldog: rajada na mira; Stinger: rajada de 4 na mira. Faca (arma corpo a corpo, \"Confronto\" no cliente pt-BR): botão direito dá o golpe pesado."
     },
     {
       "id": "armas-11",
@@ -867,9 +879,37 @@
             "Autlaw"
           ],
           "rarity": 5
+        },
+        {
+          "id": "judge",
+          "name": "Judge",
+          "aliases": [
+            "Juiz",
+            "Jadge",
+            "Jud"
+          ],
+          "rarity": 3
+        },
+        {
+          "id": "bucky",
+          "name": "Bucky",
+          "aliases": [
+            "Bucki",
+            "Buck"
+          ],
+          "rarity": 2
+        },
+        {
+          "id": "shorty",
+          "name": "Shorty",
+          "aliases": [
+            "Shortinha",
+            "Xorti"
+          ],
+          "rarity": 2
         }
       ],
-      "note": "Phantom e Sheriff só a curta/média distância (Phantom <15 m 156; Sheriff <30 m 159). Bandit e Warden não verificadas."
+      "note": "Phantom e Sheriff só a curta/média distância (Phantom <15 m 156; Sheriff <30 m 159). Bandit e Warden não verificadas. Escopetas (Judge, Bucky, Shorty) também matam com um tiro na cabeça à queima-roupa."
     },
     {
       "id": "armas-13",
@@ -954,7 +994,7 @@
             "Odim",
             "Odinzão"
           ],
-          "rarity": 30
+          "rarity": 26.5
         },
         {
           "id": "ares",
@@ -962,7 +1002,7 @@
           "aliases": [
             "Ari"
           ],
-          "rarity": 22
+          "rarity": 19.5
         },
         {
           "id": "ghost",
@@ -972,7 +1012,7 @@
             "Gost",
             "Gosti"
           ],
-          "rarity": 20
+          "rarity": 17.5
         },
         {
           "id": "bulldog",
@@ -981,7 +1021,7 @@
             "Buldogue",
             "Bull"
           ],
-          "rarity": 16
+          "rarity": 14
         },
         {
           "id": "spectre",
@@ -991,9 +1031,20 @@
             "Spectro",
             "Espectre"
           ],
-          "rarity": 10
+          "rarity": 9
+        },
+        {
+          "id": "phantom",
+          "name": "Phantom",
+          "aliases": [
+            "Fantom",
+            "Phanton",
+            "Fantasma"
+          ],
+          "rarity": 13.5
         }
-      ]
+      ],
+      "note": "Phantom = fantasma (criatura sobrenatural), como a Ghost."
     },
     {
       "id": "armas-15",

@@ -90,19 +90,26 @@
       "question": "Cite um jogador brasileiro que foi titular em uma organização estrangeira do VCT",
       "hint": "Sentinels, Leviatán, KRÜ, Vitality e Evil Geniuses já tiveram brasileiros.",
       "rarity_estimated": true,
-      "note": "Sacy e pANcada (Sentinels 2023), aspas (Leviatán 2024), Less (Vitality 2025, KRÜ 2026), mwzera e silentzz (KRÜ 2026), dgzin (EG 2026), cortezia (Sentinels 2026), Sato, spikezin e blowz (Leviatán 2026). Saadhak é argentino, por isso não conta. Dados até dez/2026.",
+      "note": "Dados até dez/2026. Sacy e pANcada (Sentinels 2023-24), aspas (Leviatán 2024), heat (KRÜ 2024), Less (Vitality 2025, KRÜ 2026), mwzera e silentzz (KRÜ 2026), dgzin (EG 2026), cortezia (Sentinels 2026), Sato (Leviatán 2025-26), spikezin e blowz (Leviatán 2026), PxS (complete da Leviatán no Kickoff 2026). Pré-franquia: elenco BR da Ninjas in Pyjamas em 2022 (xand, bezn1, cauanzin, Jonn; v1xen depois de Reykjavík). Saadhak é argentino, por isso não conta.",
       "answers": [
-        { "id": "sacy", "name": "Sacy", "aliases": ["Gustavo Rossi"], "rarity": 28 },
-        { "id": "aspas", "name": "aspas", "aliases": ["Erick Santos"], "rarity": 25 },
-        { "id": "pancada", "name": "pANcada", "aliases": ["Bryan Luna"], "rarity": 16 },
-        { "id": "less", "name": "Less", "aliases": ["Les", "Felipe Basso"], "rarity": 12 },
-        { "id": "mwzera", "name": "mwzera", "aliases": ["mw"], "rarity": 4 },
-        { "id": "cortezia", "name": "cortezia", "rarity": 3 },
-        { "id": "dgzin", "name": "dgzin", "rarity": 3 },
-        { "id": "sato", "name": "Sato", "rarity": 3 },
-        { "id": "spikezin", "name": "spikezin", "aliases": ["spike"], "rarity": 2 },
-        { "id": "blowz", "name": "blowz", "rarity": 2 },
-        { "id": "silentzz", "name": "silentzz", "aliases": ["silentz"], "rarity": 2 }
+        { "id": "sacy", "name": "Sacy", "aliases": ["Gustavo Rossi"], "rarity": 25.7 },
+        { "id": "aspas", "name": "aspas", "aliases": ["Erick Santos"], "rarity": 23 },
+        { "id": "pancada", "name": "pANcada", "aliases": ["Bryan Luna"], "rarity": 14.7 },
+        { "id": "less", "name": "Less", "aliases": ["Les", "Felipe Basso"], "rarity": 11 },
+        { "id": "mwzera", "name": "mwzera", "aliases": ["mw"], "rarity": 3.7 },
+        { "id": "cortezia", "name": "cortezia", "rarity": 2.8 },
+        { "id": "dgzin", "name": "dgzin", "rarity": 2.8 },
+        { "id": "sato", "name": "Sato", "rarity": 2.8 },
+        { "id": "spikezin", "name": "spikezin", "aliases": ["spike"], "rarity": 1.8 },
+        { "id": "blowz", "name": "blowz", "rarity": 1.8 },
+        { "id": "silentzz", "name": "silentzz", "aliases": ["silentz"], "rarity": 1.8 },
+        { "id": "heat", "name": "heat", "aliases": ["Olavo Marcelo"], "rarity": 2.8 },
+        { "id": "cauanzin", "name": "cauanzin", "aliases": ["Cauan", "Cauan Pereira"], "rarity": 1.8 },
+        { "id": "xand", "name": "xand", "aliases": ["Alexandre Zizi"], "rarity": 1.4 },
+        { "id": "bezn1", "name": "bezn1", "aliases": ["bezn"], "rarity": 0.7 },
+        { "id": "jonn", "name": "Jonn", "aliases": ["Walney Reis"], "rarity": 0.6 },
+        { "id": "v1xen", "name": "v1xen", "aliases": ["vixen"], "rarity": 0.6 },
+        { "id": "pxs", "name": "PxS", "aliases": ["Joshue Brunelli"], "rarity": 0.4 }
       ]
     },
     {
@@ -156,7 +163,7 @@
       "question": "Cite um jogador que foi titular do MIBR no VCT em 2025 ou 2026",
       "hint": "Em 2025 o time foi o único brasileiro em Paris; para 2026 chegaram três estrangeiros.",
       "rarity_estimated": true,
-      "note": "Champions 2025: aspas, Verno, cortezia, artzin, xenom (técnico fRoD). Início de 2026: aspas, Verno, zekken, Mazino, tex. Dados até dez/2026.",
+      "note": "Dados até dez/2026. Kickoff 2025: aspas, cortezia, artzin, xenom, nzr (Verno entrou no lugar de nzr em mar/2025). Champions 2025: aspas, Verno, cortezia, artzin, xenom (técnico fRoD). 2026: aspas, Verno, zekken, Mazino, tex (todos colocados como inativos em out/2026).",
       "answers": [
         { "id": "aspas", "name": "aspas", "aliases": ["Erick Santos"], "rarity": 50 },
         { "id": "zekken", "name": "zekken", "rarity": 12 },
@@ -165,7 +172,8 @@
         { "id": "mazino", "name": "Mazino", "rarity": 6 },
         { "id": "tex", "name": "tex", "rarity": 5 },
         { "id": "artzin", "name": "artzin", "rarity": 6 },
-        { "id": "xenom", "name": "xenom", "rarity": 5 }
+        { "id": "xenom", "name": "xenom", "rarity": 5 },
+        { "id": "nzr", "name": "nzr", "rarity": 3 }
       ]
     },
     {
@@ -187,13 +195,14 @@
       "question": "Cite um jogador titular da Leviatán em 2026",
       "hint": "O time que venceu o Masters de Londres tinha três brasileiros e um IGL chileno veterano.",
       "rarity_estimated": true,
-      "note": "Elenco 2026: kiNgg, Sato, spikezin, blowz, Neon (MVP de Londres). Para 2027 saíram kiNgg e Sato. Dados até dez/2026.",
+      "note": "Elenco 2026: kiNgg, Sato, spikezin, blowz, Neon (MVP de Londres). PxS jogou o Kickoff 2026 como complete (stand-in) e é aceito. Para 2027 saíram kiNgg e Sato. Dados até dez/2026.",
       "answers": [
         { "id": "kingg", "name": "kiNgg", "aliases": ["King", "Francisco Aravena"], "rarity": 35 },
         { "id": "sato", "name": "Sato", "rarity": 20 },
         { "id": "spikezin", "name": "spikezin", "aliases": ["spike"], "rarity": 17 },
         { "id": "neon", "name": "Neon", "aliases": ["Bruno Rodriguez"], "rarity": 15 },
-        { "id": "blowz", "name": "blowz", "rarity": 13 }
+        { "id": "blowz", "name": "blowz", "rarity": 13 },
+        { "id": "pxs", "name": "PxS", "aliases": ["Joshue Brunelli"], "rarity": 1 }
       ]
     },
     {
@@ -216,17 +225,24 @@
     {
       "id": "jogadores-13",
       "question": "Cite um jogador estrangeiro que foi titular de um time brasileiro no VCT",
-      "hint": "Argentinos, americanos, chilenos e até um colombiano já vestiram camisa de time BR.",
+      "hint": "Argentinos, americanos, chilenos, um colombiano e até um português já vestiram camisa de time BR.",
       "rarity_estimated": true,
-      "note": "Saadhak (ARG, LOUD), nzr (ARG, FURIA), Verno (EUA, MIBR 2025-26), zekken e tex (EUA, MIBR 2026), Mazino (CHI, MIBR 2026), Darker (COL, LOUD 2026). Dados até dez/2026.",
+      "note": "Dados até dez/2026. Saadhak (ARG, LOUD), nzr (ARG, FURIA e MIBR 2025), Verno (EUA, MIBR 2025-26), zekken e tex (EUA, MIBR 2026), Mazino (CHI, MIBR 2026), Darker (COL, LOUD 2026), erde (CHI, LOUD 2026, MVP do Champions), DaviH (POR, LOUD 2026 a partir do Stage 2). FURIA 2026 (fontes: Liquipedia/VLR/Sheep Esports): koalanoob e eeiu (CAN), alym (Quirguistão), C0M (EUA) e Shyy (CHI, a partir do Stage 2).",
       "answers": [
-        { "id": "saadhak", "name": "Saadhak", "aliases": ["Sadhak", "Matias Delipetro"], "rarity": 45 },
-        { "id": "zekken", "name": "zekken", "rarity": 15 },
-        { "id": "nzr", "name": "nzr", "rarity": 12 },
-        { "id": "verno", "name": "Verno", "rarity": 8 },
-        { "id": "mazino", "name": "Mazino", "rarity": 7 },
-        { "id": "tex", "name": "tex", "rarity": 5 },
-        { "id": "darker", "name": "Darker", "rarity": 5 }
+        { "id": "saadhak", "name": "Saadhak", "aliases": ["Sadhak", "Matias Delipetro"], "rarity": 38.8 },
+        { "id": "zekken", "name": "zekken", "rarity": 12.9 },
+        { "id": "nzr", "name": "nzr", "rarity": 10.3 },
+        { "id": "verno", "name": "Verno", "rarity": 6.9 },
+        { "id": "mazino", "name": "Mazino", "rarity": 6 },
+        { "id": "tex", "name": "tex", "rarity": 4.3 },
+        { "id": "darker", "name": "Darker", "rarity": 4.3 },
+        { "id": "koalanoob", "name": "koalanoob", "aliases": ["koala"], "rarity": 1.7 },
+        { "id": "eeiu", "name": "eeiu", "rarity": 1.3 },
+        { "id": "alym", "name": "alym", "rarity": 0.9 },
+        { "id": "shyy", "name": "Shyy", "aliases": ["Shy"], "rarity": 1.7 },
+        { "id": "c0m", "name": "C0M", "aliases": ["Com"], "rarity": 1.3 },
+        { "id": "erde", "name": "erde", "aliases": ["Roberto Lobos"], "rarity": 6.9 },
+        { "id": "davih", "name": "DaviH", "aliases": ["David Cruz"], "rarity": 2.6 }
       ]
     },
     {
@@ -235,15 +251,17 @@
       "hint": "O Chile é celeiro de talentos para KRÜ e Leviatán.",
       "rarity_estimated": true,
       "answers": [
-        { "id": "kingg", "name": "kiNgg", "aliases": ["King", "Francisco Aravena"], "rarity": 30 },
-        { "id": "mazino", "name": "Mazino", "rarity": 20 },
-        { "id": "tacolilla", "name": "Tacolilla", "aliases": ["Taco"], "rarity": 14 },
-        { "id": "shyy", "name": "Shyy", "rarity": 10 },
-        { "id": "melser", "name": "Melser", "rarity": 9 },
-        { "id": "nagz", "name": "NagZ", "rarity": 7 },
-        { "id": "keznit", "name": "keznit", "rarity": 6 },
-        { "id": "adverso", "name": "adverso", "rarity": 4 }
-      ]
+        { "id": "kingg", "name": "kiNgg", "aliases": ["King", "Francisco Aravena"], "rarity": 26.3 },
+        { "id": "mazino", "name": "Mazino", "rarity": 17.5 },
+        { "id": "tacolilla", "name": "Tacolilla", "aliases": ["Taco"], "rarity": 12.3 },
+        { "id": "shyy", "name": "Shyy", "rarity": 8.8 },
+        { "id": "melser", "name": "Melser", "rarity": 7.9 },
+        { "id": "nagz", "name": "NagZ", "rarity": 6.1 },
+        { "id": "keznit", "name": "keznit", "rarity": 5.3 },
+        { "id": "adverso", "name": "adverso", "rarity": 3.5 },
+        { "id": "erde", "name": "erde", "aliases": ["Roberto Lobos"], "rarity": 12.3 }
+      ],
+      "note": "Dados até dez/2026. erde (LOUD) foi MVP do Champions 2026, o primeiro chileno campeão mundial."
     },
     {
       "id": "jogadores-15",
@@ -251,27 +269,50 @@
       "hint": "Pense em Sentinels, EG, NRG, Cloud9, 100 Thieves e OpTic.",
       "rarity_estimated": true,
       "answers": [
-        { "id": "tenz", "name": "TenZ", "aliases": ["Tyson Ngo"], "rarity": 40 },
-        { "id": "demon1", "name": "Demon1", "aliases": ["Demon"], "rarity": 10 },
-        { "id": "zekken", "name": "zekken", "rarity": 8 },
-        { "id": "shahzam", "name": "ShahZaM", "aliases": ["Shahzam"], "rarity": 5 },
-        { "id": "yay", "name": "yay", "rarity": 5 },
-        { "id": "zellsis", "name": "Zellsis", "rarity": 4 },
-        { "id": "sick", "name": "SicK", "rarity": 3 },
-        { "id": "boostio", "name": "Boostio", "rarity": 3 },
-        { "id": "ethan", "name": "Ethan", "rarity": 3 },
-        { "id": "s0m", "name": "s0m", "aliases": ["Som"], "rarity": 3 },
-        { "id": "brawk", "name": "brawk", "rarity": 3 },
-        { "id": "marved", "name": "Marved", "rarity": 3 },
-        { "id": "fns", "name": "FNS", "rarity": 2 },
-        { "id": "crashies", "name": "crashies", "rarity": 2 },
-        { "id": "victor", "name": "Victor", "rarity": 2 },
-        { "id": "asuna", "name": "Asuna", "rarity": 2 },
-        { "id": "verno", "name": "Verno", "rarity": 1 },
-        { "id": "c0m", "name": "C0M", "aliases": ["Com"], "rarity": 1 },
-        { "id": "leaf", "name": "leaf", "rarity": 1 },
-        { "id": "tex", "name": "tex", "rarity": 1 }
-      ]
+        { "id": "tenz", "name": "TenZ", "aliases": ["Tyson Ngo"], "rarity": 31.9 },
+        { "id": "demon1", "name": "Demon1", "aliases": ["Demon"], "rarity": 7.9 },
+        { "id": "zekken", "name": "zekken", "rarity": 6.5 },
+        { "id": "shahzam", "name": "ShahZaM", "aliases": ["Shahzam"], "rarity": 4.2 },
+        { "id": "yay", "name": "yay", "rarity": 4.2 },
+        { "id": "zellsis", "name": "Zellsis", "rarity": 3.2 },
+        { "id": "sick", "name": "SicK", "rarity": 2.3 },
+        { "id": "boostio", "name": "Boostio", "rarity": 2.3 },
+        { "id": "ethan", "name": "Ethan", "rarity": 2.3 },
+        { "id": "s0m", "name": "s0m", "aliases": ["Som"], "rarity": 2.3 },
+        { "id": "brawk", "name": "brawk", "rarity": 2.3 },
+        { "id": "marved", "name": "Marved", "rarity": 2.3 },
+        { "id": "fns", "name": "FNS", "rarity": 1.4 },
+        { "id": "crashies", "name": "crashies", "rarity": 1.4 },
+        { "id": "victor", "name": "Victor", "rarity": 1.4 },
+        { "id": "asuna", "name": "Asuna", "rarity": 1.4 },
+        { "id": "verno", "name": "Verno", "rarity": 0.9 },
+        { "id": "c0m", "name": "C0M", "aliases": ["Com"], "rarity": 0.9 },
+        { "id": "leaf", "name": "leaf", "rarity": 0.9 },
+        { "id": "tex", "name": "tex", "rarity": 0.9 },
+        { "id": "sinatraa", "name": "Sinatraa", "aliases": ["Sinatra"], "rarity": 3.2 },
+        { "id": "hiko", "name": "Hiko", "rarity": 1.4 },
+        { "id": "subroza", "name": "Subroza", "rarity": 1.4 },
+        { "id": "dapr", "name": "dapr", "rarity": 0.9 },
+        { "id": "wardell", "name": "Wardell", "rarity": 0.9 },
+        { "id": "jawgemo", "name": "jawgemo", "rarity": 0.9 },
+        { "id": "cryocells", "name": "Cryocells", "rarity": 0.9 },
+        { "id": "trent", "name": "Trent", "rarity": 0.9 },
+        { "id": "oxy", "name": "OXY", "rarity": 0.9 },
+        { "id": "bang", "name": "bang", "rarity": 0.9 },
+        { "id": "xeppaa", "name": "Xeppaa", "rarity": 0.9 },
+        { "id": "n4rrate", "name": "N4RRATE", "aliases": ["Narrate"], "rarity": 0.7 },
+        { "id": "nitr0", "name": "nitr0", "aliases": ["nitro"], "rarity": 0.7 },
+        { "id": "vanity", "name": "vanity", "rarity": 0.6 },
+        { "id": "jonahp", "name": "JonahP", "aliases": ["Jonah"], "rarity": 0.6 },
+        { "id": "mitch", "name": "mitch", "rarity": 0.5 },
+        { "id": "derrek", "name": "Derrek", "rarity": 0.5 },
+        { "id": "valyn", "name": "valyn", "rarity": 0.5 },
+        { "id": "penny", "name": "penny", "rarity": 0.5 },
+        { "id": "steel", "name": "steel", "rarity": 0.4 },
+        { "id": "eeiu", "name": "eeiu", "rarity": 0.5 },
+        { "id": "koalanoob", "name": "koalanoob", "aliases": ["koala"], "rarity": 0.5 }
+      ],
+      "note": "Dados até dez/2026. Lista aberta: qualquer pro conhecido dos EUA ou Canadá vale (ex.: koalanoob, eeiu, JonahP, penny e Subroza são canadenses)."
     },
     {
       "id": "jogadores-16",
@@ -279,14 +320,18 @@
       "hint": "O time de Singapura famoso pelo estilo caótico e agressivo, o 'W gaming'.",
       "rarity_estimated": true,
       "answers": [
-        { "id": "f0rsaken", "name": "f0rsakeN", "aliases": ["forsaken"], "rarity": 32 },
-        { "id": "jinggg", "name": "Jinggg", "aliases": ["Jing"], "rarity": 25 },
-        { "id": "d4v41", "name": "d4v41", "aliases": ["davai"], "rarity": 13 },
-        { "id": "something", "name": "something", "rarity": 12 },
-        { "id": "mindfreak", "name": "mindfreak", "rarity": 9 },
-        { "id": "benkai", "name": "Benkai", "rarity": 5 },
-        { "id": "invy", "name": "invy", "rarity": 4 }
-      ]
+        { "id": "f0rsaken", "name": "f0rsakeN", "aliases": ["forsaken"], "rarity": 30.2 },
+        { "id": "jinggg", "name": "Jinggg", "aliases": ["Jing"], "rarity": 23.6 },
+        { "id": "d4v41", "name": "d4v41", "aliases": ["davai"], "rarity": 12.3 },
+        { "id": "something", "name": "something", "rarity": 11.3 },
+        { "id": "mindfreak", "name": "mindfreak", "rarity": 8.5 },
+        { "id": "benkai", "name": "Benkai", "rarity": 4.7 },
+        { "id": "invy", "name": "invy", "rarity": 3.8 },
+        { "id": "cgrs", "name": "CGRS", "rarity": 1.9 },
+        { "id": "monyet", "name": "Monyet", "rarity": 1.9 },
+        { "id": "patmen", "name": "PatMen", "aliases": ["Patmen"], "rarity": 1.9 }
+      ],
+      "note": "Dados até dez/2026. CGRS saiu em set/2023; Monyet jogou como titular no início de 2024 (saiu em mai/2024); PatMen entrou em mar/2025 e foi titular no título de Toronto e no Champions 2025 (saiu em dez/2025); invy chegou em 2026. d4v41 e Jinggg saíram após o Champions 2026."
     }
   ]
 }
