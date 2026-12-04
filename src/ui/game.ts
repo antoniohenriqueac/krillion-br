@@ -187,6 +187,14 @@ export function mountGame(root: HTMLElement, store: Store, opts: GameOptions): (
         <button class="btn ghost" type="button" data-act="hint" ${ip.usedHint ? 'disabled' : ''}>💡 Dica (−${HINT_PCT}%)</button>
         <button class="btn ghost" type="button" data-act="giveup">Desistir</button>
       </div>
+      <div class="giveup-confirm" role="alertdialog" aria-labelledby="giveup-title" aria-describedby="giveup-desc" hidden>
+        <p class="giveup-title" id="giveup-title">Desistir deste prompt?</p>
+        <p class="giveup-desc" id="giveup-desc">Você fica com <b>0 pontos</b> nele e vê as respostas. O tempo continua correndo.</p>
+        <div class="giveup-actions">
+          <button class="btn danger" type="button" data-act="giveup-yes">Sim, desistir</button>
+          <button class="btn" type="button" data-act="giveup-no">Continuar jogando</button>
+        </div>
+      </div>
     </section>`;
 
     const input = root.querySelector<HTMLInputElement>('#guess')!;
@@ -254,9 +262,22 @@ export function mountGame(root: HTMLElement, store: Store, opts: GameOptions): (
       root.querySelector<HTMLElement>('.hint-box')!.hidden = false;
       input.focus();
     });
+    const actions = root.querySelector<HTMLElement>('.actions')!;
+    const confirmBox = root.querySelector<HTMLElement>('.giveup-confirm')!;
+    const closeConfirm = () => {
+      confirmBox.hidden = true;
+      actions.hidden = false;
+      input.focus();
+    };
     root.querySelector('[data-act="giveup"]')!.addEventListener('click', () => {
-      if (confirm('Desistir deste prompt? Você fica com 0 pontos nele.')) finishPrompt(null, 'desistiu');
-      else input.focus();
+      actions.hidden = true;
+      confirmBox.hidden = false;
+      root.querySelector<HTMLButtonElement>('[data-act="giveup-no"]')!.focus();
+    });
+    root.querySelector('[data-act="giveup-yes"]')!.addEventListener('click', () => finishPrompt(null, 'desistiu'));
+    root.querySelector('[data-act="giveup-no"]')!.addEventListener('click', closeConfirm);
+    confirmBox.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeConfirm();
     });
     input.focus();
   }
