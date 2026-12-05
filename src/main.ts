@@ -37,6 +37,7 @@ import { MAX_TENTATIVAS } from './game/top5';
 import { modesMenu } from './ui/modes';
 import { gameName, navHtml } from './ui/nav';
 import { annotateTriviaRounds, annotateTriviaStats, mountRankingPage, mountRankingPanel } from './ui/ranking';
+import { mountApoie } from './ui/apoie';
 import { flushQueue, onlineEnabled, queueResult } from './online/api';
 import { triviaPayload } from './online/payload';
 
@@ -898,7 +899,14 @@ function route() {
     cleanup = mountRankingPage(main, b, c);
   } else if (a === 'estatisticas') viewStats();
   else if (a === 'como-jogar') viewHelp();
-  else viewNotFound();
+  else if (a === 'apoie' && !b) {
+    setTitle('Apoie o projeto');
+    cleanup = mountApoie(main);
+  } else viewNotFound();
+  document.querySelectorAll<HTMLAnchorElement>('a[href="#/apoie"]').forEach((el) => {
+    if (a === 'apoie') el.setAttribute('aria-current', 'page');
+    else el.removeAttribute('aria-current');
+  });
   window.scrollTo(0, 0);
 }
 
