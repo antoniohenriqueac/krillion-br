@@ -14,7 +14,10 @@
  * - pais / nascimento: Liquipedia, conferidos com a bandeira do VLR.gg.
  *
  * Quem tinha fonte divergente ou faltando ficou de fora (ex.: jawgemo, zerona e
- * Jerrwin, com país diferente em cada fonte; LewN, sem data de nascimento).
+ * Jerrwin, com país diferente em cada fonte; LewN, sem data de nascimento;
+ * tex, Estados Unidos na Liquipedia e Alemanha no VLR.gg;
+ * SUYGETSU, sem país definido — "International" no VLR.gg, Rússia só como 2º país
+ * na Liquipedia).
  * Ao atualizar: mude a data acima e rode `npm test` (tests/players.test.ts valida tudo).
  */
 
@@ -166,14 +169,13 @@ export const players: ProPlayer[] = [
   { id: 'tkzin', nome: 'tkzin', time: 'loud', pais: 'br', funcao: 'duelista', agente: 'neon', nascimento: '2008-02-13', estreia: 2026 },
   // FURIA
   { id: 'artzin', nome: 'artzin', time: 'furia', pais: 'br', funcao: 'controlador', agente: 'omen', nascimento: '2003-11-29', estreia: 2024 },
-  { id: 'basic', nome: 'basic', time: 'furia', pais: 'br', funcao: 'duelista', agente: 'phoenix', nascimento: '2006-07-19', estreia: 2026 },
+  { id: 'basic', nome: 'basic', time: 'furia', pais: 'br', funcao: 'flex', agente: 'phoenix', nascimento: '2006-07-19', estreia: 2026 },
   { id: 'c0m', nome: 'C0M', time: 'furia', pais: 'us', funcao: 'iniciador', agente: 'sova', nascimento: '2000-05-10', estreia: 2023 },
   { id: 'koalanoob', nome: 'koalanoob', time: 'furia', pais: 'ca', funcao: 'duelista', agente: 'jett', nascimento: '2003-01-15', estreia: 2025 },
   { id: 'shyy', nome: 'Shyy', time: 'furia', pais: 'cl', funcao: 'sentinela', agente: 'cypher', nascimento: '2004-09-22', estreia: 2023 },
   // MIBR
   { id: 'aspas', nome: 'aspas', time: 'mibr', pais: 'br', funcao: 'duelista', agente: 'jett', nascimento: '2003-06-15', estreia: 2023 },
   { id: 'mazino', nome: 'Mazino', time: 'mibr', pais: 'cl', funcao: 'controlador', agente: 'omen', nascimento: '2001-06-29', estreia: 2023 },
-  { id: 'tex', nome: 'tex', time: 'mibr', pais: 'de', funcao: 'sentinela', agente: 'cypher', nascimento: '1999-08-02', estreia: 2024 },
   { id: 'verno', nome: 'Verno', time: 'mibr', pais: 'us', funcao: 'iniciador', agente: 'sova', nascimento: '2006-04-27', estreia: 2025 },
   { id: 'zekken', nome: 'zekken', time: 'mibr', pais: 'us', funcao: 'duelista', agente: 'phoenix', nascimento: '2005-03-19', estreia: 2023 },
   // 100 Thieves
@@ -206,7 +208,7 @@ export const players: ProPlayer[] = [
   { id: 'valyn', nome: 'valyn', time: 'g2', pais: 'us', funcao: 'controlador', agente: 'omen', nascimento: '2003-01-04', estreia: 2024 },
   // KRÜ Esports
   { id: 'dantedeu5', nome: 'Dantedeu5', time: 'kru', pais: 'ar', funcao: 'duelista', agente: 'neon', nascimento: '2007-06-02', estreia: 2025 },
-  { id: 'heat', nome: 'heat', time: 'kru', pais: 'br', funcao: 'sentinela', agente: 'chamber', nascimento: '2003-02-07', estreia: 2023 },
+  { id: 'heat', nome: 'heat', time: 'kru', pais: 'br', funcao: 'flex', agente: 'chamber', nascimento: '2003-02-07', estreia: 2023 },
   { id: 'less', nome: 'Less', time: 'kru', pais: 'br', funcao: 'controlador', agente: 'viper', nascimento: '2005-02-24', estreia: 2023 },
   { id: 'mwzera', nome: 'mwzera', time: 'kru', pais: 'br', funcao: 'iniciador', agente: 'fade', nascimento: '2001-06-30', estreia: 2023 },
   { id: 'saadhak', nome: 'Saadhak', time: 'kru', pais: 'ar', funcao: 'controlador', agente: 'omen', nascimento: '1997-03-08', estreia: 2023 },
@@ -228,10 +230,10 @@ export const players: ProPlayer[] = [
   { id: 'jonahp', nome: 'JonahP', time: 'sen', pais: 'ca', funcao: 'iniciador', agente: 'sova', nascimento: '2000-03-31', estreia: 2024 },
   { id: 'reduxx', nome: 'Reduxx', time: 'sen', pais: 'us', funcao: 'flex', agente: 'omen', nascimento: '2007-04-23', estreia: 2026 },
   // FNATIC
-  { id: 'alfajer', nome: 'Alfajer', time: 'fnc', pais: 'tr', funcao: 'sentinela', agente: 'vyse', nascimento: '2005-06-10', estreia: 2023 },
+  { id: 'alfajer', nome: 'Alfajer', time: 'fnc', pais: 'tr', funcao: 'flex', agente: 'vyse', nascimento: '2005-06-10', estreia: 2023 },
   { id: 'boaster', nome: 'Boaster', time: 'fnc', pais: 'gb', funcao: 'controlador', agente: 'omen', nascimento: '1995-05-25', estreia: 2023 },
   { id: 'cloud', nome: 'Cloud', time: 'fnc', pais: 'ru', funcao: 'iniciador', agente: 'sova', nascimento: '2003-10-10', estreia: 2023 },
-  { id: 'crashies', nome: 'crashies', time: 'fnc', pais: 'us', funcao: 'iniciador', agente: 'fade', nascimento: '1997-12-20', estreia: 2023 },
+  { id: 'crashies', nome: 'crashies', time: 'fnc', pais: 'us', funcao: 'iniciador', agente: 'sova', nascimento: '1997-12-20', estreia: 2023 },
   { id: 'kaajak', nome: 'kaajak', time: 'fnc', pais: 'pl', funcao: 'duelista', agente: 'neon', nascimento: '2004-08-08', estreia: 2025 },
   // FUT Esports
   { id: 'krostaly', nome: 'KROSTALY', time: 'fut', pais: 'tr', funcao: 'iniciador', agente: 'sova', nascimento: '2006-02-24', estreia: 2026 },
@@ -243,7 +245,6 @@ export const players: ProPlayer[] = [
   { id: 'avez', nome: 'Avez', time: 'kc', pais: 'eg', funcao: 'iniciador', agente: 'fade', nascimento: '2004-10-05', estreia: 2025 },
   { id: 'dos9', nome: 'dos9', time: 'kc', pais: 'kz', funcao: 'controlador', agente: 'omen', nascimento: '2004-06-03', estreia: 2025 },
   { id: 'n4rrate', nome: 'N4RRATE', time: 'kc', pais: 'us', funcao: 'flex', agente: 'chamber', nascimento: '2002-11-25', estreia: 2024 },
-  { id: 'suygetsu', nome: 'SUYGETSU', time: 'kc', pais: 'ru', funcao: 'flex', agente: 'viper', nascimento: '2002-07-16', estreia: 2023 },
   // Team Heretics
   { id: 'benjyfishy', nome: 'benjyfishy', time: 'th', pais: 'gb', funcao: 'sentinela', agente: 'cypher', nascimento: '2004-04-02', estreia: 2024 },
   { id: 'boo', nome: 'Boo', time: 'th', pais: 'lt', funcao: 'controlador', agente: 'omen', nascimento: '1997-12-02', estreia: 2023 },
@@ -261,7 +262,7 @@ export const players: ProPlayer[] = [
   { id: 'derke', nome: 'Derke', time: 'vit', pais: 'fi', funcao: 'duelista', agente: 'neon', nascimento: '2003-02-06', estreia: 2023 },
   { id: 'jamppi', nome: 'Jamppi', time: 'vit', pais: 'fi', funcao: 'flex', agente: 'fade', nascimento: '2001-07-22', estreia: 2023 },
   { id: 'profek', nome: 'PROFEK', time: 'vit', pais: 'pl', funcao: 'controlador', agente: 'omen', nascimento: '2004-07-25', estreia: 2025 },
-  { id: 'sayonara', nome: 'Sayonara', time: 'vit', pais: 'md', funcao: 'iniciador', agente: 'sova', nascimento: '2008-03-04', estreia: 2026 },
+  { id: 'sayonara', nome: 'Sayonara', time: 'vit', pais: 'md', funcao: 'flex', agente: 'sova', nascimento: '2008-03-04', estreia: 2026 },
   // DRX
   { id: 'beyn', nome: 'BeYN', time: 'drx', pais: 'kr', funcao: 'iniciador', agente: 'sova', nascimento: '2003-09-05', estreia: 2024 },
   { id: 'free1ng', nome: 'free1ng', time: 'drx', pais: 'kr', funcao: 'flex', agente: 'neon', nascimento: '2001-11-24', estreia: 2025 },
@@ -294,7 +295,7 @@ export const players: ProPlayer[] = [
   { id: 'stax', nome: 'stax', time: 't1', pais: 'kr', funcao: 'flex', agente: 'omen', nascimento: '2000-02-16', estreia: 2023 },
   // EDward Gaming
   { id: 'chichoo', nome: 'CHICHOO', time: 'edg', pais: 'cn', funcao: 'flex', agente: 'viper', nascimento: '2003-11-27', estreia: 2024 },
-  { id: 'jieni7', nome: 'Jieni7', time: 'edg', pais: 'cn', funcao: 'flex', agente: 'omen', nascimento: '2005-03-19', estreia: 2025 },
+  { id: 'jieni7', nome: 'Jieni7', time: 'edg', pais: 'cn', funcao: 'flex', agente: 'kayo', nascimento: '2005-03-19', estreia: 2025 },
   { id: 'nobody', nome: 'nobody', time: 'edg', pais: 'cn', funcao: 'iniciador', agente: 'sova', nascimento: '2002-12-05', estreia: 2024 },
   { id: 'smoggy', nome: 'Smoggy', time: 'edg', pais: 'cn', funcao: 'controlador', agente: 'omen', nascimento: '2002-06-08', estreia: 2024 },
   { id: 'zmjjkk', nome: 'ZmjjKK', time: 'edg', pais: 'cn', funcao: 'duelista', agente: 'jett', nascimento: '2004-03-03', estreia: 2024 },
