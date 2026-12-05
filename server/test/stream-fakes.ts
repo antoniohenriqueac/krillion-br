@@ -93,6 +93,16 @@ export class FakeStream {
     return ws;
   }
 
+  /**
+   * Põe `n` sockets já aceitos na sala de uma vez (como os que o Durable Object devolve depois de hibernar),
+   * sem passar por `connected` um a um — que no fake é O(N²) e deixa o teste lento.
+   */
+  fill(role: StreamRole, n: number, prefix = role): StreamSocket[] {
+    const added = Array.from({ length: n }, (_, i) => new StreamSocket({ role, vid: `${prefix}${i}xyzw` }));
+    this.sockets.push(...added);
+    return added;
+  }
+
   async send(ws: StreamSocket, msg: unknown) {
     await this.host.message(ws, structuredClone(ws.att), typeof msg === 'string' ? msg : JSON.stringify(msg));
   }
