@@ -7,8 +7,8 @@ import type { Store } from '../game/storage';
 import { esc } from './html';
 
 /**
- * Menu de modos da tela inicial. Para plugar um modo novo (Top 5, desafio
- * diário, ranking, multiplayer…), adicione um item em MODES e uma rota em main.ts.
+ * Cards dos jogos no hub (tela inicial). Para plugar um jogo novo, adicione um
+ * item em MODES, uma rota em main.ts e o menu dele em ui/nav.ts.
  */
 export interface GameMode {
   id: string;
@@ -27,10 +27,10 @@ export interface GameMode {
 export const MODES: GameMode[] = [
   {
     id: 'trivia',
-    href: '#/diaria',
+    href: '#/trivia',
     emoji: '🎯',
-    name: 'Trivia diária',
-    desc: 'Respostas raras valem mais. 7 rounds de 30 segundos.',
+    name: 'Trivia',
+    desc: 'Respostas raras valem mais. Diária, modo ilimitado, categorias e desafio 1x1.',
     hue: 352,
     status: (store, today) => {
       const rec = store.dailies[today];
@@ -80,18 +80,6 @@ export const MODES: GameMode[] = [
       return n ? `Em andamento · ${n}/${RODADAS_DIARIA}` : 'Sequência de hoje disponível';
     },
   },
-  {
-    id: 'desafio',
-    href: '#/desafio',
-    emoji: '⚔️',
-    name: 'Desafio 1x1',
-    desc: 'Jogue, mande o link e veja quem pensa mais raro nas mesmas perguntas.',
-    hue: 268,
-    status: (store) => {
-      const n = Object.keys(store.challenges).length;
-      return n ? `${n} desafio${n > 1 ? 's' : ''} aceito${n > 1 ? 's' : ''}` : 'Desafie um amigo';
-    },
-  },
 ];
 
 export function modesMenu(store: Store, today: string): string {
@@ -106,6 +94,6 @@ export function modesMenu(store: Store, today: string): string {
       <span class="mode-go" aria-hidden="true">→</span>
     </a>`,
   ).join('');
-  return `<nav class="modes" aria-label="Modos de jogo">${cards}</nav>
+  return `<nav class="modes" aria-label="Jogos">${cards}</nav>
     <p class="fine modes-soon">Em breve: ranking e multiplayer.</p>`;
 }
