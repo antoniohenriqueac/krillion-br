@@ -132,3 +132,15 @@ export function seededShuffle<T>(items: T[], seed: number): T[] {
   }
   return arr;
 }
+
+/**
+ * Item do dia de uma lista: ela é embaralhada com uma semente fixa por "ciclo"
+ * (um ciclo = uma passada completa), então nada se repete antes de tudo ter saído.
+ * `sal` separa os modos (cada um tem a sua sequência).
+ */
+export function itemDoDia<T extends { id: string }>(dateKey: string, itens: T[], sal: string): T {
+  const ordenados = [...itens].sort((a, b) => a.id.localeCompare(b.id));
+  const dia = Math.max(0, daysBetween(LAUNCH_DATE, dateKey));
+  const ciclo = Math.floor(dia / ordenados.length);
+  return seededShuffle(ordenados, hashString(`${sal}|${ciclo}`))[dia % ordenados.length];
+}
