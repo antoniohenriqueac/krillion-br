@@ -14,7 +14,7 @@ com **30 segundos** cada. Qualquer resposta válida pontua, mas **quanto mais ra
 ## Recursos
 
 - **Jogador do dia** (`#/jogador`): modo estilo Wordle — adivinhe o pro player secreto do VCT em até 8 palpites,
-  com pistas de time, região, país, função, agente, idade e ano de estreia. Tem modo livre, sequência e card de
+  com pistas de time, região, país, função e agente em 2026, idade e ano de entrada na liga de franquia do VCT. Tem modo livre, sequência e card de
   compartilhamento em emojis. Os dados ficam em `src/data/players.ts` (com a data de corte no topo do arquivo).
 - **Partida diária** igual para todo mundo (definida pela data em `America/Sao_Paulo`).
 - **Modo ilimitado** e **jogar por categoria** (9 categorias).

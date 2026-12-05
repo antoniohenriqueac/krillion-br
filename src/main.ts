@@ -713,10 +713,10 @@ function viewHelp() {
     <ul>
       <li><b>🟩 Verde:</b> igual ao do jogador secreto. <b>🟨 Amarelo:</b> quase. <b>⬛ Cinza:</b> diferente.</li>
       <li><b>Time:</b> amarelo = outro time da mesma liga. <b>Região:</b> Américas, EMEA, Pacífico ou China.</li>
-      <li><b>País:</b> amarelo = mesmo continente. <b>Função:</b> amarelo = um dos dois é Flex (joga em mais de uma função).</li>
+      <li><b>País:</b> amarelo = mesmo continente. <b>Função</b> (a de 2026, pela classe dos agentes que o jogador mais usou): amarelo = um dos dois é Flex (joga em mais de uma função).</li>
       <li><b>Agente</b> (o mais jogado em 2026): amarelo = agente da mesma classe.</li>
-      <li><b>Idade:</b> amarelo = até 2 anos de diferença. <b>Estreia</b> (primeiro ano em uma liga internacional do
-        VCT, que começaram em 2023 — China em 2024): amarelo = 1 ano de diferença.
+      <li><b>Idade:</b> amarelo = até 2 anos de diferença. <b>Liga desde</b> (primeiro ano nas ligas de franquia do
+        VCT, que começaram em 2023 — China em 2024; não é o começo da carreira): amarelo = 1 ano de diferença.
         As setas <b>↑ ↓</b> dizem se o valor certo é maior ou menor.</li>
       <li>O jogador do dia é o mesmo para todo mundo e vira à meia-noite de Brasília. No <b>modo livre</b> o jogador é
         aleatório e não conta para a sequência.</li>
