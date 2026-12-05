@@ -9,7 +9,7 @@
       "question": "Cite um agente Sentinela",
       "hint": "São os agentes que seguram o bomb e vigiam o flanco.",
       "rarity_estimated": true,
-      "note": "Lista conferida com dados do cliente (valorant-api.com, pt-BR) de nov/2026, até a Hush (out/2026). Revisar quando sair agente novo.",
+      "note": "Função de cada agente conferida no cliente (valorant-api.com, pt-BR/en-US, dez/2026): 7 agentes com a função Sentinela, até a Hush (out/2026). Revisar quando sair agente novo.",
       "answers": [
         {
           "id": "killjoy",
@@ -67,7 +67,7 @@
       "question": "Cite um agente Duelista",
       "hint": "É a função de quem entra primeiro no bomb.",
       "rarity_estimated": true,
-      "note": "Lista conferida com dados do cliente (valorant-api.com, pt-BR) de nov/2026, até a Hush (out/2026). Revisar quando sair agente novo.",
+      "note": "Função de cada agente conferida no cliente (valorant-api.com, pt-BR/en-US, dez/2026): 9 agentes com a função Duelista, até a Hush (out/2026). Revisar quando sair agente novo.",
       "answers": [
         {
           "id": "jett",
@@ -136,7 +136,7 @@
       "question": "Cite um agente Controlador",
       "hint": "A função de quem joga as smokes do time.",
       "rarity_estimated": true,
-      "note": "Lista conferida com dados do cliente (valorant-api.com, pt-BR) de nov/2026, até a Hush (out/2026). Revisar quando sair agente novo.",
+      "note": "Função de cada agente conferida no cliente (valorant-api.com, pt-BR/en-US, dez/2026): 7 agentes com a função Controlador, até a Hush (out/2026). Revisar quando sair agente novo.",
       "answers": [
         {
           "id": "omen",
@@ -192,7 +192,7 @@
       "question": "Cite um agente Iniciador",
       "hint": "Agentes que abrem espaço com informação e utilitária antes do time entrar.",
       "rarity_estimated": true,
-      "note": "Lista conferida com dados do cliente (valorant-api.com, pt-BR) de nov/2026, até a Hush (out/2026). Revisar quando sair agente novo.",
+      "note": "Função de cada agente conferida no cliente (valorant-api.com, pt-BR/en-US, dez/2026): 7 agentes com a função Iniciador, até a Hush (out/2026). Revisar quando sair agente novo.",
       "answers": [
         {
           "id": "sova",
@@ -247,10 +247,10 @@
     },
     {
       "id": "agentes-05",
-      "question": "Cite um agente que tem flash",
-      "hint": "Pense em quem \"cega\" o inimigo antes de entrar.",
+      "question": "Cite um agente que tem flash ou outra habilidade que cega o inimigo (vale Visão Turva)",
+      "hint": "Pense em quem \"cega\" o inimigo antes de entrar — clarão ou visão turva.",
       "rarity_estimated": true,
-      "note": "Aceitamos Reyna (Olhar Voraz) e Omen (Paranoia) porque a comunidade chama de flash, mesmo sendo miopia. Hush entra pelo Lampejo (out/2026).",
+      "note": "Descrições das habilidades conferidas no cliente (valorant-api.com, pt-BR/en-US, dez/2026). Flash/cegueira: Phoenix (Bola Curva), Skye (Luz Desbravadora), Breach (Estopim), KAY/O (GRANADA/clarão), Yoru (Ponto Cego, Distração), Gekko (Dizzy), Hush (Lampejo), Vyse (Rosa Arcana). Visão Turva (a 'miopia', que a comunidade também chama de flash): Reyna (Olhar Voraz), Omen (Paranoia), Fade (Espreitador), Harbor (Temporal, Acerto de Contas); Skye também tem (Rastreadores). A pergunta foi ampliada para incluir Visão Turva, senão Reyna e Omen não seriam respostas corretas.",
       "answers": [
         {
           "id": "phoenix",
@@ -316,6 +316,27 @@
           "id": "hush",
           "name": "Hush",
           "rarity": 3
+        },
+        {
+          "id": "vyse",
+          "name": "Vyse",
+          "aliases": [
+            "Vaise"
+          ],
+          "rarity": 4
+        },
+        {
+          "id": "fade",
+          "name": "Fade",
+          "rarity": 3
+        },
+        {
+          "id": "harbor",
+          "name": "Harbor",
+          "aliases": [
+            "Harbour"
+          ],
+          "rarity": 2
         }
       ]
     },
@@ -324,7 +345,7 @@
       "question": "Cite um agente com smoke",
       "hint": "Não são só os controladores: tem uma duelista que solta fumaça também.",
       "rarity_estimated": true,
-      "note": "Jett conta pela Erupção das Brumas. Lista conferida com dados do cliente (valorant-api.com, pt-BR) de nov/2026, até a Hush (out/2026). Revisar quando sair agente novo. Cypher conta pela Jaula Cibernética, que bloqueia a visão como uma smoke.",
+      "note": "Descrições conferidas no cliente (valorant-api.com, pt-BR/en-US, dez/2026): Omen (Manto Sombrio), Brimstone (Fumaça Celeste), Viper (Nuvem Venenosa, Poço Peçonhento), Astra (Nebulosa), Harbor (Enseada), Clove (Artimanha), Miks (Ressonância) e Jett (Erupção das Brumas) criam fumaça; Cypher conta pela Jaula Cibernética, cilindro que bloqueia a visão como uma smoke.",
       "answers": [
         {
           "id": "omen",
@@ -398,7 +419,7 @@
       "question": "Cite um agente que consegue curar (a si mesmo ou aos aliados)",
       "hint": "Tem orbe, tem passarinho... e tem quem se cure no próprio fogo.",
       "rarity_estimated": true,
-      "note": "Clove conta pelo Revitalizar (vida temporária ao absorver a alma de inimigo abatido). Miks cura com o modo de cura do Pulso M.",
+      "note": "Descrições conferidas no cliente (valorant-api.com, pt-BR/en-US, dez/2026): Sage (Orbe Curativo), Skye (Reflorescer), Reyna (Devorar), Phoenix (passiva Fogo Interior: cura no próprio fogo), Miks (Pulso M no modo cura) e Veto (ultimate Evolução concede cura contínua). Clove foi removide: Revitalizar dá Sobrecura (vida temporária), não cura.",
       "answers": [
         {
           "id": "sage",
@@ -431,17 +452,17 @@
           "rarity": 15
         },
         {
-          "id": "clove",
-          "name": "Clove",
-          "rarity": 5
-        },
-        {
           "id": "miks",
           "name": "Miks",
           "aliases": [
             "Mix"
           ],
           "rarity": 5
+        },
+        {
+          "id": "veto",
+          "name": "Veto",
+          "rarity": 3
         }
       ]
     },
@@ -450,7 +471,7 @@
       "question": "Cite um agente que vem das Américas",
       "hint": "Do Alasca à Patagônia — inclusive daqui de casa.",
       "rarity_estimated": true,
-      "note": "Raze (Brasil), Reyna (México), Tejo (Colômbia), Brimstone, Viper e Gekko (EUA). Origens segundo a lore oficial; revisar com agentes novos.",
+      "note": "Origens conferidas na descrição oficial de cada agente no cliente (valorant-api.com, pt-BR/en-US, dez/2026) e na Liquipedia (dez/2026): Raze (Brasil), Reyna (México), Tejo (Colômbia), Brimstone e Viper (EUA), Gekko (Los Angeles, EUA).",
       "answers": [
         {
           "id": "raze",
@@ -501,7 +522,7 @@
       "question": "Cite um agente europeu",
       "hint": "Pense em Reino Unido, Alemanha, França, Suécia...",
       "rarity_estimated": true,
-      "note": "Phoenix (Inglaterra), Killjoy (Alemanha), Chamber (França), Breach (Suécia), Sova (Rússia), Deadlock (Noruega), Clove (Escócia), Miks (Croácia). Fade (Turquia, país transcontinental) é aceita aqui e em Ásia.",
+      "note": "Origens conferidas na descrição oficial de cada agente no cliente (valorant-api.com, pt-BR/en-US, dez/2026) e na Liquipedia (dez/2026): Phoenix (Reino Unido), Killjoy (Alemanha), Chamber (França), Breach (Suécia), Deadlock (Noruega), Clove (Escócia), Miks (Croácia), Sova (Rússia). Fade (Turquia, país transcontinental) é aceita aqui e em Ásia. Vyse, Omen e KAY/O não têm país definido.",
       "answers": [
         {
           "id": "phoenix",
@@ -570,7 +591,7 @@
       "question": "Cite um agente asiático",
       "hint": "Coreia, Japão, China, Índia, Filipinas...",
       "rarity_estimated": true,
-      "note": "Jett (Coreia do Sul), Sage, Iso e Hush (China), Yoru (Japão), Neon (Filipinas), Harbor (Índia), Waylay (Tailândia). Fade (Turquia) aceita por ser transcontinental.",
+      "note": "Origens conferidas na descrição oficial de cada agente no cliente (valorant-api.com, pt-BR/en-US, dez/2026) e na Liquipedia (dez/2026): Jett (Coreia do Sul), Sage, Iso e Hush (China), Yoru (Japão), Neon (Filipinas), Harbor (Índia), Waylay (Tailândia). Fade (Turquia) aceita por ser país transcontinental.",
       "answers": [
         {
           "id": "jett",
@@ -636,7 +657,7 @@
       "question": "Cite um agente lançado de 2023 para cá",
       "hint": "Os mais novos do protocolo. Ou seja, nada de 2022 pra trás.",
       "rarity_estimated": true,
-      "note": "Gekko (mar/2023), Deadlock (jun/2023), Iso (out/2023), Clove (mar/2024), Vyse (ago/2024), Tejo (jan/2025), Waylay (mar/2025), Veto (out/2025), Miks (mar/2026), Hush (out/2026). Lista conferida com dados do cliente (valorant-api.com, pt-BR) de nov/2026, até a Hush (out/2026). Revisar quando sair agente novo.",
+      "note": "Datas de lançamento conferidas na Liquipedia (dez/2026) e, para os mais novos, no campo releaseDate do cliente (valorant-api.com): Gekko (mar/2023), Deadlock (jun/2023), Iso (out/2023), Clove (mar/2024), Vyse (ago/2024), Tejo (jan/2025), Waylay (mar/2025), Veto (out/2025), Miks (mar/2026), Hush (out/2026). Fade e Harbor são de 2022 e ficam de fora.",
       "answers": [
         {
           "id": "clove",
@@ -713,7 +734,7 @@
       "question": "Cite um agente que já estava no lançamento oficial do jogo (junho de 2020)",
       "hint": "Eram 11 agentes no dia 1. Killjoy e Skye chegaram depois.",
       "rarity_estimated": true,
-      "note": "Os 11 do lançamento: Brimstone, Breach, Cypher, Jett, Omen, Phoenix, Raze, Reyna, Sage, Sova e Viper.",
+      "note": "Conferido na Liquipedia (dez/2026): os 11 agentes disponíveis em 2/jun/2020 são Brimstone, Breach, Cypher, Jett, Omen, Phoenix, Raze, Sage, Sova e Viper (desde o beta de abril) mais Reyna (lançada junto com o jogo). Killjoy chegou em ago/2020 e Skye em out/2020.",
       "answers": [
         {
           "id": "jett",
@@ -800,35 +821,27 @@
       "question": "Cite um agente que consegue se teleportar",
       "hint": "Sombras, fendas dimensionais e âncoras de teleporte.",
       "rarity_estimated": true,
-      "note": "Veto pela Travessia e Waylay pela Refração (volta para a posição marcada).",
+      "note": "Descrições conferidas no cliente (valorant-api.com, pt-BR/en-US, dez/2026): Omen (Passos Tenebrosos, Salto das Sombras), Yoru (Passagem Dimensional), Chamber (Rendezvous) e Veto (Travessia) usam literalmente 'teleporte'. Waylay foi removida: a Refração a faz 'viajar' de volta ao marcador como luz, não é teleporte.",
       "answers": [
         {
           "id": "omen",
           "name": "Omen",
-          "rarity": 40
+          "rarity": 42
         },
         {
           "id": "yoru",
           "name": "Yoru",
-          "rarity": 28
+          "rarity": 29
         },
         {
           "id": "chamber",
           "name": "Chamber",
-          "rarity": 18
+          "rarity": 19
         },
         {
           "id": "veto",
           "name": "Veto",
-          "rarity": 7
-        },
-        {
-          "id": "waylay",
-          "name": "Waylay",
-          "aliases": [
-            "Weilei"
-          ],
-          "rarity": 7
+          "rarity": 10
         }
       ]
     },
@@ -837,7 +850,7 @@
       "question": "Cite um agente cujo nome tem exatamente 4 letras",
       "hint": "Conte nos dedos: J-E-T-T serve.",
       "rarity_estimated": true,
-      "note": "Lista conferida com dados do cliente (valorant-api.com, pt-BR) de nov/2026, até a Hush (out/2026). Revisar quando sair agente novo. KAY/O conta: sem a barra são 4 letras (K-A-Y-O).",
+      "note": "Contagem de letras feita por script sobre os nomes do cliente (valorant-api.com, pt-BR/en-US, dez/2026): 15 agentes. KAY/O conta: sem a barra são 4 letras (K-A-Y-O). Iso tem 3 e fica de fora.",
       "answers": [
         {
           "id": "jett",
@@ -938,7 +951,7 @@
       "question": "Cite um agente que controla um drone, bicho ou robô",
       "hint": "Coruja, tigre, criaturinhas fofas...",
       "rarity_estimated": true,
-      "note": "Sova (Drone Coruja), Skye (Predador Explosivo), Gekko (Wingman, Dizzy, Thrash), Fade (Espreitador), Tejo (Drone Furtivo), Raze (Bumba, que anda sozinho). Killjoy conta pelos robôs (Robô de Alarme e Torreta).",
+      "note": "Descrições conferidas no cliente (valorant-api.com, pt-BR/en-US, dez/2026): Sova (Drone Coruja), Skye (Predador Explosivo), Gekko (Wingman, Dizzy, Thrash), Fade (Espreitador), Tejo (Drone Furtivo), Raze (Bumba), Killjoy (Robô de Alarme e Torreta).",
       "answers": [
         {
           "id": "sova",
@@ -992,17 +1005,17 @@
       "question": "Cite um agente que revela a posição dos inimigos",
       "hint": "Flechas, câmeras, drones e pesadelos.",
       "rarity_estimated": true,
-      "note": "Sova (Flecha Rastreadora/ult), Fade (Assombrar), Cypher (Câmera/ult), Skye (Rastreadores), KAY/O (PONTO/zero), Tejo (Drone Furtivo).",
+      "note": "Descrições conferidas no cliente (valorant-api.com, pt-BR/en-US, dez/2026): Sova (Flecha Rastreadora, Drone Coruja e Fúria do Caçador revelam), Fade (Assombrar marca e revela), Cypher (Fio-armadilha revela; Câmera e Assalto Neural marcam/capturam a imagem), Tejo (Drone Furtivo revela). Removidos: Skye (Rastreadores causam Visão Turva e Lentidão, não revelam) e KAY/O (PONTO/zero suprime, não revela posição).",
       "answers": [
         {
           "id": "sova",
           "name": "Sova",
-          "rarity": 40
+          "rarity": 45
         },
         {
           "id": "fade",
           "name": "Fade",
-          "rarity": 18
+          "rarity": 22
         },
         {
           "id": "cypher",
@@ -1012,30 +1025,12 @@
             "Cifra",
             "Cipher"
           ],
-          "rarity": 18
-        },
-        {
-          "id": "skye",
-          "name": "Skye",
-          "aliases": [
-            "Sky",
-            "Skay"
-          ],
-          "rarity": 8
-        },
-        {
-          "id": "kayo",
-          "name": "KAY/O",
-          "aliases": [
-            "Kaio",
-            "KO"
-          ],
-          "rarity": 6
+          "rarity": 22
         },
         {
           "id": "tejo",
           "name": "Tejo",
-          "rarity": 6
+          "rarity": 11
         }
       ]
     },
@@ -1044,7 +1039,7 @@
       "question": "Cite um agente que cria parede ou barreira",
       "hint": "Gelo, fogo, água, veneno...",
       "rarity_estimated": true,
-      "note": "Sage (Orbe de Barreira), Viper (Cortina Tóxica), Phoenix (Labareda), Harbor (Maré Alta), Astra (Divisa Cósmica), Neon (Via Expressa), Deadlock (Barreira de Contenção), Vyse (Cerca-Viva). Iso conta pela Contingência (parede que bloqueia tiros).",
+      "note": "Descrições conferidas no cliente (valorant-api.com, pt-BR/en-US, dez/2026): Sage (Orbe de Barreira), Viper (Cortina Tóxica), Phoenix (Labareda), Harbor (Maré Alta, Acerto de Contas), Astra (Divisa Cósmica), Neon (Via Expressa), Deadlock (Barreira de Contenção), Vyse (Cerca-Viva), Iso (Contingência).",
       "answers": [
         {
           "id": "sage",

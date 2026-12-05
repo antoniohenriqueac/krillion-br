@@ -7,7 +7,7 @@
     {
       "id": "mapas-01",
       "question": "Cite um mapa do modo padrão (plantar e defender a Spike)",
-      "hint": "São 13 mapas até o fim de 2026: do Marrocos a um mosteiro na China.",
+      "hint": "São 13 mapas até o fim de 2026: do Marrocos às montanhas da China.",
       "rarity_estimated": true,
       "answers": [
         {
@@ -76,7 +76,7 @@
           "rarity": 2
         }
       ],
-      "note": "Lista até a Temporada 2026 (Summit chegou no Ato 4, jun/2026). Não inclui mapas exclusivos de Mata-Mata."
+      "note": "Lista conferida no cliente (valorant-api.com maps, dez/2026): 13 mapas com pontos de Spike (A/B ou A/B/C). Summit chegou em 24/jun/2026 (Liquipedia). Não inclui mapas exclusivos de Mata-Mata em Equipe nem os de Duelo."
     },
     {
       "id": "mapas-02",
@@ -133,17 +133,26 @@
           "id": "summit",
           "name": "Summit",
           "aliases": [
-            "paredes retrateis"
+            "paredes que descem",
+            "paredes moveis"
           ],
           "rarity": 5
         },
         {
           "id": "breeze",
           "name": "Breeze",
-          "rarity": 4
+          "rarity": 4,
+          "aliases": [
+            "duto"
+          ]
+        },
+        {
+          "id": "sunset",
+          "name": "Sunset",
+          "rarity": 5
         }
       ],
-      "note": "Bind: teleportes de mão única; Split: cordas; Ascent: portas mecânicas nos bombs; Icebox e Fracture: tirolesas; Lotus: portas giratórias; Summit: paredes retráteis com interruptor; Breeze: porta de metal do A com interruptor (conferir se ainda existe após reworks)."
+      "note": "Conferido na Liquipedia (páginas dos mapas, dez/2026): Bind (teleportes de mão única), Split (cordas), Ascent (portas mecânicas com interruptor), Icebox (tirolesas e cordas), Fracture (tirolesas e porta automática), Lotus (portas giratórias e corda), Sunset (porta mecânica com interruptor entre Market e Mid), Breeze (cordas no A, duto de mão única para o Mid e porta mecânica). Summit: três paredes que descem quando alguém atira no interruptor (cobertura de imprensa do lançamento, jun/2026: PCGamesN, TheSpike, Beebom)."
     },
     {
       "id": "mapas-03",
@@ -196,7 +205,7 @@
           "rarity": 8
         }
       ],
-      "note": "Icebox fica na Ilha Bennett (arquipélago De Long, Sibéria russa) — Ásia geograficamente. Lotus: Gates Ocidentais, Índia (Terra Ômega). Summit: mosteiro nas montanhas da China."
+      "note": "Países conferidos na Liquipedia (dez/2026): Split (Japão), Haven (Butão), Lotus (Índia), Summit (China), Icebox (Rússia — a parte ártica/siberiana, Ásia geograficamente)."
     },
     {
       "id": "mapas-04",
@@ -242,7 +251,7 @@
           "rarity": 8
         }
       ],
-      "note": "Abyss: a maioria das fontes aponta Jan Mayen (Noruega); algumas dizem 'ilha perto da Islândia'. Pearl e Corrode ficam na Terra Ômega."
+      "note": "Países conferidos na Liquipedia (dez/2026): Ascent (Itália), Pearl (Portugal), Corrode (França), Abyss (Noruega). Aliases de cidade (Veneza, Lisboa, Jan Mayen, Mont Saint-Michel) são conhecimento da lore/coordenadas do mapa, não vêm da API."
     },
     {
       "id": "mapas-05",
@@ -333,9 +342,17 @@
             "Norway"
           ],
           "rarity": 2
+        },
+        {
+          "id": "tailandia",
+          "name": "Tailândia",
+          "aliases": [
+            "Thailand"
+          ],
+          "rarity": 1
         }
       ],
-      "note": "Bind=Marrocos (Rabat), Ascent=Itália (Veneza), Split=Japão (Tóquio), Pearl=Portugal (Lisboa), Fracture=EUA (Santa Fé, Novo México), Sunset=EUA (Los Angeles), Lotus=Índia, Icebox=Rússia, Haven=Butão, Corrode=França, Summit=China, Abyss=Noruega (disputado). Breeze fica no Triângulo das Bermudas (não é país)."
+      "note": "Países conferidos na Liquipedia (dez/2026): Bind=Marrocos, Ascent=Itália, Split=Japão, Pearl=Portugal, Fracture e Sunset=EUA, Lotus=Índia, Icebox=Rússia, Haven=Butão, Corrode=França, Summit=China, Abyss=Noruega; Tailândia vale pelo Drift (Mata-Mata em Equipe). Breeze fica numa ilha do Triângulo das Bermudas (sem país)."
     },
     {
       "id": "mapas-06",
@@ -368,12 +385,13 @@
           "name": "Icebox",
           "rarity": 8
         }
-      ]
+      ],
+      "note": "Datas conferidas na Liquipedia (dez/2026): Bind, Haven e Split vêm do beta fechado (abr/2020); Ascent chegou no lançamento (2/jun/2020); Icebox em 13/out/2020."
     },
     {
       "id": "mapas-07",
       "question": "Cite um mapa lançado de 2022 em diante",
-      "hint": "Um por ano, mais ou menos — da cidade submersa ao mosteiro na montanha.",
+      "hint": "Um por ano, mais ou menos — da cidade submersa às montanhas da China.",
       "rarity_estimated": true,
       "answers": [
         {
@@ -407,7 +425,7 @@
           "rarity": 12
         }
       ],
-      "note": "Pearl (jun/2022), Lotus (jan/2023), Sunset (ago/2023), Abyss (jun/2024), Corrode (jun/2025), Summit (jun/2026)."
+      "note": "Datas conferidas na Liquipedia (dez/2026): Pearl (22/jun/2022), Lotus (10/jan/2023), Sunset (29/ago/2023), Abyss (12/jun/2024), Corrode (25/jun/2025), Summit (24/jun/2026). Breeze e Fracture são de 2021."
     },
     {
       "id": "mapas-08",
@@ -441,7 +459,7 @@
           "rarity": 8
         }
       ],
-      "note": "Piazza, District e Kasbah vieram com o modo (7.0, jun/2023); Drift e Glitch depois. Conferir se surgiram outros em 2025/2026."
+      "note": "Lista conferida no cliente (valorant-api.com maps, dez/2026) e na Liquipedia: Piazza, District e Kasbah vieram com o modo (27/jun/2023); Drift em dez/2023; Glitch em out/2024. Nenhum outro mapa exclusivo do modo até dez/2026."
     },
     {
       "id": "mapas-09",

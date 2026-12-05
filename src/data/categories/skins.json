@@ -12,8 +12,9 @@
       "answers": [
         {
           "id": "prime",
-          "name": "Sublime",
+          "name": "Prime (Sublime)",
           "aliases": [
+            "Sublime",
             "Prime",
             "Praime"
           ],
@@ -21,8 +22,9 @@
         },
         {
           "id": "reaver",
-          "name": "Saqueador",
+          "name": "Reaver (Saqueador)",
           "aliases": [
+            "Saqueador",
             "Reaver",
             "Riva",
             "Saqueadora"
@@ -41,8 +43,9 @@
         },
         {
           "id": "elderflame",
-          "name": "Ancifogo",
+          "name": "Elderflame (Ancifogo)",
           "aliases": [
+            "Ancifogo",
             "Elderflame",
             "Dragão",
             "Dragon",
@@ -109,8 +112,9 @@
         },
         {
           "id": "sentinels",
-          "name": "Sentinelas da Luz",
+          "name": "Sentinels of Light (Sentinelas da Luz)",
           "aliases": [
+            "Sentinelas da Luz",
             "Sentinels of Light",
             "Sentinelas",
             "SoL"
@@ -119,8 +123,9 @@
         },
         {
           "id": "prelude",
-          "name": "Prelúdio do Caos",
+          "name": "Prelude to Chaos (Prelúdio do Caos)",
           "aliases": [
+            "Prelúdio do Caos",
             "Prelude to Chaos",
             "Prelude",
             "Prelúdio"
@@ -129,8 +134,9 @@
         },
         {
           "id": "gaia",
-          "name": "Vingança de Gaia",
+          "name": "Gaia's Vengeance (Vingança de Gaia)",
           "aliases": [
+            "Vingança de Gaia",
             "Gaia's Vengeance",
             "Gaia"
           ],
@@ -138,16 +144,18 @@
         },
         {
           "id": "forsaken",
-          "name": "Lúgubre",
+          "name": "Forsaken (Lúgubre)",
           "aliases": [
+            "Lúgubre",
             "Forsaken"
           ],
           "rarity": 1.3
         },
         {
           "id": "singularity",
-          "name": "Singularidade",
+          "name": "Singularity (Singularidade)",
           "aliases": [
+            "Singularidade",
             "Singularity",
             "Singularity 2.0",
             "Singularidade 2.0"
@@ -156,8 +164,9 @@
         },
         {
           "id": "magepunk",
-          "name": "Magipunk",
+          "name": "Magepunk (Magipunk)",
           "aliases": [
+            "Magipunk",
             "Magepunk",
             "Magepunk 3.0",
             "Magipunk 3.0"
@@ -166,8 +175,9 @@
         },
         {
           "id": "origin",
-          "name": "Origem",
+          "name": "Origin (Origem)",
           "aliases": [
+            "Origem",
             "Origin"
           ],
           "rarity": 0.9
@@ -187,8 +197,9 @@
         },
         {
           "id": "xerofang",
-          "name": "Presa ZERØFANG",
+          "name": "XERØFANG (Presa ZERØFANG)",
           "aliases": [
+            "Presa ZERØFANG",
             "XERØFANG",
             "Xerofang",
             "Xerofan"
@@ -205,16 +216,18 @@
         },
         {
           "id": "neptune",
-          "name": "Netuno",
+          "name": "Neptune (Netuno)",
           "aliases": [
+            "Netuno",
             "Neptune"
           ],
           "rarity": 0.6
         },
         {
           "id": "evori-dreamwings",
-          "name": "Asas Oníricas de Evori",
+          "name": "Evori Dreamwings (Asas Oníricas de Evori)",
           "aliases": [
+            "Asas Oníricas de Evori",
             "Evori Dreamwings",
             "Evori"
           ],
@@ -222,8 +235,9 @@
         },
         {
           "id": "mystbloom",
-          "name": "Floretérea",
+          "name": "Mystbloom (Floretérea)",
           "aliases": [
+            "Floretérea",
             "Mystbloom",
             "Mystbloom 2.0",
             "Floretérea 2.0"
@@ -232,8 +246,9 @@
         },
         {
           "id": "valiant",
-          "name": "Herói Valoroso",
+          "name": "Valiant Hero (Herói Valoroso)",
           "aliases": [
+            "Herói Valoroso",
             "Valiant Hero",
             "Herói Valente",
             "Valiant"
@@ -242,8 +257,9 @@
         },
         {
           "id": "blackmarket",
-          "name": "Mercado.Clandestino",
+          "name": "Black.Market (Mercado.Clandestino)",
           "aliases": [
+            "Mercado.Clandestino",
             "Black.Market",
             "Mercado Negro"
           ],
@@ -251,8 +267,9 @@
         },
         {
           "id": "smite",
-          "name": "Relâmpago",
+          "name": "Smite (Relâmpago)",
           "aliases": [
+            "Relâmpago",
             "Smite",
             "Smite 2.0",
             "Relâmpago 2.0"
@@ -261,16 +278,18 @@
         },
         {
           "id": "silvanus",
-          "name": "Bosque Místico",
+          "name": "Silvanus (Bosque Místico)",
           "aliases": [
+            "Bosque Místico",
             "Silvanus"
           ],
           "rarity": 0.3
         },
         {
           "id": "depths",
-          "name": "Oceânica",
+          "name": "Depths (Oceânica)",
           "aliases": [
+            "Oceânica",
             "Depths",
             "Profundezas"
           ],
@@ -286,8 +305,9 @@
         },
         {
           "id": "immortalized",
-          "name": "Imortalizados",
+          "name": "Immortalized (Imortalizados)",
           "aliases": [
+            "Imortalizados",
             "Immortalized",
             "Imortalizado",
             "Imortalizada"
@@ -329,8 +349,9 @@
         },
         {
           "id": "aristocrat",
-          "name": "Aristocrata",
+          "name": "Aristocrat (Aristocrata)",
           "aliases": [
+            "Aristocrata",
             "Aristocrat"
           ],
           "rarity": 0.4
@@ -355,8 +376,9 @@
         },
         {
           "id": "blackthorn",
-          "name": "Roseiral Sombrio",
+          "name": "Blackthorn (Roseiral Sombrio)",
           "aliases": [
+            "Roseiral Sombrio",
             "Blackthorn"
           ],
           "rarity": 0.8
@@ -368,40 +390,45 @@
         },
         {
           "id": "byteshift",
-          "name": "Assassinaja",
+          "name": "Byteshift (Assassinaja)",
           "aliases": [
+            "Assassinaja",
             "Byteshift"
           ],
           "rarity": 0.4
         },
         {
           "id": "cavalier",
-          "name": "Cavalaria",
+          "name": "Cavalier (Cavalaria)",
           "aliases": [
+            "Cavalaria",
             "Cavalier"
           ],
           "rarity": 0.4
         },
         {
           "id": "comet",
-          "name": "Cometa",
+          "name": "Comet (Cometa)",
           "aliases": [
+            "Cometa",
             "Comet"
           ],
           "rarity": 0.4
         },
         {
           "id": "crimsonbeast",
-          "name": "Fera Incendiária",
+          "name": "Crimsonbeast (Fera Incendiária)",
           "aliases": [
+            "Fera Incendiária",
             "Crimsonbeast"
           ],
           "rarity": 0.6
         },
         {
           "id": "cryostasis",
-          "name": "Criostase",
+          "name": "Cryostasis (Criostase)",
           "aliases": [
+            "Criostase",
             "Cryostasis"
           ],
           "rarity": 0.6
@@ -416,16 +443,18 @@
         },
         {
           "id": "divergence",
-          "name": "Divergência",
+          "name": "Divergence (Divergência)",
           "aliases": [
+            "Divergência",
             "Divergence"
           ],
           "rarity": 0.8
         },
         {
           "id": "dolmir-s-revenge",
-          "name": "Vingança de Dolmir",
+          "name": "Dolmir's Revenge (Vingança de Dolmir)",
           "aliases": [
+            "Vingança de Dolmir",
             "Dolmir's Revenge",
             "Dolmir"
           ],
@@ -438,8 +467,9 @@
         },
         {
           "id": "endeavour",
-          "name": "Missão Espacial",
+          "name": "Endeavour (Missão Espacial)",
           "aliases": [
+            "Missão Espacial",
             "Endeavour"
           ],
           "rarity": 0.3
@@ -451,8 +481,9 @@
         },
         {
           "id": "galleria",
-          "name": "Galeria",
+          "name": "Galleria (Galeria)",
           "aliases": [
+            "Galeria",
             "Galleria",
             "Galleria 2.0",
             "Galeria 2.0"
@@ -461,32 +492,36 @@
         },
         {
           "id": "guardrail",
-          "name": "Industrial",
+          "name": "Guardrail (Industrial)",
           "aliases": [
+            "Industrial",
             "Guardrail"
           ],
           "rarity": 0.4
         },
         {
           "id": "heartstopper",
-          "name": "Abala-Corações",
+          "name": "Heartstopper (Abala-Corações)",
           "aliases": [
+            "Abala-Corações",
             "Heartstopper"
           ],
           "rarity": 0.4
         },
         {
           "id": "hivemind",
-          "name": "Colmeia",
+          "name": "Hivemind (Colmeia)",
           "aliases": [
+            "Colmeia",
             "Hivemind"
           ],
           "rarity": 0.4
         },
         {
           "id": "holo-meridian",
-          "name": "Apogeu Sideral",
+          "name": "Holo Meridian (Apogeu Sideral)",
           "aliases": [
+            "Apogeu Sideral",
             "Holo Meridian"
           ],
           "rarity": 0.8
@@ -498,8 +533,9 @@
         },
         {
           "id": "horizon",
-          "name": "Horizonte",
+          "name": "Horizon (Horizonte)",
           "aliases": [
+            "Horizonte",
             "Horizon"
           ],
           "rarity": 0.4
@@ -516,8 +552,9 @@
         },
         {
           "id": "keys-to-elysium",
-          "name": "Portões do Elísio",
+          "name": "Keys to Elysium (Portões do Elísio)",
           "aliases": [
+            "Portões do Elísio",
             "Keys to Elysium",
             "Elysium"
           ],
@@ -530,16 +567,18 @@
         },
         {
           "id": "luxe",
-          "name": "Luxo",
+          "name": "Luxe (Luxo)",
           "aliases": [
+            "Luxo",
             "Luxe"
           ],
           "rarity": 0.3
         },
         {
           "id": "lycan-s-bane",
-          "name": "Licantropo",
+          "name": "Lycan's Bane (Licantropo)",
           "aliases": [
+            "Licantropo",
             "Lycan's Bane",
             "Lycan"
           ],
@@ -569,8 +608,9 @@
         },
         {
           "id": "neo-frontier",
-          "name": "Neo Oeste",
+          "name": "Neo Frontier (Neo Oeste)",
           "aliases": [
+            "Neo Oeste",
             "Neo Frontier",
             "Neo Fronteira",
             "Neo Frontier 2.0",
@@ -585,8 +625,9 @@
         },
         {
           "id": "no-limits",
-          "name": "SEM LIMITES",
+          "name": "NO LIMITS (SEM LIMITES)",
           "aliases": [
+            "SEM LIMITES",
             "NO LIMITS",
             "No Limit"
           ],
@@ -599,8 +640,9 @@
         },
         {
           "id": "ora-by-onetap",
-          "name": "ORA por OneTap",
+          "name": "ORA by OneTap (ORA por OneTap)",
           "aliases": [
+            "ORA por OneTap",
             "ORA by OneTap",
             "ORA",
             "OneTap"
@@ -614,32 +656,36 @@
         },
         {
           "id": "overdrive",
-          "name": "Sobrecarga",
+          "name": "Overdrive (Sobrecarga)",
           "aliases": [
+            "Sobrecarga",
             "Overdrive"
           ],
           "rarity": 1
         },
         {
           "id": "paceline",
-          "name": "Célere",
+          "name": "Paceline (Célere)",
           "aliases": [
+            "Célere",
             "Paceline"
           ],
           "rarity": 0.4
         },
         {
           "id": "phaseguard",
-          "name": "Proteção Fásica",
+          "name": "Phaseguard (Proteção Fásica)",
           "aliases": [
+            "Proteção Fásica",
             "Phaseguard"
           ],
           "rarity": 1
         },
         {
           "id": "prism",
-          "name": "Prismático",
+          "name": "Prism (Prismático)",
           "aliases": [
+            "Prismático",
             "Prism",
             "Prisma",
             "Prism II",
@@ -650,24 +696,27 @@
         },
         {
           "id": "rogue",
-          "name": "Renegado",
+          "name": "Rogue (Renegado)",
           "aliases": [
+            "Renegado",
             "Rogue"
           ],
           "rarity": 0.8
         },
         {
           "id": "ruin",
-          "name": "Delíquio",
+          "name": "Ruin (Delíquio)",
           "aliases": [
+            "Delíquio",
             "Ruin"
           ],
           "rarity": 0.4
         },
         {
           "id": "sandswept",
-          "name": "Desértica",
+          "name": "Sandswept (Desértica)",
           "aliases": [
+            "Desértica",
             "Sandswept"
           ],
           "rarity": 0.4
@@ -679,40 +728,45 @@
         },
         {
           "id": "schema",
-          "name": "Diagrama",
+          "name": "Schema (Diagrama)",
           "aliases": [
+            "Diagrama",
             "Schema"
           ],
           "rarity": 0.3
         },
         {
           "id": "sensation",
-          "name": "Sensação",
+          "name": "Sensation (Sensação)",
           "aliases": [
+            "Sensação",
             "Sensation"
           ],
           "rarity": 0.3
         },
         {
           "id": "silkleaf",
-          "name": "Habilidade Áurea",
+          "name": "SilkLeaf (Habilidade Áurea)",
           "aliases": [
+            "Habilidade Áurea",
             "SilkLeaf"
           ],
           "rarity": 0.4
         },
         {
           "id": "sky-reaper",
-          "name": "Ceifador Celeste",
+          "name": "Sky Reaper (Ceifador Celeste)",
           "aliases": [
+            "Ceifador Celeste",
             "Sky Reaper"
           ],
           "rarity": 0.4
         },
         {
           "id": "solarstride",
-          "name": "Marcha Solar",
+          "name": "Solarstride (Marcha Solar)",
           "aliases": [
+            "Marcha Solar",
             "Solarstride"
           ],
           "rarity": 0.6
@@ -727,16 +781,18 @@
         },
         {
           "id": "starlit-odyssey",
-          "name": "Odisseia nas Estrelas",
+          "name": "Starlit Odyssey (Odisseia nas Estrelas)",
           "aliases": [
+            "Odisseia nas Estrelas",
             "Starlit Odyssey"
           ],
           "rarity": 0.3
         },
         {
           "id": "storm-maw",
-          "name": "Matilha da Matança",
+          "name": "Storm Maw (Matilha da Matança)",
           "aliases": [
+            "Matilha da Matança",
             "Storm Maw"
           ],
           "rarity": 0.3
@@ -748,16 +804,18 @@
         },
         {
           "id": "team-ace",
-          "name": "Ás na Manga",
+          "name": "Team Ace (Ás na Manga)",
           "aliases": [
+            "Ás na Manga",
             "Team Ace"
           ],
           "rarity": 0.4
         },
         {
           "id": "tethered-realms",
-          "name": "Reinos Vinculados",
+          "name": "Tethered Realms (Reinos Vinculados)",
           "aliases": [
+            "Reinos Vinculados",
             "Tethered Realms",
             "Tethered"
           ],
@@ -765,16 +823,18 @@
         },
         {
           "id": "titanmail",
-          "name": "Titânica",
+          "name": "Titanmail (Titânica)",
           "aliases": [
+            "Titânica",
             "Titanmail"
           ],
           "rarity": 0.4
         },
         {
           "id": "transition",
-          "name": "Transição",
+          "name": "Transition (Transição)",
           "aliases": [
+            "Transição",
             "Transition"
           ],
           "rarity": 0.4
@@ -795,40 +855,45 @@
         },
         {
           "id": "verdant-cafe",
-          "name": "Cafeteria Verdejante",
+          "name": "Verdant Cafe (Cafeteria Verdejante)",
           "aliases": [
+            "Cafeteria Verdejante",
             "Verdant Cafe"
           ],
           "rarity": 0.4
         },
         {
           "id": "wasteland",
-          "name": "Desolação",
+          "name": "Wasteland (Desolação)",
           "aliases": [
+            "Desolação",
             "Wasteland"
           ],
           "rarity": 0.4
         },
         {
           "id": "winterwunderland",
-          "name": "Paraíso Invernal",
+          "name": "Winterwunderland (Paraíso Invernal)",
           "aliases": [
+            "Paraíso Invernal",
             "Winterwunderland"
           ],
           "rarity": 0.4
         },
         {
           "id": "wonderstallion",
-          "name": "Fantasticórnio",
+          "name": "Wonderstallion (Fantasticórnio)",
           "aliases": [
+            "Fantasticórnio",
             "Wonderstallion"
           ],
           "rarity": 0.3
         },
         {
           "id": "snowfall",
-          "name": "Nevada",
+          "name": "Snowfall (Nevada)",
           "aliases": [
+            "Nevada",
             "Snowfall"
           ],
           "rarity": 0.4
@@ -844,8 +909,9 @@
       "answers": [
         {
           "id": "reaver",
-          "name": "Saqueador",
+          "name": "Reaver (Saqueador)",
           "aliases": [
+            "Saqueador",
             "Reaver",
             "Riva",
             "Saqueadora",
@@ -868,8 +934,9 @@
         },
         {
           "id": "elderflame",
-          "name": "Ancifogo",
+          "name": "Elderflame (Ancifogo)",
           "aliases": [
+            "Ancifogo",
             "Elderflame",
             "Dragão",
             "Dragon",
@@ -883,8 +950,9 @@
         },
         {
           "id": "prime",
-          "name": "Sublime",
+          "name": "Prime (Sublime)",
           "aliases": [
+            "Sublime",
             "Prime",
             "Praime",
             "Machado Prime",
@@ -1010,8 +1078,9 @@
         },
         {
           "id": "sovereign",
-          "name": "Soberania",
+          "name": "Sovereign (Soberania)",
           "aliases": [
+            "Soberania",
             "Sovereign",
             "Soberano",
             "Soberana",
@@ -1027,8 +1096,9 @@
         },
         {
           "id": "spectrum",
-          "name": "Espectro",
+          "name": "Spectrum (Espectro)",
           "aliases": [
+            "Espectro",
             "Spectrum",
             "Zedd",
             "Waveform",
@@ -1054,8 +1124,9 @@
         },
         {
           "id": "singularity",
-          "name": "Singularidade",
+          "name": "Singularity (Singularidade)",
           "aliases": [
+            "Singularidade",
             "Singularity",
             "Singularity Butterfly Knife",
             "Singularity Knife",
@@ -1068,8 +1139,9 @@
         },
         {
           "id": "recon",
-          "name": "Reconhecimento",
+          "name": "Recon (Reconhecimento)",
           "aliases": [
+            "Reconhecimento",
             "Recon",
             "Balisong Recon",
             "Recon Balisong",
@@ -1079,8 +1151,9 @@
         },
         {
           "id": "origem",
-          "name": "Origem",
+          "name": "Origin (Origem)",
           "aliases": [
+            "Origem",
             "Origin",
             "Crescent Blade",
             "Origin Crescent Blade",
@@ -1090,8 +1163,9 @@
         },
         {
           "id": "forsaken",
-          "name": "Lúgubre",
+          "name": "Forsaken (Lúgubre)",
           "aliases": [
+            "Lúgubre",
             "Forsaken",
             "Forsaken Ritual Blade",
             "Lâmina Cerimonial Lúgubre"
@@ -1100,8 +1174,9 @@
         },
         {
           "id": "ruination",
-          "name": "Ruína",
+          "name": "Ruination (Ruína)",
           "aliases": [
+            "Ruína",
             "Ruination",
             "Ruinação",
             "Broken Blade of the Ruined King",
@@ -1111,8 +1186,9 @@
         },
         {
           "id": "prelude",
-          "name": "Prelúdio do Caos",
+          "name": "Prelude to Chaos (Prelúdio do Caos)",
           "aliases": [
+            "Prelúdio do Caos",
             "Prelude to Chaos",
             "Prelude",
             "Prelúdio",
@@ -1128,8 +1204,9 @@
         },
         {
           "id": "xerofang",
-          "name": "Presa ZERØFANG",
+          "name": "XERØFANG (Presa ZERØFANG)",
           "aliases": [
+            "Presa ZERØFANG",
             "XERØFANG",
             "Xerofang",
             "Xerofan",
@@ -1140,8 +1217,9 @@
         },
         {
           "id": "sentinels",
-          "name": "Sentinelas da Luz",
+          "name": "Sentinels of Light (Sentinelas da Luz)",
           "aliases": [
+            "Sentinelas da Luz",
             "Sentinels of Light",
             "Sentinelas",
             "SoL",
@@ -1156,8 +1234,9 @@
         },
         {
           "id": "magepunk",
-          "name": "Magipunk",
+          "name": "Magepunk (Magipunk)",
           "aliases": [
+            "Magipunk",
             "Magepunk",
             "Magepunk Electroblade",
             "Shock Gauntlet",
@@ -1176,8 +1255,9 @@
         },
         {
           "id": "gaia",
-          "name": "Vingança de Gaia",
+          "name": "Gaia's Vengeance (Vingança de Gaia)",
           "aliases": [
+            "Vingança de Gaia",
             "Gaia's Vengeance",
             "Gaia",
             "Gaia's Wrath",
@@ -1192,8 +1272,9 @@
         },
         {
           "id": "mystbloom",
-          "name": "Floretérea",
+          "name": "Mystbloom (Floretérea)",
           "aliases": [
+            "Floretérea",
             "Mystbloom",
             "Mystbloom Kunai",
             "Mystbloom Fanblade",
@@ -1206,8 +1287,9 @@
         },
         {
           "id": "neptune",
-          "name": "Netuno",
+          "name": "Neptune (Netuno)",
           "aliases": [
+            "Netuno",
             "Neptune",
             "Neptune Anchor",
             "Âncora",
@@ -1232,8 +1314,9 @@
         },
         {
           "id": "doombringer",
-          "name": "Apocalíptica",
+          "name": "Doombringer (Apocalíptica)",
           "aliases": [
+            "Apocalíptica",
             "Doombringer",
             "Doombringer Battleaxe",
             "Machado de Batalha Apocalíptica"
@@ -1242,8 +1325,9 @@
         },
         {
           "id": "blackspyre",
-          "name": "Pináculo Sombrio",
+          "name": "Blackspyre (Pináculo Sombrio)",
           "aliases": [
+            "Pináculo Sombrio",
             "Blackspyre",
             "Blackspyre Divide",
             "Dualidade Pináculo Sombrio"
@@ -1261,8 +1345,9 @@
         },
         {
           "id": "bubblegum-deathwish",
-          "name": "Chiclete Mortífero",
+          "name": "Bubblegum Deathwish (Chiclete Mortífero)",
           "aliases": [
+            "Chiclete Mortífero",
             "Bubblegum Deathwish",
             "Bubblegum",
             "Chainsaw",
@@ -1274,8 +1359,9 @@
         },
         {
           "id": "solarstride",
-          "name": "Marcha Solar",
+          "name": "Solarstride (Marcha Solar)",
           "aliases": [
+            "Marcha Solar",
             "Solarstride",
             "Solarstride Flamethrower",
             "Lança-chamas",
@@ -1285,8 +1371,9 @@
         },
         {
           "id": "neo-frontier",
-          "name": "Neo Oeste",
+          "name": "Neo Frontier (Neo Oeste)",
           "aliases": [
+            "Neo Oeste",
             "Neo Frontier",
             "Neo Fronteira",
             "Neo Frontier Axe",
@@ -1302,8 +1389,9 @@
         },
         {
           "id": "rogue",
-          "name": "Renegado",
+          "name": "Rogue (Renegado)",
           "aliases": [
+            "Renegado",
             "Rogue",
             "Rogue Push Daggers",
             "Push Daggers",
@@ -1352,8 +1440,9 @@
         },
         {
           "id": "overdrive",
-          "name": "Sobrecarga",
+          "name": "Overdrive (Sobrecarga)",
           "aliases": [
+            "Sobrecarga",
             "Overdrive",
             "Overdrive Blade",
             "Espada Sobrecarga"
@@ -1380,8 +1469,9 @@
         },
         {
           "id": "divergence",
-          "name": "Divergência",
+          "name": "Divergence (Divergência)",
           "aliases": [
+            "Divergência",
             "Divergence",
             "Divergence Staff",
             "Cajado Divergência"
@@ -1390,8 +1480,9 @@
         },
         {
           "id": "phaseguard",
-          "name": "Proteção Fásica",
+          "name": "Phaseguard (Proteção Fásica)",
           "aliases": [
+            "Proteção Fásica",
             "Phaseguard",
             "Phaseguard Splitter",
             "Esfoladora Proteção Fásica"
@@ -1400,8 +1491,9 @@
         },
         {
           "id": "ora-by-onetap",
-          "name": "ORA por OneTap",
+          "name": "ORA by OneTap (ORA por OneTap)",
           "aliases": [
+            "ORA por OneTap",
             "ORA by OneTap",
             "ORA",
             "OneTap",
@@ -1422,8 +1514,9 @@
         },
         {
           "id": "ignite",
-          "name": "Flamejante",
+          "name": "Ignite (Flamejante)",
           "aliases": [
+            "Flamejante",
             "Ignite",
             "Ignite Fan",
             "Leque Ignite",
@@ -1433,8 +1526,9 @@
         },
         {
           "id": "black-market",
-          "name": "Mercado.Clandestino",
+          "name": "Black.Market (Mercado.Clandestino)",
           "aliases": [
+            "Mercado.Clandestino",
             "Black.Market",
             "Black.Market Butterfly Knife",
             "Canivete-Borboleta Mercado.Clandestino"
@@ -1443,8 +1537,9 @@
         },
         {
           "id": "xenohunter",
-          "name": "Xenocaçador",
+          "name": "Xenohunter (Xenocaçador)",
           "aliases": [
+            "Xenocaçador",
             "Xenohunter",
             "Xenohunter Knife",
             "Faca Xenocaçador"
@@ -1453,8 +1548,9 @@
         },
         {
           "id": "helix",
-          "name": "Serpentálica",
+          "name": "Helix (Serpentálica)",
           "aliases": [
+            "Serpentálica",
             "Helix",
             "Helix Daggers",
             "Adagas Serpentálica"
@@ -1463,8 +1559,9 @@
         },
         {
           "id": "holo-meridian",
-          "name": "Apogeu Sideral",
+          "name": "Holo Meridian (Apogeu Sideral)",
           "aliases": [
+            "Apogeu Sideral",
             "Holo Meridian",
             "Holoflare",
             "Flama Sideral"
@@ -1473,8 +1570,9 @@
         },
         {
           "id": "soulstrife",
-          "name": "Ceifador",
+          "name": "Soulstrife (Ceifador)",
           "aliases": [
+            "Ceifador",
             "Soulstrife",
             "Soulstrife Scythe",
             "Foice Ceifador"
@@ -1492,8 +1590,9 @@
       "answers": [
         {
           "id": "elderflame",
-          "name": "Ancifogo",
+          "name": "Elderflame (Ancifogo)",
           "aliases": [
+            "Ancifogo",
             "Elderflame",
             "Dragão",
             "Dragon",
@@ -1529,8 +1628,9 @@
         },
         {
           "id": "spectrum",
-          "name": "Espectro",
+          "name": "Spectrum (Espectro)",
           "aliases": [
+            "Espectro",
             "Spectrum",
             "Zedd"
           ],
@@ -1570,8 +1670,9 @@
         },
         {
           "id": "singularity",
-          "name": "Singularidade",
+          "name": "Singularity (Singularidade)",
           "aliases": [
+            "Singularidade",
             "Singularity",
             "Singularity 2.0",
             "Singularidade 2.0"
@@ -1589,8 +1690,9 @@
         },
         {
           "id": "prelude",
-          "name": "Prelúdio do Caos",
+          "name": "Prelude to Chaos (Prelúdio do Caos)",
           "aliases": [
+            "Prelúdio do Caos",
             "Prelude to Chaos",
             "Prelude",
             "Prelúdio",
@@ -1602,8 +1704,9 @@
         },
         {
           "id": "ruination",
-          "name": "Ruína",
+          "name": "Ruination (Ruína)",
           "aliases": [
+            "Ruína",
             "Ruination",
             "Ruinação"
           ],
@@ -1611,8 +1714,9 @@
         },
         {
           "id": "sentinels",
-          "name": "Sentinelas da Luz",
+          "name": "Sentinels of Light (Sentinelas da Luz)",
           "aliases": [
+            "Sentinelas da Luz",
             "Sentinels of Light",
             "Sentinelas",
             "SoL",
@@ -1631,8 +1735,9 @@
         },
         {
           "id": "mystbloom",
-          "name": "Floretérea",
+          "name": "Mystbloom (Floretérea)",
           "aliases": [
+            "Floretérea",
             "Mystbloom",
             "Mystbloom 2.0",
             "Floretérea 2.0"
@@ -1656,16 +1761,18 @@
         },
         {
           "id": "blackspyre",
-          "name": "Pináculo Sombrio",
+          "name": "Blackspyre (Pináculo Sombrio)",
           "aliases": [
+            "Pináculo Sombrio",
             "Blackspyre"
           ],
           "rarity": 1
         },
         {
           "id": "blackthorn",
-          "name": "Roseiral Sombrio",
+          "name": "Blackthorn (Roseiral Sombrio)",
           "aliases": [
+            "Roseiral Sombrio",
             "Blackthorn"
           ],
           "rarity": 0.5
@@ -1677,8 +1784,9 @@
         },
         {
           "id": "bubblegum-deathwish",
-          "name": "Chiclete Mortífero",
+          "name": "Bubblegum Deathwish (Chiclete Mortífero)",
           "aliases": [
+            "Chiclete Mortífero",
             "Bubblegum Deathwish",
             "Bubblegum",
             "Chiclete"
@@ -1703,16 +1811,18 @@
         },
         {
           "id": "divergence",
-          "name": "Divergência",
+          "name": "Divergence (Divergência)",
           "aliases": [
+            "Divergência",
             "Divergence"
           ],
           "rarity": 0.5
         },
         {
           "id": "dolmir-s-revenge",
-          "name": "Vingança de Dolmir",
+          "name": "Dolmir's Revenge (Vingança de Dolmir)",
           "aliases": [
+            "Vingança de Dolmir",
             "Dolmir's Revenge",
             "Dolmir"
           ],
@@ -1720,16 +1830,18 @@
         },
         {
           "id": "doombringer",
-          "name": "Apocalíptica",
+          "name": "Doombringer (Apocalíptica)",
           "aliases": [
+            "Apocalíptica",
             "Doombringer"
           ],
           "rarity": 0.5
         },
         {
           "id": "evori-dreamwings",
-          "name": "Asas Oníricas de Evori",
+          "name": "Evori Dreamwings (Asas Oníricas de Evori)",
           "aliases": [
+            "Asas Oníricas de Evori",
             "Evori Dreamwings",
             "Evori"
           ],
@@ -1742,8 +1854,9 @@
         },
         {
           "id": "holo-meridian",
-          "name": "Apogeu Sideral",
+          "name": "Holo Meridian (Apogeu Sideral)",
           "aliases": [
+            "Apogeu Sideral",
             "Holo Meridian"
           ],
           "rarity": 0.5
@@ -1755,8 +1868,9 @@
         },
         {
           "id": "neo-frontier",
-          "name": "Neo Oeste",
+          "name": "Neo Frontier (Neo Oeste)",
           "aliases": [
+            "Neo Oeste",
             "Neo Frontier",
             "Neo Fronteira",
             "Neo Frontier 2.0",
@@ -1771,8 +1885,9 @@
         },
         {
           "id": "ora-by-onetap",
-          "name": "ORA por OneTap",
+          "name": "ORA by OneTap (ORA por OneTap)",
           "aliases": [
+            "ORA por OneTap",
             "ORA by OneTap",
             "ORA",
             "OneTap"
@@ -1781,16 +1896,18 @@
         },
         {
           "id": "overdrive",
-          "name": "Sobrecarga",
+          "name": "Overdrive (Sobrecarga)",
           "aliases": [
+            "Sobrecarga",
             "Overdrive"
           ],
           "rarity": 1
         },
         {
           "id": "phaseguard",
-          "name": "Proteção Fásica",
+          "name": "Phaseguard (Proteção Fásica)",
           "aliases": [
+            "Proteção Fásica",
             "Phaseguard"
           ],
           "rarity": 1
@@ -1802,8 +1919,9 @@
         },
         {
           "id": "protocol-781-a",
-          "name": "Protocolo 781-A",
+          "name": "Protocol 781-A (Protocolo 781-A)",
           "aliases": [
+            "Protocolo 781-A",
             "Protocol 781-A",
             "Protocol",
             "Protocolo",
@@ -1813,8 +1931,9 @@
         },
         {
           "id": "rogue",
-          "name": "Renegado",
+          "name": "Rogue (Renegado)",
           "aliases": [
+            "Renegado",
             "Rogue"
           ],
           "rarity": 0.5
@@ -1922,8 +2041,9 @@
       "answers": [
         {
           "id": "prime",
-          "name": "Sublime",
+          "name": "Prime (Sublime)",
           "aliases": [
+            "Sublime",
             "Prime",
             "Praime",
             "Prime 2.0",
@@ -1942,8 +2062,9 @@
         },
         {
           "id": "reaver",
-          "name": "Saqueador",
+          "name": "Reaver (Saqueador)",
           "aliases": [
+            "Saqueador",
             "Reaver",
             "Riva",
             "Saqueadora",
@@ -1977,8 +2098,9 @@
         },
         {
           "id": "magepunk",
-          "name": "Magipunk",
+          "name": "Magepunk (Magipunk)",
           "aliases": [
+            "Magipunk",
             "Magepunk",
             "Magepunk 2.0",
             "Magipunk 2.0",
@@ -2007,8 +2129,9 @@
         },
         {
           "id": "sentinels-of-light",
-          "name": "Sentinelas da Luz",
+          "name": "Sentinels of Light (Sentinelas da Luz)",
           "aliases": [
+            "Sentinelas da Luz",
             "Sentinels of Light",
             "Sentinelas",
             "SoL",
@@ -2019,8 +2142,9 @@
         },
         {
           "id": "singularity",
-          "name": "Singularidade",
+          "name": "Singularity (Singularidade)",
           "aliases": [
+            "Singularidade",
             "Singularity",
             "Singularity 2.0",
             "Singularidade 2.0"
@@ -2038,8 +2162,9 @@
         },
         {
           "id": "prelude",
-          "name": "Prelúdio do Caos",
+          "name": "Prelude to Chaos (Prelúdio do Caos)",
           "aliases": [
+            "Prelúdio do Caos",
             "Prelude to Chaos",
             "Prelude",
             "Prelude to Chaos 2.0",
@@ -2050,8 +2175,9 @@
         },
         {
           "id": "neptune",
-          "name": "Netuno",
+          "name": "Neptune (Netuno)",
           "aliases": [
+            "Netuno",
             "Neptune",
             "Neptune 2.0",
             "Netuno 2.0",
@@ -2062,8 +2188,9 @@
         },
         {
           "id": "mystbloom",
-          "name": "Floretérea",
+          "name": "Mystbloom (Floretérea)",
           "aliases": [
+            "Floretérea",
             "Mystbloom",
             "Mystbloom 2.0",
             "Floretérea 2.0"
@@ -2072,8 +2199,9 @@
         },
         {
           "id": "neo-frontier",
-          "name": "Neo Oeste",
+          "name": "Neo Frontier (Neo Oeste)",
           "aliases": [
+            "Neo Oeste",
             "Neo Frontier",
             "Neo Fronteira",
             "Neo Frontier 2.0",
@@ -2091,8 +2219,9 @@
         },
         {
           "id": "smite",
-          "name": "Relâmpago",
+          "name": "Smite (Relâmpago)",
           "aliases": [
+            "Relâmpago",
             "Smite",
             "Smite 2.0",
             "Relâmpago 2.0"
@@ -2101,8 +2230,9 @@
         },
         {
           "id": "wasteland",
-          "name": "Desolação",
+          "name": "Wasteland (Desolação)",
           "aliases": [
+            "Desolação",
             "Wasteland",
             "Wasteland 2.0",
             "Desolação 2.0"
@@ -2111,8 +2241,9 @@
         },
         {
           "id": "galleria",
-          "name": "Galeria",
+          "name": "Galleria (Galeria)",
           "aliases": [
+            "Galeria",
             "Galleria",
             "Galleria 2.0",
             "Galeria 2.0"
@@ -2121,8 +2252,9 @@
         },
         {
           "id": "gaia",
-          "name": "Vingança de Gaia",
+          "name": "Gaia's Vengeance (Vingança de Gaia)",
           "aliases": [
+            "Vingança de Gaia",
             "Gaia's Vengeance",
             "Gaia",
             "Gaia's Vengeance 2.0",
@@ -2133,8 +2265,9 @@
         },
         {
           "id": "sovereign",
-          "name": "Soberania",
+          "name": "Sovereign (Soberania)",
           "aliases": [
+            "Soberania",
             "Sovereign",
             "Soberano",
             "Sovereign 2.0",
@@ -2144,8 +2277,9 @@
         },
         {
           "id": "prism",
-          "name": "Prismático",
+          "name": "Prism (Prismático)",
           "aliases": [
+            "Prismático",
             "Prism",
             "Prism II",
             "Prism 2",
@@ -2172,8 +2306,9 @@
         },
         {
           "id": "snowfall",
-          "name": "Nevada",
+          "name": "Snowfall (Nevada)",
           "aliases": [
+            "Nevada",
             "Snowfall"
           ],
           "rarity": 0.4
@@ -2194,8 +2329,9 @@
         },
         {
           "id": "spectrum",
-          "name": "Espectro",
+          "name": "Spectrum (Espectro)",
           "aliases": [
+            "Espectro",
             "Spectrum",
             "Zedd"
           ],
@@ -2208,8 +2344,9 @@
         },
         {
           "id": "reaver",
-          "name": "Saqueador",
+          "name": "Reaver (Saqueador)",
           "aliases": [
+            "Saqueador",
             "Reaver",
             "Riva",
             "Saqueadora",
@@ -2220,16 +2357,18 @@
         },
         {
           "id": "singularity",
-          "name": "Singularidade",
+          "name": "Singularity (Singularidade)",
           "aliases": [
+            "Singularidade",
             "Singularity"
           ],
           "rarity": 4.7
         },
         {
           "id": "ruination",
-          "name": "Ruína",
+          "name": "Ruination (Ruína)",
           "aliases": [
+            "Ruína",
             "Ruination",
             "Ruinação"
           ],
@@ -2259,8 +2398,9 @@
         },
         {
           "id": "protocol",
-          "name": "Protocolo 781-A",
+          "name": "Protocol 781-A (Protocolo 781-A)",
           "aliases": [
+            "Protocolo 781-A",
             "Protocol 781-A",
             "Protocol",
             "Protocolo",
@@ -2275,8 +2415,9 @@
         },
         {
           "id": "recon",
-          "name": "Reconhecimento",
+          "name": "Recon (Reconhecimento)",
           "aliases": [
+            "Reconhecimento",
             "Recon"
           ],
           "rarity": 1.5
@@ -2302,16 +2443,18 @@
         },
         {
           "id": "9-lives",
-          "name": "7 Vidas",
+          "name": "9 Lives (7 Vidas)",
           "aliases": [
+            "7 Vidas",
             "9 Lives"
           ],
           "rarity": 0.3
         },
         {
           "id": "abyssal",
-          "name": "Abissal",
+          "name": "Abyssal (Abissal)",
           "aliases": [
+            "Abissal",
             "Abyssal"
           ],
           "rarity": 0.3
@@ -2323,8 +2466,9 @@
         },
         {
           "id": "aperture",
-          "name": "Retrato",
+          "name": "Aperture (Retrato)",
           "aliases": [
+            "Retrato",
             "Aperture"
           ],
           "rarity": 0.3
@@ -2341,8 +2485,9 @@
         },
         {
           "id": "artisan",
-          "name": "Artesã",
+          "name": "Artisan (Artesã)",
           "aliases": [
+            "Artesã",
             "Artisan"
           ],
           "rarity": 0.3
@@ -2359,32 +2504,36 @@
         },
         {
           "id": "blackspyre",
-          "name": "Pináculo Sombrio",
+          "name": "Blackspyre (Pináculo Sombrio)",
           "aliases": [
+            "Pináculo Sombrio",
             "Blackspyre"
           ],
           "rarity": 0.9
         },
         {
           "id": "bolt",
-          "name": "Eletrizante",
+          "name": "Bolt (Eletrizante)",
           "aliases": [
+            "Eletrizante",
             "Bolt"
           ],
           "rarity": 0.5
         },
         {
           "id": "bound",
-          "name": "Imposição",
+          "name": "Bound (Imposição)",
           "aliases": [
+            "Imposição",
             "Bound"
           ],
           "rarity": 0.3
         },
         {
           "id": "bubblegum-deathwish",
-          "name": "Chiclete Mortífero",
+          "name": "Bubblegum Deathwish (Chiclete Mortífero)",
           "aliases": [
+            "Chiclete Mortífero",
             "Bubblegum Deathwish",
             "Bubblegum",
             "Chiclete"
@@ -2398,8 +2547,9 @@
         },
         {
           "id": "chromedek",
-          "name": "Cromatec",
+          "name": "Chromedek (Cromatec)",
           "aliases": [
+            "Cromatec",
             "Chromedek"
           ],
           "rarity": 0.3
@@ -2414,48 +2564,54 @@
         },
         {
           "id": "combat-crafts",
-          "name": "Arsenal Artesanal",
+          "name": "Combat Crafts (Arsenal Artesanal)",
           "aliases": [
+            "Arsenal Artesanal",
             "Combat Crafts"
           ],
           "rarity": 0.3
         },
         {
           "id": "composite",
-          "name": "Beligerante",
+          "name": "Composite (Beligerante)",
           "aliases": [
+            "Beligerante",
             "Composite"
           ],
           "rarity": 0.3
         },
         {
           "id": "convergence",
-          "name": "Convergência",
+          "name": "Convergence (Convergência)",
           "aliases": [
+            "Convergência",
             "Convergence"
           ],
           "rarity": 0.3
         },
         {
           "id": "daydreams",
-          "name": "Devaneios",
+          "name": "Daydreams (Devaneios)",
           "aliases": [
+            "Devaneios",
             "Daydreams"
           ],
           "rarity": 0.3
         },
         {
           "id": "doodle-buds",
-          "name": "Rabisquinhos",
+          "name": "Doodle Buds (Rabisquinhos)",
           "aliases": [
+            "Rabisquinhos",
             "Doodle Buds"
           ],
           "rarity": 0.5
         },
         {
           "id": "doom-wing",
-          "name": "Asa Soturna",
+          "name": "Doom Wing (Asa Soturna)",
           "aliases": [
+            "Asa Soturna",
             "Doom Wing",
             "Doom Wings"
           ],
@@ -2463,16 +2619,18 @@
         },
         {
           "id": "doombringer",
-          "name": "Apocalíptica",
+          "name": "Doombringer (Apocalíptica)",
           "aliases": [
+            "Apocalíptica",
             "Doombringer"
           ],
           "rarity": 0.7
         },
         {
           "id": "dragon-gate",
-          "name": "Ondulação Dracônica",
+          "name": "Dragon Gate (Ondulação Dracônica)",
           "aliases": [
+            "Ondulação Dracônica",
             "Dragon Gate",
             "Portão do Dragão"
           ],
@@ -2480,24 +2638,27 @@
         },
         {
           "id": "emberclad",
-          "name": "Embrasada",
+          "name": "Emberclad (Embrasada)",
           "aliases": [
+            "Embrasada",
             "Emberclad"
           ],
           "rarity": 0.3
         },
         {
           "id": "fortune-s-hand",
-          "name": "Cartomancia",
+          "name": "Fortune's Hand (Cartomancia)",
           "aliases": [
+            "Cartomancia",
             "Fortune's Hand"
           ],
           "rarity": 0.3
         },
         {
           "id": "gaia-s-vengeance",
-          "name": "Vingança de Gaia",
+          "name": "Gaia's Vengeance (Vingança de Gaia)",
           "aliases": [
+            "Vingança de Gaia",
             "Gaia's Vengeance",
             "Gaia",
             "Gaia's Vengeance 2.0",
@@ -2508,24 +2669,27 @@
         },
         {
           "id": "galleria",
-          "name": "Galeria",
+          "name": "Galleria (Galeria)",
           "aliases": [
+            "Galeria",
             "Galleria"
           ],
           "rarity": 0.3
         },
         {
           "id": "heartseeker",
-          "name": "Arrasa-Corações",
+          "name": "Heartseeker (Arrasa-Corações)",
           "aliases": [
+            "Arrasa-Corações",
             "Heartseeker"
           ],
           "rarity": 0.3
         },
         {
           "id": "helix",
-          "name": "Serpentálica",
+          "name": "Helix (Serpentálica)",
           "aliases": [
+            "Serpentálica",
             "Helix"
           ],
           "rarity": 0.5
@@ -2540,56 +2704,63 @@
         },
         {
           "id": "hieroscape",
-          "name": "Ilumiglifo",
+          "name": "Hieroscape (Ilumiglifo)",
           "aliases": [
+            "Ilumiglifo",
             "Hieroscape"
           ],
           "rarity": 0.3
         },
         {
           "id": "hue-shift",
-          "name": "Matizes",
+          "name": "Hue Shift (Matizes)",
           "aliases": [
+            "Matizes",
             "Hue Shift"
           ],
           "rarity": 0.3
         },
         {
           "id": "infinity",
-          "name": "Infinito",
+          "name": "Infinity (Infinito)",
           "aliases": [
+            "Infinito",
             "Infinity"
           ],
           "rarity": 0.3
         },
         {
           "id": "insidious",
-          "name": "Angústia",
+          "name": "Insidious (Angústia)",
           "aliases": [
+            "Angústia",
             "Insidious"
           ],
           "rarity": 0.3
         },
         {
           "id": "interhelm",
-          "name": "Intercosmos",
+          "name": "Interhelm (Intercosmos)",
           "aliases": [
+            "Intercosmos",
             "Interhelm"
           ],
           "rarity": 0.3
         },
         {
           "id": "jellybeam",
-          "name": "Gominhas",
+          "name": "Jellybeam (Gominhas)",
           "aliases": [
+            "Gominhas",
             "Jellybeam"
           ],
           "rarity": 0.3
         },
         {
           "id": "kohaku-matsuba",
-          "name": "Kohaku e Matsuba",
+          "name": "Kohaku & Matsuba (Kohaku e Matsuba)",
           "aliases": [
+            "Kohaku e Matsuba",
             "Kohaku & Matsuba",
             "Kohaku"
           ],
@@ -2597,24 +2768,27 @@
         },
         {
           "id": "last-stop",
-          "name": "Última Parada",
+          "name": "Last Stop (Última Parada)",
           "aliases": [
+            "Última Parada",
             "Last Stop"
           ],
           "rarity": 0.3
         },
         {
           "id": "lightwave",
-          "name": "Cintilante",
+          "name": "Lightwave (Cintilante)",
           "aliases": [
+            "Cintilante",
             "Lightwave"
           ],
           "rarity": 0.3
         },
         {
           "id": "magepunk",
-          "name": "Magipunk",
+          "name": "Magepunk (Magipunk)",
           "aliases": [
+            "Magipunk",
             "Magepunk",
             "Magepunk 3.0",
             "Magipunk 3.0"
@@ -2628,40 +2802,45 @@
         },
         {
           "id": "montage",
-          "name": "Prismatoide",
+          "name": "Montage (Prismatoide)",
           "aliases": [
+            "Prismatoide",
             "Montage"
           ],
           "rarity": 0.3
         },
         {
           "id": "mystbloom",
-          "name": "Floretérea",
+          "name": "Mystbloom (Floretérea)",
           "aliases": [
+            "Floretérea",
             "Mystbloom"
           ],
           "rarity": 1.3
         },
         {
           "id": "nanomight",
-          "name": "Nanopoder",
+          "name": "Nanomight (Nanopoder)",
           "aliases": [
+            "Nanopoder",
             "Nanomight"
           ],
           "rarity": 0.3
         },
         {
           "id": "nebula",
-          "name": "Nebulosa",
+          "name": "Nebula (Nebulosa)",
           "aliases": [
+            "Nebulosa",
             "Nebula"
           ],
           "rarity": 0.7
         },
         {
           "id": "neo-frontier",
-          "name": "Neo Oeste",
+          "name": "Neo Frontier (Neo Oeste)",
           "aliases": [
+            "Neo Oeste",
             "Neo Frontier",
             "Neo Fronteira"
           ],
@@ -2669,8 +2848,9 @@
         },
         {
           "id": "neptune",
-          "name": "Netuno",
+          "name": "Neptune (Netuno)",
           "aliases": [
+            "Netuno",
             "Neptune",
             "Neptune 2.0",
             "Netuno 2.0",
@@ -2686,8 +2866,9 @@
         },
         {
           "id": "ora-by-onetap",
-          "name": "ORA por OneTap",
+          "name": "ORA by OneTap (ORA por OneTap)",
           "aliases": [
+            "ORA por OneTap",
             "ORA by OneTap",
             "ORA",
             "OneTap"
@@ -2701,16 +2882,18 @@
         },
         {
           "id": "overlay",
-          "name": "Vintage Tec",
+          "name": "Overlay (Vintage Tec)",
           "aliases": [
+            "Vintage Tec",
             "Overlay"
           ],
           "rarity": 0.3
         },
         {
           "id": "perch",
-          "name": "Felinidade",
+          "name": "Perch (Felinidade)",
           "aliases": [
+            "Felinidade",
             "Perch"
           ],
           "rarity": 0.3
@@ -2730,8 +2913,9 @@
         },
         {
           "id": "prelude-to-chaos",
-          "name": "Prelúdio do Caos",
+          "name": "Prelude to Chaos (Prelúdio do Caos)",
           "aliases": [
+            "Prelúdio do Caos",
             "Prelude to Chaos",
             "Prelude",
             "Prelúdio",
@@ -2743,8 +2927,9 @@
         },
         {
           "id": "prime",
-          "name": "Sublime",
+          "name": "Prime (Sublime)",
           "aliases": [
+            "Sublime",
             "Prime",
             "Praime",
             "Prime 2.0",
@@ -2762,8 +2947,9 @@
         },
         {
           "id": "prism",
-          "name": "Prismático",
+          "name": "Prism (Prismático)",
           "aliases": [
+            "Prismático",
             "Prism",
             "Prisma"
           ],
@@ -2771,8 +2957,9 @@
         },
         {
           "id": "radiant-crisis-001",
-          "name": "Crise Radiante 001",
+          "name": "Radiant Crisis 001 (Crise Radiante 001)",
           "aliases": [
+            "Crise Radiante 001",
             "Radiant Crisis 001",
             "Radiant Crisis"
           ],
@@ -2794,8 +2981,9 @@
         },
         {
           "id": "reverie",
-          "name": "Vitral",
+          "name": "Reverie (Vitral)",
           "aliases": [
+            "Vitral",
             "Reverie"
           ],
           "rarity": 0.3
@@ -2812,8 +3000,9 @@
         },
         {
           "id": "rush",
-          "name": "Corrida",
+          "name": "Rush (Corrida)",
           "aliases": [
+            "Corrida",
             "Rush"
           ],
           "rarity": 0.3
@@ -2825,8 +3014,9 @@
         },
         {
           "id": "sentinels-of-light",
-          "name": "Sentinelas da Luz",
+          "name": "Sentinels of Light (Sentinelas da Luz)",
           "aliases": [
+            "Sentinelas da Luz",
             "Sentinels of Light",
             "Sentinelas",
             "SoL",
@@ -2837,40 +3027,45 @@
         },
         {
           "id": "serenity",
-          "name": "Serenidade",
+          "name": "Serenity (Serenidade)",
           "aliases": [
+            "Serenidade",
             "Serenity"
           ],
           "rarity": 0.3
         },
         {
           "id": "shellspire",
-          "name": "Conchespiral",
+          "name": "Shellspire (Conchespiral)",
           "aliases": [
+            "Conchespiral",
             "Shellspire"
           ],
           "rarity": 0.3
         },
         {
           "id": "silvanus",
-          "name": "Bosque Místico",
+          "name": "Silvanus (Bosque Místico)",
           "aliases": [
+            "Bosque Místico",
             "Silvanus"
           ],
           "rarity": 0.3
         },
         {
           "id": "smite",
-          "name": "Relâmpago",
+          "name": "Smite (Relâmpago)",
           "aliases": [
+            "Relâmpago",
             "Smite"
           ],
           "rarity": 0.3
         },
         {
           "id": "snowfall",
-          "name": "Nevada",
+          "name": "Snowfall (Nevada)",
           "aliases": [
+            "Nevada",
             "Snowfall"
           ],
           "rarity": 0.3
@@ -2882,24 +3077,27 @@
         },
         {
           "id": "solarium",
-          "name": "Solário",
+          "name": "Solarium (Solário)",
           "aliases": [
+            "Solário",
             "Solarium"
           ],
           "rarity": 0.3
         },
         {
           "id": "soulstrife",
-          "name": "Ceifador",
+          "name": "Soulstrife (Ceifador)",
           "aliases": [
+            "Ceifador",
             "Soulstrife"
           ],
           "rarity": 0.5
         },
         {
           "id": "sovereign",
-          "name": "Soberania",
+          "name": "Sovereign (Soberania)",
           "aliases": [
+            "Soberania",
             "Sovereign",
             "Soberano",
             "Soberana",
@@ -2915,24 +3113,27 @@
         },
         {
           "id": "switchback",
-          "name": "Travessia",
+          "name": "Switchback (Travessia)",
           "aliases": [
+            "Travessia",
             "Switchback"
           ],
           "rarity": 0.3
         },
         {
           "id": "tactiplay",
-          "name": "Agentinhos",
+          "name": "Tactiplay (Agentinhos)",
           "aliases": [
+            "Agentinhos",
             "Tactiplay"
           ],
           "rarity": 0.3
         },
         {
           "id": "task-force-809",
-          "name": "Força-Tarefa 809",
+          "name": "Task Force 809 (Força-Tarefa 809)",
           "aliases": [
+            "Força-Tarefa 809",
             "Task Force 809",
             "TF 809",
             "Task Force"
@@ -2941,8 +3142,9 @@
         },
         {
           "id": "team-ace",
-          "name": "Ás na Manga",
+          "name": "Team Ace (Ás na Manga)",
           "aliases": [
+            "Ás na Manga",
             "Team Ace"
           ],
           "rarity": 0.3
@@ -2959,8 +3161,9 @@
         },
         {
           "id": "undercity",
-          "name": "Suburbano",
+          "name": "Undercity (Suburbano)",
           "aliases": [
+            "Suburbano",
             "Undercity"
           ],
           "rarity": 0.4
@@ -2978,16 +3181,18 @@
         },
         {
           "id": "velocity",
-          "name": "Velocidade",
+          "name": "Velocity (Velocidade)",
           "aliases": [
+            "Velocidade",
             "Velocity"
           ],
           "rarity": 0.3
         },
         {
           "id": "wasteland",
-          "name": "Desolação",
+          "name": "Wasteland (Desolação)",
           "aliases": [
+            "Desolação",
             "Wasteland",
             "Wasteland 2.0",
             "Desolação 2.0"
@@ -2996,32 +3201,36 @@
         },
         {
           "id": "winterwunderland",
-          "name": "Paraíso Invernal",
+          "name": "Winterwunderland (Paraíso Invernal)",
           "aliases": [
+            "Paraíso Invernal",
             "Winterwunderland"
           ],
           "rarity": 0.3
         },
         {
           "id": "xenohunter",
-          "name": "Xenocaçador",
+          "name": "Xenohunter (Xenocaçador)",
           "aliases": [
+            "Xenocaçador",
             "Xenohunter"
           ],
           "rarity": 0.7
         },
         {
           "id": "nanobreak",
-          "name": "Nanofissura",
+          "name": "Nanobreak (Nanofissura)",
           "aliases": [
+            "Nanofissura",
             "Nanobreak"
           ],
           "rarity": 0.3
         },
         {
           "id": "tacti-guild",
-          "name": "Guilda Tática",
+          "name": "Tacti-Guild (Guilda Tática)",
           "aliases": [
+            "Guilda Tática",
             "Tacti-Guild"
           ],
           "rarity": 0.3
@@ -3037,8 +3246,9 @@
       "answers": [
         {
           "id": "elderflame",
-          "name": "Ancifogo",
+          "name": "Elderflame (Ancifogo)",
           "aliases": [
+            "Ancifogo",
             "Elderflame",
             "Dragão",
             "Dragon",
@@ -3049,8 +3259,9 @@
         },
         {
           "id": "reaver",
-          "name": "Saqueador",
+          "name": "Reaver (Saqueador)",
           "aliases": [
+            "Saqueador",
             "Reaver",
             "Riva",
             "Saqueadora"
@@ -3092,8 +3303,9 @@
         },
         {
           "id": "forsaken",
-          "name": "Lúgubre",
+          "name": "Forsaken (Lúgubre)",
           "aliases": [
+            "Lúgubre",
             "Forsaken"
           ],
           "rarity": 4.5
@@ -3105,8 +3317,9 @@
         },
         {
           "id": "origin",
-          "name": "Origem",
+          "name": "Origin (Origem)",
           "aliases": [
+            "Origem",
             "Origin"
           ],
           "rarity": 2.0
@@ -3124,8 +3337,9 @@
         },
         {
           "id": "aerosol",
-          "name": "Pulverizante",
+          "name": "Aerosol (Pulverizante)",
           "aliases": [
+            "Pulverizante",
             "Aerosol"
           ],
           "rarity": 0.3
@@ -3137,8 +3351,9 @@
         },
         {
           "id": "bubblegum-deathwish",
-          "name": "Chiclete Mortífero",
+          "name": "Bubblegum Deathwish (Chiclete Mortífero)",
           "aliases": [
+            "Chiclete Mortífero",
             "Bubblegum Deathwish",
             "Bubblegum",
             "Chiclete"
@@ -3147,8 +3362,9 @@
         },
         {
           "id": "cavalier",
-          "name": "Cavalaria",
+          "name": "Cavalier (Cavalaria)",
           "aliases": [
+            "Cavalaria",
             "Cavalier"
           ],
           "rarity": 0.4
@@ -3160,48 +3376,54 @@
         },
         {
           "id": "convex",
-          "name": "Convexo",
+          "name": "Convex (Convexo)",
           "aliases": [
+            "Convexo",
             "Convex"
           ],
           "rarity": 0.3
         },
         {
           "id": "cryostasis",
-          "name": "Criostase",
+          "name": "Cryostasis (Criostase)",
           "aliases": [
+            "Criostase",
             "Cryostasis"
           ],
           "rarity": 0.6
         },
         {
           "id": "daydreams",
-          "name": "Devaneios",
+          "name": "Daydreams (Devaneios)",
           "aliases": [
+            "Devaneios",
             "Daydreams"
           ],
           "rarity": 0.3
         },
         {
           "id": "divergence",
-          "name": "Divergência",
+          "name": "Divergence (Divergência)",
           "aliases": [
+            "Divergência",
             "Divergence"
           ],
           "rarity": 0.8
         },
         {
           "id": "endeavour",
-          "name": "Missão Espacial",
+          "name": "Endeavour (Missão Espacial)",
           "aliases": [
+            "Missão Espacial",
             "Endeavour"
           ],
           "rarity": 0.3
         },
         {
           "id": "galleria",
-          "name": "Galeria",
+          "name": "Galleria (Galeria)",
           "aliases": [
+            "Galeria",
             "Galleria",
             "Galleria 2.0",
             "Galeria 2.0"
@@ -3210,24 +3432,27 @@
         },
         {
           "id": "genesis",
-          "name": "Gênese",
+          "name": "Genesis (Gênese)",
           "aliases": [
+            "Gênese",
             "Genesis"
           ],
           "rarity": 0.4
         },
         {
           "id": "gourmand",
-          "name": "Gourmet",
+          "name": "Gourmand (Gourmet)",
           "aliases": [
+            "Gourmet",
             "Gourmand"
           ],
           "rarity": 0.3
         },
         {
           "id": "gravitational-uranium-neuroblaster",
-          "name": "Anti-Radio-Matéria Atomizador",
+          "name": "Gravitational Uranium Neuroblaster (Anti-Radio-Matéria Atomizador)",
           "aliases": [
+            "Anti-Radio-Matéria Atomizador",
             "Gravitational Uranium Neuroblaster",
             "GUN",
             "Neuroblaster",
@@ -3237,16 +3462,18 @@
         },
         {
           "id": "haloform",
-          "name": "Haloforme",
+          "name": "Haloform (Haloforme)",
           "aliases": [
+            "Haloforme",
             "Haloform"
           ],
           "rarity": 0.3
         },
         {
           "id": "heartbreaker",
-          "name": "Assola-Corações",
+          "name": "Heartbreaker (Assola-Corações)",
           "aliases": [
+            "Assola-Corações",
             "Heartbreaker"
           ],
           "rarity": 0.3
@@ -3261,8 +3488,9 @@
         },
         {
           "id": "holo-meridian",
-          "name": "Apogeu Sideral",
+          "name": "Holo Meridian (Apogeu Sideral)",
           "aliases": [
+            "Apogeu Sideral",
             "Holo Meridian"
           ],
           "rarity": 0.8
@@ -3274,24 +3502,27 @@
         },
         {
           "id": "infantry",
-          "name": "Infantaria",
+          "name": "Infantry (Infantaria)",
           "aliases": [
+            "Infantaria",
             "Infantry"
           ],
           "rarity": 0.3
         },
         {
           "id": "intergrade",
-          "name": "Intermedial",
+          "name": "Intergrade (Intermedial)",
           "aliases": [
+            "Intermedial",
             "Intergrade"
           ],
           "rarity": 0.3
         },
         {
           "id": "iridian-thorn",
-          "name": "Espinho Iridescente",
+          "name": "Iridian Thorn (Espinho Iridescente)",
           "aliases": [
+            "Espinho Iridescente",
             "Iridian Thorn"
           ],
           "rarity": 0.4
@@ -3303,16 +3534,18 @@
         },
         {
           "id": "keepsake",
-          "name": "Lembrancinha",
+          "name": "Keepsake (Lembrancinha)",
           "aliases": [
+            "Lembrancinha",
             "Keepsake"
           ],
           "rarity": 0.3
         },
         {
           "id": "kohaku-matsuba",
-          "name": "Kohaku e Matsuba",
+          "name": "Kohaku & Matsuba (Kohaku e Matsuba)",
           "aliases": [
+            "Kohaku e Matsuba",
             "Kohaku & Matsuba",
             "Kohaku"
           ],
@@ -3325,16 +3558,18 @@
         },
         {
           "id": "luxe",
-          "name": "Luxo",
+          "name": "Luxe (Luxo)",
           "aliases": [
+            "Luxo",
             "Luxe"
           ],
           "rarity": 0.3
         },
         {
           "id": "magepunk",
-          "name": "Magipunk",
+          "name": "Magepunk (Magipunk)",
           "aliases": [
+            "Magipunk",
             "Magepunk",
             "Magepunk 2.0",
             "Magipunk 2.0"
@@ -3357,8 +3592,9 @@
         },
         {
           "id": "mystbloom",
-          "name": "Floretérea",
+          "name": "Mystbloom (Floretérea)",
           "aliases": [
+            "Floretérea",
             "Mystbloom"
           ],
           "rarity": 1
@@ -3370,8 +3606,9 @@
         },
         {
           "id": "ora-by-onetap",
-          "name": "ORA por OneTap",
+          "name": "ORA by OneTap (ORA por OneTap)",
           "aliases": [
+            "ORA por OneTap",
             "ORA by OneTap",
             "ORA",
             "OneTap"
@@ -3380,8 +3617,9 @@
         },
         {
           "id": "prelude-to-chaos",
-          "name": "Prelúdio do Caos",
+          "name": "Prelude to Chaos (Prelúdio do Caos)",
           "aliases": [
+            "Prelúdio do Caos",
             "Prelude to Chaos",
             "Prelude",
             "Prelúdio"
@@ -3390,8 +3628,9 @@
         },
         {
           "id": "prism",
-          "name": "Prismático",
+          "name": "Prism (Prismático)",
           "aliases": [
+            "Prismático",
             "Prism",
             "Prisma"
           ],
@@ -3408,32 +3647,36 @@
         },
         {
           "id": "red-alert",
-          "name": "Alerta Vermelho",
+          "name": "Red Alert (Alerta Vermelho)",
           "aliases": [
+            "Alerta Vermelho",
             "Red Alert"
           ],
           "rarity": 0.3
         },
         {
           "id": "retrowave",
-          "name": "Onda Retrô",
+          "name": "Retrowave (Onda Retrô)",
           "aliases": [
+            "Onda Retrô",
             "Retrowave"
           ],
           "rarity": 0.3
         },
         {
           "id": "rogue",
-          "name": "Renegado",
+          "name": "Rogue (Renegado)",
           "aliases": [
+            "Renegado",
             "Rogue"
           ],
           "rarity": 0.8
         },
         {
           "id": "sentinels-of-light",
-          "name": "Sentinelas da Luz",
+          "name": "Sentinels of Light (Sentinelas da Luz)",
           "aliases": [
+            "Sentinelas da Luz",
             "Sentinels of Light",
             "Sentinelas",
             "SoL"
@@ -3442,16 +3685,18 @@
         },
         {
           "id": "silvanus",
-          "name": "Bosque Místico",
+          "name": "Silvanus (Bosque Místico)",
           "aliases": [
+            "Bosque Místico",
             "Silvanus"
           ],
           "rarity": 0.4
         },
         {
           "id": "spitfire",
-          "name": "Cospe-Fogo",
+          "name": "Spitfire (Cospe-Fogo)",
           "aliases": [
+            "Cospe-Fogo",
             "Spitfire"
           ],
           "rarity": 0.3
@@ -3466,40 +3711,45 @@
         },
         {
           "id": "stormborne",
-          "name": "Tempestuosa",
+          "name": "Stormborne (Tempestuosa)",
           "aliases": [
+            "Tempestuosa",
             "Stormborne"
           ],
           "rarity": 0.3
         },
         {
           "id": "striker",
-          "name": "Artilheira",
+          "name": "Striker (Artilheira)",
           "aliases": [
+            "Artilheira",
             "Striker"
           ],
           "rarity": 0.3
         },
         {
           "id": "tacti-treat",
-          "name": "Frutática",
+          "name": "Tacti-Treat (Frutática)",
           "aliases": [
+            "Frutática",
             "Tacti-Treat"
           ],
           "rarity": 0.3
         },
         {
           "id": "team-ace",
-          "name": "Ás na Manga",
+          "name": "Team Ace (Ás na Manga)",
           "aliases": [
+            "Ás na Manga",
             "Team Ace"
           ],
           "rarity": 0.4
         },
         {
           "id": "tethered-realms",
-          "name": "Reinos Vinculados",
+          "name": "Tethered Realms (Reinos Vinculados)",
           "aliases": [
+            "Reinos Vinculados",
             "Tethered Realms",
             "Tethered"
           ],
@@ -3512,8 +3762,9 @@
         },
         {
           "id": "tilde",
-          "name": "Tildante",
+          "name": "Tilde (Tildante)",
           "aliases": [
+            "Tildante",
             "Tilde"
           ],
           "rarity": 0.4
@@ -3525,8 +3776,9 @@
         },
         {
           "id": "valiant-hero",
-          "name": "Herói Valoroso",
+          "name": "Valiant Hero (Herói Valoroso)",
           "aliases": [
+            "Herói Valoroso",
             "Valiant Hero",
             "Herói Valente",
             "Valiant"
@@ -3544,16 +3796,18 @@
         },
         {
           "id": "frequency",
-          "name": "Frequência",
+          "name": "Frequency (Frequência)",
           "aliases": [
+            "Frequência",
             "Frequency"
           ],
           "rarity": 0.3
         },
         {
           "id": "intertwine",
-          "name": "Entrelaço",
+          "name": "Intertwine (Entrelaço)",
           "aliases": [
+            "Entrelaço",
             "Intertwine"
           ],
           "rarity": 0.3
@@ -3577,8 +3831,9 @@
         },
         {
           "id": "reaver",
-          "name": "Saqueador",
+          "name": "Reaver (Saqueador)",
           "aliases": [
+            "Saqueador",
             "Reaver",
             "Riva",
             "Saqueadora"
@@ -3592,8 +3847,9 @@
         },
         {
           "id": "sentinels",
-          "name": "Sentinelas da Luz",
+          "name": "Sentinels of Light (Sentinelas da Luz)",
           "aliases": [
+            "Sentinelas da Luz",
             "Sentinels of Light",
             "Sentinelas",
             "SoL"
@@ -3602,8 +3858,9 @@
         },
         {
           "id": "singularity",
-          "name": "Singularidade",
+          "name": "Singularity (Singularidade)",
           "aliases": [
+            "Singularidade",
             "Singularity"
           ],
           "rarity": 4.0
@@ -3620,8 +3877,9 @@
         },
         {
           "id": "magepunk",
-          "name": "Magipunk",
+          "name": "Magepunk (Magipunk)",
           "aliases": [
+            "Magipunk",
             "Magepunk",
             "Magepunk 2.0",
             "Magipunk 2.0"
@@ -3640,8 +3898,9 @@
         },
         {
           "id": "neofrontier",
-          "name": "Neo Oeste",
+          "name": "Neo Frontier (Neo Oeste)",
           "aliases": [
+            "Neo Oeste",
             "Neo Frontier",
             "Neo Fronteira"
           ],
@@ -3665,8 +3924,9 @@
         },
         {
           "id": "abyssal",
-          "name": "Abissal",
+          "name": "Abyssal (Abissal)",
           "aliases": [
+            "Abissal",
             "Abyssal"
           ],
           "rarity": 0.4
@@ -3693,24 +3953,27 @@
         },
         {
           "id": "aristocrat",
-          "name": "Aristocrata",
+          "name": "Aristocrat (Aristocrata)",
           "aliases": [
+            "Aristocrata",
             "Aristocrat"
           ],
           "rarity": 0.4
         },
         {
           "id": "blackspyre",
-          "name": "Pináculo Sombrio",
+          "name": "Blackspyre (Pináculo Sombrio)",
           "aliases": [
+            "Pináculo Sombrio",
             "Blackspyre"
           ],
           "rarity": 1
         },
         {
           "id": "bubblegum-deathwish",
-          "name": "Chiclete Mortífero",
+          "name": "Bubblegum Deathwish (Chiclete Mortífero)",
           "aliases": [
+            "Chiclete Mortífero",
             "Bubblegum Deathwish",
             "Bubblegum",
             "Chiclete"
@@ -3719,40 +3982,45 @@
         },
         {
           "id": "cloudweaver",
-          "name": "Tecenuvens",
+          "name": "Cloudweaver (Tecenuvens)",
           "aliases": [
+            "Tecenuvens",
             "Cloudweaver"
           ],
           "rarity": 0.3
         },
         {
           "id": "composite",
-          "name": "Beligerante",
+          "name": "Composite (Beligerante)",
           "aliases": [
+            "Beligerante",
             "Composite"
           ],
           "rarity": 0.4
         },
         {
           "id": "convex",
-          "name": "Convexo",
+          "name": "Convex (Convexo)",
           "aliases": [
+            "Convexo",
             "Convex"
           ],
           "rarity": 0.3
         },
         {
           "id": "crimsonbeast",
-          "name": "Fera Incendiária",
+          "name": "Crimsonbeast (Fera Incendiária)",
           "aliases": [
+            "Fera Incendiária",
             "Crimsonbeast"
           ],
           "rarity": 0.6
         },
         {
           "id": "doombringer",
-          "name": "Apocalíptica",
+          "name": "Doombringer (Apocalíptica)",
           "aliases": [
+            "Apocalíptica",
             "Doombringer"
           ],
           "rarity": 0.8
@@ -3764,8 +4032,9 @@
         },
         {
           "id": "heartbreaker",
-          "name": "Assola-Corações",
+          "name": "Heartbreaker (Assola-Corações)",
           "aliases": [
+            "Assola-Corações",
             "Heartbreaker"
           ],
           "rarity": 0.3
@@ -3780,16 +4049,18 @@
         },
         {
           "id": "holo-meridian",
-          "name": "Apogeu Sideral",
+          "name": "Holo Meridian (Apogeu Sideral)",
           "aliases": [
+            "Apogeu Sideral",
             "Holo Meridian"
           ],
           "rarity": 0.8
         },
         {
           "id": "immortalized",
-          "name": "Imortalizados",
+          "name": "Immortalized (Imortalizados)",
           "aliases": [
+            "Imortalizados",
             "Immortalized",
             "Imortalizado",
             "Imortalizada"
@@ -3803,8 +4074,9 @@
         },
         {
           "id": "iridian-thorn",
-          "name": "Espinho Iridescente",
+          "name": "Iridian Thorn (Espinho Iridescente)",
           "aliases": [
+            "Espinho Iridescente",
             "Iridian Thorn"
           ],
           "rarity": 0.4
@@ -3816,8 +4088,9 @@
         },
         {
           "id": "keys-to-elysium",
-          "name": "Portões do Elísio",
+          "name": "Keys to Elysium (Portões do Elísio)",
           "aliases": [
+            "Portões do Elísio",
             "Keys to Elysium",
             "Elysium"
           ],
@@ -3825,16 +4098,18 @@
         },
         {
           "id": "last-stop",
-          "name": "Última Parada",
+          "name": "Last Stop (Última Parada)",
           "aliases": [
+            "Última Parada",
             "Last Stop"
           ],
           "rarity": 0.3
         },
         {
           "id": "lightwave",
-          "name": "Cintilante",
+          "name": "Lightwave (Cintilante)",
           "aliases": [
+            "Cintilante",
             "Lightwave"
           ],
           "rarity": 0.3
@@ -3851,32 +4126,36 @@
         },
         {
           "id": "moon-scout",
-          "name": "Patrulha Lunar",
+          "name": "Moon Scout (Patrulha Lunar)",
           "aliases": [
+            "Patrulha Lunar",
             "Moon Scout"
           ],
           "rarity": 0.3
         },
         {
           "id": "mystbloom",
-          "name": "Floretérea",
+          "name": "Mystbloom (Floretérea)",
           "aliases": [
+            "Floretérea",
             "Mystbloom"
           ],
           "rarity": 1.5
         },
         {
           "id": "nebula",
-          "name": "Nebulosa",
+          "name": "Nebula (Nebulosa)",
           "aliases": [
+            "Nebulosa",
             "Nebula"
           ],
           "rarity": 0.8
         },
         {
           "id": "ora-by-onetap",
-          "name": "ORA por OneTap",
+          "name": "ORA by OneTap (ORA por OneTap)",
           "aliases": [
+            "ORA por OneTap",
             "ORA by OneTap",
             "ORA",
             "OneTap"
@@ -3885,16 +4164,18 @@
         },
         {
           "id": "overdrive",
-          "name": "Sobrecarga",
+          "name": "Overdrive (Sobrecarga)",
           "aliases": [
+            "Sobrecarga",
             "Overdrive"
           ],
           "rarity": 1
         },
         {
           "id": "overlay",
-          "name": "Vintage Tec",
+          "name": "Overlay (Vintage Tec)",
           "aliases": [
+            "Vintage Tec",
             "Overlay"
           ],
           "rarity": 0.4
@@ -3916,8 +4197,9 @@
         },
         {
           "id": "prelude-to-chaos",
-          "name": "Prelúdio do Caos",
+          "name": "Prelude to Chaos (Prelúdio do Caos)",
           "aliases": [
+            "Prelúdio do Caos",
             "Prelude to Chaos",
             "Prelude",
             "Prelúdio",
@@ -3929,8 +4211,9 @@
         },
         {
           "id": "prism",
-          "name": "Prismático",
+          "name": "Prism (Prismático)",
           "aliases": [
+            "Prismático",
             "Prism",
             "Prisma",
             "Prism II",
@@ -3941,8 +4224,9 @@
         },
         {
           "id": "protocol-781-a",
-          "name": "Protocolo 781-A",
+          "name": "Protocol 781-A (Protocolo 781-A)",
           "aliases": [
+            "Protocolo 781-A",
             "Protocol 781-A",
             "Protocol",
             "Protocolo",
@@ -3952,8 +4236,9 @@
         },
         {
           "id": "retrowave",
-          "name": "Onda Retrô",
+          "name": "Retrowave (Onda Retrô)",
           "aliases": [
+            "Onda Retrô",
             "Retrowave"
           ],
           "rarity": 0.3
@@ -3965,16 +4250,18 @@
         },
         {
           "id": "sandswept",
-          "name": "Desértica",
+          "name": "Sandswept (Desértica)",
           "aliases": [
+            "Desértica",
             "Sandswept"
           ],
           "rarity": 0.4
         },
         {
           "id": "schema",
-          "name": "Diagrama",
+          "name": "Schema (Diagrama)",
           "aliases": [
+            "Diagrama",
             "Schema"
           ],
           "rarity": 0.3
@@ -3986,8 +4273,9 @@
         },
         {
           "id": "silvanus",
-          "name": "Bosque Místico",
+          "name": "Silvanus (Bosque Místico)",
           "aliases": [
+            "Bosque Místico",
             "Silvanus"
           ],
           "rarity": 0.4
@@ -3999,48 +4287,54 @@
         },
         {
           "id": "space-piercer",
-          "name": "Fenda Espacial",
+          "name": "Space Piercer (Fenda Espacial)",
           "aliases": [
+            "Fenda Espacial",
             "Space Piercer"
           ],
           "rarity": 0.3
         },
         {
           "id": "stormborne",
-          "name": "Tempestuosa",
+          "name": "Stormborne (Tempestuosa)",
           "aliases": [
+            "Tempestuosa",
             "Stormborne"
           ],
           "rarity": 0.3
         },
         {
           "id": "surge",
-          "name": "Arranque",
+          "name": "Surge (Arranque)",
           "aliases": [
+            "Arranque",
             "Surge"
           ],
           "rarity": 0.3
         },
         {
           "id": "varnish",
-          "name": "Verniz",
+          "name": "Varnish (Verniz)",
           "aliases": [
+            "Verniz",
             "Varnish"
           ],
           "rarity": 0.3
         },
         {
           "id": "wasteland",
-          "name": "Desolação",
+          "name": "Wasteland (Desolação)",
           "aliases": [
+            "Desolação",
             "Wasteland"
           ],
           "rarity": 0.4
         },
         {
           "id": "nanobreak",
-          "name": "Nanofissura",
+          "name": "Nanobreak (Nanofissura)",
           "aliases": [
+            "Nanofissura",
             "Nanobreak"
           ],
           "rarity": 0.3
@@ -4064,9 +4358,10 @@
         },
         {
           "id": "sentinels",
-          "name": "Sentinelas da Luz",
+          "name": "Sentinels of Light (Sentinelas da Luz)",
           "rarity": 22,
           "aliases": [
+            "Sentinelas da Luz",
             "Sentinels of Light",
             "Sentinelas",
             "SoL"
@@ -4074,18 +4369,20 @@
         },
         {
           "id": "ruination",
-          "name": "Ruína",
+          "name": "Ruination (Ruína)",
           "rarity": 18,
           "aliases": [
+            "Ruína",
             "Ruination",
             "Ruinação"
           ]
         },
         {
           "id": "spectrum",
-          "name": "Espectro",
+          "name": "Spectrum (Espectro)",
           "rarity": 20,
           "aliases": [
+            "Espectro",
             "Spectrum",
             "Zedd"
           ]
@@ -4510,7 +4807,7 @@
           "rarity": 16
         }
       ],
-      "note": "Itens cosméticos que acompanham pacotes: chaveiro de arma, spray, card de jogador e arma corpo a corpo. Conhecimento geral do jogo; a API de pacotes não lista o conteúdo, então não foi conferido por script. Títulos às vezes vêm em passes, mas raramente em pacotes; não incluído."
+      "note": "Itens cosméticos que acompanham pacotes: chaveiro de arma, spray, card de jogador e arma corpo a corpo. Conhecimento geral do jogo (revisto em dez/2026); a API de pacotes não lista o conteúdo, então não foi conferido por script. Títulos às vezes vêm em passes, mas raramente em pacotes; não incluído."
     },
     {
       "id": "skins-13",
@@ -4661,8 +4958,9 @@
       "answers": [
         {
           "id": "abyssal",
-          "name": "Abissal",
+          "name": "Abyssal (Abissal)",
           "aliases": [
+            "Abissal",
             "Abyssal"
           ],
           "rarity": 0.4
@@ -4692,8 +4990,9 @@
         },
         {
           "id": "blackspyre",
-          "name": "Pináculo Sombrio",
+          "name": "Blackspyre (Pináculo Sombrio)",
           "aliases": [
+            "Pináculo Sombrio",
             "Blackspyre"
           ],
           "rarity": 1.3
@@ -4710,8 +5009,9 @@
         },
         {
           "id": "bolt",
-          "name": "Eletrizante",
+          "name": "Bolt (Eletrizante)",
           "aliases": [
+            "Eletrizante",
             "Bolt"
           ],
           "rarity": 0.9
@@ -4723,40 +5023,45 @@
         },
         {
           "id": "comet",
-          "name": "Cometa",
+          "name": "Comet (Cometa)",
           "aliases": [
+            "Cometa",
             "Comet"
           ],
           "rarity": 0.4
         },
         {
           "id": "convex",
-          "name": "Convexo",
+          "name": "Convex (Convexo)",
           "aliases": [
+            "Convexo",
             "Convex"
           ],
           "rarity": 0.3
         },
         {
           "id": "crash-out",
-          "name": "Ás do Asfalto",
+          "name": "Crash Out (Ás do Asfalto)",
           "aliases": [
+            "Ás do Asfalto",
             "Crash Out"
           ],
           "rarity": 0.3
         },
         {
           "id": "emberclad",
-          "name": "Embrasada",
+          "name": "Emberclad (Embrasada)",
           "aliases": [
+            "Embrasada",
             "Emberclad"
           ],
           "rarity": 0.4
         },
         {
           "id": "evori-dreamwings",
-          "name": "Asas Oníricas de Evori",
+          "name": "Evori Dreamwings (Asas Oníricas de Evori)",
           "aliases": [
+            "Asas Oníricas de Evori",
             "Evori Dreamwings",
             "Evori"
           ],
@@ -4769,32 +5074,36 @@
         },
         {
           "id": "fiber-optic",
-          "name": "Fibra Ótica",
+          "name": "Fiber Optic (Fibra Ótica)",
           "aliases": [
+            "Fibra Ótica",
             "Fiber Optic"
           ],
           "rarity": 0.3
         },
         {
           "id": "forsaken",
-          "name": "Lúgubre",
+          "name": "Forsaken (Lúgubre)",
           "aliases": [
+            "Lúgubre",
             "Forsaken"
           ],
           "rarity": 2.5
         },
         {
           "id": "freehand",
-          "name": "Pichação",
+          "name": "Freehand (Pichação)",
           "aliases": [
+            "Pichação",
             "Freehand"
           ],
           "rarity": 0.3
         },
         {
           "id": "gravitational-uranium-neuroblaster",
-          "name": "Anti-Radio-Matéria Atomizador",
+          "name": "Gravitational Uranium Neuroblaster (Anti-Radio-Matéria Atomizador)",
           "aliases": [
+            "Anti-Radio-Matéria Atomizador",
             "Gravitational Uranium Neuroblaster",
             "GUN",
             "Neuroblaster",
@@ -4804,56 +5113,63 @@
         },
         {
           "id": "helix",
-          "name": "Serpentálica",
+          "name": "Helix (Serpentálica)",
           "aliases": [
+            "Serpentálica",
             "Helix"
           ],
           "rarity": 0.9
         },
         {
           "id": "hivemind",
-          "name": "Colmeia",
+          "name": "Hivemind (Colmeia)",
           "aliases": [
+            "Colmeia",
             "Hivemind"
           ],
           "rarity": 0.4
         },
         {
           "id": "horizon",
-          "name": "Horizonte",
+          "name": "Horizon (Horizonte)",
           "aliases": [
+            "Horizonte",
             "Horizon"
           ],
           "rarity": 0.4
         },
         {
           "id": "hue-shift",
-          "name": "Matizes",
+          "name": "Hue Shift (Matizes)",
           "aliases": [
+            "Matizes",
             "Hue Shift"
           ],
           "rarity": 0.3
         },
         {
           "id": "infantry",
-          "name": "Infantaria",
+          "name": "Infantry (Infantaria)",
           "aliases": [
+            "Infantaria",
             "Infantry"
           ],
           "rarity": 0.3
         },
         {
           "id": "infinity",
-          "name": "Infinito",
+          "name": "Infinity (Infinito)",
           "aliases": [
+            "Infinito",
             "Infinity"
           ],
           "rarity": 0.4
         },
         {
           "id": "intergrade",
-          "name": "Intermedial",
+          "name": "Intergrade (Intermedial)",
           "aliases": [
+            "Intermedial",
             "Intergrade"
           ],
           "rarity": 0.3
@@ -4868,8 +5184,9 @@
         },
         {
           "id": "jellybeam",
-          "name": "Gominhas",
+          "name": "Jellybeam (Gominhas)",
           "aliases": [
+            "Gominhas",
             "Jellybeam"
           ],
           "rarity": 0.4
@@ -4896,16 +5213,18 @@
         },
         {
           "id": "luxe",
-          "name": "Luxo",
+          "name": "Luxe (Luxo)",
           "aliases": [
+            "Luxo",
             "Luxe"
           ],
           "rarity": 0.5
         },
         {
           "id": "magepunk",
-          "name": "Magipunk",
+          "name": "Magepunk (Magipunk)",
           "aliases": [
+            "Magipunk",
             "Magepunk"
           ],
           "rarity": 3.5
@@ -4922,24 +5241,27 @@
         },
         {
           "id": "montage",
-          "name": "Prismatoide",
+          "name": "Montage (Prismatoide)",
           "aliases": [
+            "Prismatoide",
             "Montage"
           ],
           "rarity": 0.4
         },
         {
           "id": "neptune",
-          "name": "Netuno",
+          "name": "Neptune (Netuno)",
           "aliases": [
+            "Netuno",
             "Neptune"
           ],
           "rarity": 0.9
         },
         {
           "id": "no-limits",
-          "name": "SEM LIMITES",
+          "name": "NO LIMITS (SEM LIMITES)",
           "aliases": [
+            "SEM LIMITES",
             "NO LIMITS",
             "No Limit"
           ],
@@ -4952,8 +5274,9 @@
         },
         {
           "id": "prelude-to-chaos",
-          "name": "Prelúdio do Caos",
+          "name": "Prelude to Chaos (Prelúdio do Caos)",
           "aliases": [
+            "Prelúdio do Caos",
             "Prelude to Chaos",
             "Prelude",
             "Prelúdio",
@@ -4965,8 +5288,9 @@
         },
         {
           "id": "prime",
-          "name": "Sublime",
+          "name": "Prime (Sublime)",
           "aliases": [
+            "Sublime",
             "Prime",
             "Praime"
           ],
@@ -4982,8 +5306,9 @@
         },
         {
           "id": "prism",
-          "name": "Prismático",
+          "name": "Prism (Prismático)",
           "aliases": [
+            "Prismático",
             "Prism",
             "Prisma"
           ],
@@ -4991,8 +5316,9 @@
         },
         {
           "id": "protocol-781-a",
-          "name": "Protocolo 781-A",
+          "name": "Protocol 781-A (Protocolo 781-A)",
           "aliases": [
+            "Protocolo 781-A",
             "Protocol 781-A",
             "Protocol",
             "Protocolo",
@@ -5002,8 +5328,9 @@
         },
         {
           "id": "radiant-crisis-001",
-          "name": "Crise Radiante 001",
+          "name": "Radiant Crisis 001 (Crise Radiante 001)",
           "aliases": [
+            "Crise Radiante 001",
             "Radiant Crisis 001",
             "Radiant Crisis"
           ],
@@ -5011,8 +5338,9 @@
         },
         {
           "id": "saqueador",
-          "name": "Saqueador",
+          "name": "Reaver (Saqueador)",
           "aliases": [
+            "Saqueador",
             "Reaver",
             "Riva",
             "Saqueadora",
@@ -5023,8 +5351,9 @@
         },
         {
           "id": "recon",
-          "name": "Reconhecimento",
+          "name": "Recon (Reconhecimento)",
           "aliases": [
+            "Reconhecimento",
             "Recon"
           ],
           "rarity": 1.8
@@ -5041,8 +5370,9 @@
         },
         {
           "id": "ruination",
-          "name": "Ruína",
+          "name": "Ruination (Ruína)",
           "aliases": [
+            "Ruína",
             "Ruination",
             "Ruinação"
           ],
@@ -5050,16 +5380,18 @@
         },
         {
           "id": "rupture",
-          "name": "Ruptura",
+          "name": "Rupture (Ruptura)",
           "aliases": [
+            "Ruptura",
             "Rupture"
           ],
           "rarity": 0.3
         },
         {
           "id": "sandswept",
-          "name": "Desértica",
+          "name": "Sandswept (Desértica)",
           "aliases": [
+            "Desértica",
             "Sandswept"
           ],
           "rarity": 0.4
@@ -5071,8 +5403,9 @@
         },
         {
           "id": "sentinels-of-light",
-          "name": "Sentinelas da Luz",
+          "name": "Sentinels of Light (Sentinelas da Luz)",
           "aliases": [
+            "Sentinelas da Luz",
             "Sentinels of Light",
             "Sentinelas",
             "SoL",
@@ -5083,32 +5416,36 @@
         },
         {
           "id": "serenity",
-          "name": "Serenidade",
+          "name": "Serenity (Serenidade)",
           "aliases": [
+            "Serenidade",
             "Serenity"
           ],
           "rarity": 0.3
         },
         {
           "id": "shellspire",
-          "name": "Conchespiral",
+          "name": "Shellspire (Conchespiral)",
           "aliases": [
+            "Conchespiral",
             "Shellspire"
           ],
           "rarity": 0.4
         },
         {
           "id": "singularity",
-          "name": "Singularidade",
+          "name": "Singularity (Singularidade)",
           "aliases": [
+            "Singularidade",
             "Singularity"
           ],
           "rarity": 3.5
         },
         {
           "id": "sky-reaper",
-          "name": "Ceifador Celeste",
+          "name": "Sky Reaper (Ceifador Celeste)",
           "aliases": [
+            "Ceifador Celeste",
             "Sky Reaper"
           ],
           "rarity": 0.4
@@ -5120,24 +5457,27 @@
         },
         {
           "id": "solarium",
-          "name": "Solário",
+          "name": "Solarium (Solário)",
           "aliases": [
+            "Solário",
             "Solarium"
           ],
           "rarity": 0.4
         },
         {
           "id": "soulburst",
-          "name": "Esplendor Anímico",
+          "name": "Soulburst (Esplendor Anímico)",
           "aliases": [
+            "Esplendor Anímico",
             "Soulburst"
           ],
           "rarity": 0.3
         },
         {
           "id": "soulstrife",
-          "name": "Ceifador",
+          "name": "Soulstrife (Ceifador)",
           "aliases": [
+            "Ceifador",
             "Soulstrife"
           ],
           "rarity": 0.9
@@ -5149,24 +5489,27 @@
         },
         {
           "id": "starlit-odyssey",
-          "name": "Odisseia nas Estrelas",
+          "name": "Starlit Odyssey (Odisseia nas Estrelas)",
           "aliases": [
+            "Odisseia nas Estrelas",
             "Starlit Odyssey"
           ],
           "rarity": 0.3
         },
         {
           "id": "striker",
-          "name": "Artilheira",
+          "name": "Striker (Artilheira)",
           "aliases": [
+            "Artilheira",
             "Striker"
           ],
           "rarity": 0.3
         },
         {
           "id": "task-force-809",
-          "name": "Força-Tarefa 809",
+          "name": "Task Force 809 (Força-Tarefa 809)",
           "aliases": [
+            "Força-Tarefa 809",
             "Task Force 809",
             "TF 809",
             "Task Force"
@@ -5196,8 +5539,9 @@
         },
         {
           "id": "velocity",
-          "name": "Velocidade",
+          "name": "Velocity (Velocidade)",
           "aliases": [
+            "Velocidade",
             "Velocity"
           ],
           "rarity": 0.4
@@ -5209,16 +5553,18 @@
         },
         {
           "id": "wasteland",
-          "name": "Desolação",
+          "name": "Wasteland (Desolação)",
           "aliases": [
+            "Desolação",
             "Wasteland"
           ],
           "rarity": 0.7
         },
         {
           "id": "wonderstallion",
-          "name": "Fantasticórnio",
+          "name": "Wonderstallion (Fantasticórnio)",
           "aliases": [
+            "Fantasticórnio",
             "Wonderstallion"
           ],
           "rarity": 0.3
@@ -5230,8 +5576,9 @@
         },
         {
           "id": "snowfall",
-          "name": "Nevada",
+          "name": "Snowfall (Nevada)",
           "aliases": [
+            "Nevada",
             "Snowfall"
           ],
           "rarity": 0.4
@@ -5247,8 +5594,9 @@
       "answers": [
         {
           "id": "9-lives",
-          "name": "7 Vidas",
+          "name": "9 Lives (7 Vidas)",
           "aliases": [
+            "7 Vidas",
             "9 Lives"
           ],
           "rarity": 0.3
@@ -5268,8 +5616,9 @@
         },
         {
           "id": "black-market",
-          "name": "Mercado.Clandestino",
+          "name": "Black.Market (Mercado.Clandestino)",
           "aliases": [
+            "Mercado.Clandestino",
             "Black.Market",
             "Mercado Negro"
           ],
@@ -5277,16 +5626,18 @@
         },
         {
           "id": "blackthorn",
-          "name": "Roseiral Sombrio",
+          "name": "Blackthorn (Roseiral Sombrio)",
           "aliases": [
+            "Roseiral Sombrio",
             "Blackthorn"
           ],
           "rarity": 1.2
         },
         {
           "id": "bound",
-          "name": "Imposição",
+          "name": "Bound (Imposição)",
           "aliases": [
+            "Imposição",
             "Bound"
           ],
           "rarity": 0.5
@@ -5298,32 +5649,36 @@
         },
         {
           "id": "cryostasis",
-          "name": "Criostase",
+          "name": "Cryostasis (Criostase)",
           "aliases": [
+            "Criostase",
             "Cryostasis"
           ],
           "rarity": 2.6
         },
         {
           "id": "daydreams",
-          "name": "Devaneios",
+          "name": "Daydreams (Devaneios)",
           "aliases": [
+            "Devaneios",
             "Daydreams"
           ],
           "rarity": 0.3
         },
         {
           "id": "divergence",
-          "name": "Divergência",
+          "name": "Divergence (Divergência)",
           "aliases": [
+            "Divergência",
             "Divergence"
           ],
           "rarity": 1.8
         },
         {
           "id": "dolmir-s-revenge",
-          "name": "Vingança de Dolmir",
+          "name": "Dolmir's Revenge (Vingança de Dolmir)",
           "aliases": [
+            "Vingança de Dolmir",
             "Dolmir's Revenge",
             "Dolmir"
           ],
@@ -5331,24 +5686,27 @@
         },
         {
           "id": "fiber-optic",
-          "name": "Fibra Ótica",
+          "name": "Fiber Optic (Fibra Ótica)",
           "aliases": [
+            "Fibra Ótica",
             "Fiber Optic"
           ],
           "rarity": 0.3
         },
         {
           "id": "forsaken",
-          "name": "Lúgubre",
+          "name": "Forsaken (Lúgubre)",
           "aliases": [
+            "Lúgubre",
             "Forsaken"
           ],
           "rarity": 4.7
         },
         {
           "id": "galleria",
-          "name": "Galeria",
+          "name": "Galleria (Galeria)",
           "aliases": [
+            "Galeria",
             "Galleria"
           ],
           "rarity": 0.7
@@ -5364,16 +5722,18 @@
         },
         {
           "id": "goldwing",
-          "name": "Asas Douradas",
+          "name": "Goldwing (Asas Douradas)",
           "aliases": [
+            "Asas Douradas",
             "Goldwing"
           ],
           "rarity": 0.3
         },
         {
           "id": "gravitational-uranium-neuroblaster",
-          "name": "Anti-Radio-Matéria Atomizador",
+          "name": "Gravitational Uranium Neuroblaster (Anti-Radio-Matéria Atomizador)",
           "aliases": [
+            "Anti-Radio-Matéria Atomizador",
             "Gravitational Uranium Neuroblaster",
             "GUN",
             "Neuroblaster",
@@ -5383,24 +5743,27 @@
         },
         {
           "id": "infinity",
-          "name": "Infinito",
+          "name": "Infinity (Infinito)",
           "aliases": [
+            "Infinito",
             "Infinity"
           ],
           "rarity": 0.5
         },
         {
           "id": "intergrade",
-          "name": "Intermedial",
+          "name": "Intergrade (Intermedial)",
           "aliases": [
+            "Intermedial",
             "Intergrade"
           ],
           "rarity": 0.3
         },
         {
           "id": "interhelm",
-          "name": "Intercosmos",
+          "name": "Interhelm (Intercosmos)",
           "aliases": [
+            "Intercosmos",
             "Interhelm"
           ],
           "rarity": 0.5
@@ -5412,8 +5775,9 @@
         },
         {
           "id": "kohaku-matsuba",
-          "name": "Kohaku e Matsuba",
+          "name": "Kohaku & Matsuba (Kohaku e Matsuba)",
           "aliases": [
+            "Kohaku e Matsuba",
             "Kohaku & Matsuba",
             "Kohaku"
           ],
@@ -5421,8 +5785,9 @@
         },
         {
           "id": "neptune",
-          "name": "Netuno",
+          "name": "Neptune (Netuno)",
           "aliases": [
+            "Netuno",
             "Neptune",
             "Neptune 2.0",
             "Netuno 2.0",
@@ -5438,24 +5803,27 @@
         },
         {
           "id": "panoramic",
-          "name": "Panorama",
+          "name": "Panoramic (Panorama)",
           "aliases": [
+            "Panorama",
             "Panoramic"
           ],
           "rarity": 0.3
         },
         {
           "id": "premiere-collision",
-          "name": "Colisão Primária",
+          "name": "Premiere Collision (Colisão Primária)",
           "aliases": [
+            "Colisão Primária",
             "Premiere Collision"
           ],
           "rarity": 0.3
         },
         {
           "id": "prime",
-          "name": "Sublime",
+          "name": "Prime (Sublime)",
           "aliases": [
+            "Sublime",
             "Prime",
             "Praime"
           ],
@@ -5463,8 +5831,9 @@
         },
         {
           "id": "prism",
-          "name": "Prismático",
+          "name": "Prism (Prismático)",
           "aliases": [
+            "Prismático",
             "Prism",
             "Prisma",
             "Prism III",
@@ -5475,8 +5844,9 @@
         },
         {
           "id": "radiant-crisis-001",
-          "name": "Crise Radiante 001",
+          "name": "Radiant Crisis 001 (Crise Radiante 001)",
           "aliases": [
+            "Crise Radiante 001",
             "Radiant Crisis 001",
             "Radiant Crisis"
           ],
@@ -5484,24 +5854,27 @@
         },
         {
           "id": "red-alert",
-          "name": "Alerta Vermelho",
+          "name": "Red Alert (Alerta Vermelho)",
           "aliases": [
+            "Alerta Vermelho",
             "Red Alert"
           ],
           "rarity": 0.3
         },
         {
           "id": "refractrix",
-          "name": "Refratriz",
+          "name": "Refractrix (Refratriz)",
           "aliases": [
+            "Refratriz",
             "Refractrix"
           ],
           "rarity": 0.3
         },
         {
           "id": "reverie",
-          "name": "Vitral",
+          "name": "Reverie (Vitral)",
           "aliases": [
+            "Vitral",
             "Reverie"
           ],
           "rarity": 0.3
@@ -5523,40 +5896,45 @@
         },
         {
           "id": "shimmer",
-          "name": "Cintilação",
+          "name": "Shimmer (Cintilação)",
           "aliases": [
+            "Cintilação",
             "Shimmer"
           ],
           "rarity": 0.3
         },
         {
           "id": "smite",
-          "name": "Relâmpago",
+          "name": "Smite (Relâmpago)",
           "aliases": [
+            "Relâmpago",
             "Smite"
           ],
           "rarity": 0.9
         },
         {
           "id": "snowfall",
-          "name": "Nevada",
+          "name": "Snowfall (Nevada)",
           "aliases": [
+            "Nevada",
             "Snowfall"
           ],
           "rarity": 0.7
         },
         {
           "id": "songsteel",
-          "name": "Metalódica",
+          "name": "Songsteel (Metalódica)",
           "aliases": [
+            "Metalódica",
             "Songsteel"
           ],
           "rarity": 0.5
         },
         {
           "id": "spectrum",
-          "name": "Espectro",
+          "name": "Spectrum (Espectro)",
           "aliases": [
+            "Espectro",
             "Spectrum"
           ],
           "rarity": 8.3
@@ -5568,16 +5946,18 @@
         },
         {
           "id": "storm-maw",
-          "name": "Matilha da Matança",
+          "name": "Storm Maw (Matilha da Matança)",
           "aliases": [
+            "Matilha da Matança",
             "Storm Maw"
           ],
           "rarity": 0.3
         },
         {
           "id": "striker",
-          "name": "Artilheira",
+          "name": "Striker (Artilheira)",
           "aliases": [
+            "Artilheira",
             "Striker"
           ],
           "rarity": 0.3
@@ -5589,24 +5969,27 @@
         },
         {
           "id": "surge",
-          "name": "Arranque",
+          "name": "Surge (Arranque)",
           "aliases": [
+            "Arranque",
             "Surge"
           ],
           "rarity": 0.3
         },
         {
           "id": "switchback",
-          "name": "Travessia",
+          "name": "Switchback (Travessia)",
           "aliases": [
+            "Travessia",
             "Switchback"
           ],
           "rarity": 0.3
         },
         {
           "id": "tacti-series",
-          "name": "Táticas Animais",
+          "name": "Tacti-Series (Táticas Animais)",
           "aliases": [
+            "Táticas Animais",
             "Tacti-Series"
           ],
           "rarity": 0.3
@@ -5618,8 +6001,9 @@
         },
         {
           "id": "undercity",
-          "name": "Suburbano",
+          "name": "Undercity (Suburbano)",
           "aliases": [
+            "Suburbano",
             "Undercity"
           ],
           "rarity": 1.2
@@ -5651,8 +6035,9 @@
         },
         {
           "id": "verdant-cafe",
-          "name": "Cafeteria Verdejante",
+          "name": "Verdant Cafe (Cafeteria Verdejante)",
           "aliases": [
+            "Cafeteria Verdejante",
             "Verdant Cafe"
           ],
           "rarity": 0.5
@@ -5664,8 +6049,9 @@
         },
         {
           "id": "tacti-guild",
-          "name": "Guilda Tática",
+          "name": "Tacti-Guild (Guilda Tática)",
           "aliases": [
+            "Guilda Tática",
             "Tacti-Guild"
           ],
           "rarity": 0.3
