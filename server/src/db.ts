@@ -1,0 +1,231 @@
+import type { D1Database } from '@cloudflare/workers-types';
+import { serverPromptById } from './catalog';
+import { isClosed } from './core/dates';
+import type { GameMode } from './core/modes';
+import type { Standing } from './core/ranking';
+import { normalizeTrivia, triviaRawScore, type DayAnswerStats, type StoredAnswer } from './core/trivia';
+
+/** Consultas ao D1. Tudo parametrizado (nada de SQL montado com texto do usuário). */
+
+export interface PlayerRow {
+  id: string;
+  nickname: string;
+}
+
+export async function playerByTokenHash(db: D1Database, hash: string): Promise<PlayerRow | null> {
+  return db.prepare('SELECT id, nickname FROM players WHERE token_hash = ?').bind(hash).first<PlayerRow>();
+}
+
+export async function nicknameTaken(db: D1Database, key: string): Promise<boolean> {
+  return (await db.prepare('SELECT 1 AS x FROM players WHERE nickname_key = ?').bind(key).first()) !== null;
+}
+
+export async function insertPlayer(db: D1Database, p: { id: string; nickname: string; key: string; tokenHash: string; now: number }) {
+  await db
+    .prepare('INSERT INTO players (id, nickname, nickname_key, token_hash, created_at) VALUES (?, ?, ?, ?, ?)')
+    .bind(p.id, p.nickname, p.key, p.tokenHash, p.now)
+    .run();
+}
+
+export interface ResultRow {
+  mode: GameMode;
+  date: string;
+  score: number;
+  raw_score: number | null;
+  won: number | null;
+  attempts: number | null;
+  data: string;
+  final: number;
+}
+
+export async function getResult(db: D1Database, playerId: string, mode: GameMode, date: string): Promise<ResultRow | null> {
+  return db
+    .prepare('SELECT mode, date, score, raw_score, won, attempts, data, final FROM results WHERE player_id = ? AND mode = ? AND date = ?')
+    .bind(playerId, mode, date)
+    .first<ResultRow>();
+}
+
+export async function getResultsOfDay(db: D1Database, playerId: string, date: string): Promise<ResultRow[]> {
+  const r = await db
+    .prepare('SELECT mode, date, score, raw_score, won, attempts, data, final FROM results WHERE player_id = ? AND date = ?')
+    .bind(playerId, date)
+    .all<ResultRow>();
+  return r.results;
+}
+
+export interface NewResult {
+  playerId: string;
+  mode: GameMode;
+  date: string;
+  score: number;
+  rawScore: number | null;
+  won: boolean | null;
+  attempts: number | null;
+  data: unknown;
+  final: boolean;
+  now: number;
+}
+
+/** Detecta violação de UNIQUE vinda do D1/SQLite (corrida de dois envios simultâneos). */
+export const isUniqueViolation = (e: unknown) => /UNIQUE constraint failed/i.test(String((e as Error)?.message ?? e));
+
+export async function insertResult(db: D1Database, r: NewResult, triviaAnswers: StoredAnswer[] = []) {
+  const stmts = [
+    db
+      .prepare(
+        `INSERT INTO results (player_id, mode, date, score, raw_score, won, attempts, data, final, created_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      )
+      .bind(
+        r.playerId,
+        r.mode,
+        r.date,
+        r.score,
+        r.rawScore,
+        r.won === null ? null : r.won ? 1 : 0,
+        r.attempts,
+        JSON.stringify(r.data),
+        r.final ? 1 : 0,
+        r.now,
+      ),
+    ...triviaAnswers.map((a) =>
+      db
+        .prepare('INSERT INTO trivia_answers (player_id, date, prompt_id, answer_id, used_hint) VALUES (?, ?, ?, ?, ?)')
+        .bind(r.playerId, r.date, a.promptId, a.answerId, a.usedHint ? 1 : 0),
+    ),
+  ];
+  // batch = transação: ou entra tudo, ou nada.
+  await db.batch(stmts);
+}
+
+// ------------------------------------------------------------------ Trivia: raridade real
+
+export async function triviaDayStats(db: D1Database, date: string): Promise<DayAnswerStats> {
+  const [n, rows] = await Promise.all([
+    db.prepare("SELECT COUNT(*) AS n FROM results WHERE mode = 'trivia_daily' AND date = ?").bind(date).first<{ n: number }>(),
+    db
+      .prepare(
+        `SELECT prompt_id, answer_id, COUNT(*) AS c FROM trivia_answers
+         WHERE date = ? AND answer_id IS NOT NULL GROUP BY prompt_id, answer_id`,
+      )
+      .bind(date)
+      .all<{ prompt_id: string; answer_id: string; c: number }>(),
+  ]);
+  const counts: DayAnswerStats['counts'] = {};
+  for (const r of rows.results) (counts[r.prompt_id] ??= {})[r.answer_id] = r.c;
+  return { submissions: n?.n ?? 0, counts };
+}
+
+async function triviaAnswersOfDay(db: D1Database, date: string): Promise<Map<string, StoredAnswer[]>> {
+  const rows = await db
+    .prepare('SELECT player_id, prompt_id, answer_id, used_hint FROM trivia_answers WHERE date = ?')
+    .bind(date)
+    .all<{ player_id: string; prompt_id: string; answer_id: string | null; used_hint: number }>();
+  const by = new Map<string, StoredAnswer[]>();
+  for (const r of rows.results) {
+    const list = by.get(r.player_id) ?? [];
+    list.push({ promptId: r.prompt_id, answerId: r.answer_id, usedHint: r.used_hint === 1 });
+    by.set(r.player_id, list);
+  }
+  return by;
+}
+
+/** Pontuação de todo mundo num dia de Trivia, recalculada com a raridade real do momento. */
+export async function liveTriviaScores(db: D1Database, date: string) {
+  const [stats, answers] = await Promise.all([triviaDayStats(db, date), triviaAnswersOfDay(db, date)]);
+  const scores = new Map<string, { raw: number; score: number }>();
+  for (const [playerId, list] of answers) {
+    const raw = triviaRawScore(list, stats, serverPromptById);
+    scores.set(playerId, { raw, score: normalizeTrivia(raw) });
+  }
+  return { stats, scores };
+}
+
+/**
+ * Fecha um dia da Trivia: grava a pontuação final (raridade congelada) em `results`
+ * e marca o dia em `closed_days`. Idempotente.
+ */
+export async function closeTriviaDay(db: D1Database, date: string, now: number) {
+  const { stats, scores } = await liveTriviaScores(db, date);
+  const updates = [...scores].map(([playerId, s]) =>
+    db
+      .prepare("UPDATE results SET score = ?, raw_score = ?, final = 1 WHERE player_id = ? AND mode = 'trivia_daily' AND date = ?")
+      .bind(s.score, s.raw, playerId, date),
+  );
+  for (let i = 0; i < updates.length; i += 50) await db.batch(updates.slice(i, i + 50));
+  await db
+    .prepare('INSERT OR IGNORE INTO closed_days (mode, date, submissions, closed_at) VALUES (?, ?, ?, ?)')
+    .bind('trivia_daily', date, stats.submissions, now)
+    .run();
+  return scores;
+}
+
+/** Fecha todos os dias da Trivia que já passaram do prazo e ainda estão abertos (cron + leitura). */
+export async function closePendingDays(db: D1Database, now: Date) {
+  const rows = await db
+    .prepare("SELECT DISTINCT date FROM results WHERE mode = 'trivia_daily' AND final = 0")
+    .all<{ date: string }>();
+  const closed: string[] = [];
+  for (const { date } of rows.results) {
+    if (isClosed(date, now)) {
+      await closeTriviaDay(db, date, now.getTime());
+      closed.push(date);
+    }
+  }
+  return closed;
+}
+
+// ------------------------------------------------------------------ Ranking
+
+/**
+ * Soma por jogador no intervalo. `mode = 'all'` soma os pontos normalizados
+ * (0–1000 por jogo por dia) de todos os modos. Dias da Trivia ainda abertos usam
+ * a pontuação ao vivo (raridade real do momento).
+ */
+export async function standings(db: D1Database, mode: GameMode | 'all', from: string, to: string, now: Date): Promise<Standing[]> {
+  const modeSql = mode === 'all' ? '' : ' AND r.mode = ?';
+  const binds: unknown[] = mode === 'all' ? [from, to] : [from, to, mode];
+  const rows = await db
+    .prepare(
+      `SELECT r.player_id, p.nickname, r.mode, r.date, r.score, r.final
+       FROM results r JOIN players p ON p.id = r.player_id
+       WHERE r.date BETWEEN ? AND ?${modeSql}`,
+    )
+    .bind(...binds)
+    .all<{ player_id: string; nickname: string; mode: GameMode; date: string; score: number; final: number }>();
+
+  const openTriviaDates = [...new Set(rows.results.filter((r) => r.mode === 'trivia_daily' && !r.final).map((r) => r.date))];
+  const live = new Map<string, Map<string, { score: number }>>();
+  for (const date of openTriviaDates) {
+    live.set(date, isClosed(date, now) ? await closeTriviaDay(db, date, now.getTime()) : (await liveTriviaScores(db, date)).scores);
+  }
+
+  const acc = new Map<string, { nickname: string; score: number; dates: Set<string> }>();
+  for (const r of rows.results) {
+    const score = r.mode === 'trivia_daily' && !r.final ? live.get(r.date)?.get(r.player_id)?.score ?? r.score : r.score;
+    const a = acc.get(r.player_id) ?? { nickname: r.nickname, score: 0, dates: new Set<string>() };
+    a.score += score;
+    a.dates.add(r.date);
+    acc.set(r.player_id, a);
+  }
+  return [...acc].map(([playerId, a]) => ({ playerId, nickname: a.nickname, score: a.score, days: a.dates.size }));
+}
+
+// ------------------------------------------------------------------ Rate limit
+
+/** Janela fixa no D1 (só nas rotas que escrevem). Devolve true se ainda está dentro do limite. */
+export async function hitRateLimit(db: D1Database, key: string, limit: number, windowSec: number, nowMs: number): Promise<boolean> {
+  const win = Math.floor(nowMs / 1000 / windowSec);
+  const row = await db
+    .prepare(
+      `INSERT INTO rate_limits (key, count, expires_at) VALUES (?, 1, ?)
+       ON CONFLICT(key) DO UPDATE SET count = count + 1 RETURNING count`,
+    )
+    .bind(`${key}:${win}`, (win + 1) * windowSec * 1000)
+    .first<{ count: number }>();
+  return (row?.count ?? 1) <= limit;
+}
+
+export async function purgeRateLimits(db: D1Database, nowMs: number) {
+  await db.prepare('DELETE FROM rate_limits WHERE expires_at < ?').bind(nowMs).run();
+}

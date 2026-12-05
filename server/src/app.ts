@@ -1,0 +1,411 @@
+import { Hono, type Context } from 'hono';
+import { bodyLimit } from 'hono/body-limit';
+import { cors } from 'hono/cors';
+import type { D1Database } from '@cloudflare/workers-types';
+import { serverPromptById, serverPrompts } from './catalog';
+import { acceptsSubmissions, isClosed, isDateKey, periodRange, todayBRT, type Period } from './core/dates';
+import { MODES, MODE_NAMES, isMode, type GameMode } from './core/modes';
+import { validateNickname, withSuffix } from './core/nickname';
+import { checkJogador, checkTop5 } from './core/puzzles';
+import { leaderboardView } from './core/ranking';
+import {
+  MIN_SAMPLE,
+  dailyPromptIds,
+  gradeTrivia,
+  normalizeTrivia,
+  parseTriviaSubmission,
+  realPoints,
+  triviaRawScore,
+  type DayAnswerStats,
+  type GradedRound,
+} from './core/trivia';
+import {
+  closePendingDays,
+  getResult,
+  getResultsOfDay,
+  hitRateLimit,
+  insertPlayer,
+  insertResult,
+  isUniqueViolation,
+  liveTriviaScores,
+  nicknameTaken,
+  playerByTokenHash,
+  purgeRateLimits,
+  standings,
+  triviaDayStats,
+  type PlayerRow,
+  type ResultRow,
+} from './db';
+import { jogadorDoDia } from '../../src/game/jogador';
+import { players as proPlayers } from '../../src/data/players';
+import { top5DoDia } from '../../src/game/top5';
+import { top5Rounds } from '../../src/data/top5';
+
+export interface Env {
+  DB: D1Database;
+  /** Origens extras permitidas no CORS, separadas por vírgula (opcional, em [vars]). */
+  EXTRA_ORIGINS?: string;
+}
+
+export interface AppOptions {
+  /** Relógio injetável (testes). */
+  now?: () => Date;
+}
+
+type Vars = { player: PlayerRow | null };
+type C = Context<{ Bindings: Env; Variables: Vars }>;
+
+export const PROD_ORIGINS = [
+  'https://triviavlr.com.br',
+  'http://triviavlr.com.br',
+  'https://www.triviavlr.com.br',
+  'http://www.triviavlr.com.br',
+];
+const DEV_ORIGIN = /^http:\/\/(localhost|127\.0\.0\.1)(:\d{1,5})?$/;
+
+export function originAllowed(origin: string, extra = ''): boolean {
+  const extras = extra.split(',').map((s) => s.trim()).filter(Boolean);
+  return PROD_ORIGINS.includes(origin) || extras.includes(origin) || DEV_ORIGIN.test(origin);
+}
+
+const enc = new TextEncoder();
+export async function sha256(text: string): Promise<string> {
+  const buf = await crypto.subtle.digest('SHA-256', enc.encode(text));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+function newToken(): string {
+  const bytes = crypto.getRandomValues(new Uint8Array(32));
+  let bin = '';
+  for (const b of bytes) bin += String.fromCharCode(b);
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+/** Limite em memória por isolate (barato, para leituras). Escritas usam o D1 (hitRateLimit). */
+const memoryHits = new Map<string, { n: number; until: number }>();
+function memoryLimit(key: string, limit: number, windowMs: number, now: number): boolean {
+  const h = memoryHits.get(key);
+  if (!h || h.until < now) {
+    if (memoryHits.size > 5000) memoryHits.clear();
+    memoryHits.set(key, { n: 1, until: now + windowMs });
+    return true;
+  }
+  h.n++;
+  return h.n <= limit;
+}
+
+/** Cache curto (por isolate) do ranking: ele é recalculado no máximo a cada 30 s. */
+const boardCache = new Map<string, { at: number; value: Awaited<ReturnType<typeof standings>> }>();
+const BOARD_TTL_MS = 30_000;
+
+const err = (c: C, status: 400 | 401 | 403 | 404 | 409 | 422 | 429, error: string, extra: object = {}) =>
+  c.json({ error, ...extra }, status);
+
+export function createApp(opts: AppOptions = {}) {
+  const now = opts.now ?? (() => new Date());
+  const app = new Hono<{ Bindings: Env; Variables: Vars }>();
+
+  app.use(
+    '/api/*',
+    cors({
+      origin: (origin, c) => (originAllowed(origin, c.env?.EXTRA_ORIGINS) ? origin : null),
+      allowMethods: ['GET', 'POST', 'OPTIONS'],
+      allowHeaders: ['Authorization', 'Content-Type'],
+      maxAge: 86400,
+    }),
+  );
+  app.use('/api/*', bodyLimit({ maxSize: 16 * 1024, onError: (c) => c.json({ error: 'corpo grande demais' }, 413) }));
+
+  const ipKey = async (c: C) => sha256(`ip|${c.req.header('CF-Connecting-IP') ?? 'local'}`);
+
+  // Leituras: até 120 por minuto por IP (por isolate).
+  app.use('/api/*', async (c, next) => {
+    if (c.req.method === 'OPTIONS') return next();
+    if (!memoryLimit(`all:${await ipKey(c)}`, 120, 60_000, now().getTime())) return err(c, 429, 'muitas requisições, tente em instantes');
+    return next();
+  });
+
+  // Autenticação opcional: "Authorization: Bearer <token>".
+  app.use('/api/*', async (c, next) => {
+    const h = c.req.header('Authorization') ?? '';
+    const m = /^Bearer\s+([A-Za-z0-9_-]{20,100})$/.exec(h);
+    c.set('player', m ? await playerByTokenHash(c.env.DB, await sha256(m[1])) : null);
+    return next();
+  });
+
+  const writeLimit = async (c: C, route: string, limit: number, windowSec: number) =>
+    hitRateLimit(c.env.DB, `${route}:${await ipKey(c)}`, limit, windowSec, now().getTime());
+
+  app.get('/api/health', (c) => c.json({ ok: true, today: todayBRT(now()), modes: MODES }));
+
+  // ---------------------------------------------------------------- jogadores
+
+  app.post('/api/players', async (c) => {
+    if (!(await writeLimit(c, 'players', 5, 3600))) return err(c, 429, 'muitos apelidos criados deste IP, tente mais tarde');
+    const body = await c.req.json().catch(() => null);
+    const v = validateNickname((body as { nickname?: unknown } | null)?.nickname);
+    if (!v.ok) return err(c, 400, v.error);
+
+    const token = newToken();
+    const tokenHash = await sha256(token);
+    const id = crypto.randomUUID();
+    let nickname = v.nickname;
+    for (let attempt = 0; attempt < 8; attempt++) {
+      if (attempt > 0) nickname = withSuffix(v.nickname, 1000 + Math.floor(Math.random() * 9000));
+      const key = validateNickname(nickname);
+      if (!key.ok) continue;
+      if (await nicknameTaken(c.env.DB, key.key)) continue;
+      try {
+        await insertPlayer(c.env.DB, { id, nickname, key: key.key, tokenHash, now: now().getTime() });
+        return c.json({ playerId: id, token, nickname, changed: nickname !== v.nickname }, 201);
+      } catch (e) {
+        if (!isUniqueViolation(e)) throw e;
+      }
+    }
+    return err(c, 409, 'não deu para reservar esse apelido, tente outro');
+  });
+
+  app.get('/api/me', (c) => {
+    const p = c.get('player');
+    return p ? c.json({ playerId: p.id, nickname: p.nickname }) : err(c, 401, 'token ausente ou inválido');
+  });
+
+  // ---------------------------------------------------------------- envio das diárias
+
+  app.post('/api/daily/:date/submit', async (c) => {
+    const player = c.get('player');
+    if (!player) return err(c, 401, 'crie um apelido antes de enviar');
+    if (!(await writeLimit(c, 'submit', 40, 3600))) return err(c, 429, 'muitos envios deste IP, tente mais tarde');
+    const date = c.req.param('date');
+    const t = now();
+    const window = acceptsSubmissions(date, t);
+    if (!window.ok) return err(c, 422, window.error);
+    const body = (await c.req.json().catch(() => null)) as { mode?: unknown } | null;
+    const mode = typeof body?.mode === 'string' ? body.mode : 'trivia_daily';
+    if (!isMode(mode)) return err(c, 400, 'modo inválido (modos livres não entram no ranking)');
+
+    const existing = await getResult(c.env.DB, player.id, mode, date);
+    if (existing) return err(c, 409, 'você já enviou essa diária', { result: await describe(c.env.DB, player.id, existing, t) });
+
+    try {
+      if (mode === 'trivia_daily') {
+        const sub = parseTriviaSubmission(body);
+        if (!sub) return err(c, 400, 'formato de envio inválido');
+        const g = gradeTrivia(sub, date, serverPrompts, serverPromptById);
+        if (!g.ok) return err(c, 422, g.error);
+        const answers = g.rounds.map((r) => ({ promptId: r.promptId, answerId: r.answerId, usedHint: r.usedHint }));
+        const stats = await triviaDayStats(c.env.DB, date);
+        // Já conta a si mesmo na raridade provisória.
+        const withMe = addToStats(stats, answers);
+        const raw = triviaRawScore(answers, withMe, serverPromptById);
+        await insertResult(
+          c.env.DB,
+          {
+            playerId: player.id,
+            mode,
+            date,
+            score: normalizeTrivia(raw),
+            rawScore: raw,
+            won: null,
+            attempts: null,
+            data: { rounds: g.rounds },
+            final: false,
+            now: t.getTime(),
+          },
+          answers,
+        );
+      } else {
+        const check = mode === 'jogador_do_dia' ? checkJogador(body, date) : checkTop5(body);
+        if (!check.ok) return err(c, 422, check.error);
+        const secretId = mode === 'jogador_do_dia' ? jogadorDoDia(date, proPlayers).id : top5DoDia(date, top5Rounds).id;
+        await insertResult(c.env.DB, {
+          playerId: player.id,
+          mode,
+          date,
+          score: check.score,
+          rawScore: check.score,
+          won: check.won,
+          attempts: check.attempts,
+          data: { secretId, guesses: check.guesses },
+          final: true,
+          now: t.getTime(),
+        });
+      }
+    } catch (e) {
+      if (isUniqueViolation(e)) {
+        const again = await getResult(c.env.DB, player.id, mode, date);
+        return err(c, 409, 'você já enviou essa diária', again ? { result: await describe(c.env.DB, player.id, again, t) } : {});
+      }
+      throw e;
+    }
+    boardCache.clear();
+    const saved = (await getResult(c.env.DB, player.id, mode, date))!;
+    return c.json(await describe(c.env.DB, player.id, saved, t), 201);
+  });
+
+  /** Meus resultados de um dia (todos os modos), com posição atual em cada ranking do dia. */
+  app.get('/api/daily/:date/me', async (c) => {
+    const player = c.get('player');
+    if (!player) return err(c, 401, 'token ausente ou inválido');
+    const date = c.req.param('date');
+    if (!isDateKey(date)) return err(c, 400, 'data inválida');
+    const t = now();
+    const rows = await getResultsOfDay(c.env.DB, player.id, date);
+    const results = await Promise.all(rows.map((r) => describe(c.env.DB, player.id, r, t)));
+    const overall = leaderboardView(await cachedStandings(c.env.DB, 'all', date, date, t), player.id, 0);
+    return c.json({ date, nickname: player.nickname, results, overall: { rank: overall.me?.rank ?? null, score: overall.me?.score ?? 0, totalPlayers: overall.totalPlayers } });
+  });
+
+  // ---------------------------------------------------------------- estatísticas da Trivia
+
+  app.get('/api/daily/:date/stats', async (c) => {
+    const date = c.req.param('date');
+    if (!isDateKey(date)) return err(c, 400, 'data inválida');
+    const t = now();
+    if (date > todayBRT(t)) return err(c, 404, 'essa diária ainda não começou');
+    const closed = isClosed(date, t);
+    if (!closed) {
+      // Sem spoiler: enquanto o dia está aberto, só quem já enviou vê a distribuição.
+      const p = c.get('player');
+      if (!p || !(await getResult(c.env.DB, p.id, 'trivia_daily', date))) {
+        return err(c, 403, 'jogue a diária para ver as estatísticas de hoje');
+      }
+    }
+    const stats = await triviaDayStats(c.env.DB, date);
+    const rounds = dailyRounds(date, stats);
+    return c.json({ date, closed, submissions: stats.submissions, minSample: MIN_SAMPLE, usingEstimate: stats.submissions < MIN_SAMPLE, rounds });
+  });
+
+  // ---------------------------------------------------------------- ranking
+
+  app.get('/api/leaderboard', async (c) => {
+    const t = now();
+    const modeQ = c.req.query('mode') ?? 'all';
+    const period = (c.req.query('period') ?? 'day') as Period;
+    const date = c.req.query('date') ?? todayBRT(t);
+    if (modeQ !== 'all' && !isMode(modeQ)) return err(c, 400, 'modo inválido');
+    if (!['day', 'week', 'all'].includes(period)) return err(c, 400, 'período inválido (day, week ou all)');
+    if (!isDateKey(date) || date > todayBRT(t)) return err(c, 400, 'data inválida');
+    const { from, to } = periodRange(period, date);
+    const end = to > todayBRT(t) ? todayBRT(t) : to;
+    const rows = await cachedStandings(c.env.DB, modeQ as GameMode | 'all', from, end, t);
+    const me = c.get('player');
+    const view = leaderboardView(rows, me?.id ?? null);
+    const strip = ({ playerId, ...rest }: (typeof view.entries)[number]) => ({ ...rest, me: playerId === me?.id });
+    const provisional = !isClosed(end, t);
+    c.header('Cache-Control', 'no-store');
+    return c.json({
+      mode: modeQ,
+      modeName: modeQ === 'all' ? 'Geral' : MODE_NAMES[modeQ as GameMode],
+      period,
+      from,
+      to: end,
+      provisional,
+      totalPlayers: view.totalPlayers,
+      entries: view.entries.map(strip),
+      me: view.me ? strip(view.me) : null,
+    });
+  });
+
+  app.notFound((c) => c.json({ error: 'rota não encontrada' }, 404));
+  app.onError((e, c) => {
+    console.error(e);
+    return c.json({ error: 'erro interno' }, 500);
+  });
+
+  return app;
+}
+
+async function cachedStandings(db: D1Database, mode: GameMode | 'all', from: string, to: string, now: Date) {
+  const key = `${mode}|${from}|${to}`;
+  const hit = boardCache.get(key);
+  if (hit && now.getTime() - hit.at < BOARD_TTL_MS) return hit.value;
+  const value = await standings(db, mode, from, to, now);
+  if (boardCache.size > 200) boardCache.clear();
+  boardCache.set(key, { at: now.getTime(), value });
+  return value;
+}
+
+export function addToStats(stats: DayAnswerStats, answers: { promptId: string; answerId: string | null }[]): DayAnswerStats {
+  const counts: DayAnswerStats['counts'] = {};
+  for (const [p, m] of Object.entries(stats.counts)) counts[p] = { ...m };
+  for (const a of answers) if (a.answerId) (counts[a.promptId] ??= {})[a.answerId] = (counts[a.promptId]?.[a.answerId] ?? 0) + 1;
+  return { submissions: stats.submissions + 1, counts };
+}
+
+function dailyRounds(date: string, stats: DayAnswerStats) {
+  const ids = dailyPromptIds(date, serverPrompts); // mesma seleção do site
+  return ids.map((promptId) => {
+    const p = serverPromptById.get(promptId)!;
+    const counts = stats.counts[promptId] ?? {};
+    const hits = Object.values(counts).reduce((a, b) => a + b, 0);
+    const answers = p.answers
+      .map((a) => {
+        const count = counts[a.id] ?? 0;
+        const { points, rarity } = realPoints(stats, promptId, a.id, false, serverPromptById);
+        return {
+          answerId: a.id,
+          name: a.name,
+          count,
+          pct: stats.submissions ? (100 * count) / stats.submissions : 0,
+          estimated: a.rarity,
+          rarity,
+          points,
+        };
+      })
+      .sort((a, b) => b.count - a.count || b.estimated - a.estimated);
+    return { promptId, question: p.question, misses: stats.submissions - hits, answers };
+  });
+}
+
+
+/** Resultado salvo + pontuação atual + posição no ranking do dia daquele modo. */
+async function describe(db: D1Database, playerId: string, row: ResultRow, t: Date) {
+  // Ignora o cache: o envio acabou de mudar o ranking do dia.
+  const board = leaderboardView(await standings(db, row.mode, row.date, row.date, t), playerId, 0);
+  const base = {
+    mode: row.mode,
+    modeName: MODE_NAMES[row.mode],
+    date: row.date,
+    final: isClosed(row.date, t),
+    rank: board.me?.rank ?? null,
+    totalPlayers: board.totalPlayers,
+  };
+  if (row.mode !== 'trivia_daily') {
+    return { ...base, score: row.score, won: row.won === 1, attempts: row.attempts };
+  }
+  const data = JSON.parse(row.data) as { rounds: GradedRound[] };
+  const { stats, scores } = await liveTriviaScores(db, row.date);
+  const rounds = data.rounds.map((r) => {
+    const { points, rarity } = realPoints(stats, r.promptId, r.answerId, r.usedHint, serverPromptById);
+    const count = r.answerId ? stats.counts[r.promptId]?.[r.answerId] ?? 0 : 0;
+    return {
+      promptId: r.promptId,
+      input: r.input,
+      answerId: r.answerId,
+      usedHint: r.usedHint,
+      points,
+      rarity,
+      count,
+      pct: stats.submissions && r.answerId ? (100 * count) / stats.submissions : null,
+      ...(r.flag ? { flag: r.flag } : {}),
+    };
+  });
+  const mine = row.final ? { raw: row.raw_score ?? 0, score: row.score } : scores.get(playerId) ?? { raw: 0, score: 0 };
+  return {
+    ...base,
+    score: mine.score,
+    rawScore: mine.raw,
+    submissions: stats.submissions,
+    usingEstimate: stats.submissions < MIN_SAMPLE,
+    rounds,
+  };
+}
+
+/** Tarefa agendada (cron): fecha os dias da Trivia que passaram do prazo. */
+export async function runScheduled(env: Env, now = new Date()) {
+  const closed = await closePendingDays(env.DB, now);
+  await purgeRateLimits(env.DB, now.getTime());
+  boardCache.clear();
+  return closed;
+}

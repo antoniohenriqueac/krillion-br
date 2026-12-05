@@ -2,7 +2,10 @@ import { addDays } from './daily';
 import { emptyMM, type MMState } from './maiormenor';
 import { tierFor } from './scoring';
 
-/** Tudo fica só no navegador (localStorage). Sem login, sem backend. */
+/**
+ * Tudo fica no navegador (localStorage). O ranking global (src/online) é opcional:
+ * sem API, o jogo funciona igual, só com a pontuação local.
+ */
 
 export type Mode = 'diaria' | 'arquivo' | 'ilimitado' | 'categoria' | 'desafio';
 
@@ -16,6 +19,11 @@ export interface PromptResult {
   wrongGuesses: number;
   /** Tentativas que não valeram (para o botão "Avise"). */
   guesses?: string[];
+  /** Texto digitado que foi aceito (enviado cru ao ranking, que confere de novo no servidor). */
+  input?: string | null;
+  /** Quando o round abriu e quando terminou (ms, relógio do aparelho) — checagem básica no servidor. */
+  startedAt?: number;
+  answeredAt?: number;
 }
 
 export interface GameRecord {

@@ -2,7 +2,7 @@ import { esc } from './html';
 
 /**
  * Menu do topo. O site é um hub de jogos: fora de um jogo o menu mostra só o
- * que é geral (Jogos, Stats, ajuda); dentro de um jogo, mostra "Jogos" (volta
+ * que é geral (Jogos, Ranking, Stats, ajuda); dentro de um jogo, mostra "Jogos" (volta
  * ao hub) e somente os links daquele jogo.
  */
 export type GameId = 'trivia' | 'jogador' | 'top5' | 'maior-menor';
@@ -53,6 +53,7 @@ const GAME_BASE: Record<Exclude<GameId, 'trivia'>, string> = {
 export function navItems(a: string | undefined, b?: string): NavItem[] {
   const game = gameOfRoute(a);
   const geral: NavItem[] = [
+    { href: '#/ranking', label: 'Ranking', current: a === 'ranking' },
     { href: '#/estatisticas', label: 'Stats', current: a === 'estatisticas' },
     { href: '#/como-jogar', label: '?', aria: 'Como jogar', current: a === 'como-jogar' },
   ];

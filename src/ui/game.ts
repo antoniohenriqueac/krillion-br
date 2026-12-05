@@ -20,6 +20,8 @@ import {
 } from '../game/storage';
 import { answersTable, esc, reportLink, tierBadge, zonesLegend } from './html';
 import type { Answer } from '../data/types';
+import { queueResult } from '../online/api';
+import { triviaPayload } from '../online/payload';
 
 export interface GameOptions {
   mode: Mode;
@@ -102,9 +104,10 @@ export function mountGame(root: HTMLElement, store: Store, opts: GameOptions): (
     </div>${dots()}`;
   }
 
-  function finishPrompt(answer: Answer | null, reason: 'tempo' | 'desistiu' | null = null) {
+  function finishPrompt(answer: Answer | null, reason: 'tempo' | 'desistiu' | null = null, input: string | null = null) {
     stopTimer();
     const p = current();
+    const now = Date.now();
     const res: PromptResult = {
       promptId: p.id,
       answerId: answer?.id ?? null,
@@ -113,6 +116,9 @@ export function mountGame(root: HTMLElement, store: Store, opts: GameOptions): (
       usedHint: ip.usedHint,
       wrongGuesses: ip.wrongGuesses,
       guesses: [...ip.guesses],
+      // Para o ranking: o texto cru e os tempos (o servidor confere e pontua por conta própria).
+      input: answer ? input : null,
+      ...(ip.deadline !== null ? { startedAt: ip.deadline - SECONDS_PER_PROMPT * 1000, answeredAt: Math.min(now, ip.deadline) } : {}),
     };
     ip.results.push(res);
     ip.deadline = null;
@@ -145,6 +151,11 @@ export function mountGame(root: HTMLElement, store: Store, opts: GameOptions): (
     }
     store.inProgress = null;
     persist();
+    // Diária de hoje (inclusive via desafio 1x1 da diária): vai para a fila do ranking global.
+    if (rec.mode === 'diaria') {
+      const payload = triviaPayload(rec);
+      if (payload) queueResult(rec.key, payload);
+    }
     opts.onFinish(rec);
   }
 
@@ -235,7 +246,7 @@ export function mountGame(root: HTMLElement, store: Store, opts: GameOptions): (
     tick();
     timer = window.setInterval(tick, 100);
 
-    const accept = (a: Answer) => finishPrompt(a);
+    const accept = (a: Answer, typed: string) => finishPrompt(a, null, typed);
 
     form.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -243,7 +254,7 @@ export function mountGame(root: HTMLElement, store: Store, opts: GameOptions): (
       if (!value) return;
       const r = matchAnswer(value, p.answers);
       if (r.kind === 'match') {
-        accept(r.answer);
+        accept(r.answer, value);
         return;
       }
       if (ip.guesses.some((g) => g.toLowerCase() === value.toLowerCase())) {
@@ -256,7 +267,7 @@ export function mountGame(root: HTMLElement, store: Store, opts: GameOptions): (
         if (r.kind === 'suggest') {
           feedback.innerHTML = `<span class="maybe">Você quis dizer
             <button type="button" class="link-btn" data-suggest="${esc(r.answer.id)}">${esc(r.answer.name)}</button>?</span>`;
-          feedback.querySelector<HTMLButtonElement>('[data-suggest]')!.addEventListener('click', () => accept(r.answer));
+          feedback.querySelector<HTMLButtonElement>('[data-suggest]')!.addEventListener('click', () => accept(r.answer, value));
         } else {
           feedback.innerHTML = `<span class="bad">“${esc(value)}” não vale aqui. Tente outra!</span>`;
         }

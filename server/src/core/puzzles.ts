@@ -1,0 +1,77 @@
+import { playerById, players } from '../../../src/data/players';
+import { MAX_PALPITES, jogadorDoDia } from '../../../src/game/jogador';
+import { MAX_TENTATIVAS, avaliarOrdem, codificar, decodificar, ordemCerta } from '../../../src/game/top5';
+import { NORMALIZED_MAX } from './modes';
+
+/**
+ * Jogador do dia e Top 5 no servidor: o cliente manda só a lista de palpites.
+ * O servidor descobre a resposta do dia (mesmas funções do site), confere cada
+ * palpite e calcula tentativas, vitória e pontos. Nada do que o cliente diz sobre
+ * "ganhei"/"tentativas" é usado.
+ */
+
+export interface PuzzleResult {
+  won: boolean;
+  attempts: number;
+  /** Pontuação normalizada 0–1000. */
+  score: number;
+  guesses: string[];
+}
+
+export type PuzzleCheck = ({ ok: true } & PuzzleResult) | { ok: false; error: string };
+
+function readGuesses(body: unknown, max: number): string[] | null {
+  if (!body || typeof body !== 'object') return null;
+  const g = (body as { guesses?: unknown }).guesses;
+  if (!Array.isArray(g) || g.length === 0 || g.length > max) return null;
+  if (!g.every((x) => typeof x === 'string' && x.length > 0 && x.length <= 40)) return null;
+  if (new Set(g).size !== g.length) return null;
+  return g as string[];
+}
+
+/**
+ * Jogador do dia — pontos: vitória com n palpites = 1000 − 100·(n−1)
+ * (1 → 1000 … 8 → 300); derrota = 0.
+ */
+export const jogadorScore = (won: boolean, attempts: number) =>
+  won ? Math.max(0, NORMALIZED_MAX - 100 * (attempts - 1)) : 0;
+
+export function checkJogador(body: unknown, date: string): PuzzleCheck {
+  const guesses = readGuesses(body, MAX_PALPITES);
+  if (!guesses) return { ok: false, error: `envie de 1 a ${MAX_PALPITES} palpites diferentes` };
+  if (guesses.some((id) => !playerById.has(id))) return { ok: false, error: 'palpite com jogador desconhecido' };
+  const secret = jogadorDoDia(date, players).id;
+  const hit = guesses.indexOf(secret);
+  if (hit !== -1 && hit !== guesses.length - 1) return { ok: false, error: 'palpites depois do acerto' };
+  const won = hit !== -1;
+  if (!won && guesses.length < MAX_PALPITES) return { ok: false, error: 'a partida ainda não terminou' };
+  return { ok: true, won, attempts: guesses.length, score: jogadorScore(won, guesses.length), guesses };
+}
+
+/** Top 5 — pontos: vitória na 1ª/2ª/3ª/4ª tentativa = 1000/800/600/400; derrota = 50 por posição certa na melhor tentativa (máx. 150). */
+export const TOP5_WIN_POINTS = [1000, 800, 600, 400];
+
+export function top5Score(won: boolean, attempts: number, bestGreens: number): number {
+  return won ? TOP5_WIN_POINTS[attempts - 1] ?? 0 : 50 * bestGreens;
+}
+
+export function checkTop5(body: unknown): PuzzleCheck {
+  const raw = readGuesses(body, MAX_TENTATIVAS);
+  if (!raw) return { ok: false, error: `envie de 1 a ${MAX_TENTATIVAS} ordens diferentes` };
+  const orders = raw.map(decodificar);
+  if (orders.some((o) => !o)) return { ok: false, error: 'ordem inválida' };
+  // Cada ordem é codificada pela colocação REAL de quem está em cada posição
+  // (src/game/top5.ts), então "01234" é sempre a resposta certa da rodada do dia.
+  const hit = orders.findIndex((o) => ordemCerta(o!));
+  if (hit !== -1 && hit !== orders.length - 1) return { ok: false, error: 'tentativas depois do acerto' };
+  const won = hit !== -1;
+  if (!won && orders.length < MAX_TENTATIVAS) return { ok: false, error: 'a partida ainda não terminou' };
+  const bestGreens = Math.max(...orders.map((o) => avaliarOrdem(o!).filter((c) => c === 'certo').length));
+  return {
+    ok: true,
+    won,
+    attempts: orders.length,
+    score: top5Score(won, orders.length, won ? 5 : bestGreens),
+    guesses: orders.map((o) => codificar(o!)),
+  };
+}

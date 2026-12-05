@@ -36,6 +36,9 @@ import { RODADAS_DIARIA, computeMMStats } from './game/maiormenor';
 import { MAX_TENTATIVAS } from './game/top5';
 import { modesMenu } from './ui/modes';
 import { gameName, navHtml } from './ui/nav';
+import { annotateTriviaRounds, annotateTriviaStats, mountRankingPage, mountRankingPanel } from './ui/ranking';
+import { flushQueue, onlineEnabled, queueResult } from './online/api';
+import { triviaPayload } from './online/payload';
 
 const main = document.getElementById('main')!;
 let store: Store = loadStore();
@@ -67,6 +70,7 @@ function viewHub() {
       <p class="lead">Jogos diários de Valorant e VCT, em português. Cada um tem um desafio novo por dia —
         igual para todo mundo — e modos para jogar à vontade.</p>
       ${modesMenu(store, t)}
+      ${onlineEnabled() ? '<p class="hub-rank"><a class="btn" href="#/ranking">🏆 Ranking global</a></p>' : ''}
     </section>`;
 }
 
@@ -270,6 +274,8 @@ function viewResult(rec: GameRecord) {
   const catName = rec.mode === 'categoria' ? getCategory(rec.key)?.name : undefined;
   const text = shareText(rec, catName);
   const hits = rec.results.filter((r) => r.answerId).length;
+  // Só a diária (do dia ou de ontem, dentro do prazo) entra no ranking global.
+  const ranked = rec.mode === 'diaria' && onlineEnabled();
   const rows = rec.results
     .map((r, i) => {
       const p = promptById.get(r.promptId);
@@ -287,6 +293,7 @@ function viewResult(rec: GameRecord) {
             ? `${esc(a.name)} <span class="tier tier-${t.id}">${t.name}</span>${r.usedHint ? ' <span class="chip">💡 dica</span>' : ''}`
             : '<span class="muted">Sem acerto</span>'
         }</div>
+        ${ranked ? `<p class="res-real" data-real="${esc(p.id)}"></p><p class="res-real fine" data-top="${esc(p.id)}"></p>` : ''}
         ${answersTable(p, r.answerId)}
         ${reportLink(p, r.guesses ?? [])}
       </li>`;
@@ -309,6 +316,7 @@ function viewResult(rec: GameRecord) {
         <button class="btn primary" data-act="share">Compartilhar resultado</button>
         <p class="fine" role="status" data-share-status>O card não mostra as respostas — sem spoiler.</p>
       </div>
+      ${ranked ? '<div data-rk-panel></div>' : ''}
       ${challengeBox()}
       <div class="hero-actions">${again}<a class="btn" href="#/arquivo">Arquivo</a><a class="btn" href="#/estatisticas">Estatísticas</a></div>
     </section>
@@ -319,6 +327,19 @@ function viewResult(rec: GameRecord) {
 
   wireShare(main.querySelector<HTMLElement>('.share')!, text);
   wireChallengeBox(rec);
+  if (ranked) {
+    const payload = triviaPayload(rec);
+    if (payload) queueResult(rec.key, payload); // idempotente: já enviado = ignora
+    const view = main;
+    let statsLoaded = false;
+    mountRankingPanel(view.querySelector('[data-rk-panel]'), 'trivia_daily', rec.key, (server) => {
+      annotateTriviaRounds(view, server);
+      if (!statsLoaded) {
+        statsLoaded = true;
+        void annotateTriviaStats(view, rec.key);
+      }
+    });
+  }
   // "Jogar de novo" precisa forçar uma partida nova mesmo com o mesmo hash.
   main.querySelector('[data-new]')?.addEventListener('click', (e) => {
     const href = (e.currentTarget as HTMLAnchorElement).getAttribute('href')!;
@@ -815,6 +836,21 @@ function viewHelp() {
       <li>No <b>modo livre</b> a lista continua até você errar — tente bater o seu recorde.</li>
     </ul>
     <a class="btn" href="#/maior-ou-menor">Jogar o Maior ou menor</a>
+    <h2>Ranking global</h2>
+    <p>Escolha um apelido (sem cadastro nem e-mail) e suas <b>diárias</b> de Trivia, Jogador do dia e Top 5 entram no
+      ranking. O servidor confere cada partida — só vale o que ele recalcula. Modo livre, ilimitado, arquivo e categoria
+      não contam.</p>
+    <ul>
+      <li><b>Raridade real na Trivia:</b> no ranking, cada resposta vale pelo <b>% de jogadores que deram a mesma
+        resposta naquele dia</b> (mesmas zonas de pontuação). Enquanto houver menos de 20 jogadores no dia, vale a
+        raridade estimada. A pontuação muda ao longo do dia e fecha à meia-noite de Brasília (com 2h de tolerância
+        para quem terminou em cima da hora).</li>
+      <li><b>Cada jogo vale de 0 a 1.000 por dia</b>: Trivia = pontos ÷ 7; Jogador do dia = 1.000 − 100 por palpite a
+        mais; Top 5 = 1.000/800/600/400 conforme a tentativa (ou 50 por posição certa, se errar). O ranking
+        <b>Geral</b> soma os três.</li>
+      <li>Sem internet ou com o ranking fora do ar, o jogo funciona normalmente e a partida é enviada depois.</li>
+    </ul>
+    <a class="btn" href="#/ranking">Ver o ranking</a>
     <h2>Compartilhar</h2>
     <p>No fim, o card de compartilhamento mostra pontuação, acertos e quadradinhos de raridade
       (🟨 lendária, 🟪 rara, 🟦 incomum, 🟩 comum, ⬛ sem acerto) — nunca as respostas.</p>
@@ -857,7 +893,10 @@ function route() {
   else if (a === 'arquivo' && b && c === 'respostas') viewArchiveAnswers(b);
   else if (a === 'arquivo' && b) startArchive(b);
   else if (a === 'arquivo') viewArchive();
-  else if (a === 'estatisticas') viewStats();
+  else if (a === 'ranking') {
+    setTitle('Ranking');
+    cleanup = mountRankingPage(main, b, c);
+  } else if (a === 'estatisticas') viewStats();
   else if (a === 'como-jogar') viewHelp();
   else viewNotFound();
   window.scrollTo(0, 0);
@@ -865,3 +904,5 @@ function route() {
 
 window.addEventListener('hashchange', route);
 route();
+// Partidas diárias que ficaram na fila (API fora do ar, ou jogadas antes de criar o apelido).
+void flushQueue();

@@ -19,6 +19,9 @@ import {
   type Ordem,
 } from '../game/top5';
 import { esc, shareOrCopy } from './html';
+import { mountRankingPanel } from './ranking';
+import { queueResult } from '../online/api';
+import { guessPayload } from '../online/payload';
 
 export interface Top5Options {
   mode: 'diaria' | 'livre';
@@ -273,6 +276,7 @@ export function mountTop5(root: HTMLElement, store: Store, opts: Top5Options): (
         if (mode === 'diaria') {
           t5.dailies[today] = { ...jogo, guesses: [...jogo.guesses], won: venceu, finishedAt: Date.now() };
           t5.daily = null;
+          queueResult(today, guessPayload('top5', t5.dailies[today]));
         } else {
           jogo.won = venceu;
           t5.livrePlayed++;
@@ -341,6 +345,7 @@ export function mountTop5(root: HTMLElement, store: Store, opts: Top5Options): (
           <button class="btn primary" data-act="share">Compartilhar resultado</button>
           <p class="fine" role="status" data-share-status>O card não mostra os nomes nem a pergunta — sem spoiler.</p>
         </div>
+        ${mode === 'diaria' ? '<div data-rk-panel></div>' : ''}
         <div class="hero-actions">
           <button class="btn" data-act="again">${mode === 'livre' ? 'Jogar de novo' : 'Jogar de novo (modo livre)'}</button>
           ${mode === 'diaria' ? '<span class="jd-next">Próximo Top 5 em <b data-countdown>--:--:--</b></span>' : '<a class="btn" href="#/top5">Top 5 do dia</a>'}
@@ -357,6 +362,12 @@ export function mountTop5(root: HTMLElement, store: Store, opts: Top5Options): (
       if (mode === 'livre') render(true, '[data-act="conferir"]');
       else location.hash = '#/top5/livre';
     });
+    if (mode === 'diaria') {
+      // Partida terminada ainda no prazo e não enviada (ex.: jogada antes de criar o apelido): entra na fila.
+      const feito = t5.dailies[today];
+      if (feito) queueResult(today, guessPayload('top5', feito));
+      mountRankingPanel(root.querySelector('[data-rk-panel]'), 'top5', today);
+    }
     const cd = root.querySelector<HTMLElement>('[data-countdown]');
     if (cd) {
       const tick = () => {

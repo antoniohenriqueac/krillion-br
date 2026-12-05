@@ -28,6 +28,8 @@ jobs:
       - run: npm run build
         env:
           BASE_PATH: /
+          # URL da API do ranking (variável do repositório, não é segredo). Vazia = site sem ranking, 100% estático.
+          VITE_API_URL: ${{ vars.VITE_API_URL }}
       # Só publica o artefato do Pages em push na main (PRs apenas validam o build).
       - if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v3

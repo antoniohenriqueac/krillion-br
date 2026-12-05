@@ -1,43 +1,21 @@
-import type { CategoryFile, Prompt } from './types';
+import type { CategoryFile } from './types';
+import { flattenPrompts, sortCategories, type PromptWithCategory } from './catalog';
+
+export type { PromptWithCategory } from './catalog';
 
 /**
  * Carrega automaticamente todo arquivo `categories/*.json`.
- * Para criar uma categoria nova basta adicionar um JSON nessa pasta.
+ * Para criar uma categoria nova basta adicionar um JSON nessa pasta
+ * (e importá-lo também em server/src/catalog.ts — um teste avisa se faltar).
  */
 const modules = import.meta.glob<CategoryFile>('./categories/*.json', {
   eager: true,
   import: 'default',
 });
 
-/** Ordem preferida de exibição; categorias novas entram no fim, em ordem alfabética. */
-const ORDER = [
-  'agentes',
-  'habilidades',
-  'armas',
-  'mapas',
-  'skins',
-  'times',
-  'jogadores',
-  'campeonatos',
-  'lore',
-];
+export const categories: CategoryFile[] = sortCategories(Object.values(modules));
 
-export const categories: CategoryFile[] = Object.values(modules).sort((a, b) => {
-  const ia = ORDER.indexOf(a.id);
-  const ib = ORDER.indexOf(b.id);
-  if (ia !== -1 || ib !== -1) return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
-  return a.id.localeCompare(b.id);
-});
-
-export interface PromptWithCategory extends Prompt {
-  categoryId: string;
-  categoryName: string;
-  categoryEmoji: string;
-}
-
-export const allPrompts: PromptWithCategory[] = categories.flatMap((c) =>
-  c.prompts.map((p) => ({ ...p, categoryId: c.id, categoryName: c.name, categoryEmoji: c.emoji })),
-);
+export const allPrompts: PromptWithCategory[] = flattenPrompts(categories);
 
 export const promptById = new Map(allPrompts.map((p) => [p.id, p]));
 
