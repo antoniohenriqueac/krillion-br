@@ -9,7 +9,7 @@
       "question": "Cite uma cidade que já recebeu um Masters de VALORANT (vale o LOCK//IN) entre 2021 e 2026",
       "hint": "Teve Masters na Europa, na Ásia e nas Américas; uma das cidades recebeu dois.",
       "rarity_estimated": true,
-      "note": "Dados até dez/2026. Masters: Reykjavík (2021 e 2022), Berlim (2021), Copenhague (2022), Tóquio (2023), Madri e Xangai (2024), Bangkok e Toronto (2025), Santiago e Londres (2026). LOCK//IN 2023 em São Paulo.",
+      "note": "Conferido em dez/2026 na lista de eventos internacionais da Liquipedia (página VALORANT Champions Tour): Masters Reykjavík 2021 e 2022, Berlim 2021, Copenhague 2022, Tóquio 2023 (os jogos foram em Chiba, na região metropolitana; por isso 'Chiba' vale como alias), Madri e Xangai 2024, Bangkok e Toronto 2025, Santiago e Londres 2026; LOCK//IN 2023 em São Paulo.",
       "answers": [
         {
           "id": "reykjavik",
@@ -42,7 +42,8 @@
           "name": "Tóquio",
           "aliases": [
             "Tokyo",
-            "Tokio"
+            "Tokio",
+            "Chiba"
           ],
           "rarity": 10
         },
@@ -107,7 +108,7 @@
       "question": "Cite uma cidade que já sediou o VALORANT Champions (2021–2026)",
       "hint": "É o mundial do fim de temporada; teve edição na Europa, nos EUA e na Ásia.",
       "rarity_estimated": true,
-      "note": "Dados até dez/2026. Berlim 2021, Istambul 2022, Los Angeles 2023, Seul 2024, Paris 2025, Xangai 2026. (Austin, 2027, ainda não aconteceu.)",
+      "note": "Conferido em dez/2026 na Liquipedia (lista de eventos do VCT e página de cada Champions): Berlim 2021, Istambul 2022, Los Angeles 2023 (finais em Inglewood), Seul 2024 (top 4 em Incheon), Paris 2025 (fase final em Évry-Courcouronnes) e Xangai 2026. Só a cidade-título de cada edição entra como resposta. Austin (2027) ainda não aconteceu.",
       "answers": [
         {
           "id": "berlim",
@@ -121,8 +122,7 @@
           "id": "istambul",
           "name": "Istambul",
           "aliases": [
-            "Istanbul",
-            "Constantinopla"
+            "Istanbul"
           ],
           "rarity": 30
         },
@@ -162,7 +162,7 @@
       "question": "Cite um país que já recebeu um Masters, o LOCK//IN ou um Champions (até 2026)",
       "hint": "Pense nas cidades-sede e descubra o país de cada uma.",
       "rarity_estimated": true,
-      "note": "Dados até dez/2026. Islândia, Alemanha, Dinamarca, Turquia, Brasil, Japão, EUA, Espanha, China, Coreia do Sul, Tailândia, Canadá, França, Chile, Reino Unido.",
+      "note": "Derivado das sedes conferidas na Liquipedia em dez/2026 (Masters, LOCK//IN e Champions de 2021 a 2026): Islândia, Alemanha, Dinamarca, Turquia, Brasil, Japão, EUA, Espanha, China, Coreia do Sul, Tailândia, Canadá, França, Chile e Reino Unido.",
       "answers": [
         {
           "id": "brasil",
@@ -292,7 +292,7 @@
       "question": "Cite um jogador eleito MVP de um VALORANT Champions (até 2026)",
       "hint": "Dois deles jogavam pela LOUD quando ganharam o prêmio.",
       "rarity_estimated": true,
-      "note": "MVPs: 2021 zeek, 2022 aspas, 2023 Demon1, 2024 ZmjjKK, 2025 brawk, 2026 erde. Em 2021 e 2022 há fontes divergentes (cNed em 2021; pANcada recebeu o prêmio de MVP do site THESPIKE em 2022); seguimos a ficha de cada torneio na Wikipedia. Conferido em dez/2026.",
+      "note": "MVP oficial de cada Champions como registrado na Liquipedia (slot 'MVP' da tabela de premiação de cada edição), conferido em dez/2026: 2021 zeek (Acend), 2022 aspas (LOUD), 2023 Demon1 (Evil Geniuses), 2024 ZmjjKK (EDward Gaming), 2025 brawk (NRG), 2026 erde (LOUD).",
       "answers": [
         {
           "id": "aspas",
@@ -339,9 +339,6 @@
         {
           "id": "erde",
           "name": "erde",
-          "aliases": [
-            "Roberto Lobos"
-          ],
           "rarity": 21
         }
       ]
@@ -351,49 +348,38 @@
       "question": "Cite alguém que já narrou, comentou ou apresentou a transmissão oficial em português do VCT",
       "hint": "Quase todo mundo é conhecido pelo apelido: tem até nome de fruta.",
       "rarity_estimated": true,
-      "note": "Dados até dez/2026. Nomes creditados pela Riot/VALORANT Esports BR e Liquipedia: elenco 2025 (xrm, napeR, vecet, spacca, tayhuhu, Melão, Nyang, Tonello); temporadas anteriores (Babi Micheletto, Let Motta, BiDa, Nicolino, Belle, Maah Lopez, tixinhadois). 2026 (Liquipedia): André Canedo, vecet e xrm narraram o VCT Americas Stage 2; Chun, glym, nat1, Bebesita, Canedo, Belle e napeR no Game Changers Brazil.",
+      "note": "Só entram nomes creditados como talento brasileiro (apresentação, narração, comentário/análise ou entrevista) nas páginas de torneio da Liquipedia, conferidas em dez/2026: Masters Reykjavík 2021 (BiDa, Nicolino, Spacca, Letícia Motta, Tixinha, Melão), Champions 2021 (Tixinha, Melão, Bah, BiDa, xrm, Babi, Spacca, Letícia Motta, AMD, Coreano, Evelyn Mackus), Champions 2022 (+ shaW, pannshi, Nyang), LOCK//IN 2023 (+ Maah Lopez, Kzuki, Tonello, BELKY, Belle), Champions 2023 (+ napeR), Champions 2024 (+ Canedo), Champions 2025 (+ Vecet, Tayhuhu, v1nNy), VCT Americas Stage 2 2026, Champions 2026, Game Changers Championship 2026 (+ nat1, Bebesita) e Game Changers Brazil Stage 2 2026 (+ Chun, glym). Nomes reais só quando a Liquipedia traz o campo 'name' (exceção: 'Babi Micheletto', mantido como alias). Convidados (jogadores) e os narradores de Portugal das transmissões EMEA ficaram de fora.",
       "answers": [
         {
           "id": "melao",
           "name": "Melão",
           "aliases": [
-            "Gustavo Ruzza",
-            "Gustavo Melao"
+            "Gustavo Ruzza"
           ],
-          "rarity": 21.3
+          "rarity": 20
         },
         {
           "id": "nyang",
           "name": "Nyang",
-          "aliases": [
-            "Guilherme Coelho"
-          ],
-          "rarity": 9.7
+          "rarity": 9.1
         },
         {
           "id": "xrm",
           "name": "xrm",
-          "aliases": [
-            "Pablo Oliveira"
-          ],
-          "rarity": 5.8
+          "rarity": 5.5
         },
         {
           "id": "naper",
           "name": "napeR",
-          "aliases": [
-            "Camila Naper"
-          ],
-          "rarity": 6.8
+          "rarity": 6.4
         },
         {
           "id": "vecet",
           "name": "vecet",
           "aliases": [
-            "Arthur Nogueira",
-            "Artur Nogueira"
+            "Arthur Nogueira"
           ],
-          "rarity": 5.8
+          "rarity": 5.5
         },
         {
           "id": "spacca",
@@ -401,24 +387,17 @@
           "aliases": [
             "Guilherme Spacca"
           ],
-          "rarity": 4.8
+          "rarity": 4.5
         },
         {
           "id": "tayhuhu",
           "name": "tayhuhu",
-          "aliases": [
-            "Taynah Yukimi",
-            "Tay"
-          ],
-          "rarity": 3.9
+          "rarity": 3.7
         },
         {
           "id": "tonello",
           "name": "Tonello",
-          "aliases": [
-            "Felipe Tonello"
-          ],
-          "rarity": 4.8
+          "rarity": 4.5
         },
         {
           "id": "bida",
@@ -426,235 +405,131 @@
           "aliases": [
             "Bernardo Moura"
           ],
-          "rarity": 5.8
+          "rarity": 5.5
         },
         {
           "id": "babi",
-          "name": "Babi Micheletto",
+          "name": "Babi",
           "aliases": [
-            "Babi",
-            "Barbara Micheletto"
+            "Babi Micheletto"
           ],
-          "rarity": 8.7
+          "rarity": 8.2
         },
         {
           "id": "let",
-          "name": "Let Motta",
+          "name": "Letícia Motta",
           "aliases": [
+            "Let Motta",
             "Leticia Motta",
             "Let"
           ],
-          "rarity": 4.8
+          "rarity": 4.5
         },
         {
           "id": "nicolino",
           "name": "Nicolino",
-          "rarity": 7.7
+          "aliases": [
+            "Nícolas Emerenciano"
+          ],
+          "rarity": 7.2
         },
         {
           "id": "belle",
           "name": "Belle",
-          "rarity": 1.9
+          "rarity": 1.8
         },
         {
           "id": "maah-lopez",
           "name": "Maah Lopez",
-          "aliases": [
-            "Maah"
-          ],
-          "rarity": 1.9
+          "rarity": 1.8
         },
         {
           "id": "tixinha",
           "name": "Tixinha",
           "aliases": [
-            "tixinhadois",
             "Guilherme Cheida"
           ],
-          "rarity": 2.9
+          "rarity": 2.7
         },
         {
           "id": "canedo",
-          "name": "André Canedo",
+          "name": "Canedo",
           "aliases": [
-            "Canedo",
+            "André Canedo",
             "Andre Canedo"
           ],
-          "rarity": 1.2
+          "rarity": 1.1
         },
         {
           "id": "chun",
           "name": "Chun",
-          "aliases": [
-            "Camila Curci"
-          ],
           "rarity": 0.8
         },
         {
           "id": "glym",
           "name": "glym",
-          "aliases": [
-            "Lucas Glym"
-          ],
           "rarity": 0.6
         },
         {
           "id": "bebesita",
           "name": "Bebesita",
-          "aliases": [
-            "Beatriz Hornes"
-          ],
           "rarity": 0.5
         },
         {
           "id": "nat1",
           "name": "nat1",
-          "aliases": [
-            "Natalia Meneses"
-          ],
           "rarity": 0.4
-        }
-      ]
-    },
-    {
-      "id": "campeonatos-08",
-      "question": "Cite um streamer brasileiro que já foi co-streamer (watch party) oficial do VCT",
-      "hint": "A Riot divulga a lista antes de cada evento; um dos nomes fixos tem só três letras.",
-      "rarity_estimated": true,
-      "note": "Dados até dez/2026. Listas oficiais/noticiadas de watch party: Masters Reykjavík e Berlim 2021 (Gaules, Coreano, mch, Paula Nobre), LOCK//IN 2023 (inclui Coringa, Pava, Lari Basgal), Champions 2022/2023, VCT Americas 2023 (fixos e rotativos, inclui Naoshii e cremosa) e Game Changers Championship 2023. Outras pessoas podem ter feito co-stream em outros eventos.",
-      "answers": [
-        {
-          "id": "mch",
-          "name": "mch",
-          "aliases": [
-            "Jean Michel"
-          ],
-          "rarity": 23
         },
         {
           "id": "coreano",
           "name": "Coreano",
-          "rarity": 17.7
+          "rarity": 1.4
         },
         {
-          "id": "danny-jones",
-          "name": "Danny Jones",
-          "rarity": 5.3
+          "id": "kzuki",
+          "name": "Kzuki",
+          "rarity": 0.8
         },
         {
-          "id": "drakonz",
-          "name": "Drakonz",
-          "rarity": 4.4
-        },
-        {
-          "id": "frttt",
-          "name": "FRTTT",
+          "id": "evelyn-mackus",
+          "name": "Evelyn Mackus",
           "aliases": [
-            "frt",
-            "frtfps"
+            "Evelyn"
           ],
-          "rarity": 5.3
-        },
-        {
-          "id": "otsuka",
-          "name": "Otsuka",
-          "rarity": 5.3
-        },
-        {
-          "id": "paula-nobre",
-          "name": "Paula Nobre",
-          "aliases": [
-            "Paulanobrez"
-          ],
-          "rarity": 3.5
-        },
-        {
-          "id": "tck",
-          "name": "TCK",
-          "rarity": 4.4
-        },
-        {
-          "id": "tteuw",
-          "name": "TTEUW",
-          "rarity": 3.5
-        },
-        {
-          "id": "xarola",
-          "name": "Xarola",
-          "aliases": [
-            "Xarolao"
-          ],
-          "rarity": 5.3
-        },
-        {
-          "id": "belky",
-          "name": "Belky",
-          "rarity": 1.8
-        },
-        {
-          "id": "caroline-durso",
-          "name": "Caroline Durso",
-          "rarity": 1.8
-        },
-        {
-          "id": "nuuh",
-          "name": "Nuuh",
-          "rarity": 1.8
-        },
-        {
-          "id": "steph-vieira",
-          "name": "Steph Vieira",
-          "rarity": 1.8
+          "rarity": 0.8
         },
         {
           "id": "pannshi",
-          "name": "Pannshi",
-          "rarity": 1.8
+          "name": "pannshi",
+          "rarity": 0.8
         },
         {
-          "id": "gaules",
-          "name": "Gaules",
-          "aliases": [
-            "Alexandre Borba"
-          ],
-          "rarity": 8.8
+          "id": "belky",
+          "name": "BELKY",
+          "rarity": 0.6
         },
         {
-          "id": "coringa",
-          "name": "Coringa",
-          "rarity": 1.8
-        },
-        {
-          "id": "lari-basgal",
-          "name": "Lari Basgal",
-          "aliases": [
-            "laribasgal",
-            "Larissa Basgal"
-          ],
-          "rarity": 1.1
-        },
-        {
-          "id": "pava",
-          "name": "Pava",
+          "id": "shaw",
+          "name": "shaW",
           "rarity": 0.5
         },
         {
-          "id": "naoshii",
-          "name": "Naoshii",
+          "id": "amd",
+          "name": "AMD",
           "rarity": 0.4
         },
         {
-          "id": "cremosa",
-          "name": "cremosa",
+          "id": "bah",
+          "name": "Bah",
           "rarity": 0.4
         },
         {
-          "id": "dyenffny",
-          "name": "Dyenffny",
+          "id": "v1nny",
+          "name": "v1nNy",
           "aliases": [
-            "DyenffnyM"
+            "vinny"
           ],
-          "rarity": 0.4
+          "rarity": 0.5
         }
       ]
     },
@@ -663,7 +538,7 @@
       "question": "Cite uma etapa ou competição que já fez parte do calendário oficial do VCT",
       "hint": "Tem a fase que abre o ano, as etapas da liga, os torneios internacionais e os circuitos de acesso.",
       "rarity_estimated": true,
-      "note": "Dados até dez/2026. Kickoff, Stage 1/2 (e Stage 3 em 2021), Masters, Champions, Last Chance Qualifier, LOCK//IN (2023), Challengers, Ascension, Game Changers e as qualificatórias abertas do VCT 2027 (nov/2026).",
+      "note": "Conferido em dez/2026 nos nomes de eventos listados na Liquipedia (VALORANT Champions Tour, 2021–2027): Kickoff, Stage 1/2 (e Stage 3 em 2021), Masters, Champions, Last Chance Qualifier, LOCK//IN (2023), Challengers, Ascension, Game Changers e as qualificatórias abertas (Open Qualifier) do VCT 2027, disputadas em nov–dez/2026. As 'Cups' de 2027 ainda não aconteceram e não entram.",
       "answers": [
         {
           "id": "champions",
@@ -768,7 +643,7 @@
       "question": "Cite um time campeão do Game Changers Championship, o mundial do Game Changers (2022–2026)",
       "hint": "Teve um bicampeão norte-americano, um time europeu, um brasileiro e um latino.",
       "rarity_estimated": true,
-      "note": "Dados até dez/2026. G2 Gozen (2022, Berlim), Shopify Rebellion (2023 em São Paulo e 2024 em Berlim), Team Liquid Brazil (2025, Seul), KRÜ Blaze (2026, São Paulo).",
+      "note": "Conferido em dez/2026 na Liquipedia (página Game Changers) e no vlr.gg (edição 2026): G2 Gozen (2022, Berlim), Shopify Rebellion (2023 em São Paulo e 2024 em Berlim), Team Liquid Brazil (2025, Seul), KRÜ Blaze (2026, São Paulo).",
       "answers": [
         {
           "id": "liquid",
@@ -814,7 +689,7 @@
       "question": "Cite um evento internacional (Masters, LOCK//IN ou Champions) que teve time brasileiro na grande final",
       "hint": "Foi sempre o mesmo time brasileiro: duas taças e duas pratas.",
       "rarity_estimated": true,
-      "note": "Dados até dez/2026. Todos com a LOUD: Masters Reykjavík 2022 (vice), Champions 2022 em Istambul (campeã), LOCK//IN São Paulo 2023 (vice), Champions 2026 em Xangai (campeã).",
+      "note": "Conferido em dez/2026 na lista de finais da Liquipedia (e no vlr.gg para 2026). Todos com a LOUD: Masters Reykjavík 2022 (vice da OpTic), Champions 2022 em Istambul (campeã sobre a OpTic), LOCK//IN São Paulo 2023 (vice da Fnatic) e Champions 2026 em Xangai (campeã, 3–1 na Team Vitality).",
       "answers": [
         {
           "id": "champions-2022",
@@ -862,9 +737,9 @@
     {
       "id": "campeonatos-17",
       "question": "Cite um hino (música-tema oficial) do VALORANT Champions",
-      "hint": "Um produtor aparece em quase todos; teve até participação de K-pop e de banda de metalcore.",
+      "hint": "Um mesmo produtor assina vários deles; já teve participação de K-pop e de vocalistas de metalcore.",
       "rarity_estimated": true,
-      "note": "Dados até dez/2026. 2021 Die For You (Grabbitz), 2022 Fire Again (Ashnikko), 2023 Ticking Away (Grabbitz & bbno$), 2024 SUPERPOWER (Mark Tuan e KISS OF LIFE), 2025 Last Shot, 2026 If The Sun Burns Out Tonight (Grabbitz, Oli Sykes e Courtney LaPlante). Fontes: playvalorant, pley.gg, exitlag, gosugamers, pcgamesn, dexerto.",
+      "note": "Conferido em dez/2026 (não é dado da Liquipedia; fontes: playvalorant para 2024, ExitLag, pley.gg, GosuGamers, NME, Blabbermouth e spiritbox.com para 2026): 2021 Die For You (Grabbitz), 2022 Fire Again (Ashnikko), 2023 Ticking Away (Grabbitz e bbno$), 2024 SUPERPOWER (KISS OF LIFE e Mark Tuan), 2025 Last Shot (templuv e 347aidan), 2026 If The Sun Burns Out Tonight (Grabbitz, Oli Sykes e Courtney LaPlante).",
       "answers": [
         {
           "id": "die-for-you",
@@ -907,9 +782,9 @@
     {
       "id": "campeonatos-18",
       "question": "Cite um time que já foi campeão de uma etapa da liga VCT Américas (2023–2026, vale Kickoff)",
-      "hint": "Dois são brasileiros; um time europeu de nome de grupo musical ganhou quatro.",
+      "hint": "Dois são brasileiros; uma organização europeia ganhou quatro vezes.",
       "rarity_estimated": true,
-      "note": "Dados até dez/2026. 2023 Liga: LOUD; 2024 Kickoff Sentinels, Stage 1 100 Thieves, Stage 2 Leviatán; 2025 Kickoff, Stage 1 e Stage 2: G2; 2026 Kickoff FURIA, Stage 1 G2, Stage 2 100 Thieves. Fontes: fragster, ESPN, esports.gg, Strafe, thespike, hotspawn, gosugamers, vlr.",
+      "note": "Conferido em dez/2026 na lista de eventos da Liquipedia (VALORANT Champions Tour). 2023 Liga: LOUD; 2024 Kickoff Sentinels, Stage 1 100 Thieves, Stage 2 Leviatán; 2025 Kickoff, Stage 1 e Stage 2: G2 Esports; 2026 Kickoff FURIA, Stage 1 G2 Esports, Stage 2 100 Thieves.",
       "answers": [
         {
           "id": "loud",
@@ -964,7 +839,7 @@
       "question": "Cite um time que já foi campeão de uma etapa da liga VCT EMEA (2023–2026, vale Kickoff)",
       "hint": "Tem time francês, inglês, turco, espanhol e o 'Cavalaria' que você conhece.",
       "rarity_estimated": true,
-      "note": "Dados até dez/2026. 2023 Liga: Team Liquid; 2024 Kickoff Karmine Corp, Stage 1 e 2 Fnatic; 2025 Kickoff Team Vitality, Stage 1 Fnatic, Stage 2 Team Liquid; 2026 Kickoff BBL Esports, Stage 1 Team Heretics, Stage 2 Karmine Corp. Fontes: gosugamers, gfinity, Dot Esports, talkesport, sheepesports, vlr, Insider Gaming.",
+      "note": "Conferido em dez/2026 na lista de eventos da Liquipedia. 2023 Liga: Team Liquid; 2024 Kickoff Karmine Corp, Stage 1 e Stage 2 Fnatic; 2025 Kickoff Team Vitality, Stage 1 Fnatic, Stage 2 Team Liquid; 2026 Kickoff BBL Esports, Stage 1 Team Heretics, Stage 2 Karmine Corp.",
       "answers": [
         {
           "id": "fnatic",
@@ -1025,7 +900,7 @@
       "question": "Cite um time que já foi campeão de uma etapa da liga VCT Pacífico (2023–2026, vale Kickoff)",
       "hint": "Três coreanos, um de Singapura que é tetra, um indonésio e um indiano.",
       "rarity_estimated": true,
-      "note": "Dados até dez/2026. 2023 Liga: Paper Rex; 2024 Kickoff Gen.G, Stage 1 Paper Rex, Stage 2 Gen.G; 2025 Kickoff DRX, Stage 1 Rex Regum Qeon, Stage 2 Paper Rex; 2026 Kickoff Nongshim RedForce, Stage 1 Paper Rex, Stage 2 Global Esports. Fontes: Yahoo/Strafe/Dexerto (Kickoff 24), vlr, gosugamers, oneesports, bo3.gg, abs-cbn, inquirer, invenglobal.",
+      "note": "Conferido em dez/2026 na lista de eventos da Liquipedia. 2023 Liga: Paper Rex; 2024 Kickoff Gen.G, Stage 1 Paper Rex, Stage 2 Gen.G; 2025 Kickoff DRX, Stage 1 Rex Regum Qeon, Stage 2 Paper Rex; 2026 Kickoff Nongshim RedForce, Stage 1 Paper Rex, Stage 2 Global Esports.",
       "answers": [
         {
           "id": "paper-rex",
@@ -1082,7 +957,7 @@
       "question": "Cite um time que já foi campeão de uma etapa da liga VCT China (2024–2026, vale Kickoff)",
       "hint": "O campeão mundial de 2024 venceu várias; os outros têm siglas de três letras ou nome de time de CS.",
       "rarity_estimated": true,
-      "note": "Dados até dez/2026. 2024 Kickoff e Stage 1 EDward Gaming (Stage 2 2024 provavelmente EDG — não confirmado em 2 fontes); 2025 Kickoff EDG, Stage 1 Xi Lai Gaming, Stage 2 Bilibili Gaming; 2026 Kickoff All Gamers, Stage 1 EDG, Stage 2 TYLOO. Fontes: bo3.gg, vlr, valo2asia, thespike, talkesport, vpesports.",
+      "note": "Conferido em dez/2026 na lista de eventos da Liquipedia. 2024 Kickoff, Stage 1 e Stage 2: EDward Gaming; 2025 Kickoff EDward Gaming, Stage 1 XLG Esports (Xi Lai Gaming), Stage 2 Bilibili Gaming; 2026 Kickoff All Gamers, Stage 1 EDward Gaming, Stage 2 TYLOO.",
       "answers": [
         {
           "id": "edg",
@@ -1091,7 +966,7 @@
             "EDG",
             "Edward Gaming"
           ],
-          "rarity": 50
+          "rarity": 52.6
         },
         {
           "id": "blg",
@@ -1100,20 +975,21 @@
             "BLG",
             "Bilibili"
           ],
-          "rarity": 15
+          "rarity": 15.8
         },
         {
           "id": "xlg",
-          "name": "Xi Lai Gaming",
+          "name": "XLG Esports",
           "aliases": [
-            "XLG"
+            "XLG",
+            "Xi Lai Gaming"
           ],
-          "rarity": 10
+          "rarity": 10.5
         },
         {
           "id": "tyloo",
           "name": "TYLOO",
-          "rarity": 12
+          "rarity": 12.6
         },
         {
           "id": "all-gamers",
@@ -1121,7 +997,7 @@
           "aliases": [
             "AG"
           ],
-          "rarity": 8
+          "rarity": 8.4
         }
       ]
     },
@@ -1130,12 +1006,12 @@
       "question": "Cite um time que disputou o VALORANT Champions 2026, em Xangai",
       "hint": "16 times, quatro de cada liga; o campeão você sabe qual é.",
       "rarity_estimated": true,
-      "note": "Dados até dez/2026. Américas: LOUD (campeã), 100 Thieves, G2, NRG; EMEA: Team Vitality (vice), Karmine Corp, Team Liquid, FUT Esports; Pacífico: Paper Rex, Nongshim RedForce, Global Esports, T1; China: EDward Gaming, TYLOO, JD Gaming, Xi Lai Gaming. Fontes: sheepesports (grupos), vlr, Dot Esports, esports.gg, exitlag.",
+      "note": "Lista de participantes da página do Champions 2026 na Liquipedia, conferida em dez/2026 (colocações finais no vlr.gg). Américas: 100 Thieves, LOUD (campeã), NRG, G2 Esports; EMEA: Karmine Corp, Team Liquid, FUT Esports, Team Vitality (vice); Pacífico: Global Esports, Nongshim RedForce, Paper Rex, T1; China: TYLOO, JD Gaming, EDward Gaming, XLG Esports.",
       "answers": [
         {
           "id": "loud",
           "name": "LOUD",
-          "rarity": 30
+          "rarity": 31.9
         },
         {
           "id": "g2",
@@ -1143,12 +1019,12 @@
           "aliases": [
             "G2"
           ],
-          "rarity": 6
+          "rarity": 6.4
         },
         {
           "id": "nrg",
           "name": "NRG",
-          "rarity": 6
+          "rarity": 6.4
         },
         {
           "id": "100-thieves",
@@ -1156,7 +1032,7 @@
           "aliases": [
             "100T"
           ],
-          "rarity": 5
+          "rarity": 5.3
         },
         {
           "id": "vitality",
@@ -1165,7 +1041,7 @@
             "Vitality",
             "VIT"
           ],
-          "rarity": 5
+          "rarity": 5.3
         },
         {
           "id": "team-liquid",
@@ -1174,7 +1050,7 @@
             "Liquid",
             "TL"
           ],
-          "rarity": 5
+          "rarity": 5.3
         },
         {
           "id": "karmine-corp",
@@ -1183,7 +1059,7 @@
             "KC",
             "Karmine"
           ],
-          "rarity": 4
+          "rarity": 4.3
         },
         {
           "id": "fut",
@@ -1191,7 +1067,7 @@
           "aliases": [
             "FUT"
           ],
-          "rarity": 3
+          "rarity": 3.2
         },
         {
           "id": "paper-rex",
@@ -1199,12 +1075,12 @@
           "aliases": [
             "PRX"
           ],
-          "rarity": 8
+          "rarity": 8.5
         },
         {
           "id": "t1",
           "name": "T1",
-          "rarity": 5
+          "rarity": 5.3
         },
         {
           "id": "nongshim",
@@ -1213,7 +1089,7 @@
             "NS",
             "Nongshim"
           ],
-          "rarity": 3
+          "rarity": 3.2
         },
         {
           "id": "global-esports",
@@ -1221,7 +1097,7 @@
           "aliases": [
             "GE"
           ],
-          "rarity": 2
+          "rarity": 2.1
         },
         {
           "id": "edg",
@@ -1230,12 +1106,12 @@
             "EDG",
             "Edward Gaming"
           ],
-          "rarity": 6
+          "rarity": 6.4
         },
         {
           "id": "tyloo",
           "name": "TYLOO",
-          "rarity": 2
+          "rarity": 2.1
         },
         {
           "id": "jdg",
@@ -1243,15 +1119,16 @@
           "aliases": [
             "JDG"
           ],
-          "rarity": 2
+          "rarity": 2.1
         },
         {
           "id": "xlg",
-          "name": "Xi Lai Gaming",
+          "name": "XLG Esports",
           "aliases": [
-            "XLG"
+            "XLG",
+            "Xi Lai Gaming"
           ],
-          "rarity": 2
+          "rarity": 2.1
         }
       ]
     },
@@ -1260,7 +1137,7 @@
       "question": "Cite uma cidade anunciada como sede de algum evento do VCT 2027 (Kickoff, Cup, Masters ou Champions)",
       "hint": "São 15 sedes; tem duas no Brasil, o Champions é no Texas e um Masters é na Espanha.",
       "rarity_estimated": true,
-      "note": "Dados até dez/2026 (anúncio da Riot em out/2026). Masters Seul e Masters València; Champions Austin; Cup 2: Rio de Janeiro, Istambul, Tóquio, Xangai; Kickoff/Cup 1: São Paulo, Berlim, Bangkok, Cidade do México, Varsóvia, Manila, Hangzhou, Wuhan (fontes divergem em qual etapa fica Manila/Hangzhou/Wuhan, mas todas listam como sedes). Fontes: vlr ('15 VCT 2027 host locations'), Insider Gaming, Strafe, sheepesports, esports.gg, thespike.",
+      "note": "Conferido em dez/2026 na página VCT 2027 da Liquipedia, que cita o anúncio oficial da Riot de 14/out/2026 (vídeos 'The VCT in 2027: Where We're Headed' e 'The Global Tour' e a notícia 'VCT 2027: The Global Tour' no valorantesports.com). Kickoffs: São Paulo, Berlim, Bangkok, Hangzhou; Masters: Seul e Valência; Cup 1: Cidade do México, Varsóvia, Manila, Wuhan; Cup 2: Rio de Janeiro, Istambul, Tóquio, Xangai; Champions (e Game Changers Championship): Austin.",
       "answers": [
         {
           "id": "sao-paulo",
@@ -1269,7 +1146,7 @@
             "SP",
             "Sampa"
           ],
-          "rarity": 22
+          "rarity": 23.2
         },
         {
           "id": "rio",
@@ -1277,12 +1154,12 @@
           "aliases": [
             "Rio"
           ],
-          "rarity": 18
+          "rarity": 18.9
         },
         {
           "id": "austin",
           "name": "Austin",
-          "rarity": 8
+          "rarity": 8.4
         },
         {
           "id": "seul",
@@ -1290,15 +1167,16 @@
           "aliases": [
             "Seoul"
           ],
-          "rarity": 8
+          "rarity": 8.4
         },
         {
           "id": "valencia",
-          "name": "València",
+          "name": "Valência",
           "aliases": [
-            "Valencia"
+            "Valencia",
+            "València"
           ],
-          "rarity": 6
+          "rarity": 6.3
         },
         {
           "id": "toquio",
@@ -1306,7 +1184,7 @@
           "aliases": [
             "Tokyo"
           ],
-          "rarity": 6
+          "rarity": 6.3
         },
         {
           "id": "xangai",
@@ -1314,7 +1192,7 @@
           "aliases": [
             "Shanghai"
           ],
-          "rarity": 5
+          "rarity": 5.3
         },
         {
           "id": "berlim",
@@ -1322,7 +1200,7 @@
           "aliases": [
             "Berlin"
           ],
-          "rarity": 5
+          "rarity": 5.3
         },
         {
           "id": "istambul",
@@ -1330,7 +1208,7 @@
           "aliases": [
             "Istanbul"
           ],
-          "rarity": 4
+          "rarity": 4.2
         },
         {
           "id": "cidade-do-mexico",
@@ -1339,7 +1217,7 @@
             "Mexico City",
             "CDMX"
           ],
-          "rarity": 4
+          "rarity": 4.2
         },
         {
           "id": "bangkok",
@@ -1347,7 +1225,7 @@
           "aliases": [
             "Banguecoque"
           ],
-          "rarity": 3
+          "rarity": 3.2
         },
         {
           "id": "varsovia",
@@ -1355,22 +1233,22 @@
           "aliases": [
             "Warsaw"
           ],
-          "rarity": 2
+          "rarity": 2.1
         },
         {
           "id": "manila",
           "name": "Manila",
-          "rarity": 2
+          "rarity": 2.1
         },
         {
           "id": "hangzhou",
           "name": "Hangzhou",
-          "rarity": 1
+          "rarity": 1.1
         },
         {
           "id": "wuhan",
           "name": "Wuhan",
-          "rarity": 1
+          "rarity": 1.1
         }
       ]
     }
