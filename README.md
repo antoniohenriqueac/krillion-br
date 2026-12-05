@@ -34,7 +34,10 @@ com **30 segundos** cada. Qualquer resposta válida pontua, mas **quanto mais ra
 - **Tolerância a typo**, sugestão **“Você quis dizer…?”** e **aliases/abreviações** da comunidade (KJ, Op, Sherif…).
 - **Dica** (custa 20% dos pontos do round).
 - **Faixas de raridade** e **zonas de pontuação** visíveis.
-- **Estatísticas e sequências** (🔥 streak) salvas no `localStorage` — sem login, sem backend.
+- **Estatísticas e sequências** (🔥 streak) salvas no `localStorage`, sem login.
+- **Ranking global** (`#/ranking`, opcional): apelido anônimo, ranking por jogo (Trivia, Jogador do dia, Top 5) e
+  geral, com **raridade real** na Trivia. API em Cloudflare Worker + D1 (`server/`). Sem API configurada ou com ela
+  fora do ar, o site continua 100% jogável com a pontuação local.
 - **Card de compartilhamento sem spoiler** (pontuação, acertos, quadradinhos de raridade, data/modo).
 - 100% estático, sem IA em runtime: custo zero para hospedar.
 
@@ -74,7 +77,9 @@ src/
     challenge.ts          # desafio 1x1: codifica/decodifica o link e compara os placares
   ui/                     # telas (TypeScript puro, sem framework)
   main.ts                 # roteador por hash (#/diaria, #/arquivo, …)
+  online/                 # cliente da API do ranking (fila offline, apelido, payloads)
 tests/                    # Vitest
+server/                   # API do ranking: Cloudflare Worker (Hono) + D1 — ver seção "API do ranking"
 ```
 
 ## Como editar e adicionar perguntas
@@ -173,6 +178,33 @@ registros `A` no apex apontando para `185.199.108.153`, `185.199.109.153`, `185.
 > (`krillion-br:v1` no localStorage e o sal do hash da diária) devem continuar iguais, para não apagar estatísticas
 > nem mudar as diárias já publicadas. Para voltar a servir em um subcaminho (ex.: `/trivia-vlr/`), faça o build com
 > `BASE_PATH=/trivia-vlr/`.
+
+### API do ranking (Cloudflare Worker + D1)
+
+A pasta `server/` tem a API (plano gratuito da Cloudflare). Ela **importa as perguntas e regras do próprio site**
+(`src/data`, `src/game`) — nada é duplicado; um teste falha se uma categoria nova não for importada em
+`server/src/catalog.ts`.
+
+```bash
+cd server
+npm install
+npm run migrate:local          # cria o banco D1 local
+npm run dev                    # API em http://localhost:8787
+npm test                       # testes da API (SQLite real, mesmas migrations)
+# em outro terminal, na raiz:
+VITE_API_URL=http://localhost:8787 npm run dev
+```
+
+**Primeira vez em produção:**
+
+1. `npx wrangler d1 create trivia-vlr` (dentro de `server/`) e cole o `database_id` em `server/wrangler.toml`
+   no lugar de `COLE_AQUI_O_DATABASE_ID_DO_D1`.
+2. Em **Settings → Secrets and variables → Actions → Secrets**, crie `CLOUDFLARE_API_TOKEN` (token com
+   **Workers Scripts: Edit** e **D1: Edit**) e `CLOUDFLARE_ACCOUNT_ID`.
+3. Faça merge na `main`: o workflow `.github/workflows/worker.yml` aplica as migrations e publica o Worker em
+   `https://trivia-vlr-api.<sua-conta>.workers.dev`.
+4. Em **Settings → Secrets and variables → Actions → Variables**, crie `VITE_API_URL` com essa URL e rode de novo o
+   deploy do site. Sem essa variável o site sai sem ranking (como antes).
 
 ### Cloudflare Pages (opcional)
 

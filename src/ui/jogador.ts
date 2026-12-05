@@ -26,6 +26,9 @@ import {
 import { shareJogadorText } from '../game/share';
 import { computeJogadorStats, saveStore, type JogadorAndamento, type Store } from '../game/storage';
 import { esc, shareOrCopy } from './html';
+import { mountRankingPanel } from './ranking';
+import { queueResult } from '../online/api';
+import { guessPayload } from '../online/payload';
 
 export interface JogadorOptions {
   mode: 'diaria' | 'livre';
@@ -255,6 +258,7 @@ export function mountJogador(root: HTMLElement, store: Store, opts: JogadorOptio
           <button class="btn primary" data-act="share">Compartilhar resultado</button>
           <p class="fine" role="status" data-share-status>O card não mostra o nome do jogador — sem spoiler.</p>
         </div>
+        ${mode === 'diaria' ? '<div data-rk-panel></div>' : ''}
         <div class="hero-actions">
           <button class="btn" data-act="again">${mode === 'livre' ? 'Jogar de novo' : 'Jogar de novo (modo livre)'}</button>
           ${mode === 'diaria' ? '<span class="jd-next">Próximo jogador em <b data-countdown>--:--:--</b></span>' : '<a class="btn" href="#/jogador">Jogador do dia</a>'}
@@ -279,6 +283,12 @@ export function mountJogador(root: HTMLElement, store: Store, opts: JogadorOptio
       if (mode === 'livre') render(true);
       else location.hash = '#/jogador/livre';
     });
+    if (mode === 'diaria') {
+      // Partida terminada ainda no prazo e não enviada (ex.: jogada antes de criar o apelido): entra na fila.
+      const feito = jd.dailies[today];
+      if (feito) queueResult(today, guessPayload('jogador_do_dia', feito));
+      mountRankingPanel(root.querySelector('[data-rk-panel]'), 'jogador_do_dia', today);
+    }
     const cd = root.querySelector<HTMLElement>('[data-countdown]');
     if (cd) {
       const tick = () => {
@@ -300,6 +310,7 @@ export function mountJogador(root: HTMLElement, store: Store, opts: JogadorOptio
       if (mode === 'diaria') {
         jd.dailies[today] = { ...jogo, guesses: [...jogo.guesses], won: venceu, finishedAt: Date.now() };
         jd.daily = null;
+        queueResult(today, guessPayload('jogador_do_dia', jd.dailies[today]));
       } else {
         jogo.won = venceu;
         jd.livrePlayed++;

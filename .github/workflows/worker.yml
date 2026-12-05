@@ -1,0 +1,93 @@
+name: API (Cloudflare Worker + D1)
+
+# Testa a API em todo PR e faz deploy na main.
+# Secrets necessários (Settings → Secrets and variables → Actions → Secrets):
+#   CLOUDFLARE_API_TOKEN   token com permissões "Workers Scripts: Edit" e "D1: Edit" na conta
+#   CLOUDFLARE_ACCOUNT_ID  ID da conta Cloudflare
+# E o database_id real do D1 em server/wrangler.toml (não é segredo).
+
+on:
+  push:
+    branches: [main]
+    paths: ['server/**', 'src/data/**', 'src/game/**', '.github/workflows/worker.yml']
+  pull_request:
+    branches: [main]
+    paths: ['server/**', 'src/data/**', 'src/game/**', '.github/workflows/worker.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: worker-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      # Confere que o wrangler consegue empacotar o Worker (sem publicar).
+      - run: npx wrangler deploy --dry-run --outdir dist
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configuração pronta?
+        id: ready
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::warning::Secrets CLOUDFLARE_API_TOKEN/CLOUDFLARE_ACCOUNT_ID ausentes — deploy da API pulado."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          elif grep -q 'COLE_AQUI_O_DATABASE_ID_DO_D1' wrangler.toml; then
+            echo "::warning::database_id do D1 ainda é o placeholder em server/wrangler.toml — deploy da API pulado."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-node@v4
+        if: steps.ready.outputs.ok == 'true'
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+      - if: steps.ready.outputs.ok == 'true'
+        run: npm ci
+      - name: Aplicar migrations do D1
+        if: steps.ready.outputs.ok == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: server
+          wranglerVersion: '4.171.0'
+          command: d1 migrations apply trivia-vlr --remote
+      - name: Deploy do Worker
+        if: steps.ready.outputs.ok == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: server
+          wranglerVersion: '4.171.0'
+          command: deploy
