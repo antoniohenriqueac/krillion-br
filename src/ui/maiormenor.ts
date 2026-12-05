@@ -1,23 +1,12 @@
-import { MIN_ROUNDS_MM, MM_ROTULO, mmFormata, mmTemaById, mmTemas, type MMTema } from '../data/maiormenor';
-import { METRICAS } from '../data/top5';
+import { MIN_ROUNDS_MM } from '../data/maiormenor';
 import { dailyNumber, formatDateBR, msUntilNextDaily } from '../game/daily';
-import {
-  RODADAS_DIARIA,
-  acertos,
-  computeMMStats,
-  gradeMM,
-  respostaCerta,
-  sequencia,
-  temaAleatorio,
-  temaDoDia,
-  terminou,
-  type MMAndamento,
-  type MMItem,
-  type Palpite,
-} from '../game/maiormenor';
+import { RODADAS_DIARIA, computeMMStats, gradeMM, type MMAndamento, type Palpite } from '../game/maiormenor';
 import { shareMMText } from '../game/share';
 import { saveStore, type Store } from '../game/storage';
-import { esc, shareOrCopy } from './html';
+import { esc, loadingHtml, shareOrCopy, showFailure } from './html';
+import { isSeed, mmState, newSeed, type GameRef, type MMState as View } from '../online/play';
+
+type Cartao = { nome: string; time: string; texto?: string };
 
 export interface MaiorMenorOptions {
   mode: 'diaria' | 'livre';
@@ -29,17 +18,21 @@ export interface MaiorMenorOptions {
 const PAUSA_MS = 1100;
 
 /**
- * Monta o modo "Maior ou menor" (diário ou livre). O estado fica em
- * `store.maiorMenor`, então recarregar a página não perde a partida.
- * Retorna uma função de limpeza (timers e atalhos de teclado).
+ * Monta o modo "Maior ou menor" (diário ou livre). A sequência fica no servidor: o site
+ * recebe só o que já foi revelado e o próximo nome (sem o valor), manda cada palpite e
+ * recebe o valor de volta. Os palpites ficam em `store.maiorMenor`, então recarregar a
+ * página não perde a partida. Retorna uma função de limpeza (timers e atalhos de teclado).
  */
 export function mountMaiorMenor(root: HTMLElement, store: Store, opts: MaiorMenorOptions): () => void {
   const { mode, today } = opts;
   const mm = store.maiorMenor;
   let timer: number | undefined;
   let pausa: number | undefined;
-  /** Comparação que acabou de ser respondida e está sendo revelada (trava novos cliques). */
+  let disposed = false;
+  /** Palpite enviado / valor sendo revelado (trava novos cliques). */
   let revelando = false;
+  let jogo: MMAndamento | null = null;
+  let view: View | null = null;
 
   const limparTimers = () => {
     if (timer !== undefined) window.clearInterval(timer);
@@ -48,51 +41,88 @@ export function mountMaiorMenor(root: HTMLElement, store: Store, opts: MaiorMeno
   };
   const persist = () => saveStore(store);
 
-  function partida(): MMAndamento {
+  function partida(): MMAndamento | null {
     if (mode === 'diaria') {
       const feito = mm.dailies[today];
-      if (feito && mmTemaById.has(feito.temaId)) return feito;
-      if (!mm.daily || mm.daily.key !== today || !mmTemaById.has(mm.daily.temaId)) {
-        mm.daily = { key: today, temaId: temaDoDia(today).id, palpites: [] };
+      if (feito) return feito;
+      if (!mm.daily || mm.daily.key !== today) {
+        mm.daily = { key: today, temaId: '', palpites: [] };
         persist();
       }
       return mm.daily;
     }
-    if (!mm.livre || !mmTemaById.has(mm.livre.temaId)) novaLivre();
-    return mm.livre!;
+    return mm.livre && isSeed(mm.livre.key, 'mm') ? mm.livre : null;
   }
 
-  function novaLivre() {
-    mm.livre = { key: String(Date.now()), temaId: temaAleatorio(mmTemas, mm.livre?.temaId).id, palpites: [] };
+  const refOf = (j: MMAndamento): GameRef => (mode === 'diaria' ? { date: today } : { seed: j.key });
+
+  async function novaLivre() {
+    root.innerHTML = loadingHtml('Sorteando uma sequência…');
+    const r = await newSeed('mm');
+    if (disposed) return;
+    if (!r.ok) return showFailure(root, r, () => void novaLivre());
+    mm.livre = { key: r.data, temaId: '', palpites: [] };
+    persist();
+    await carregar();
+  }
+
+  async function carregar() {
+    jogo = partida();
+    if (!jogo) return novaLivre();
+    root.innerHTML = loadingHtml();
+    const r = await mmState(refOf(jogo), jogo.palpites);
+    if (disposed) return;
+    if (!r.ok) {
+      if (r.status === 400 && mode === 'livre') return novaLivre();
+      // Diária de hoje salva num formato que o servidor não aceita mais: recomeça a de hoje.
+      if (r.status === 400 && mode === 'diaria' && !mm.dailies[today]) {
+        mm.daily = { key: today, temaId: '', palpites: [] };
+        persist();
+        return carregar();
+      }
+      return showFailure(root, r, () => void carregar());
+    }
+    view = r.data;
+    registrarFim(jogo, view);
+    render();
+  }
+
+  function registrarFim(j: MMAndamento, v: View) {
+    j.temaId = v.temaId;
+    if (!v.done) return persist();
+    if (mode === 'diaria') {
+      if (!mm.dailies[today]) {
+        mm.dailies[today] = { key: today, temaId: v.temaId, palpites: [...j.palpites], score: v.certos, finishedAt: Date.now() };
+        mm.daily = null;
+      }
+    } else if (!(j as MMAndamento & { fim?: boolean }).fim) {
+      (j as MMAndamento & { fim?: boolean }).fim = true;
+      mm.livrePlayed++;
+      mm.livreBest = Math.max(mm.livreBest, v.certos);
+    }
     persist();
   }
 
-  const seqDe = (jogo: MMAndamento, tema: MMTema) =>
-    sequencia(tema, jogo.key, mode === 'diaria' ? RODADAS_DIARIA + 1 : Infinity);
-
-  function cartao(item: MMItem, tema: MMTema, opts2: { valor: boolean; estado?: 'certo' | 'errado'; rotulo: string }): string {
-    const [nome, time, valor] = item;
+  function cartao(item: Cartao, v: View, opts2: { estado?: 'certo' | 'errado'; rotulo: string }): string {
+    const mostra = item.texto !== undefined;
     return `<div class="mm-card${opts2.estado ? ` mm-${opts2.estado}` : ''}">
       <span class="mm-rotulo">${esc(opts2.rotulo)}</span>
-      <span class="mm-nome">${esc(nome)}</span>
-      <span class="mm-time">${esc(time)}</span>
-      <span class="mm-valor${opts2.valor ? '' : ' mm-oculto'}"${opts2.valor ? '' : ' aria-label="valor escondido"'}>${
-        opts2.valor ? esc(mmFormata(tema.metrica, valor)) : '?'
+      <span class="mm-nome">${esc(item.nome)}</span>
+      <span class="mm-time">${esc(item.time)}</span>
+      <span class="mm-valor${mostra ? '' : ' mm-oculto'}"${mostra ? '' : ' aria-label="valor escondido"'}>${
+        mostra ? esc(item.texto!) : '?'
       }</span>
-      <span class="mm-metrica">${esc(MM_ROTULO[tema.metrica])}</span>
+      <span class="mm-metrica">${esc(v.rotulo)}</span>
     </div>`;
   }
 
   function render(focar?: string) {
     limparTimers();
     revelando = false;
-    const jogo = partida();
-    const tema = mmTemaById.get(jogo.temaId)!;
-    const seq = seqDe(jogo, tema);
-    const total = seq.length - 1;
-    const certos = acertos(seq, jogo.palpites);
-    const fim = terminou(seq, jogo.palpites);
-    const m = METRICAS[tema.metrica];
+    const v = view!;
+    const total = v.total;
+    const certos = v.certos;
+    const fim = v.done;
     const eyebrow =
       mode === 'diaria' ? `Maior ou menor #${dailyNumber(today)} · ${formatDateBR(today)}` : 'Maior ou menor · modo livre';
     const progresso =
@@ -111,35 +141,37 @@ export function mountMaiorMenor(root: HTMLElement, store: Store, opts: MaiorMeno
             <a href="#/maior-ou-menor"${mode === 'diaria' ? ' aria-current="page"' : ''}>Diário</a>
             <a href="#/maior-ou-menor/livre"${mode === 'livre' ? ' aria-current="page"' : ''}>Modo livre</a></nav>
         </div>
-        <p class="t5-evento">${esc(tema.evento)}</p>
-        <h1 class="jd-title">${esc(MM_ROTULO[tema.metrica])}: maior ou menor?</h1>
+        <p class="t5-evento">${esc(v.evento)}</p>
+        <h1 class="jd-title">${esc(v.rotulo)}: maior ou menor?</h1>
         <p class="lead">${
           mode === 'diaria'
-            ? `<b>${total} comparações</b> de ${esc(m.explica)}. Errou, acabou — a sequência é a mesma para todo mundo hoje.`
-            : `Compare ${esc(m.explica)} até errar. Quantos você acerta em sequência?`
+            ? `<b>${total} comparações</b> de ${esc(v.explica)}. Errou, acabou — a sequência é a mesma para todo mundo hoje.`
+            : `Compare ${esc(v.explica)} até errar. Quantos você acerta em sequência?`
         }</p>
         ${progresso}
-        ${fim ? fimHtml(tema, seq, jogo.palpites, certos) : jogoHtml(tema, seq, certos)}
+        ${fim ? fimHtml(v) : jogoHtml(v)}
         <p class="fine">Fonte: estatísticas do evento no VLR.gg (jogadores com ${MIN_ROUNDS_MM} rounds ou mais). A sigla é o
           time do jogador naquele evento. <a href="#/como-jogar">Como funciona →</a></p>
       </section>`;
 
-    if (fim) wireFim(certos, certos < jogo.palpites.length);
-    else wireJogo(jogo, tema, seq);
+    if (fim) wireFim(v);
+    else wireJogo();
     if (focar) root.querySelector<HTMLElement>(focar)?.focus({ preventScroll: true });
   }
 
   // ------------------------------------------------------------ jogo
 
-  function jogoHtml(tema: MMTema, seq: MMItem[], i: number): string {
+  function jogoHtml(v: View): string {
+    const ref = v.shown[v.shown.length - 1];
+    const alvo = v.next!;
     return `
       <div class="mm-duelo" data-duelo>
-        ${cartao(seq[i], tema, { valor: true, rotulo: 'Referência' })}
+        ${cartao(ref, v, { rotulo: 'Referência' })}
         <span class="mm-vs" aria-hidden="true">vs</span>
-        <div data-alvo>${cartao(seq[i + 1], tema, { valor: false, rotulo: 'E este?' })}</div>
+        <div data-alvo>${cartao(alvo, v, { rotulo: 'E este?' })}</div>
       </div>
-      <p class="mm-pergunta">${esc(seq[i + 1][0])} teve ${esc(MM_ROTULO[tema.metrica])} <b>maior</b> ou <b>menor</b> que
-        ${esc(seq[i][0])} (${esc(mmFormata(tema.metrica, seq[i][2]))})?</p>
+      <p class="mm-pergunta">${esc(alvo.nome)} teve ${esc(v.rotulo)} <b>maior</b> ou <b>menor</b> que
+        ${esc(ref.nome)} (${esc(ref.texto)})?</p>
       <div class="mm-botoes">
         <button class="btn big mm-btn mm-maior" data-palpite="maior"><span aria-hidden="true">▲</span> Maior</button>
         <button class="btn big mm-btn mm-menor" data-palpite="menor"><span aria-hidden="true">▼</span> Menor</button>
@@ -148,42 +180,43 @@ export function mountMaiorMenor(root: HTMLElement, store: Store, opts: MaiorMeno
       <p class="fine mm-dica">No teclado: <b>↑</b> para maior, <b>↓</b> para menor.</p>`;
   }
 
-  function responder(jogo: MMAndamento, tema: MMTema, seq: MMItem[], palpite: Palpite) {
-    if (revelando) return;
+  async function responder(palpite: Palpite) {
+    if (revelando || !jogo || !view) return;
     revelando = true;
     const i = jogo.palpites.length;
-    const certo = palpite === respostaCerta(seq, i);
-    jogo.palpites.push(palpite);
-    const acabou = terminou(seq, jogo.palpites);
-    if (acabou) {
-      const score = acertos(seq, jogo.palpites);
-      if (mode === 'diaria') {
-        mm.dailies[today] = { key: today, temaId: jogo.temaId, palpites: [...jogo.palpites], score, finishedAt: Date.now() };
-        mm.daily = null;
-      } else {
-        mm.livrePlayed++;
-        mm.livreBest = Math.max(mm.livreBest, score);
-      }
+    const botoes = root.querySelectorAll<HTMLButtonElement>('[data-palpite]');
+    botoes.forEach((b) => (b.disabled = true));
+    const fb = root.querySelector<HTMLElement>('[data-fb]')!;
+    const palpites = [...jogo.palpites, palpite];
+    const r = await mmState(refOf(jogo), palpites);
+    if (disposed) return;
+    if (!r.ok) {
+      revelando = false;
+      botoes.forEach((b) => (b.disabled = false));
+      fb.innerHTML = `<span class="bad">${esc(r.offline ? 'Sem conexão — o palpite não foi enviado. Tente de novo.' : r.error)}</span>`;
+      return;
     }
-    persist();
+    jogo.palpites = palpites;
+    const nova = r.data;
+    view = nova;
+    registrarFim(jogo, nova);
+    const certo = nova.certos > i;
+    const revelado = nova.shown[i + 1];
 
     // Revela o valor no lugar, espera um instante e segue (ou mostra o resultado).
     const alvo = root.querySelector<HTMLElement>('[data-alvo]')!;
-    alvo.innerHTML = cartao(seq[i + 1], tema, { valor: true, estado: certo ? 'certo' : 'errado', rotulo: certo ? 'Acertou!' : 'Errou' });
-    root.querySelectorAll<HTMLButtonElement>('[data-palpite]').forEach((b) => (b.disabled = true));
-    root.querySelector<HTMLElement>('[data-fb]')!.innerHTML = `<span class="${certo ? 'mm-ok' : 'bad'}">${
-      certo ? 'Certo' : 'Errado'
-    }: ${esc(seq[i + 1][0])} teve ${esc(mmFormata(tema.metrica, seq[i + 1][2]))}.</span>`;
+    alvo.innerHTML = cartao(revelado, nova, { estado: certo ? 'certo' : 'errado', rotulo: certo ? 'Acertou!' : 'Errou' });
+    fb.innerHTML = `<span class="${certo ? 'mm-ok' : 'bad'}">${certo ? 'Certo' : 'Errado'}: ${esc(revelado.nome)} teve ${esc(revelado.texto)}.</span>`;
     const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
     pausa = window.setTimeout(
-      () => render(acabou ? '[data-end]' : `[data-palpite="${palpite}"]`),
+      () => render(nova.done ? '[data-end]' : `[data-palpite="${palpite}"]`),
       certo ? (reduz ? 700 : PAUSA_MS) : PAUSA_MS + 400,
     );
   }
 
-  function wireJogo(jogo: MMAndamento, tema: MMTema, seq: MMItem[]) {
+  function wireJogo() {
     root.querySelectorAll<HTMLButtonElement>('[data-palpite]').forEach((b) =>
-      b.addEventListener('click', () => responder(jogo, tema, seq, b.dataset.palpite as Palpite)),
+      b.addEventListener('click', () => void responder(b.dataset.palpite as Palpite)),
     );
   }
 
@@ -204,9 +237,8 @@ export function mountMaiorMenor(root: HTMLElement, store: Store, opts: MaiorMeno
     return shareMMText({ mode, key: today, score: certos, max: RODADAS_DIARIA, grid: gradeMM(certos, errou) });
   }
 
-  function fimHtml(tema: MMTema, seq: MMItem[], palpites: Palpite[], certos: number): string {
-    const errou = certos < palpites.length;
-    const total = seq.length - 1;
+  function fimHtml(v: View): string {
+    const { certos, errou, total } = v;
     const titulo = !errou
       ? mode === 'diaria'
         ? `Perfeito: ${certos}/${total}!`
@@ -214,14 +246,13 @@ export function mountMaiorMenor(root: HTMLElement, store: Store, opts: MaiorMeno
       : mode === 'diaria'
         ? `Você acertou ${certos} de ${total}`
         : `Sequência de ${certos}`;
-    const lista = seq
-      .slice(0, Math.min(seq.length, palpites.length + 1))
+    const lista = v.shown
       .map((item, i) => {
         const estado = i === 0 ? '' : i <= certos ? 'mm-li-ok' : 'mm-li-bad';
         const marca = i === 0 ? '' : i <= certos ? '🟩' : '🟥';
         return `<li class="${estado}"><span class="mm-li-marca" aria-hidden="true">${marca}</span>
-          <span class="mm-li-nome">${esc(item[0])} <small>${esc(item[1])}</small></span>
-          <b>${esc(mmFormata(tema.metrica, item[2]))}</b></li>`;
+          <span class="mm-li-nome">${esc(item.nome)} <small>${esc(item.time)}</small></span>
+          <b>${esc(item.texto)}</b></li>`;
       })
       .join('');
     const s = computeMMStats(mm, today);
@@ -261,13 +292,14 @@ export function mountMaiorMenor(root: HTMLElement, store: Store, opts: MaiorMeno
       </div>`;
   }
 
-  function wireFim(certos: number, errou: boolean) {
+  function wireFim(v: View) {
     root.querySelector('[data-act="share"]')!.addEventListener('click', () => {
-      void shareOrCopy(textoShare(certos, errou), root.querySelector<HTMLElement>('[data-share-status]')!);
+      void shareOrCopy(textoShare(v.certos, v.errou), root.querySelector<HTMLElement>('[data-share-status]')!);
     });
     root.querySelector('[data-act="again"]')!.addEventListener('click', () => {
-      novaLivre();
-      if (mode === 'livre') render('[data-palpite="maior"]');
+      mm.livre = null;
+      persist();
+      if (mode === 'livre') void novaLivre();
       else location.hash = '#/maior-ou-menor/livre';
     });
     const cd = root.querySelector<HTMLElement>('[data-countdown]');
@@ -282,8 +314,9 @@ export function mountMaiorMenor(root: HTMLElement, store: Store, opts: MaiorMeno
     }
   }
 
-  render();
+  void carregar();
   return () => {
+    disposed = true;
     limparTimers();
     window.removeEventListener('keydown', onKey);
   };

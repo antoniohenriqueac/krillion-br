@@ -1,19 +1,19 @@
 import type { CategoryFile } from '../../src/data/types';
 import { flattenPrompts, sortCategories, type PromptWithCategory } from '../../src/data/catalog';
-import agentes from '../../src/data/categories/agentes.json';
-import armas from '../../src/data/categories/armas.json';
-import campeonatos from '../../src/data/categories/campeonatos.json';
-import habilidades from '../../src/data/categories/habilidades.json';
-import jogadores from '../../src/data/categories/jogadores.json';
-import lore from '../../src/data/categories/lore.json';
-import mapas from '../../src/data/categories/mapas.json';
-import skins from '../../src/data/categories/skins.json';
-import times from '../../src/data/categories/times.json';
+import agentes from '../data/categories/agentes.json';
+import armas from '../data/categories/armas.json';
+import campeonatos from '../data/categories/campeonatos.json';
+import habilidades from '../data/categories/habilidades.json';
+import jogadores from '../data/categories/jogadores.json';
+import lore from '../data/categories/lore.json';
+import mapas from '../data/categories/mapas.json';
+import skins from '../data/categories/skins.json';
+import times from '../data/categories/times.json';
 
 /**
- * As MESMAS perguntas do site (src/data/categories), importadas direto dos JSONs —
+ * Perguntas e respostas da Trivia, que agora vivem SÓ no servidor (server/data/categories) —
  * nada é duplicado. O Worker não tem `import.meta.glob`, então a lista é explícita;
- * o teste `tests/server-core.test.ts` falha se alguma categoria nova ficar de fora.
+ * o teste `tests/server-core.test.ts` falha se algum JSON da pasta ficar de fora.
  */
 const FILES = [agentes, armas, campeonatos, habilidades, jogadores, lore, mapas, skins, times] as unknown as CategoryFile[];
 

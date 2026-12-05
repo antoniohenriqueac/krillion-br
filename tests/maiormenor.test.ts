@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { MIN_ROUNDS_MM, MM_ROTULO, mmEventos, mmFormata, mmTemaById, mmTemas } from '../src/data/maiormenor';
+import { MIN_ROUNDS_MM, MM_ROTULO, mmFormata } from '../src/data/maiormenor';
+import { mmEventos, mmTemaById, mmTemas } from '../server/data/maiormenor';
 import { METRICAS } from '../src/data/top5';
 import { addDays, LAUNCH_DATE } from '../src/game/daily';
 import {
@@ -114,8 +115,8 @@ describe('regras', () => {
 
 describe('tema do dia', () => {
   it('é determinístico e não repete dentro de um ciclo', () => {
-    expect(temaDoDia('2026-12-05').id).toBe(temaDoDia('2026-12-05').id);
-    const ids = Array.from({ length: mmTemas.length }, (_, i) => temaDoDia(addDays(LAUNCH_DATE, i)).id);
+    expect(temaDoDia('2026-12-05', mmTemas).id).toBe(temaDoDia('2026-12-05', mmTemas).id);
+    const ids = Array.from({ length: mmTemas.length }, (_, i) => temaDoDia(addDays(LAUNCH_DATE, i), mmTemas).id);
     expect(new Set(ids).size).toBe(mmTemas.length);
   });
 
@@ -127,7 +128,7 @@ describe('tema do dia', () => {
 
 describe('compartilhamento e estatísticas', () => {
   it('o texto não revela jogadores, evento nem estatística', () => {
-    const tema = temaDoDia('2026-12-05');
+    const tema = temaDoDia('2026-12-05', mmTemas);
     const txt = shareMMText({ mode: 'diaria', key: '2026-12-05', score: 7, max: RODADAS_DIARIA, grid: gradeMM(7, true) });
     expect(txt).toContain('Maior ou menor #5');
     expect(txt).toContain('05/12/2026');

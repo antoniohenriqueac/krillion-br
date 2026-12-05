@@ -1,7 +1,7 @@
 /**
  * Formato dos dados do Trivia VLR.
  *
- * Cada categoria fica em um arquivo JSON em `src/data/categories/<id>.json`.
+ * Cada categoria fica em um arquivo JSON em `server/data/categories/<id>.json` (só no servidor).
  * IMPORTANTE: todas as porcentagens de raridade são ESTIMATIVAS editoriais
  * (calibradas pelo que é óbvio vs. obscuro para um jogador brasileiro), não
  * vêm de um dataset real de respostas de jogadores. Por isso todo prompt

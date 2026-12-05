@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { AGENTES, FUNCOES, PAISES, REGIOES, TIMES, playerById, players } from '../src/data/players';
+import { AGENTES, FUNCOES, PAISES, REGIOES, TIMES } from '../src/data/players';
+import { playerById, players } from '../server/data/players';
 import { normalize } from '../src/game/match';
 import {
   MAX_PALPITES,

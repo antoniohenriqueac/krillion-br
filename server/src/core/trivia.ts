@@ -8,8 +8,8 @@ import { NORMALIZED_MAX } from './modes';
  * Trivia diária no servidor.
  *
  * 1. O cliente manda o TEXTO CRU que digitou em cada round (não o id da resposta,
- *    nem pontos). O servidor sorteia a diária da data com o mesmo `pickDaily` do site
- *    e casa o texto com o mesmo `matchAnswer` (normalização, aliases, typo).
+ *    nem pontos). O servidor sorteia a diária da data (core/dailies.ts) e casa o
+ *    texto com o mesmo `matchAnswer` das regras compartilhadas (normalização, aliases, typo).
  * 2. A pontuação NÃO é a do cliente: sai da RARIDADE REAL (abaixo).
  */
 
@@ -49,6 +49,7 @@ export interface GradedRound {
 
 export type GradeResult = { ok: true; rounds: GradedRound[] } | { ok: false; error: string };
 
+/** Sorteio PÚBLICO (sem o sal do calendário) — vale para as datas antes de `Calendar.since`. */
 export function dailyPromptIds(date: string, prompts: PromptWithCategory[]): string[] {
   return pickDaily(date, prompts, PROMPTS_PER_GAME).map((p) => p.id);
 }
@@ -84,11 +85,10 @@ export function parseTriviaSubmission(body: unknown): TriviaSubmission | null {
  */
 export function gradeTrivia(
   sub: TriviaSubmission,
-  date: string,
-  prompts: PromptWithCategory[],
+  /** Perguntas da diária da data, na ordem (ver core/dailies.ts: triviaDailyIds). */
+  expected: string[],
   byId: Map<string, PromptWithCategory>,
 ): GradeResult {
-  const expected = dailyPromptIds(date, prompts);
   const got = sub.rounds.map((r) => r.promptId);
   if (got.length !== expected.length || got.some((id, i) => id !== expected[i])) {
     return { ok: false, error: 'as perguntas não são as da diária dessa data' };

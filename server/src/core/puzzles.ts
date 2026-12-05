@@ -1,11 +1,11 @@
-import { playerById, players } from '../../../src/data/players';
-import { MAX_PALPITES, jogadorDoDia } from '../../../src/game/jogador';
-import { MAX_TENTATIVAS, avaliarOrdem, codificar, decodificar, ordemCerta } from '../../../src/game/top5';
+import { playerById } from '../../data/players';
+import { MAX_PALPITES } from '../../../src/game/jogador';
+import { MAX_TENTATIVAS, TAMANHO, avaliarOrdem, codificar, ordemCerta, type Ordem } from '../../../src/game/top5';
 import { NORMALIZED_MAX } from './modes';
 
 /**
  * Jogador do dia e Top 5 no servidor: o cliente manda só a lista de palpites.
- * O servidor descobre a resposta do dia (mesmas funções do site), confere cada
+ * O servidor descobre a resposta do dia (core/dailies.ts), confere cada
  * palpite e calcula tentativas, vitória e pontos. Nada do que o cliente diz sobre
  * "ganhei"/"tentativas" é usado.
  */
@@ -36,11 +36,11 @@ function readGuesses(body: unknown, max: number): string[] | null {
 export const jogadorScore = (won: boolean, attempts: number) =>
   won ? Math.max(0, NORMALIZED_MAX - 100 * (attempts - 1)) : 0;
 
-export function checkJogador(body: unknown, date: string): PuzzleCheck {
+/** `secret` = id do jogador do dia da data (core/dailies.ts). */
+export function checkJogador(body: unknown, secret: string): PuzzleCheck {
   const guesses = readGuesses(body, MAX_PALPITES);
   if (!guesses) return { ok: false, error: `envie de 1 a ${MAX_PALPITES} palpites diferentes` };
   if (guesses.some((id) => !playerById.has(id))) return { ok: false, error: 'palpite com jogador desconhecido' };
-  const secret = jogadorDoDia(date, players).id;
   const hit = guesses.indexOf(secret);
   if (hit !== -1 && hit !== guesses.length - 1) return { ok: false, error: 'palpites depois do acerto' };
   const won = hit !== -1;
@@ -55,13 +55,30 @@ export function top5Score(won: boolean, attempts: number, bestGreens: number): n
   return won ? TOP5_WIN_POINTS[attempts - 1] ?? 0 : 50 * bestGreens;
 }
 
-export function checkTop5(body: unknown): PuzzleCheck {
+export const LETRAS = 'abcde';
+
+/** "cabde" (letras dos itens na ordem escolhida) → ordem pela colocação real; null se não for permutação de a–e. */
+export function lettersToOrder(letters: unknown, initial: number[]): Ordem | null {
+  if (typeof letters !== 'string' || letters.length !== TAMANHO) return null;
+  const idx = [...letters].map((c) => LETRAS.indexOf(c));
+  if (idx.some((i) => i < 0) || new Set(idx).size !== TAMANHO) return null;
+  return idx.map((i) => initial[i]);
+}
+
+/** Ordem (colocação real) → letras dos itens, para devolver ao cliente sem revelar a colocação. */
+export const orderToLetters = (ordem: Ordem, initial: number[]) => ordem.map((real) => LETRAS[initial.indexOf(real)]).join('');
+
+/**
+ * O cliente NÃO conhece a colocação real: recebe os 5 itens na ordem inicial, cada um com
+ * uma letra (a–e), e manda cada tentativa como letras ("cabde"). Aqui a tentativa vira a
+ * ordem pela colocação real (`initial` = ordemInicial da rodada do dia) e é avaliada.
+ * (O formato antigo, com dígitos da colocação real, deixava "01234" ganhar sempre: recusado.)
+ */
+export function checkTop5(body: unknown, initial: number[]): PuzzleCheck {
   const raw = readGuesses(body, MAX_TENTATIVAS);
   if (!raw) return { ok: false, error: `envie de 1 a ${MAX_TENTATIVAS} ordens diferentes` };
-  const orders = raw.map(decodificar);
+  const orders = raw.map((g) => lettersToOrder(g, initial));
   if (orders.some((o) => !o)) return { ok: false, error: 'ordem inválida' };
-  // Cada ordem é codificada pela colocação REAL de quem está em cada posição
-  // (src/game/top5.ts), então "01234" é sempre a resposta certa da rodada do dia.
   const hit = orders.findIndex((o) => ordemCerta(o!));
   if (hit !== -1 && hit !== orders.length - 1) return { ok: false, error: 'tentativas depois do acerto' };
   const won = hit !== -1;

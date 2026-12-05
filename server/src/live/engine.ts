@@ -16,6 +16,8 @@
  * storage do Durable Object) e recebe `now` de fora — fácil de testar.
  */
 
+import type { Calendar } from '../core/calendar';
+
 export const LIVE_MODES = ['trivia', 'jogador', 'top5'] as const;
 export type LiveMode = (typeof LIVE_MODES)[number];
 export const isLiveMode = (s: unknown): s is LiveMode => typeof s === 'string' && (LIVE_MODES as readonly string[]).includes(s);
@@ -115,7 +117,7 @@ export interface LiveRules<G = any> {
   /** Duração máxima da partida, a partir da largada. Estourou = quem não terminou perde por tempo. */
   maxMs: number;
   /** Cria o jogo. `seed` é único por partida: o servidor sorteia o desafio a partir dele. */
-  create(ctx: { seed: string; startsAt: number; seats: number }): G;
+  create(ctx: { seed: string; startsAt: number; seats: number; cal?: Calendar | null }): G;
   /** Aplica uma jogada (já sabendo que a partida está rolando). Muta `g`. */
   move(g: G, seat: number, msg: Record<string, unknown>, now: number): MoveResult;
   /** Avança relógios internos (ex.: rounds da Trivia). Devolve true se mudou algo. */
@@ -188,7 +190,8 @@ export function setConnected(s: RoomState, seat: number, connected: boolean, now
 
 export type OpResult = { ok: true; changed: boolean; reply?: Record<string, unknown> } | { ok: false; error: string };
 
-export function setReady(s: RoomState, seat: number, ready: boolean, now: number, rules: Registry): OpResult {
+/** `cal` = calendário secreto das diárias (para o 1x1 nunca sortear a diária de ninguém). */
+export function setReady(s: RoomState, seat: number, ready: boolean, now: number, rules: Registry, cal?: Calendar | null): OpResult {
   if (s.phase === 'created') return { ok: false, error: 'espere o oponente entrar na sala' };
   if (s.phase !== 'waiting') return { ok: false, error: 'a partida já começou' };
   const p = s.seats[seat];
@@ -199,7 +202,7 @@ export function setReady(s: RoomState, seat: number, ready: boolean, now: number
     // Largada sincronizada: o jogo é sorteado agora e começa para os dois no mesmo instante.
     s.phase = 'ready';
     s.startsAt = now + COUNTDOWN_MS;
-    s.game = rules[s.mode].create({ seed: matchId(s), startsAt: s.startsAt, seats: 2 });
+    s.game = rules[s.mode].create({ seed: matchId(s), startsAt: s.startsAt, seats: 2, cal });
     s.result = null;
   }
   return { ok: true, changed: true };

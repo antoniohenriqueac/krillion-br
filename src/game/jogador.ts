@@ -1,9 +1,4 @@
-import {
-  AGENTES,
-  PAISES,
-  TIMES,
-  type ProPlayer,
-} from '../data/players';
+import { AGENTES, PAISES, TIMES, type PlayerOption, type ProPlayer } from '../data/players';
 import { itemDoDia } from './daily';
 import { normalize } from './match';
 
@@ -88,8 +83,8 @@ export const acertou = (celulas: Celula[]) => celulas.every((c) => c.cor === 'ce
  * repete antes de todos terem saído. Igual para todo mundo na mesma data
  * (a data vem de dateKeyInSaoPaulo).
  */
-export function jogadorDoDia(dateKey: string, players: ProPlayer[]): ProPlayer {
-  return itemDoDia(dateKey, players, 'jogador-do-dia');
+export function jogadorDoDia(dateKey: string, players: ProPlayer[], sal = 'jogador-do-dia', inicio?: string): ProPlayer {
+  return itemDoDia(dateKey, players, sal, inicio);
 }
 
 /** Jogador aleatório para o modo livre (evita repetir o anterior). */
@@ -98,27 +93,27 @@ export function jogadorAleatorio(players: ProPlayer[], evitarId?: string, rand: 
   return pool[Math.floor(rand() * pool.length)];
 }
 
-const chaves = (p: ProPlayer) => [p.nome, ...(p.aliases ?? [])].map(normalize);
+const chaves = (p: PlayerOption) => [p.nome, ...(p.aliases ?? [])].map(normalize);
 
 /** Autocomplete: prefixo primeiro, depois "contém"; ignora caixa, acentos e pontuação. */
-export function buscarJogadores(query: string, players: ProPlayer[], excluirIds: string[] = [], limite = 8): ProPlayer[] {
+export function buscarJogadores<P extends PlayerOption>(query: string, players: P[], excluirIds: string[] = [], limite = 8): P[] {
   const q = normalize(query);
   if (!q) return [];
   const fora = new Set(excluirIds);
-  const prefixo: ProPlayer[] = [];
-  const contem: ProPlayer[] = [];
+  const prefixo: P[] = [];
+  const contem: P[] = [];
   for (const p of players) {
     if (fora.has(p.id)) continue;
     const ks = chaves(p);
     if (ks.some((k) => k.startsWith(q))) prefixo.push(p);
     else if (ks.some((k) => k.includes(q))) contem.push(p);
   }
-  const porNome = (a: ProPlayer, b: ProPlayer) => a.nome.localeCompare(b.nome, 'pt-BR', { sensitivity: 'base' });
+  const porNome = (a: P, b: P) => a.nome.localeCompare(b.nome, 'pt-BR', { sensitivity: 'base' });
   return [...prefixo.sort(porNome), ...contem.sort(porNome)].slice(0, limite);
 }
 
 /** Jogador cujo nome (ou alias) é exatamente o texto digitado. */
-export function jogadorExato(query: string, players: ProPlayer[]): ProPlayer | undefined {
+export function jogadorExato<P extends PlayerOption>(query: string, players: P[]): P | undefined {
   const q = normalize(query);
   return q ? players.find((p) => chaves(p).includes(q)) : undefined;
 }

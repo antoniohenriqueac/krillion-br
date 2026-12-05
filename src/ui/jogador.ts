@@ -1,35 +1,22 @@
-import {
-  AGENTES,
-  FUNCOES,
-  PAISES,
-  playerById,
-  players,
-  REGIOES,
-  TIMES,
-  type ProPlayer,
-} from '../data/players';
+import { AGENTES, FUNCOES, PAISES, REGIOES, TIMES, type PlayerCard, type PlayerOption } from '../data/players';
 import { dailyNumber, formatDateBR, msUntilNextDaily } from '../game/daily';
 import {
   ATRIBUTOS,
   MAX_PALPITES,
-  acertou,
   buscarJogadores,
-  compararPalpite,
   gradeEmoji,
-  idadeEm,
-  jogadorAleatorio,
-  jogadorDoDia,
   jogadorExato,
   type Atributo,
   type Celula,
 } from '../game/jogador';
 import { shareJogadorText } from '../game/share';
 import { computeJogadorStats, saveStore, type JogadorAndamento, type Store } from '../game/storage';
-import { esc, shareOrCopy } from './html';
+import { esc, loadingHtml, shareOrCopy, showFailure } from './html';
 import { mountRankingPanel } from './ranking';
 import { liveInviteBox } from './live';
 import { queueResult } from '../online/api';
 import { guessPayload } from '../online/payload';
+import { isSeed, jogadorPlayers, jogadorState, newSeed, type GameRef, type JogadorState as View } from '../online/play';
 
 export interface JogadorOptions {
   mode: 'diaria' | 'livre';
@@ -53,7 +40,7 @@ export function bandeira(iso: string): string {
   return [...iso.toUpperCase()].map((c) => String.fromCodePoint(0x1f1e6 + c.charCodeAt(0) - 65)).join('');
 }
 
-function valorCelula(p: ProPlayer, attr: Atributo, hoje: string): { html: string; texto: string } {
+function valorCelula(p: PlayerCard, attr: Atributo): { html: string; texto: string } {
   switch (attr) {
     case 'time':
       return { html: esc(TIMES[p.time].tag), texto: TIMES[p.time].nome };
@@ -73,7 +60,7 @@ function valorCelula(p: ProPlayer, attr: Atributo, hoje: string): { html: string
     case 'agente':
       return { html: esc(AGENTES[p.agente].nome), texto: AGENTES[p.agente].nome };
     case 'idade': {
-      const n = idadeEm(p.nascimento, hoje);
+      const n = p.idade;
       return { html: String(n), texto: `${n} anos` };
     }
     case 'estreia':
@@ -81,10 +68,11 @@ function valorCelula(p: ProPlayer, attr: Atributo, hoje: string): { html: string
   }
 }
 
-export function linhaHtml(p: ProPlayer, celulas: Celula[], hoje: string, n: number, nova: boolean): string {
+/** Uma linha do tabuleiro. Os atributos do palpite vêm do servidor (a lista do autocomplete só tem nicks). */
+export function linhaHtml(p: PlayerCard, celulas: Celula[], n: number, nova: boolean): string {
   const cells = celulas
     .map((c, i) => {
-      const v = valorCelula(p, c.attr, hoje);
+      const v = valorCelula(p, c.attr);
       const seta = c.seta === 'cima' ? '↑' : c.seta === 'baixo' ? '↓' : '';
       const dica = c.seta === 'cima' ? ', o certo é maior' : c.seta === 'baixo' ? ', o certo é menor' : '';
       return `<div class="jd-cell jd-${c.cor}" role="cell" style="--i:${i}"
@@ -96,30 +84,35 @@ export function linhaHtml(p: ProPlayer, celulas: Celula[], hoje: string, n: numb
     <div class="jd-name" role="rowheader"><span class="jd-n">${n}</span>${esc(p.nome)}</div>${cells}</div>`;
 }
 
-export function resumoJogador(p: ProPlayer, hoje: string): string {
+export function resumoJogador(p: PlayerCard): string {
   const t = TIMES[p.time];
   return [
     t.nome,
     REGIOES[t.regiao].nome,
     PAISES[p.pais].nome,
     `${FUNCOES[p.funcao].nome} de ${AGENTES[p.agente].nome} em 2026`,
-    `${idadeEm(p.nascimento, hoje)} anos`,
+    `${p.idade} anos`,
     `na liga do VCT desde ${p.estreia}`,
   ].join(' · ');
 }
 
 /**
- * Monta o modo "Jogador do dia" (diário ou livre). O estado fica em
- * `store.jogador`, então recarregar a página não perde os palpites.
- * Retorna uma função de limpeza (timers).
+ * Monta o modo "Jogador do dia" (diário ou livre). O jogador secreto fica no servidor: o site
+ * manda os palpites e recebe as cores de cada atributo; o nome do secreto só chega no fim
+ * (acertou ou acabaram os palpites). Os palpites ficam em `store.jogador`, então recarregar
+ * a página não perde a partida. Retorna uma função de limpeza (timers).
  */
 export function mountJogador(root: HTMLElement, store: Store, opts: JogadorOptions): () => void {
   const { mode, today } = opts;
   const jd = store.jogador;
   let timer: number | undefined;
+  let disposed = false;
   /** Índice da opção destacada no autocomplete (-1 = nenhuma). */
   let ativo = -1;
-  let sugestoes: ProPlayer[] = [];
+  let sugestoes: PlayerOption[] = [];
+  let players: PlayerOption[] = [];
+  /** Palpite sendo conferido no servidor (trava o formulário). */
+  let enviando = false;
 
   const stopTimer = () => {
     if (timer !== undefined) window.clearInterval(timer);
@@ -127,33 +120,74 @@ export function mountJogador(root: HTMLElement, store: Store, opts: JogadorOptio
   };
   const persist = () => saveStore(store);
 
-  function partida(): JogadorAndamento {
+  /** Partida atual (sem o secreto: `secretId` só é preenchido quando ela termina). */
+  function partida(): JogadorAndamento | null {
     if (mode === 'diaria') {
       const feito = jd.dailies[today];
-      if (feito && playerById.has(feito.secretId)) return feito;
-      if (!jd.daily || jd.daily.key !== today || !playerById.has(jd.daily.secretId)) {
-        jd.daily = { key: today, secretId: jogadorDoDia(today, players).id, guesses: [] };
+      if (feito) return feito;
+      if (!jd.daily || jd.daily.key !== today) {
+        jd.daily = { key: today, secretId: '', guesses: [] };
         persist();
       }
       return jd.daily;
     }
-    if (!jd.livre || !playerById.has(jd.livre.secretId)) novaLivre();
-    return jd.livre!;
+    // Modo livre: a partida é uma semente emitida pelo servidor (partidas antigas, de antes disso, recomeçam).
+    return jd.livre && isSeed(jd.livre.key, 'jogador') ? jd.livre : null;
   }
 
-  function novaLivre() {
-    jd.livre = { key: String(Date.now()), secretId: jogadorAleatorio(players, jd.livre?.secretId).id, guesses: [] };
+  const refOf = (jogo: JogadorAndamento): GameRef => (mode === 'diaria' ? { date: today } : { seed: jogo.key });
+
+  async function novaLivre() {
+    root.innerHTML = loadingHtml('Sorteando um jogador…');
+    const r = await newSeed('jogador');
+    if (disposed) return;
+    if (!r.ok) return showFailure(root, r, () => void novaLivre());
+    jd.livre = { key: r.data, secretId: '', guesses: [] };
+    persist();
+    await carregar(true);
+  }
+
+  /** Busca a lista do autocomplete e o estado da partida no servidor, e desenha. */
+  async function carregar(focar: boolean) {
+    const jogo = partida();
+    if (!jogo) return novaLivre();
+    if (!players.length || !root.querySelector('.jd')) root.innerHTML = loadingHtml();
+    const [pl, st] = await Promise.all([jogadorPlayers(), jogadorState(refOf(jogo), jogo.guesses)]);
+    if (disposed) return;
+    if (!pl.ok) return showFailure(root, pl, () => void carregar(focar));
+    if (!st.ok) {
+      // Partida do modo livre que o servidor não reconhece mais (semente vencida): começa outra.
+      if (mode === 'livre' && st.status === 400) return novaLivre();
+      return showFailure(root, st, () => void carregar(focar));
+    }
+    players = pl.data;
+    registrarFim(jogo, st.data);
+    render(jogo, st.data, focar);
+  }
+
+  /** Guarda o fim da partida (uma vez só): diária vai para o ranking; livre conta nas estatísticas. */
+  function registrarFim(jogo: JogadorAndamento, v: View) {
+    if (!v.done) return;
+    if (mode === 'diaria') {
+      if (jd.dailies[today]) return;
+      jd.dailies[today] = { key: today, secretId: v.secret?.id ?? '', guesses: [...jogo.guesses], won: v.won, finishedAt: Date.now() };
+      jd.daily = null;
+      queueResult(today, guessPayload('jogador_do_dia', jd.dailies[today]));
+    } else {
+      if (jogo.won !== undefined) return;
+      jogo.won = v.won;
+      jogo.secretId = v.secret?.id ?? '';
+      jd.livrePlayed++;
+      if (v.won) jd.livreWon++;
+    }
     persist();
   }
 
-  function render(focar: boolean, novaLinha = false) {
+  function render(jogo: JogadorAndamento, v: View, focar: boolean, novaLinha = false) {
     stopTimer();
-    const jogo = partida();
-    const secreto = playerById.get(jogo.secretId)!;
-    const palpites = jogo.guesses.map((id) => playerById.get(id)).filter(Boolean) as ProPlayer[];
-    const linhas = palpites.map((p) => compararPalpite(p, secreto, today));
-    const venceu = linhas.some(acertou);
-    const fim = venceu || palpites.length >= MAX_PALPITES;
+    const linhas = v.rows.map((r) => r.cells);
+    const venceu = v.won;
+    const fim = v.done;
 
     const eyebrow =
       mode === 'diaria' ? `Jogador do dia #${dailyNumber(today)} · ${formatDateBR(today)}` : 'Jogador do dia · modo livre';
@@ -161,13 +195,13 @@ export function mountJogador(root: HTMLElement, store: Store, opts: JogadorOptio
       <a href="#/jogador"${mode === 'diaria' ? ' aria-current="page"' : ''}>Diário</a>
       <a href="#/jogador/livre"${mode === 'livre' ? ' aria-current="page"' : ''}>Modo livre</a></nav>`;
 
-    const board = palpites.length
+    const board = v.rows.length
       ? `<div class="jd-board" role="table" aria-label="Seus palpites">
           <div class="jd-head" role="row"><span class="jd-name" role="columnheader">Jogador</span>${ATRIBUTOS.map(
             (a) => `<span role="columnheader">${ROTULOS[a].curto}</span>`,
           ).join('')}</div>
-          ${palpites
-            .map((p, i) => linhaHtml(p, linhas[i], today, i + 1, novaLinha && i === palpites.length - 1))
+          ${v.rows
+            .map((r, i) => linhaHtml(r.player, r.cells, i + 1, novaLinha && i === v.rows.length - 1))
             .reverse()
             .join('')}
         </div>`
@@ -198,9 +232,9 @@ export function mountJogador(root: HTMLElement, store: Store, opts: JogadorOptio
             ? `Um jogador secreto do VCT por dia, o mesmo para todo mundo. Você tem <b>${MAX_PALPITES} palpites</b>.`
             : `Jogador aleatório, quantas vezes quiser. Você tem <b>${MAX_PALPITES} palpites</b>.`
         }</p>
-        ${fim ? fimHtml(secreto, venceu, palpites.length, linhas) : ''}
+        ${fim && v.secret ? fimHtml(v.secret, venceu, v.rows.length, linhas) : ''}
         ${form}
-        ${fim ? '' : `<p class="jd-count">Palpite <b>${palpites.length + 1}</b> de ${MAX_PALPITES}</p>`}
+        ${fim ? '' : `<p class="jd-count">Palpite <b>${v.rows.length + 1}</b> de ${MAX_PALPITES}</p>`}
         ${board}
         <ul class="jd-legend" aria-label="Legenda">
           <li><span class="jd-dot jd-certo"></span>Igual</li>
@@ -214,13 +248,13 @@ export function mountJogador(root: HTMLElement, store: Store, opts: JogadorOptio
           <a href="#/como-jogar">Como funciona →</a></p>
       </section>`;
 
-    if (fim) wireFim(jogo, venceu, linhas);
-    else wireForm(jogo, focar);
+    if (fim) wireFim(linhas, venceu);
+    else wireForm(jogo, v, focar);
   }
 
   // ------------------------------------------------------------ fim de jogo
 
-  function fimHtml(secreto: ProPlayer, venceu: boolean, n: number, linhas: Celula[][]): string {
+  function fimHtml(secreto: PlayerCard, venceu: boolean, n: number, linhas: Celula[][]): string {
     const s = computeJogadorStats(jd, today, MAX_PALPITES);
     const texto = shareJogadorText({
       mode,
@@ -252,7 +286,7 @@ export function mountJogador(root: HTMLElement, store: Store, opts: JogadorOptio
       <div class="reveal jd-end ${venceu ? 'jd-win' : 'miss'}" role="status" tabindex="-1" data-end>
         <p class="reveal-label">${venceu ? (n === 1 ? 'De primeira!' : `Acertou em ${n} palpites!`) : 'Não foi dessa vez — era'}</p>
         <p class="reveal-answer"><span aria-hidden="true">${bandeira(secreto.pais)}</span> ${esc(secreto.nome)}</p>
-        <p class="reveal-why">${esc(resumoJogador(secreto, today))}</p>
+        <p class="reveal-why">${esc(resumoJogador(secreto))}</p>
         ${stats}
         <div class="share">
           <pre class="share-text" aria-label="Texto para compartilhar">${esc(texto)}</pre>
@@ -268,7 +302,7 @@ export function mountJogador(root: HTMLElement, store: Store, opts: JogadorOptio
       </div>`;
   }
 
-  function wireFim(_jogo: JogadorAndamento, venceu: boolean, linhas: Celula[][]) {
+  function wireFim(linhas: Celula[][], venceu: boolean) {
     const texto = shareJogadorText({
       mode,
       key: today,
@@ -281,8 +315,9 @@ export function mountJogador(root: HTMLElement, store: Store, opts: JogadorOptio
       void shareOrCopy(texto, root.querySelector<HTMLElement>('[data-share-status]')!);
     });
     root.querySelector('[data-act="again"]')!.addEventListener('click', () => {
-      novaLivre();
-      if (mode === 'livre') render(true);
+      jd.livre = null;
+      persist();
+      if (mode === 'livre') void novaLivre();
       else location.hash = '#/jogador/livre';
     });
     if (mode === 'diaria') {
@@ -305,26 +340,27 @@ export function mountJogador(root: HTMLElement, store: Store, opts: JogadorOptio
 
   // ------------------------------------------------------------ palpites
 
-  function chutar(jogo: JogadorAndamento, p: ProPlayer) {
-    jogo.guesses.push(p.id);
-    const venceu = p.id === jogo.secretId;
-    if (venceu || jogo.guesses.length >= MAX_PALPITES) {
-      if (mode === 'diaria') {
-        jd.dailies[today] = { ...jogo, guesses: [...jogo.guesses], won: venceu, finishedAt: Date.now() };
-        jd.daily = null;
-        queueResult(today, guessPayload('jogador_do_dia', jd.dailies[today]));
-      } else {
-        jogo.won = venceu;
-        jd.livrePlayed++;
-        if (venceu) jd.livreWon++;
-      }
+  async function chutar(jogo: JogadorAndamento, p: PlayerOption) {
+    if (enviando) return;
+    enviando = true;
+    const fb = root.querySelector<HTMLElement>('[data-fb]');
+    if (fb) fb.textContent = 'Conferindo…';
+    const guesses = [...jogo.guesses, p.id];
+    const r = await jogadorState(refOf(jogo), guesses);
+    enviando = false;
+    if (disposed) return;
+    if (!r.ok) {
+      if (fb) fb.innerHTML = `<span class="bad">${esc(r.offline ? 'Sem conexão — o palpite não foi enviado. Tente de novo.' : r.error)}</span>`;
+      return;
     }
+    jogo.guesses = guesses;
     persist();
-    render(true, true);
-    if (venceu || jogo.guesses.length >= MAX_PALPITES) root.querySelector<HTMLElement>('[data-end]')?.focus();
+    registrarFim(jogo, r.data);
+    render(jogo, r.data, true, true);
+    if (r.data.done) root.querySelector<HTMLElement>('[data-end]')?.focus();
   }
 
-  function wireForm(jogo: JogadorAndamento, focar: boolean) {
+  function wireForm(jogo: JogadorAndamento, _v: View, focar: boolean) {
     const form = root.querySelector<HTMLFormElement>('.jd-form')!;
     const input = root.querySelector<HTMLInputElement>('#jd-input')!;
     const list = root.querySelector<HTMLUListElement>('#jd-list')!;
@@ -383,23 +419,27 @@ export function mountJogador(root: HTMLElement, store: Store, opts: JogadorOptio
       const li = (e.target as HTMLElement).closest<HTMLElement>('li[data-id]');
       if (!li) return;
       e.preventDefault();
-      chutar(jogo, playerById.get(li.dataset.id!)!);
+      const p = players.find((x) => x.id === li.dataset.id);
+      if (p) void chutar(jogo, p);
     });
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      if (ativo >= 0 && sugestoes[ativo]) return chutar(jogo, sugestoes[ativo]);
+      if (ativo >= 0 && sugestoes[ativo]) return void chutar(jogo, sugestoes[ativo]);
       const q = input.value.trim();
       if (!q) return erro('Digite o nick de um jogador.');
       const exato = jogadorExato(q, players);
       if (exato && jogo.guesses.includes(exato.id)) return erro(`Você já chutou ${exato.nome}.`);
       const atuais = buscarJogadores(q, players, jogo.guesses);
       const escolhido = exato ?? (atuais.length === 1 ? atuais[0] : undefined);
-      if (escolhido) return chutar(jogo, escolhido);
+      if (escolhido) return void chutar(jogo, escolhido);
       erro(atuais.length ? 'Escolha um jogador da lista.' : 'Esse jogador não está na lista.');
     });
     if (focar) input.focus({ preventScroll: true });
   }
 
-  render(!matchMedia('(pointer: coarse)').matches);
-  return stopTimer;
+  void carregar(!matchMedia('(pointer: coarse)').matches);
+  return () => {
+    disposed = true;
+    stopTimer();
+  };
 }

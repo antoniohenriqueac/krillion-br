@@ -1,0 +1,275 @@
+import type { Context, Hono } from 'hono';
+import type { D1Database } from '@cloudflare/workers-types';
+import { players } from '../../data/players';
+import { serverCategories, serverPromptById, serverPrompts } from '../catalog';
+import { checkSeed, loadCalendar, newSeed } from '../core/calendar';
+import {
+  jogadorDoDiaServer,
+  jogadorLivre,
+  mmLivre,
+  mmSementeDoDia,
+  mmTemaDoDia,
+  top5DoDiaServer,
+  top5Livre,
+  triviaDailyIds,
+} from '../core/dailies';
+import { acceptsSubmissions, isDateKey, todayBRT } from '../core/dates';
+import { jogadorState, mmState, publicAnswers, publicPrompt, top5State, triviaAnswer } from '../core/play';
+import { addDays, dailyNumber, LAUNCH_DATE } from '../../../src/game/daily';
+import { RODADAS_DIARIA, sequencia } from '../../../src/game/maiormenor';
+import { PROMPTS_PER_GAME } from '../../../src/game/scoring';
+import { ordemInicial } from '../../../src/game/top5';
+
+/**
+ * Rotas dos jogos (`/api/play/*`): o conteúdo e o gabarito ficam aqui no Worker e o site
+ * recebe só o que pode aparecer na tela naquele momento.
+ *
+ * - Diárias: só a de HOJE (data de Brasília). Data futura → 404. A Trivia aceita datas
+ *   passadas porque o site já tem o Arquivo de diárias; os outros jogos não têm arquivo,
+ *   então só hoje (e ontem durante a tolerância da meia-noite, para quem estava no meio).
+ * - Trivia: uma pergunta por vez, sem respostas. O palpite é corrigido aqui; a lista de
+ *   respostas só sai quando a rodada termina (acerto, desistência ou tempo).
+ * - Jogador do dia / Top 5 / Maior ou menor: o cliente manda as jogadas, o servidor confere
+ *   e devolve as pistas; o secreto / a ordem certa só aparecem no fim.
+ * - Modos livres: a partida nasce de uma semente assinada pelo servidor (com limite por IP).
+ * - Limites por IP: os do backend (memória por isolate + janela no D1). Revelar gabarito da
+ *   Trivia consome um balde por pergunta, para ninguém baixar tudo pergunta por pergunta.
+ */
+
+export interface PlayDeps {
+  now: () => Date;
+  /** Limite em memória (por isolate). true = dentro do limite. */
+  memoryLimit: (c: Context, route: string, limit: number, windowMs: number) => Promise<boolean>;
+  /** Limite no D1 (janela fixa). true = dentro do limite. */
+  writeLimit: (c: Context, route: string, limit: number, windowSec: number, cost?: number) => Promise<boolean>;
+}
+
+/** Perguntas reveladas (com gabarito) por IP por hora. */
+export const REVEAL_LIMIT = 150;
+/** Partidas novas (ilimitado/categoria e modos livres) por IP por hora. */
+export const NEW_GAME_LIMIT = 60;
+/** Jogadas (palpites, tentativas) por IP por minuto, por isolate. */
+export const MOVE_LIMIT = 90;
+
+type Bindings = { DB: D1Database };
+type Env = { Bindings: Bindings; Variables: any };
+type AnyApp = Hono<Env>;
+
+const error = (c: Context, status: 400 | 404 | 422 | 429, msg: string) => c.json({ error: msg }, status);
+
+export type DateRule = { ok: true } | { ok: false; status: 400 | 404; error: string };
+
+/** A data pode ser jogada? `archive` = o jogo tem arquivo público de diárias passadas (só a Trivia). */
+export function playableDate(date: string, now: Date, archive: boolean): DateRule {
+  if (!isDateKey(date)) return { ok: false, status: 400, error: 'data inválida' };
+  const today = todayBRT(now);
+  if (date > today) return { ok: false, status: 404, error: 'essa diária ainda não começou' };
+  if (date < LAUNCH_DATE) return { ok: false, status: 404, error: 'não há diária nessa data' };
+  if (archive || date === today || acceptsSubmissions(date, now).ok) return { ok: true };
+  return { ok: false, status: 404, error: 'essa diária já passou (este jogo não tem arquivo)' };
+}
+
+const readBody = async (c: Context) => ((await c.req.json().catch(() => null)) ?? {}) as Record<string, unknown>;
+
+export function playRoutes(app: AnyApp, deps: PlayDeps) {
+  const { now } = deps;
+  const cal = (c: Context<Env>) => loadCalendar(c.env.DB, now());
+
+  // Jogadas: limite em memória por IP (barato). Revelações e partidas novas usam o D1.
+  app.use('/api/play/*', async (c, next) => {
+    if (c.req.method !== 'POST') return next();
+    if (!(await deps.memoryLimit(c, 'play', MOVE_LIMIT, 60_000))) return error(c, 429, 'muitas jogadas seguidas, espere um pouco');
+    return next();
+  });
+
+  const charge = (c: Context, n: number) => deps.writeLimit(c, 'gabarito', REVEAL_LIMIT, 3600, n);
+
+  // ---------------------------------------------------------------- Trivia
+
+  /** Categorias (nome, emoji, descrição e quantas perguntas) — sem perguntas nem respostas. */
+  app.get('/api/play/trivia/categories', (c) => {
+    c.header('Cache-Control', 'public, max-age=3600');
+    return c.json({
+      total: serverPrompts.length,
+      categories: serverCategories.map((x) => ({ id: x.id, name: x.name, description: x.description, emoji: x.emoji, count: x.prompts.length })),
+    });
+  });
+
+  /** Uma pergunta da diária (sem respostas). */
+  app.get('/api/play/trivia/daily/:date/:round{[0-9]+}', async (c) => {
+    const date = c.req.param('date');
+    const rule = playableDate(date, now(), true);
+    if (!rule.ok) return error(c, rule.status, rule.error);
+    const round = Number(c.req.param('round'));
+    const ids = triviaDailyIds(date, await cal(c));
+    if (round < 0 || round >= ids.length) return error(c, 404, 'rodada inexistente');
+    c.header('Cache-Control', 'no-store');
+    return c.json({ date, number: dailyNumber(date), round, total: ids.length, prompt: publicPrompt(serverPromptById.get(ids[round])!) });
+  });
+
+  /** Gabarito de uma diária PASSADA (a tela "Respostas" do Arquivo). A de hoje nunca. */
+  app.get('/api/play/trivia/daily/:date/answers', async (c) => {
+    const date = c.req.param('date');
+    const rule = playableDate(date, now(), true);
+    if (!rule.ok) return error(c, rule.status, rule.error);
+    if (date >= todayBRT(now())) return error(c, 404, 'as respostas de hoje só aparecem depois de jogar');
+    const ids = triviaDailyIds(date, await cal(c));
+    if (!(await charge(c, ids.length))) return error(c, 429, 'muitas respostas reveladas deste IP, tente mais tarde');
+    return c.json({
+      date,
+      number: dailyNumber(date),
+      prompts: ids.map((id) => {
+        const p = serverPromptById.get(id)!;
+        return { ...publicPrompt(p), answers: publicAnswers(p) };
+      }),
+    });
+  });
+
+  /**
+   * Partida nova do modo ilimitado / por categoria: 7 perguntas aleatórias (sem respostas),
+   * preferindo categorias diferentes, fora das recentes do jogador e das diárias de ontem e hoje.
+   */
+  app.post('/api/play/trivia/deal', async (c) => {
+    if (!(await deps.writeLimit(c, 'deal', NEW_GAME_LIMIT, 3600))) return error(c, 429, 'muitas partidas novas deste IP, tente mais tarde');
+    const body = await readBody(c);
+    const category = typeof body.category === 'string' ? body.category : null;
+    if (category && !serverCategories.some((x) => x.id === category)) return error(c, 404, 'categoria não encontrada');
+    const recent = new Set(Array.isArray(body.exclude) ? body.exclude.filter((x): x is string => typeof x === 'string').slice(0, 100) : []);
+    const today = todayBRT(now());
+    const k = await cal(c);
+    const dailies = new Set([addDays(today, -1), today].flatMap((d) => triviaDailyIds(d, k)));
+    const pool = serverPrompts.filter((p) => (!category || p.categoryId === category) && !dailies.has(p.id));
+    const n = Math.min(PROMPTS_PER_GAME, pool.length);
+    const fresh = pool.filter((p) => !recent.has(p.id));
+    const base = fresh.length >= n ? fresh : pool;
+    const shuffled = shuffle(base);
+    const picked: typeof pool = [];
+    const cats = new Set<string>();
+    for (const p of shuffled) if (picked.length < n && !cats.has(p.categoryId)) (picked.push(p), cats.add(p.categoryId));
+    for (const p of shuffled) if (picked.length < n && !picked.includes(p)) picked.push(p);
+    return c.json({ prompts: picked.map(publicPrompt) });
+  });
+
+  /**
+   * Perguntas por id (desafio por link e retomada de partida): só o enunciado.
+   * `daily` diz se a lista é exatamente a diária de hoje (o desafio da diária vale como diária).
+   */
+  app.post('/api/play/trivia/prompts', async (c) => {
+    const body = await readBody(c);
+    const ids = body.ids;
+    if (!Array.isArray(ids) || ids.length === 0 || ids.length > PROMPTS_PER_GAME || !ids.every((x) => typeof x === 'string')) {
+      return error(c, 400, `envie de 1 a ${PROMPTS_PER_GAME} ids`);
+    }
+    const prompts = ids.map((id) => serverPromptById.get(id));
+    if (prompts.some((p) => !p)) return error(c, 404, 'pergunta não encontrada (o link pode ser de uma versão antiga)');
+    const today = todayBRT(now());
+    const daily = triviaDailyIds(today, await cal(c));
+    const isDaily = daily.length === ids.length && daily.every((id, i) => id === ids[i]);
+    return c.json({ prompts: prompts.map((p) => publicPrompt(p!)), daily: isDaily ? today : null });
+  });
+
+  /** Confere um palpite. Errou: "não vale" (ou "Você quis dizer…?"). Acertou: resposta + lista completa. */
+  app.post('/api/play/trivia/answer', async (c) => {
+    const body = await readBody(c);
+    const p = typeof body.promptId === 'string' ? serverPromptById.get(body.promptId) : undefined;
+    if (!p) return error(c, 404, 'pergunta não encontrada');
+    const r = triviaAnswer(p, body.text, body.confirm);
+    if (r.kind === 'invalid') return error(c, 400, r.error);
+    if (r.kind !== 'match') return c.json(r);
+    // A rodada acabou: a lista completa também conta no limite de gabarito revelado.
+    if (!(await charge(c, 1))) return c.json({ kind: r.kind, answer: r.answer, limited: true });
+    return c.json(r);
+  });
+
+  /** Fim de rodada sem acerto (desistiu ou tempo): devolve o gabarito. Conta 1 por pergunta no limite do IP. */
+  app.post('/api/play/trivia/reveal', async (c) => {
+    const body = await readBody(c);
+    const ids = body.promptIds;
+    if (!Array.isArray(ids) || ids.length === 0 || ids.length > PROMPTS_PER_GAME || !ids.every((x) => typeof x === 'string')) {
+      return error(c, 400, `envie de 1 a ${PROMPTS_PER_GAME} ids`);
+    }
+    const prompts = [...new Set(ids as string[])].map((id) => serverPromptById.get(id));
+    if (prompts.some((p) => !p)) return error(c, 404, 'pergunta não encontrada');
+    if (!(await charge(c, prompts.length))) return error(c, 429, 'muitas respostas reveladas deste IP, tente mais tarde');
+    return c.json({ prompts: prompts.map((p) => ({ id: p!.id, answers: publicAnswers(p!) })) });
+  });
+
+  // ---------------------------------------------------------------- modos livres: semente
+
+  for (const mode of ['jogador', 'top5', 'mm'] as const) {
+    app.post(`/api/play/${mode}/livre`, async (c) => {
+      if (!(await deps.writeLimit(c, 'livre', NEW_GAME_LIMIT, 3600))) return error(c, 429, 'muitas partidas novas deste IP, tente mais tarde');
+      return c.json({ seed: await newSeed(await cal(c), mode, todayBRT(now())) }, 201);
+    });
+  }
+
+  /** De qual partida é a jogada: diária (`date`) ou livre (`seed` assinada). */
+  async function resolve(c: Context<Env>, mode: 'jogador' | 'top5' | 'mm', body: Record<string, unknown>) {
+    const k = await cal(c);
+    if (typeof body.seed === 'string') {
+      const issued = await checkSeed(k, body.seed, mode);
+      if (!issued) return { ok: false as const, status: 400 as const, error: 'partida inválida, comece outra' };
+      return { ok: true as const, cal: k, daily: null, seed: body.seed, issued };
+    }
+    const date = typeof body.date === 'string' ? body.date : '';
+    const rule = playableDate(date, now(), false);
+    if (!rule.ok) return rule;
+    return { ok: true as const, cal: k, daily: date, seed: null, issued: date };
+  }
+
+  // ---------------------------------------------------------------- Jogador do dia
+
+  /** Lista do autocomplete: só nick e grafias alternativas (nenhum atributo). */
+  app.get('/api/play/jogador/players', (c) => {
+    c.header('Cache-Control', 'public, max-age=3600');
+    return c.json({ players: players.map((p) => ({ id: p.id, nome: p.nome, ...(p.aliases?.length ? { aliases: p.aliases } : {}) })) });
+  });
+
+  app.post('/api/play/jogador', async (c) => {
+    const body = await readBody(c);
+    const r = await resolve(c, 'jogador', body);
+    if (!r.ok) return error(c, r.status, r.error);
+    const secret = r.daily ? jogadorDoDiaServer(r.daily, r.cal) : jogadorLivre(r.seed!, r.cal, r.issued);
+    const v = jogadorState(secret, body.guesses, r.daily ?? todayBRT(now()));
+    if (!v.ok) return error(c, 422, v.error);
+    return c.json({ ...v.view, ...(r.daily ? { date: r.daily, number: dailyNumber(r.daily) } : {}) });
+  });
+
+  // ---------------------------------------------------------------- Top 5
+
+  app.post('/api/play/top5', async (c) => {
+    const body = await readBody(c);
+    const r = await resolve(c, 'top5', body);
+    if (!r.ok) return error(c, r.status, r.error);
+    const round = r.daily ? top5DoDiaServer(r.daily, r.cal) : top5Livre(r.seed!, r.cal, r.issued);
+    const v = top5State(round, ordemInicial(round.id, r.daily ?? r.seed!), body.attempts);
+    if (!v.ok) return error(c, 422, v.error);
+    return c.json({ ...v.view, ...(r.daily ? { date: r.daily, number: dailyNumber(r.daily) } : {}) });
+  });
+
+  // ---------------------------------------------------------------- Maior ou menor
+
+  app.post('/api/play/mm', async (c) => {
+    const body = await readBody(c);
+    const r = await resolve(c, 'mm', body);
+    if (!r.ok) return error(c, r.status, r.error);
+    const tema = r.daily ? mmTemaDoDia(r.daily, r.cal) : mmLivre(r.seed!, r.cal, r.issued);
+    const seq = r.daily
+      ? sequencia(tema, mmSementeDoDia(r.daily, r.cal), RODADAS_DIARIA + 1)
+      : sequencia(tema, `${r.seed}|${r.cal.salt}`);
+    const v = mmState(tema, seq, body.palpites, r.daily !== null);
+    if (!v.ok) return error(c, 422, v.error);
+    return c.json({ ...v.view, ...(r.daily ? { date: r.daily, number: dailyNumber(r.daily) } : {}) });
+  });
+}
+
+function shuffle<T>(items: T[]): T[] {
+  const arr = [...items];
+  const rnd = crypto.getRandomValues(new Uint32Array(arr.length));
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = rnd[i] % (i + 1);
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+

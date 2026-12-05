@@ -1,0 +1,242 @@
+import type { Cor } from '../game/jogador';
+import type { Celula } from '../game/jogador';
+import type { MetricaId } from '../data/top5';
+import type { PlayerCard, PlayerOption } from '../data/players';
+import { api, onlineEnabled } from './api';
+
+/**
+ * Cliente dos jogos. Perguntas, respostas, jogador secreto, Top 5 e Maior ou menor
+ * vivem SÓ no servidor (Cloudflare Worker): o site pede uma rodada por vez e manda
+ * cada jogada para o servidor conferir. Por isso os jogos precisam de internet.
+ *
+ * Ficam guardados no navegador só os enunciados e os gabaritos das perguntas que o
+ * próprio jogador já terminou (para a tela de resultado e o desafio por link).
+ */
+
+// ------------------------------------------------------------------ tipos (iguais aos do servidor)
+
+export interface PublicPrompt {
+  id: string;
+  question: string;
+  hint: string;
+  categoryId: string;
+  categoryName: string;
+  categoryEmoji: string;
+  answerCount: number;
+}
+
+export interface PublicAnswer {
+  id: string;
+  name: string;
+  rarity: number;
+}
+
+export interface CategoryInfo {
+  id: string;
+  name: string;
+  description: string;
+  emoji: string;
+  count: number;
+}
+
+export interface JogadorState {
+  today: string;
+  max: number;
+  rows: { player: PlayerCard; cells: Celula[] }[];
+  done: boolean;
+  won: boolean;
+  secret?: PlayerCard;
+}
+
+export interface Top5State {
+  evento: string;
+  metrica: MetricaId;
+  titulo: string;
+  explica: string;
+  media: boolean;
+  max: number;
+  items: { k: string; nome: string; time: string }[];
+  attempts: { order: string; colors: Cor[] }[];
+  done: boolean;
+  won: boolean;
+  answer?: { k: string; nome: string; time: string; valor: string }[];
+}
+
+export interface MMShown {
+  nome: string;
+  time: string;
+  valor: number;
+  texto: string;
+}
+export interface MMState {
+  temaId: string;
+  evento: string;
+  metrica: MetricaId;
+  rotulo: string;
+  explica: string;
+  total: number;
+  shown: MMShown[];
+  next: { nome: string; time: string } | null;
+  certos: number;
+  done: boolean;
+  errou: boolean;
+}
+
+/** De qual partida é a jogada: diária (data de hoje) ou modo livre (semente emitida pelo servidor). */
+export type GameRef = { date: string } | { seed: string };
+
+export type PlayResult<T> =
+  | { ok: true; data: T }
+  | {
+      ok: false;
+      /** true = sem conexão / servidor fora (mostrar a tela de "precisa de internet"). */
+      offline: boolean;
+      status: number;
+      error: string;
+    };
+
+async function call<T>(path: string, body?: unknown): Promise<PlayResult<T>> {
+  if (!onlineEnabled()) return { ok: false, offline: true, status: 0, error: 'servidor do jogo não configurado' };
+  const r = await api<T>(path, body === undefined ? { auth: false } : { method: 'POST', body, auth: false });
+  if (r.ok) return { ok: true, data: r.data };
+  return { ok: false, offline: r.status === 0 || r.status >= 500, status: r.status, error: r.error };
+}
+
+// ------------------------------------------------------------------ cache local (só do que já foi revelado)
+
+const PROMPTS_KEY = 'triviavlr:perguntas';
+const ANSWERS_KEY = 'triviavlr:gabaritos';
+const CACHE_MAX = 200;
+
+type Cache<T> = Record<string, { at: number; v: T }>;
+
+function readCache<T>(key: string): Cache<T> {
+  try {
+    return JSON.parse(localStorage.getItem(key) ?? '{}') as Cache<T>;
+  } catch {
+    return {};
+  }
+}
+function writeCache<T>(key: string, add: Record<string, T>) {
+  try {
+    const all = readCache<T>(key);
+    const at = Date.now();
+    for (const [id, v] of Object.entries(add)) all[id] = { at, v };
+    const ids = Object.keys(all).sort((a, b) => all[b].at - all[a].at);
+    for (const id of ids.slice(CACHE_MAX)) delete all[id];
+    localStorage.setItem(key, JSON.stringify(all));
+  } catch {
+    /* modo privado / cota cheia: só não guarda */
+  }
+}
+
+export const cachedPrompt = (id: string): PublicPrompt | undefined => readCache<PublicPrompt>(PROMPTS_KEY)[id]?.v;
+export const cachedAnswers = (id: string): PublicAnswer[] | undefined => readCache<PublicAnswer[]>(ANSWERS_KEY)[id]?.v;
+export const rememberPrompts = (ps: PublicPrompt[]) => writeCache(PROMPTS_KEY, Object.fromEntries(ps.map((p) => [p.id, p])));
+export const rememberAnswers = (id: string, answers: PublicAnswer[]) => writeCache(ANSWERS_KEY, { [id]: answers });
+
+// ------------------------------------------------------------------ Trivia
+
+let categoriesCache: { total: number; categories: CategoryInfo[] } | null = null;
+
+export async function triviaCategories(): Promise<PlayResult<{ total: number; categories: CategoryInfo[] }>> {
+  if (categoriesCache) return { ok: true, data: categoriesCache };
+  const r = await call<{ total: number; categories: CategoryInfo[] }>('/api/play/trivia/categories');
+  if (r.ok) categoriesCache = r.data;
+  return r;
+}
+
+export interface DailyRound {
+  date: string;
+  number: number;
+  round: number;
+  total: number;
+  prompt: PublicPrompt;
+}
+
+/** Uma pergunta da diária (sem respostas). */
+export async function triviaDailyRound(date: string, round: number): Promise<PlayResult<DailyRound>> {
+  const r = await call<DailyRound>(`/api/play/trivia/daily/${date}/${round}`);
+  if (r.ok) rememberPrompts([r.data.prompt]);
+  return r;
+}
+
+/** Gabarito de uma diária passada (tela "Respostas" do Arquivo). */
+export async function triviaDailyAnswers(date: string): Promise<PlayResult<{ prompts: (PublicPrompt & { answers: PublicAnswer[] })[] }>> {
+  const r = await call<{ prompts: (PublicPrompt & { answers: PublicAnswer[] })[] }>(`/api/play/trivia/daily/${date}/answers`);
+  if (r.ok) rememberPrompts(r.data.prompts.map(({ answers: _a, ...p }) => p));
+  return r;
+}
+
+/** Partida nova do ilimitado / por categoria. */
+export async function triviaDeal(category: string | null, exclude: string[]): Promise<PlayResult<{ prompts: PublicPrompt[] }>> {
+  const r = await call<{ prompts: PublicPrompt[] }>('/api/play/trivia/deal', { ...(category ? { category } : {}), exclude });
+  if (r.ok) rememberPrompts(r.data.prompts);
+  return r;
+}
+
+/** Enunciados por id (usa o que já está guardado; só busca o que falta). `daily` = é a diária de hoje? */
+export async function triviaPrompts(ids: string[], needDaily = false): Promise<PlayResult<{ prompts: PublicPrompt[]; daily: string | null }>> {
+  const local = ids.map(cachedPrompt);
+  if (!needDaily && local.every(Boolean)) return { ok: true, data: { prompts: local as PublicPrompt[], daily: null } };
+  const r = await call<{ prompts: PublicPrompt[]; daily: string | null }>('/api/play/trivia/prompts', { ids });
+  if (r.ok) rememberPrompts(r.data.prompts);
+  return r;
+}
+
+export type AnswerCheck =
+  | { kind: 'match'; answer: PublicAnswer; answers?: PublicAnswer[]; limited?: boolean }
+  | { kind: 'suggest'; name: string }
+  | { kind: 'none' };
+
+/** Confere um palpite no servidor. `confirm` = clicou no "Você quis dizer…?". */
+export async function triviaAnswer(promptId: string, text: string, confirm = false): Promise<PlayResult<AnswerCheck>> {
+  const r = await call<AnswerCheck>('/api/play/trivia/answer', { promptId, text, ...(confirm ? { confirm: true } : {}) });
+  if (r.ok && r.data.kind === 'match' && r.data.answers) rememberAnswers(promptId, r.data.answers);
+  return r;
+}
+
+/** Gabaritos de perguntas que o jogador já terminou (usa o que já está guardado). */
+export async function triviaReveal(ids: string[]): Promise<PlayResult<Record<string, PublicAnswer[]>>> {
+  const out: Record<string, PublicAnswer[]> = {};
+  const missing: string[] = [];
+  for (const id of ids) {
+    const a = cachedAnswers(id);
+    if (a) out[id] = a;
+    else missing.push(id);
+  }
+  if (missing.length) {
+    const r = await call<{ prompts: { id: string; answers: PublicAnswer[] }[] }>('/api/play/trivia/reveal', { promptIds: missing });
+    if (!r.ok) return r;
+    for (const p of r.data.prompts) {
+      out[p.id] = p.answers;
+      rememberAnswers(p.id, p.answers);
+    }
+  }
+  return { ok: true, data: out };
+}
+
+// ------------------------------------------------------------------ Jogador do dia / Top 5 / Maior ou menor
+
+let playersCache: PlayerOption[] | null = null;
+
+/** Lista do autocomplete (só nicks). */
+export async function jogadorPlayers(): Promise<PlayResult<PlayerOption[]>> {
+  if (playersCache) return { ok: true, data: playersCache };
+  const r = await call<{ players: PlayerOption[] }>('/api/play/jogador/players');
+  if (!r.ok) return r;
+  playersCache = r.data.players;
+  return { ok: true, data: playersCache };
+}
+
+export const newSeed = async (mode: 'jogador' | 'top5' | 'mm') => {
+  const r = await call<{ seed: string }>(`/api/play/${mode}/livre`, {});
+  return r.ok ? ({ ok: true, data: r.data.seed } as const) : r;
+};
+
+export const jogadorState = (ref: GameRef, guesses: string[]) => call<JogadorState>('/api/play/jogador', { ...ref, guesses });
+export const top5State = (ref: GameRef, attempts: string[]) => call<Top5State>('/api/play/top5', { ...ref, attempts });
+export const mmState = (ref: GameRef, palpites: string[]) => call<MMState>('/api/play/mm', { ...ref, palpites });
+
+/** Semente do modo livre emitida pelo servidor (formato "modo.AAAAMMDD.…"); chaves antigas (Date.now) não valem mais. */
+export const isSeed = (key: string | undefined, mode: string) => typeof key === 'string' && key.startsWith(`${mode}.`);

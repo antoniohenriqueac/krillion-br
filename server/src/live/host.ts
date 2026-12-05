@@ -1,6 +1,7 @@
 import type { D1Database } from '@cloudflare/workers-types';
 import { todayBRT } from '../core/dates';
 import { insertLiveResults } from '../db';
+import { loadCalendar } from '../core/calendar';
 import {
   LIVE_RESULT_MODE,
   isExpired,
@@ -231,10 +232,13 @@ export class RoomHost {
         tick(s, now, this.rules);
         r = { ok: true, changed: true };
         break;
-      case 'ready':
+      case 'ready': {
+        // O calendário secreto vem do D1 (cacheado): o jogo sorteado não pode ser a diária de ninguém.
+        const cal = this.p.db ? await loadCalendar(this.p.db, new Date(now)).catch(() => null) : null;
         tick(s, now, this.rules);
-        r = setReady(s, seat, msg.ready !== false, now, this.rules);
+        r = setReady(s, seat, msg.ready !== false, now, this.rules, cal);
         break;
+      }
       case 'move':
         r = move(s, seat, (msg.m ?? {}) as Record<string, unknown>, now, this.rules);
         break;

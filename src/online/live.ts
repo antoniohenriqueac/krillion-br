@@ -1,3 +1,5 @@
+import type { PublicAnswer, PublicPrompt } from './play';
+import type { PlayerCard } from '../data/players';
 import { API_URL, api, getAccount, onlineEnabled, type Period } from './api';
 
 /**
@@ -142,6 +144,8 @@ export interface RoomView<G = unknown> {
 
 export interface TriviaSide {
   answerId: string | null;
+  /** Nome e raridade da resposta aceita (o oponente só aparece quando o round fecha). */
+  answer: PublicAnswer | null;
   points: number;
   usedHint: boolean;
   done: boolean;
@@ -155,11 +159,22 @@ export interface TriviaView {
   roundEnd: number;
   revealUntil: number | null;
   scores: number[];
-  rounds: { promptId: string; closed: boolean; me: TriviaSide; opp: TriviaSide }[];
+  rounds: {
+    promptId: string;
+    closed: boolean;
+    /** Enunciado (a dica só vem depois de usada ou com o round fechado). */
+    prompt: PublicPrompt;
+    me: TriviaSide;
+    opp: TriviaSide;
+    /** Todas as respostas válidas: só depois que o round fecha. */
+    answers?: PublicAnswer[];
+  }[];
 }
 
 export interface JogadorRow {
   id: string;
+  /** Atributos do jogador chutado (vêm do servidor; a lista do autocomplete só tem nicks). */
+  player: PlayerCard;
   cells: { attr: 'time' | 'regiao' | 'pais' | 'funcao' | 'agente' | 'idade' | 'estreia'; cor: Cor; seta: 'cima' | 'baixo' | null }[];
 }
 export interface JogadorView {
@@ -168,6 +183,8 @@ export interface JogadorView {
   me: { guesses: JogadorRow[]; done: boolean; solved: boolean };
   opp: { count: number; done: boolean; solved: boolean; guesses?: JogadorRow[] };
   secretId?: string;
+  /** O jogador secreto: só quando a partida termina. */
+  secret?: PlayerCard;
 }
 
 export interface Top5View {

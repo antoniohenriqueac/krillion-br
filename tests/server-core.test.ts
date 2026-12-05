@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { allPrompts, categories } from '../src/data';
-import { pickDaily, addDays } from '../src/game/daily';
+import { readdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { addDays } from '../src/game/daily';
 import { PROMPTS_PER_GAME, pointsForRarity, scoreAnswer } from '../src/game/scoring';
 import { serverCategories, serverPromptById, serverPrompts } from '../server/src/catalog';
 import { acceptsSubmissions, isClosed, isDateKey, periodRange, weekRange } from '../server/src/core/dates';
 import { validateNickname, withSuffix } from '../server/src/core/nickname';
-import { checkJogador, checkTop5, jogadorScore, top5Score } from '../server/src/core/puzzles';
+import { checkJogador, checkTop5, jogadorScore, orderToLetters, top5Score } from '../server/src/core/puzzles';
 import { leaderboardView, rankStandings } from '../server/src/core/ranking';
 import {
   MIN_SAMPLE,
@@ -19,19 +20,22 @@ import {
   type DayAnswerStats,
 } from '../server/src/core/trivia';
 import { jogadorDoDia, MAX_PALPITES } from '../src/game/jogador';
-import { players } from '../src/data/players';
+import { players } from '../server/data/players';
+import { ordemInicial } from '../src/game/top5';
 
 /** Testes do núcleo do servidor (código puro, sem Worker/D1). A API completa é testada em server/test. */
 
-describe('dados compartilhados entre site e servidor', () => {
-  it('o servidor importa TODAS as categorias do site (nada duplicado nem esquecido)', () => {
-    expect(serverCategories.map((c) => c.id)).toEqual(categories.map((c) => c.id));
-    expect(serverPrompts).toEqual(allPrompts);
+describe('catálogo da Trivia (só no servidor)', () => {
+  it('server/src/catalog.ts importa TODOS os JSON de server/data/categories (nenhum esquecido)', () => {
+    const dir = fileURLToPath(new URL('../server/data/categories/', import.meta.url));
+    const files = readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => f.replace(/\.json$/, '')).sort();
+    expect(serverCategories.map((c) => c.id).sort()).toEqual(files);
   });
 
-  it('a diária do servidor é a mesma do site', () => {
+  it('a diária pública (algoritmo de antes do sal) tem 7 perguntas diferentes', () => {
     for (let d = '2026-12-01'; d <= '2027-02-01'; d = addDays(d, 1)) {
-      expect(dailyPromptIds(d, serverPrompts)).toEqual(pickDaily(d, allPrompts, PROMPTS_PER_GAME).map((p) => p.id));
+      const ids = dailyPromptIds(d, serverPrompts);
+      expect(new Set(ids).size).toBe(PROMPTS_PER_GAME);
     }
   });
 });
@@ -57,7 +61,7 @@ describe('validação das respostas da Trivia no servidor', () => {
     const a = prompt(0).answers[0];
     const typo = a.name.length > 8 ? a.name.slice(0, -1) : a.name;
     const sub = parseTriviaSubmission(body([a.name.toUpperCase(), ...(a.aliases?.length ? [a.aliases[0]] : [a.name]), typo]))!;
-    const g = gradeTrivia(sub, DATE, serverPrompts, serverPromptById);
+    const g = gradeTrivia(sub, ids, serverPromptById);
     expect(g.ok).toBe(true);
     if (!g.ok) return;
     expect(g.rounds[0].answerId).toBe(a.id);
@@ -67,7 +71,7 @@ describe('validação das respostas da Trivia no servidor', () => {
   it('não aceita resposta de outra pergunta nem texto aleatório', () => {
     const other = serverPrompts.find((p) => !ids.includes(p.id) && p.categoryId !== prompt(0).categoryId)!;
     const foreign = other.answers.find((x) => !prompt(0).answers.some((y) => y.name === x.name))!;
-    const g = gradeTrivia(parseTriviaSubmission(body([foreign.name, 'qwertyuiop']))!, DATE, serverPrompts, serverPromptById);
+    const g = gradeTrivia(parseTriviaSubmission(body([foreign.name, 'qwertyuiop']))!, ids, serverPromptById);
     expect(g.ok && g.rounds[0].answerId).toBe(null);
     expect(g.ok && g.rounds[1].answerId).toBe(null);
   });
@@ -76,7 +80,7 @@ describe('validação das respostas da Trivia no servidor', () => {
     expect(parseTriviaSubmission({ rounds: [] })).toBeNull();
     expect(parseTriviaSubmission({ rounds: body([]).rounds.map((r) => ({ ...r, input: 'x'.repeat(61) })) })).toBeNull();
     const wrongDay = parseTriviaSubmission(body([]))!;
-    expect(gradeTrivia(wrongDay, '2026-12-06', serverPrompts, serverPromptById).ok).toBe(false);
+    expect(gradeTrivia(wrongDay, dailyPromptIds('2026-12-06', serverPrompts), serverPromptById).ok).toBe(false);
   });
 
   it('sanity check de tempo: rápido demais, depois do tempo, sem tempo ou rounds sobrepostos', () => {
@@ -88,7 +92,7 @@ describe('validação das respostas da Trivia no servidor', () => {
     b.rounds[2].answeredAt = b.rounds[2].startedAt + 34_000;
     b.rounds[3].input = prompt(3).answers[0].name;
     (b.rounds[3] as { startedAt: number | null }).startedAt = null;
-    const g = gradeTrivia(parseTriviaSubmission(b)!, DATE, serverPrompts, serverPromptById);
+    const g = gradeTrivia(parseTriviaSubmission(b)!, ids, serverPromptById);
     expect(g.ok).toBe(true);
     if (!g.ok) return;
     expect(g.rounds.map((r) => r.flag ?? 'ok').slice(0, 4)).toEqual([
@@ -99,7 +103,7 @@ describe('validação das respostas da Trivia no servidor', () => {
     ]);
     const overlap = body([]);
     overlap.rounds[2].startedAt = overlap.rounds[1].startedAt;
-    expect(gradeTrivia(parseTriviaSubmission(overlap)!, DATE, serverPrompts, serverPromptById).ok).toBe(false);
+    expect(gradeTrivia(parseTriviaSubmission(overlap)!, ids, serverPromptById).ok).toBe(false);
   });
 });
 
@@ -152,19 +156,24 @@ describe('Jogador do dia e Top 5 (validação no servidor)', () => {
   });
 
   it('Jogador do dia: confere contra o secreto, não contra o que o cliente diz', () => {
-    expect(checkJogador({ guesses: [secret], won: false }, DATE)).toMatchObject({ ok: true, won: true, attempts: 1, score: 1000 });
-    expect(checkJogador({ guesses: others.slice(0, 8), won: true }, DATE)).toMatchObject({ ok: true, won: false, score: 0 });
-    expect(checkJogador({ guesses: others.slice(0, 3) }, DATE).ok).toBe(false); // não terminou
-    expect(checkJogador({ guesses: [others[0], others[0], secret] }, DATE).ok).toBe(false); // repetido
-    expect(checkJogador({ guesses: others.slice(0, 9) }, DATE).ok).toBe(false); // passou do limite
+    expect(checkJogador({ guesses: [secret], won: false }, secret)).toMatchObject({ ok: true, won: true, attempts: 1, score: 1000 });
+    expect(checkJogador({ guesses: others.slice(0, 8), won: true }, secret)).toMatchObject({ ok: true, won: false, score: 0 });
+    expect(checkJogador({ guesses: others.slice(0, 3) }, secret).ok).toBe(false); // não terminou
+    expect(checkJogador({ guesses: [others[0], others[0], secret] }, secret).ok).toBe(false); // repetido
+    expect(checkJogador({ guesses: others.slice(0, 9) }, secret).ok).toBe(false); // passou do limite
   });
 
-  it('Top 5: só permutações válidas, termina no acerto ou na 4ª', () => {
-    expect(checkTop5({ guesses: ['01234'] })).toMatchObject({ ok: true, won: true, score: 1000 });
-    expect(checkTop5({ guesses: ['01243', '01234'] })).toMatchObject({ won: true, attempts: 2, score: 800 });
-    expect(checkTop5({ guesses: ['01234', '10234'] }).ok).toBe(false);
-    expect(checkTop5({ guesses: ['00000'] }).ok).toBe(false);
-    expect(checkTop5({ guesses: ['10234'] }).ok).toBe(false);
+  it('Top 5: só permutações válidas (em letras), termina no acerto ou na 4ª', () => {
+    const initial = ordemInicial('qualquer', DATE);
+    const L = (o: number[]) => orderToLetters(o, initial);
+    const c = (guesses: unknown[]) => checkTop5({ guesses }, initial);
+    expect(c([L([0, 1, 2, 3, 4])])).toMatchObject({ ok: true, won: true, score: 1000 });
+    expect(c([L([0, 1, 2, 4, 3]), L([0, 1, 2, 3, 4])])).toMatchObject({ won: true, attempts: 2, score: 800 });
+    expect(c([L([0, 1, 2, 3, 4]), L([1, 0, 2, 3, 4])]).ok).toBe(false);
+    expect(c(['aaaaa']).ok).toBe(false);
+    expect(c([L([1, 0, 2, 3, 4])]).ok).toBe(false);
+    // O formato antigo (colocações em dígitos) deixava "01234" ganhar sempre: agora é recusado.
+    expect(c(['01234']).ok).toBe(false);
   });
 });
 

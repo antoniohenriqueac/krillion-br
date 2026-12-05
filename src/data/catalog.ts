@@ -3,8 +3,8 @@ import type { CategoryFile, Prompt } from './types';
 /**
  * Montagem do catálogo de perguntas a partir dos arquivos de categoria.
  * Código puro (sem `import.meta.glob`), para ser usado tanto pelo site
- * (src/data/index.ts) quanto pelo servidor (server/src/catalog.ts) —
- * assim a diária e as respostas válidas são exatamente as mesmas nos dois lados.
+ * pelo servidor (server/src/catalog.ts), que é o único lugar onde as perguntas e respostas
+ * existem (server/data/categories), quanto pelos testes.
  */
 
 /** Ordem preferida de exibição; categorias novas entram no fim, em ordem alfabética. */
