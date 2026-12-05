@@ -14,6 +14,13 @@
  * abandono (desconectado por mais de ABANDON_MS), desistência, tempo esgotado,
  * desempate genérico e revanche. Tudo muta o `RoomState` (JSON puro, salvo no
  * storage do Durable Object) e recebe `now` de fora — fácil de testar.
+ *
+ * Sala POR LINK (`kind: 'link'`): o mesmo desafio para os dois, mas cada um joga
+ * quando puder, com o PRÓPRIO relógio (o servidor continua validando cada jogada).
+ * Cada assento tem um jogo "solo" (`solo[seat]`); quando os dois terminam, o motor
+ * compara os desempenhos com as mesmas chaves do ao vivo. A sala vale LINK_TTL_MS.
+ * Não existe "pronto" nem abandono por conexão: quem fecha a aba no meio continua
+ * com o relógio correndo e termina quando o tempo acabar.
  */
 
 import type { Calendar } from '../core/calendar';
@@ -42,6 +49,26 @@ export const ABANDON_MS = 45_000;
 export const ROOM_IDLE_MS = 2 * 3_600_000;
 /** Se gravar o resultado no D1 falhar, tenta de novo depois disso. */
 export const SAVE_RETRY_MS = 30_000;
+/** Desafio por link: prazo para os dois jogarem (e quanto tempo o resultado fica guardado). */
+export const LINK_TTL_MS = 7 * 86_400_000;
+/** Desafio por link: evita as diárias de ontem até LINK_HORIZON_DAYS dias depois da criação. */
+export const LINK_HORIZON_DAYS = 8;
+
+export type RoomKind = 'live' | 'link';
+export const isRoomKind = (s: unknown): s is RoomKind => s === 'live' || s === 'link';
+
+/** Situação de um jogador no desafio por link. */
+export type SoloStatus = 'pending' | 'countdown' | 'playing' | 'done';
+export interface Solo {
+  status: SoloStatus;
+  /** Largada do jogo deste assento (relógio do servidor). */
+  startsAt: number | null;
+  doneAt: number | null;
+  /** Jogo de um assento só (`rules.create({ seats: 1 })`). */
+  game: unknown;
+  forfeited: boolean;
+}
+const pendingSolo = (): Solo => ({ status: 'pending', startsAt: null, doneAt: null, game: null, forfeited: false });
 
 export type Phase = 'created' | 'waiting' | 'ready' | 'playing' | 'finished';
 
@@ -105,7 +132,15 @@ export interface RoomState {
   result: MatchResult | null;
   /** Assentos que pediram revanche. */
   rematch: number[];
+  /** 'live' (padrão, salas antigas não têm o campo) ou 'link'. */
+  kind?: RoomKind;
+  /** Desafio por link: jogo e situação de cada assento. */
+  solo?: Solo[];
+  /** Desafio por link: quando a partida atual foi criada (sorteio do desafio e prazo). */
+  matchAt?: number;
 }
+
+export const isLink = (s: RoomState) => s.kind === 'link';
 
 export type MoveResult =
   | { ok: true; changed: boolean; reply?: Record<string, unknown> }
@@ -116,8 +151,18 @@ export interface LiveRules<G = any> {
   mode: LiveMode;
   /** Duração máxima da partida, a partir da largada. Estourou = quem não terminou perde por tempo. */
   maxMs: number;
-  /** Cria o jogo. `seed` é único por partida: o servidor sorteia o desafio a partir dele. */
-  create(ctx: { seed: string; startsAt: number; seats: number; cal?: Calendar | null }): G;
+  /**
+   * Cria o jogo. `seed` é único por partida: o servidor sorteia o desafio a partir dele.
+   * `cal` = calendário secreto das diárias (o 1x1 nunca sorteia a diária de ninguém).
+   * `pickAt`/`horizonDays`: a data de referência do sorteio e até quantos dias depois dela
+   * as diárias ficam de fora (padrão: a largada e 1 dia — ao vivo).
+   */
+  create(ctx: { seed: string; startsAt: number; seats: number; cal?: Calendar | null; pickAt?: number; horizonDays?: number }): G;
+  /**
+   * Desafio por link: junta os jogos solo dos dois assentos num jogo de 2 assentos, com o
+   * relógio do assento `base` (para reaproveitar `view`). `null` = ainda não começou.
+   */
+  combine(games: (G | null)[], base: number): G;
   /** Aplica uma jogada (já sabendo que a partida está rolando). Muta `g`. */
   move(g: G, seat: number, msg: Record<string, unknown>, now: number): MoveResult;
   /** Avança relógios internos (ex.: rounds da Trivia). Devolve true se mudou algo. */
@@ -140,8 +185,14 @@ export type Registry = Record<LiveMode, LiveRules>;
 
 // ------------------------------------------------------------------ criação e assentos
 
-export function newRoom(code: string, mode: LiveMode, host: { playerId: string; nickname: string; ticketHash: string }, now: number): RoomState {
-  return {
+export function newRoom(
+  code: string,
+  mode: LiveMode,
+  host: { playerId: string; nickname: string; ticketHash: string },
+  now: number,
+  kind: RoomKind = 'live',
+): RoomState {
+  const s: RoomState = {
     v: 1,
     code,
     mode,
@@ -155,6 +206,12 @@ export function newRoom(code: string, mode: LiveMode, host: { playerId: string; 
     result: null,
     rematch: [],
   };
+  if (kind === 'link') {
+    s.kind = 'link';
+    s.solo = [pendingSolo()];
+    s.matchAt = now;
+  }
+  return s;
 }
 
 export const seatOf = (s: RoomState, playerId: string) => s.seats.findIndex((x) => x.playerId === playerId);
@@ -172,6 +229,7 @@ export function join(s: RoomState, p: { playerId: string; nickname: string; tick
   }
   if (s.seats.length >= 2) return { ok: false, status: 409, error: 'essa sala já tem dois jogadores' };
   s.seats.push({ ...p, ready: false, connected: false, awaySince: null });
+  s.solo?.push(pendingSolo());
   s.phase = 'waiting';
   s.updatedAt = now;
   return { ok: true, seat: s.seats.length - 1, rejoined: false };
@@ -192,6 +250,7 @@ export type OpResult = { ok: true; changed: boolean; reply?: Record<string, unkn
 
 /** `cal` = calendário secreto das diárias (para o 1x1 nunca sortear a diária de ninguém). */
 export function setReady(s: RoomState, seat: number, ready: boolean, now: number, rules: Registry, cal?: Calendar | null): OpResult {
+  if (isLink(s)) return { ok: false, error: 'no desafio por link cada um joga quando quiser' };
   if (s.phase === 'created') return { ok: false, error: 'espere o oponente entrar na sala' };
   if (s.phase !== 'waiting') return { ok: false, error: 'a partida já começou' };
   const p = s.seats[seat];
@@ -213,6 +272,7 @@ export const matchId = (s: RoomState) => `${s.code}-${s.createdAt.toString(36)}-
 // ------------------------------------------------------------------ partida
 
 export function move(s: RoomState, seat: number, msg: Record<string, unknown>, now: number, rules: Registry): OpResult {
+  if (isLink(s)) return moveLink(s, seat, msg, now, rules);
   tick(s, now, rules);
   if (s.phase !== 'playing') return { ok: false, error: s.phase === 'finished' ? 'a partida já acabou' : 'a partida ainda não começou' };
   const r = rules[s.mode].move(s.game, seat, msg, now);
@@ -226,6 +286,7 @@ export function move(s: RoomState, seat: number, msg: Record<string, unknown>, n
 
 /** Desistência explícita: derrota na hora. */
 export function forfeit(s: RoomState, seat: number, now: number, rules: Registry): OpResult {
+  if (isLink(s)) return forfeitLink(s, seat, now, rules);
   tick(s, now, rules);
   if (s.phase !== 'playing' && s.phase !== 'ready') return { ok: false, error: 'não há partida rolando' };
   finish(s, now, rules, [{ seat, status: 'desistiu' }]);
@@ -237,6 +298,7 @@ export function forfeit(s: RoomState, seat: number, now: number, rules: Registry
  * Idempotente; devolve true se mudou algo.
  */
 export function tick(s: RoomState, now: number, rules: Registry): boolean {
+  if (isLink(s)) return tickLink(s, now, rules);
   let changed = false;
   if (s.phase === 'ready' || s.phase === 'playing') {
     const gone = s.seats
@@ -272,6 +334,25 @@ export function compareKeys(a: number[], b: number[]): { cmp: number; index: num
   return { cmp: 0, index: -1 };
 }
 
+/** Decide vencedor e motivo (e preenche `result` de cada um). `forfeits` = derrota direta. */
+function decide(outcomes: Outcome[], forfeits: { seat: number; status: 'abandono' | 'desistiu' }[], r: LiveRules) {
+  let winner: number | null = null;
+  let reason: string;
+  if (forfeits.length >= 2) {
+    reason = forfeits.every((f) => f.status === 'desistiu') ? 'desistencia_dupla' : 'abandono_duplo';
+    outcomes.forEach((o) => (o.result = 'loss'));
+  } else if (forfeits.length === 1) {
+    winner = 1 - forfeits[0].seat;
+    reason = forfeits[0].status === 'desistiu' ? 'desistencia' : 'abandono';
+  } else {
+    const { cmp, index } = compareKeys(outcomes[0].key, outcomes[1].key);
+    winner = cmp > 0 ? 0 : cmp < 0 ? 1 : null;
+    reason = winner === null ? 'empate' : r.reason(index, outcomes[winner].solved);
+  }
+  if (winner !== null) outcomes.forEach((o, i) => (o.result = i === winner ? 'win' : 'loss'));
+  return { winner, reason };
+}
+
 /** Encerra a partida e decide o vencedor. `forfeits` = quem abandonou/desistiu (derrota direta). */
 export function finish(s: RoomState, now: number, rules: Registry, forfeits: { seat: number; status: 'abandono' | 'desistiu' }[]) {
   const r = rules[s.mode];
@@ -285,21 +366,7 @@ export function finish(s: RoomState, now: number, rules: Registry, forfeits: { s
     return { ...o, status, result: 'draw' };
   });
 
-  let winner: number | null = null;
-  let reason: string;
-  if (forfeits.length >= 2) {
-    reason = 'abandono_duplo';
-    outcomes.forEach((o) => (o.result = 'loss'));
-  } else if (forfeits.length === 1) {
-    winner = 1 - forfeits[0].seat;
-    reason = forfeits[0].status === 'desistiu' ? 'desistencia' : 'abandono';
-  } else {
-    const { cmp, index } = compareKeys(outcomes[0].key, outcomes[1].key);
-    winner = cmp > 0 ? 0 : cmp < 0 ? 1 : null;
-    reason = winner === null ? 'empate' : r.reason(index, outcomes[winner].solved);
-  }
-  if (winner !== null) outcomes.forEach((o, i) => (o.result = i === winner ? 'win' : 'loss'));
-
+  const { winner, reason } = decide(outcomes, forfeits, r);
   s.phase = 'finished';
   s.rematch = [];
   s.seats.forEach((p) => (p.ready = false));
@@ -325,6 +392,19 @@ export function finish(s: RoomState, now: number, rules: Registry, forfeits: { s
 export function requestRematch(s: RoomState, seat: number, now: number): OpResult {
   if (s.phase !== 'finished') return { ok: false, error: 'a revanche só vale depois do fim da partida' };
   if (s.seats.length < 2) return { ok: false, error: 'falta o oponente' };
+  if (isLink(s)) {
+    // Por link, um clique basta: vira um desafio novo para os dois, cada um joga quando puder.
+    s.phase = 'waiting';
+    s.matchNo += 1;
+    s.matchAt = now;
+    s.solo = s.seats.map(pendingSolo);
+    s.startsAt = null;
+    s.game = null;
+    s.result = null;
+    s.rematch = [];
+    s.updatedAt = now;
+    return { ok: true, changed: true };
+  }
   if (!s.rematch.includes(seat)) s.rematch.push(seat);
   s.updatedAt = now;
   if (s.rematch.length === 2) {
@@ -342,11 +422,21 @@ export function requestRematch(s: RoomState, seat: number, now: number): OpResul
 // ------------------------------------------------------------------ relógio da sala
 
 /** Sala parada há tempo demais (sem partida rolando)? */
-export const isExpired = (s: RoomState, now: number) =>
-  s.phase !== 'playing' && s.phase !== 'ready' && now - s.updatedAt >= ROOM_IDLE_MS;
+export function isExpired(s: RoomState, now: number): boolean {
+  if (isLink(s)) {
+    if (s.phase === 'finished') return now - s.updatedAt >= LINK_TTL_MS;
+    const busy = s.solo!.some((p) => p.status === 'countdown' || p.status === 'playing');
+    return !busy && now >= linkDeadline(s);
+  }
+  return s.phase !== 'playing' && s.phase !== 'ready' && now - s.updatedAt >= ROOM_IDLE_MS;
+}
+
+/** Desafio por link: até quando os dois podem jogar a partida atual. */
+export const linkDeadline = (s: RoomState) => (s.matchAt ?? s.createdAt) + LINK_TTL_MS;
 
 /** Próximo instante em que a sala precisa acordar (alarme do Durable Object). */
 export function nextWake(s: RoomState, rules: Registry): number {
+  if (isLink(s)) return nextWakeLink(s, rules);
   const times: number[] = [s.updatedAt + ROOM_IDLE_MS];
   if (s.phase === 'ready' && s.startsAt !== null) times.push(s.startsAt);
   if (s.phase === 'ready' || s.phase === 'playing') {
@@ -379,9 +469,23 @@ export interface RoomView {
   game: unknown;
   result: Omit<MatchResult, 'saved' | 'summary' | 'matchId'> | null;
   rematch: number[];
+  kind: RoomKind;
+  /** Só no desafio por link: prazo e situação de cada um (sem spoiler). */
+  link?: { expiresAt: number; me: SoloView; opp: SoloView | null };
+}
+
+/** O que dá para saber do jogo solo de alguém sem spoiler: a situação e, se terminou, o desempenho. */
+export interface SoloView {
+  status: SoloStatus;
+  score?: number;
+  attempts?: number;
+  solved?: boolean;
+  timeMs?: number;
+  forfeited?: boolean;
 }
 
 export function view(s: RoomState, seat: number, now: number, rules: Registry): RoomView {
+  if (isLink(s)) return viewLink(s, seat, now, rules);
   const r = rules[s.mode];
   const finished = s.phase === 'finished';
   return {
@@ -401,5 +505,175 @@ export function view(s: RoomState, seat: number, now: number, rules: Registry): 
       ? { startedAt: s.result.startedAt, endedAt: s.result.endedAt, winner: s.result.winner, reason: s.result.reason, outcomes: s.result.outcomes }
       : null,
     rematch: s.rematch,
+    kind: 'live',
+  };
+}
+
+// ------------------------------------------------------------------ desafio por link
+
+/** Começa o jogo de um assento (contagem de COUNTDOWN_MS, depois o relógio dele corre). */
+/** `cal` = calendário secreto das diárias (o desafio nunca é a diária de ninguém). */
+export function startSolo(s: RoomState, seat: number, now: number, rules: Registry, cal?: Calendar | null): OpResult {
+  if (!isLink(s)) return { ok: false, error: 'essa sala é ao vivo' };
+  tickLink(s, now, rules);
+  if (s.phase === 'finished') return { ok: false, error: 'esse desafio já acabou' };
+  const p = s.solo![seat];
+  if (!p) return { ok: false, error: 'assento inválido' };
+  if (p.status !== 'pending') return { ok: false, error: 'você já jogou este desafio' };
+  p.status = 'countdown';
+  p.startsAt = now + COUNTDOWN_MS;
+  // Mesma semente e mesma data de sorteio para os dois: o mesmo desafio, em qualquer dia do prazo.
+  p.game = rules[s.mode].create({ seed: matchId(s), startsAt: p.startsAt, seats: 1, cal, pickAt: s.matchAt, horizonDays: LINK_HORIZON_DAYS });
+  s.updatedAt = now;
+  return { ok: true, changed: true };
+}
+
+function moveLink(s: RoomState, seat: number, msg: Record<string, unknown>, now: number, rules: Registry): OpResult {
+  tickLink(s, now, rules);
+  const p = s.solo![seat];
+  if (s.phase === 'finished' || p?.status === 'done') return { ok: false, error: 'você já terminou' };
+  if (p?.status !== 'playing') return { ok: false, error: 'seu jogo ainda não começou' };
+  const r = rules[s.mode].move(p.game, 0, msg, now);
+  if (!r.ok) return r;
+  if (r.changed) {
+    s.updatedAt = now;
+    tickLink(s, now, rules);
+  }
+  return r;
+}
+
+function forfeitLink(s: RoomState, seat: number, now: number, rules: Registry): OpResult {
+  tickLink(s, now, rules);
+  const p = s.solo![seat];
+  if (!p || (p.status !== 'countdown' && p.status !== 'playing')) return { ok: false, error: 'você não está jogando agora' };
+  p.status = 'done';
+  p.doneAt = now;
+  p.forfeited = true;
+  s.updatedAt = now;
+  tickLink(s, now, rules);
+  return { ok: true, changed: true };
+}
+
+function tickLink(s: RoomState, now: number, rules: Registry): boolean {
+  if (s.phase === 'finished') return false;
+  const r = rules[s.mode];
+  let changed = false;
+  for (const p of s.solo!) {
+    if (p.status === 'countdown' && now >= p.startsAt!) {
+      p.status = 'playing';
+      changed = true;
+    }
+    if (p.status === 'playing') {
+      if (r.tick(p.game, now)) changed = true;
+      if (r.isOver(p.game) || now >= p.startsAt! + r.maxMs) {
+        p.status = 'done';
+        p.doneAt = now;
+        changed = true;
+      }
+    }
+  }
+  if (s.seats.length === 2 && s.solo!.every((p) => p.status === 'done')) {
+    finishLink(s, now, rules);
+    changed = true;
+  }
+  if (changed) s.updatedAt = now;
+  return changed;
+}
+
+function soloOutcome(r: LiveRules, p: Solo, now: number) {
+  return p.game ? r.outcome(p.game, 0, p.doneAt ?? now) : { finished: false, solved: false, attempts: 0, timeMs: 0, score: 0, key: [] };
+}
+
+function finishLink(s: RoomState, now: number, rules: Registry) {
+  const r = rules[s.mode];
+  const solo = s.solo!;
+  const outcomes: Outcome[] = solo.map((p) => {
+    const o = soloOutcome(r, p, now);
+    const status: EndStatus = p.forfeited ? 'desistiu' : o.finished ? 'ok' : 'tempo';
+    return { ...o, status, result: 'draw' };
+  });
+  const forfeits = solo.flatMap((p, seat) => (p.forfeited ? [{ seat, status: 'desistiu' as const }] : []));
+  const { winner, reason } = decide(outcomes, forfeits, r);
+  s.phase = 'finished';
+  s.rematch = [];
+  s.result = {
+    matchId: matchId(s),
+    startedAt: Math.min(...solo.map((p) => p.startsAt ?? now)),
+    endedAt: now,
+    winner,
+    reason,
+    outcomes,
+    summary: { kind: 'link', seats: solo.map((p) => (p.game ? r.summary(p.game) : null)) },
+    saved: false,
+  };
+  s.updatedAt = now;
+}
+
+function nextWakeLink(s: RoomState, rules: Registry): number {
+  const r = rules[s.mode];
+  const times: number[] = [s.phase === 'finished' ? s.updatedAt + LINK_TTL_MS : linkDeadline(s)];
+  for (const p of s.solo!) {
+    if (p.status === 'countdown') times.push(p.startsAt!);
+    if (p.status === 'playing') {
+      times.push(p.startsAt! + r.maxMs);
+      const w = r.wake(p.game);
+      if (w !== null) times.push(w);
+    }
+  }
+  if (s.phase === 'finished' && s.result && !s.result.saved) times.push(s.result.endedAt + SAVE_RETRY_MS);
+  return Math.min(...times);
+}
+
+function soloView(r: LiveRules, p: Solo, now: number): SoloView {
+  if (p.status !== 'done') return { status: p.status };
+  const o = soloOutcome(r, p, now);
+  return { status: 'done', score: o.score, attempts: o.attempts, solved: o.solved, timeMs: o.timeMs, forfeited: p.forfeited };
+}
+
+function viewLink(s: RoomState, seat: number, now: number, rules: Registry): RoomView {
+  const r = rules[s.mode];
+  const solo = s.solo!;
+  const mine = solo[seat];
+  const finished = s.phase === 'finished';
+  const games = solo.map((p) => (p.game ?? null) as unknown);
+  let phase: Phase = s.seats.length < 2 ? 'created' : 'waiting';
+  let startsAt: number | null = null;
+  let endsAt: number | null = null;
+  let game: unknown = null;
+  if (finished) {
+    phase = 'finished';
+    const base = mine.game ? seat : 1 - seat;
+    game = games[base] ? r.view(r.combine(games, base), seat, true, now) : null;
+  } else if (mine.status === 'countdown') {
+    phase = 'ready';
+    startsAt = mine.startsAt;
+  } else if (mine.status === 'playing') {
+    phase = 'playing';
+    startsAt = mine.startsAt;
+    endsAt = mine.startsAt! + r.maxMs;
+    game = r.view(r.combine(games, seat), seat, false, now);
+  }
+  return {
+    t: 'state',
+    serverNow: now,
+    code: s.code,
+    mode: s.mode,
+    phase,
+    matchNo: s.matchNo,
+    you: seat,
+    players: s.seats.map((p) => ({ nickname: p.nickname, ready: false, connected: p.connected })),
+    startsAt,
+    endsAt,
+    game,
+    result: s.result
+      ? { startedAt: s.result.startedAt, endedAt: s.result.endedAt, winner: s.result.winner, reason: s.result.reason, outcomes: s.result.outcomes }
+      : null,
+    rematch: [],
+    kind: 'link',
+    link: {
+      expiresAt: finished ? s.updatedAt + LINK_TTL_MS : linkDeadline(s),
+      me: soloView(r, mine, now),
+      opp: solo[1 - seat] ? soloView(r, solo[1 - seat], now) : null,
+    },
   };
 }

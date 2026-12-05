@@ -4,6 +4,7 @@ import { jogadorPlayers } from '../online/play';
 import { HINT_MULTIPLIER, MISS_EMOJI, formatPoints, tierFor } from '../game/scoring';
 import { forgetAccount, getAccount } from '../online/api';
 import {
+  LINK_DAYS,
   LIVE_MODES,
   LIVE_MODE_EMOJI,
   LIVE_MODE_LABEL,
@@ -11,16 +12,22 @@ import {
   createRoom,
   fmtClock,
   fmtDuration,
+  fmtLeft,
   getTicket,
   isRoomCode,
   joinRoom,
+  linkInviteText,
   liveEnabled,
   liveInviteText,
+  myRoomCodes,
   normalizeCode,
   reasonText,
   roomInfo,
   roomUrl,
+  soloScoreText,
   type ConnStatus,
+  type RoomInfo,
+  type RoomKind,
   type Cor,
   type JogadorView,
   type LiveMode,
@@ -30,15 +37,16 @@ import {
   type TriviaSide,
   type TriviaView,
 } from '../online/live';
-import { answersTable, esc, shareOrCopy, tierBadge } from './html';
+import { answersTable, copyLinkRow, esc, shareOrCopy, tierBadge, wireCopyLink } from './html';
 import { bandeira, linhaHtml, resumoJogador } from './jogador';
 import { nickForm, wireNickForm } from './ranking';
 
 /**
- * Telas do 1x1 ao vivo:
- *   #/1x1               lobby (escolher o jogo / entrar com código)
- *   #/1x1/novo/<modo>   cria a sala e vai para ela
- *   #/1x1/<CÓDIGO>      a sala (convite, prontos, partida, resultado e revanche)
+ * Telas do 1x1 (ao vivo e por link):
+ *   #/1x1                    lobby (escolher o jogo e o tipo, entrar com código, "Meus desafios")
+ *   #/1x1/novo/<modo>        cria a sala ao vivo e vai para ela
+ *   #/1x1/novo/<modo>/link   cria o desafio por link (cada um joga quando puder)
+ *   #/1x1/<CÓDIGO>           a sala (convite, prontos, partida, resultado e revanche)
  *
  * O servidor é a fonte da verdade: a tela só desenha o estado que chega pelo
  * WebSocket e manda as jogadas. Sem API configurada, as telas explicam e apontam
@@ -52,24 +60,29 @@ const RULE: Record<LiveMode, string> = {
   top5: 'A mesma lista embaralhada para os dois. Menos tentativas vence; empate, o mais rápido.',
 };
 const HINT_PCT = Math.round((1 - HINT_MULTIPLIER) * 100);
+const KIND_LABEL: Record<RoomKind, string> = { live: '1x1 ao vivo', link: '1x1 por link' };
+const LINK_RULE = `Cada um joga quando puder (até ${LINK_DAYS} dias), com o próprio relógio. O resultado aparece quando o segundo terminar.`;
 
 function offlineHtml(): string {
   return `<section class="card prose">
-    <p class="eyebrow">1x1 ao vivo</p>
-    <h1>⚔️ 1x1 ao vivo</h1>
-    <p class="lead">O 1x1 ao vivo precisa do servidor do Trivia VLR, que não está ativo nesta versão do site.</p>
-    <p>Todos os jogos continuam funcionando. Para desafiar alguém mesmo assim, use o
-      <a href="#/desafio">desafio por link da Trivia</a>: a pessoa joga as mesmas perguntas quando puder e vocês comparam o placar.</p>
+    <p class="eyebrow">1x1</p>
+    <h1>⚔️ 1x1</h1>
+    <p class="lead">O 1x1 (ao vivo e por link) precisa do servidor do Trivia VLR, que não está ativo nesta versão do site.</p>
+    <a class="btn" href="#/">Voltar ao início</a>
   </section>`;
 }
 
-/** Convite para o 1x1 ao vivo, para as telas de fim de jogo. Vazio se a API não estiver configurada. */
-export function liveInviteBox(mode: LiveMode, title = 'Desafie alguém ao vivo'): string {
+/** Convite para o 1x1 (ao vivo ou por link), para as telas de fim de jogo. Vazio se a API não estiver configurada. */
+export function liveInviteBox(mode: LiveMode, title = 'Desafie alguém no 1x1'): string {
   if (!liveEnabled()) return '';
   return `<div class="live-cta" style="--hue:${HUE[mode]}">
     <p class="live-cta-title"><span aria-hidden="true">⚔️</span> ${esc(title)}</p>
-    <p class="muted">${esc(RULE[mode])}</p>
-    <a class="btn primary" href="#/1x1/novo/${mode}">Desafiar 1x1 ao vivo <span aria-hidden="true">→</span></a>
+    <p class="muted">${esc(RULE[mode])} <b>Ao vivo</b>: vocês largam juntos. <b>Por link</b>: cada um joga quando puder
+      (até ${LINK_DAYS} dias) e o resultado aparece para os dois.</p>
+    <div class="live-cta-actions">
+      <a class="btn primary" href="#/1x1/novo/${mode}">⚔️ Ao vivo</a>
+      <a class="btn" href="#/1x1/novo/${mode}/link">⏳ Por link</a>
+    </div>
   </div>`;
 }
 
@@ -80,23 +93,31 @@ export function mountLiveLobby(main: HTMLElement): () => void {
     main.innerHTML = offlineHtml();
     return () => {};
   }
+  let alive = true;
   const acc = getAccount();
   const cards = LIVE_MODES.map(
-    (m) => `<a class="mode" href="#/1x1/novo/${m}" style="--hue:${HUE[m]}">
+    (m) => `<div class="mode-wrap" style="--hue:${HUE[m]}"><div class="mode mode-static">
       <span class="mode-emoji" aria-hidden="true">${LIVE_MODE_EMOJI[m]}</span>
       <span class="mode-body">
         <span class="mode-name">${esc(LIVE_MODE_LABEL[m])}</span>
         <span class="mode-desc">${esc(RULE[m])}</span>
-        <span class="mode-status">Criar sala →</span>
       </span>
-    </a>`,
+    </div><div class="mode-duels">
+      <a class="mode-duel" href="#/1x1/novo/${m}" aria-label="Criar sala ao vivo de ${esc(LIVE_MODE_LABEL[m])}">⚔️ Ao vivo</a>
+      <a class="mode-duel" href="#/1x1/novo/${m}/link" aria-label="Criar desafio por link de ${esc(LIVE_MODE_LABEL[m])}">⏳ Por link</a>
+    </div></div>`,
   ).join('');
   main.innerHTML = `<section class="card live-lobby">
-    <p class="eyebrow">Novo · ao vivo</p>
-    <h1>⚔️ 1x1 ao vivo</h1>
-    <p class="lead">Desafie alguém em tempo real: o mesmo desafio para os dois, largada juntos e o progresso do
-      oponente na tela enquanto vocês jogam.</p>
-    <nav class="modes" aria-label="Escolha o jogo do 1x1">${cards}</nav>
+    <p class="eyebrow">1x1</p>
+    <h1>⚔️ Desafie alguém no 1x1</h1>
+    <p class="lead">O mesmo desafio para os dois, conferido pelo servidor. Escolha o jogo e como jogar:</p>
+    <ul class="live-kinds">
+      <li><b>⚔️ Ao vivo</b> — vocês entram na mesma sala, largam juntos e veem o progresso um do outro na hora.</li>
+      <li><b>⏳ Por link</b> — mande o link e <b>cada um joga quando puder</b> (até ${LINK_DAYS} dias). O resultado aparece
+        para os dois quando o segundo terminar.</li>
+    </ul>
+    <nav class="modes live-modes" aria-label="Escolha o jogo do 1x1">${cards}</nav>
+    <div data-mine></div>
     <form class="guess live-code-form" autocomplete="off">
       <label class="sr-only" for="live-code">Código da sala</label>
       <input id="live-code" type="text" placeholder="Tem um código? Ex.: K7M2QX" maxlength="8" autocapitalize="characters"
@@ -104,15 +125,9 @@ export function mountLiveLobby(main: HTMLElement): () => void {
       <button class="btn" type="submit">Entrar</button>
     </form>
     <p class="feedback" role="status" data-fb></p>
-    <ol class="steps">
-      <li><b>Escolha o jogo</b> e mande o link da sala para quem você quer enfrentar.</li>
-      <li>Os dois clicam em <b>Estou pronto</b> — a largada é no mesmo instante para os dois.</li>
-      <li>O servidor confere cada jogada. Caiu a conexão? Abra o link de novo: você volta para a mesma partida.
-        Ficar mais de 45 s fora (ou desistir) conta como derrota.</li>
-    </ol>
     <p class="fine">${acc ? `Você joga como <b>${esc(acc.nickname)}</b>. ` : 'Precisa só de um apelido (sem cadastro nem e-mail). '}
-      As partidas entram no <a href="#/ranking/1x1">ranking do 1x1</a> (vitórias e taxa de vitória), separado do ranking das diárias.
-      Prefere jogar sem ser ao vivo? Use o <a href="#/desafio">desafio por link da Trivia</a>.</p>
+      Ao vivo, ficar mais de 45 s fora (ou desistir) conta como derrota. As partidas dos dois tipos entram no
+      <a href="#/ranking/1x1">ranking do 1x1</a> (vitórias e taxa de vitória), separado do ranking das diárias.</p>
   </section>`;
   const form = main.querySelector<HTMLFormElement>('.live-code-form')!;
   form.addEventListener('submit', (e) => {
@@ -121,7 +136,52 @@ export function mountLiveLobby(main: HTMLElement): () => void {
     if (isRoomCode(code)) location.hash = `#/1x1/${code}`;
     else main.querySelector<HTMLElement>('[data-fb]')!.innerHTML = '<span class="bad">Código inválido: são 6 letras e números.</span>';
   });
-  return () => {};
+  void drawMine(main.querySelector<HTMLElement>('[data-mine]')!, () => alive);
+  return () => {
+    alive = false;
+  };
+}
+
+/** Situação de um desafio na lista "Meus desafios" (texto curto + se é a minha vez). */
+export function mineStatus(info: RoomInfo, myNick: string): { text: string; turn: boolean; done: boolean } {
+  const me = Math.max(0, info.players.indexOf(myNick));
+  const opp = info.players[1 - me];
+  if (info.kind !== 'link') {
+    if (info.phase === 'finished') return { text: 'Partida ao vivo encerrada', turn: false, done: true };
+    return { text: opp ? `Sala ao vivo com ${opp}` : 'Sala ao vivo esperando oponente', turn: false, done: false };
+  }
+  if (info.phase === 'finished') {
+    const text = info.winner === null || info.winner === undefined ? 'Empate' : info.winner === me ? 'Você venceu 🏆' : `${opp ?? 'Oponente'} venceu`;
+    return { text, turn: false, done: true };
+  }
+  const played = info.played ?? [];
+  if (!played[me]) return { text: opp && played[1 - me] ? `${opp} já jogou — sua vez!` : 'Sua vez de jogar!', turn: true, done: false };
+  if (!opp) return { text: 'Você já jogou — esperando alguém aceitar o link', turn: false, done: false };
+  return { text: `Você já jogou — esperando ${opp}`, turn: false, done: false };
+}
+
+/** "Meus desafios": os desafios e salas deste navegador, com a situação de cada um. */
+async function drawMine(box: HTMLElement, alive: () => boolean) {
+  const acc = getAccount();
+  const codes = myRoomCodes().slice(0, 8);
+  if (!acc || !codes.length) return;
+  const infos = await Promise.all(codes.map((c) => roomInfo(c)));
+  if (!alive()) return;
+  const rows = infos
+    .map((r) => (r.ok ? r.data : null))
+    .filter((x): x is RoomInfo => x !== null)
+    .map((info) => {
+      const st = mineStatus(info, acc.nickname);
+      const opp = info.players.find((n) => n !== acc.nickname);
+      const left = info.kind === 'link' && info.expiresAt ? ` · vale por mais ${fmtLeft(info.expiresAt - Date.now())}` : '';
+      return `<li><a class="live-mine${st.turn ? ' turn' : ''}${st.done ? ' done' : ''}" href="#/1x1/${esc(info.code)}">
+        <span class="live-mine-emoji" aria-hidden="true">${LIVE_MODE_EMOJI[info.mode]}</span>
+        <span class="live-mine-body"><b>${esc(LIVE_MODE_LABEL[info.mode])}</b>${opp ? ` × ${esc(opp)}` : ''}
+          <span class="live-mine-kind">${esc(KIND_LABEL[info.kind])} · ${esc(info.code)}${left}</span></span>
+        <span class="live-mine-st">${esc(st.text)}</span></a></li>`;
+    });
+  if (!rows.length) return;
+  box.innerHTML = `<h2 class="live-mine-h">Meus desafios</h2><ul class="live-mine-list">${rows.join('')}</ul>`;
 }
 
 /** Garante uma conta (apelido) antes de seguir. */
@@ -138,7 +198,7 @@ function withAccount(box: HTMLElement, intro: string, cta: string, then: () => v
 
 // ------------------------------------------------------------------ criar sala
 
-export function mountLiveCreate(main: HTMLElement, mode: string): () => void {
+export function mountLiveCreate(main: HTMLElement, mode: string, kind: RoomKind = 'live'): () => void {
   if (!liveEnabled()) {
     main.innerHTML = offlineHtml();
     return () => {};
@@ -149,27 +209,28 @@ export function mountLiveCreate(main: HTMLElement, mode: string): () => void {
   }
   const m = mode as LiveMode;
   let alive = true;
+  const what = kind === 'link' ? 'o desafio' : 'a sala';
   main.innerHTML = `<section class="card live-lobby">
-    <p class="eyebrow">1x1 ao vivo · ${esc(LIVE_MODE_LABEL[m])}</p>
-    <h1>${LIVE_MODE_EMOJI[m]} Nova sala de ${esc(LIVE_MODE_LABEL[m])}</h1>
-    <p class="lead">${esc(RULE[m])}</p>
-    <div data-box><p class="muted">Criando a sala…</p></div>
+    <p class="eyebrow">${esc(KIND_LABEL[kind])} · ${esc(LIVE_MODE_LABEL[m])}</p>
+    <h1>${LIVE_MODE_EMOJI[m]} ${kind === 'link' ? 'Novo desafio por link' : 'Nova sala'} de ${esc(LIVE_MODE_LABEL[m])}</h1>
+    <p class="lead">${esc(RULE[m])}${kind === 'link' ? ` ${esc(LINK_RULE)}` : ''}</p>
+    <div data-box><p class="muted">Criando ${what}…</p></div>
   </section>`;
   const box = main.querySelector<HTMLElement>('[data-box]')!;
   const create = async () => {
-    box.innerHTML = '<p class="muted">Criando a sala…</p>';
-    const r = await createRoom(m);
+    box.innerHTML = `<p class="muted">Criando ${what}…</p>`;
+    const r = await createRoom(m, kind);
     if (!alive) return;
     if (r.ok) return location.replace(`#/1x1/${r.data.code}`);
     if (r.status === 401) {
       forgetAccount();
-      return withAccount(box, '', 'Criar sala', () => void create());
+      return withAccount(box, '', kind === 'link' ? 'Criar desafio' : 'Criar sala', () => void create());
     }
     box.innerHTML = `<p class="muted">${esc(r.status === 0 ? 'Sem conexão com o servidor agora.' : cap(r.error) + '.')}</p>
       <button class="btn primary" data-act="retry">Tentar de novo</button>`;
     box.querySelector('[data-act="retry"]')!.addEventListener('click', () => void create());
   };
-  withAccount(box, '', 'Criar sala', () => void create());
+  withAccount(box, '', kind === 'link' ? 'Criar desafio' : 'Criar sala', () => void create());
   return () => {
     alive = false;
   };
@@ -223,6 +284,9 @@ export function mountLiveRoom(main: HTMLElement, rawCode: string): () => void {
   const vsEl = root.querySelector<HTMLElement>('[data-vs]')!;
   const connEl = root.querySelector<HTMLElement>('[data-conn]')!;
 
+  const NOT_FOUND =
+    '<h1>Sala não encontrada</h1><p class="lead">Ela não existe ou expirou: salas ao vivo somem depois de 2 horas paradas; ' +
+    `desafios por link, depois de ${LINK_DAYS} dias.</p>`;
   const fail = (html: string) => {
     vsEl.innerHTML = '';
     mainEl.innerHTML = `${html}<div class="hero-actions"><a class="btn primary" href="#/1x1">Criar outra sala</a><a class="btn" href="#/">Jogos</a></div>`;
@@ -247,7 +311,7 @@ export function mountLiveRoom(main: HTMLElement, rawCode: string): () => void {
           forgetAccount();
           return void invite();
         }
-        if (r.status === 404) return fail('<h1>Sala não encontrada</h1><p class="lead">Ela não existe ou expirou (salas paradas somem depois de 2 horas).</p>');
+        if (r.status === 404) return fail(NOT_FOUND);
         if (r.status === 409) return fail('<h1>Sala cheia</h1><p class="lead">Essa sala já tem dois jogadores. Peça um link novo — ou crie a sua.</p>');
         mainEl.innerHTML = `<p class="muted">${esc(r.status === 0 ? 'Sem conexão com o servidor agora.' : cap(r.error) + '.')}</p>
           <button class="btn primary" data-act="retry">Tentar de novo</button>`;
@@ -274,20 +338,24 @@ export function mountLiveRoom(main: HTMLElement, rawCode: string): () => void {
     const info = await roomInfo(code);
     if (!alive) return;
     if (!info.ok) {
-      if (info.status === 404) return fail('<h1>Sala não encontrada</h1><p class="lead">Ela não existe ou expirou.</p>');
+      if (info.status === 404) return fail(NOT_FOUND);
       return fail('<h1>Sem conexão</h1><p class="lead">Não deu para falar com o servidor agora. Tente de novo em instantes.</p>');
     }
     const host = info.data.players[0] ?? 'Alguém';
-    root.querySelector('[data-eyebrow]')!.textContent = `1x1 ao vivo · ${LIVE_MODE_LABEL[info.data.mode]}`;
+    const link = info.data.kind === 'link';
+    root.querySelector('[data-eyebrow]')!.textContent = `${KIND_LABEL[info.data.kind]} · ${LIVE_MODE_LABEL[info.data.mode]}`;
     if (info.data.players.length >= 2) {
       return fail('<h1>Sala cheia</h1><p class="lead">Essa sala já tem dois jogadores. Se você é um deles, abra o link no aparelho em que entrou.</p>');
     }
     mainEl.innerHTML = '';
     withAccount(
       mainEl,
-      `<p class="rk-title">⚔️ <b>${esc(host)}</b> te chamou para um 1x1 ao vivo de ${esc(LIVE_MODE_LABEL[info.data.mode])}!</p>
-       <p class="muted">${esc(RULE[info.data.mode])}</p>`,
-      'Entrar na sala',
+      link
+        ? `<p class="rk-title">⏳ <b>${esc(host)}</b> te desafiou no 1x1 por link de ${esc(LIVE_MODE_LABEL[info.data.mode])}!</p>
+           <p class="muted">${esc(RULE[info.data.mode])} ${esc(LINK_RULE)}${info.data.played?.[0] ? ` <b>${esc(host)} já jogou.</b>` : ''}</p>`
+        : `<p class="rk-title">⚔️ <b>${esc(host)}</b> te chamou para um 1x1 ao vivo de ${esc(LIVE_MODE_LABEL[info.data.mode])}!</p>
+           <p class="muted">${esc(RULE[info.data.mode])}</p>`,
+      link ? 'Aceitar desafio' : 'Entrar na sala',
       () => void start(),
     );
   };
@@ -301,7 +369,7 @@ export function mountLiveRoom(main: HTMLElement, rawCode: string): () => void {
     status = s;
     connEl.className = `live-conn live-conn-${s}`;
     connEl.textContent =
-      s === 'online' ? 'ao vivo' : s === 'conectando' ? 'conectando…' : s === 'reconectando' ? 'reconectando…' : detail ?? 'encerrada';
+      s === 'online' ? (v?.kind === 'link' ? 'conectado' : 'ao vivo') : s === 'conectando' ? 'conectando…' : s === 'reconectando' ? 'reconectando…' : detail ?? 'encerrada';
     if (s === 'encerrada') {
       fail(`<h1>Sala encerrada</h1><p class="lead">${esc(detail ?? 'A sala não está mais disponível.')}</p>`);
     }
@@ -367,8 +435,10 @@ export function mountLiveRoom(main: HTMLElement, rawCode: string): () => void {
 
   function render() {
     if (!v) return;
-    root.querySelector('[data-eyebrow]')!.textContent = `1x1 ao vivo · ${LIVE_MODE_LABEL[v.mode]}${v.matchNo > 1 ? ` · partida ${v.matchNo}` : ''}`;
+    root.querySelector('[data-eyebrow]')!.textContent = `${KIND_LABEL[v.kind]} · ${LIVE_MODE_LABEL[v.mode]}${v.matchNo > 1 ? ` · partida ${v.matchNo}` : ''}`;
     root.dataset.mode = v.mode;
+    root.dataset.kind = v.kind;
+    if (status === 'online') connEl.textContent = v.kind === 'link' ? 'conectado' : 'ao vivo';
     vsEl.innerHTML = vsHtml();
     draw(false);
   }
@@ -394,7 +464,7 @@ export function mountLiveRoom(main: HTMLElement, rawCode: string): () => void {
 
   function mainKey(): string {
     const s = v!;
-    const base = `${s.phase}|${s.matchNo}|${s.players.length}`;
+    const base = `${s.phase}|${s.matchNo}|${s.players.length}${s.link ? `|${s.link.me.status}|${s.link.opp?.status}` : ''}`;
     if (s.phase === 'waiting') return `${base}|${s.players.map((p) => `${p.ready}${p.connected}`).join()}`;
     if (s.phase === 'finished') return `${base}|${s.rematch.join()}|${s.players.map((p) => p.connected).join()}`;
     if (s.phase !== 'playing' || !s.game) return base;
@@ -416,12 +486,12 @@ export function mountLiveRoom(main: HTMLElement, rawCode: string): () => void {
     const side = (seat: number) => {
       const p = s.players[seat];
       if (!p) {
-        return `<div class="live-p live-empty"><span class="live-name">Aguardando oponente…</span><span class="live-stat">o link está abaixo</span></div>`;
+        return `<div class="live-p live-empty"><span class="live-name">${s.kind === 'link' ? 'Quem aceitar o link' : 'Aguardando oponente…'}</span><span class="live-stat">o link está abaixo</span></div>`;
       }
       const mine = seat === s.you;
       const winner = s.phase === 'finished' && s.result?.winner === seat;
       return `<div class="live-p${mine ? ' live-me' : ''}${winner ? ' won' : ''}">
-        <span class="live-name"><span class="live-dot ${p.connected ? 'on' : 'off'}" title="${p.connected ? 'conectado' : 'sem conexão'}"></span>${esc(p.nickname)}${mine ? ' <span class="you">você</span>' : ''}</span>
+        <span class="live-name">${s.kind === 'link' ? '' : `<span class="live-dot ${p.connected ? 'on' : 'off'}" title="${p.connected ? 'conectado' : 'sem conexão'}"></span>`}${esc(p.nickname)}${mine ? ' <span class="you">você</span>' : ''}</span>
         <span class="live-stat">${statOf(seat)}</span>
       </div>`;
     };
@@ -432,6 +502,14 @@ export function mountLiveRoom(main: HTMLElement, rawCode: string): () => void {
   function statOf(seat: number): string {
     const s = v!;
     const p = s.players[seat];
+    const mineSeat = seat === s.you;
+    // Por link: fora do próprio jogo, cada lado mostra só a situação (e o desempenho, se já terminou).
+    if (s.link && s.phase !== 'finished' && !(mineSeat && s.phase === 'playing')) {
+      const solo = mineSeat ? s.link.me : s.link.opp;
+      if (!solo || solo.status === 'pending') return 'ainda não jogou';
+      if (solo.status !== 'done') return '<b class="live-ok">jogando agora…</b>';
+      return `<b>${esc(soloScoreText(s.mode, solo))}</b>`;
+    }
     if (s.phase === 'created' || s.phase === 'waiting') return p.ready ? '<b class="live-ok">pronto ✓</b>' : 'ainda não está pronto';
     if (s.phase === 'ready') return 'pronto ✓';
     if (!s.game) return '';
@@ -475,11 +553,11 @@ export function mountLiveRoom(main: HTMLElement, rawCode: string): () => void {
     const s = v!;
     switch (s.phase) {
       case 'created':
-        return createdHtml();
+        return s.link ? linkWaitHtml() : createdHtml();
       case 'waiting':
-        return waitingHtml();
+        return s.link ? linkWaitHtml() : waitingHtml();
       case 'ready':
-        return `<div class="live-countdown"><p class="reveal-label">Largada sincronizada</p>
+        return `<div class="live-countdown"><p class="reveal-label">${s.link ? 'Seu jogo começa em' : 'Largada sincronizada'}</p>
           <p class="live-cd" data-cd>3</p><p class="muted">${esc(RULE[s.mode])}</p></div>`;
       case 'playing':
         return `${s.mode === 'trivia' ? triviaHtml() : s.mode === 'jogador' ? jogadorHtml() : top5Html()}${forfeitHtml()}`;
@@ -490,11 +568,58 @@ export function mountLiveRoom(main: HTMLElement, rawCode: string): () => void {
 
   function inviteShare(): string {
     const s = v!;
-    const text = liveInviteText(s.players[0]?.nickname ?? '', s.mode, roomUrl(s.code));
+    const url = roomUrl(s.code);
+    const nick = s.players[0]?.nickname ?? '';
+    const mine = s.link?.me;
+    const text = s.link
+      ? linkInviteText(nick, s.mode, url, mine?.status === 'done' && !mine.forfeited ? soloScoreText(s.mode, mine) : undefined)
+      : liveInviteText(nick, s.mode, url);
     return `<div class="share live-share">
       <pre class="share-text" aria-label="Convite para compartilhar">${esc(text)}</pre>
       <button class="btn primary" data-act="share-invite">Copiar convite</button>
+      ${copyLinkRow(url, 'Link da sala')}
       <p class="fine" role="status" data-share-status>Ou passe o código <b>${esc(s.code)}</b> — a pessoa entra em ${esc(location.host || 'triviavlr.com.br')}/#/1x1.</p>
+    </div>`;
+  }
+
+  /** Por link, fora do jogo: "Jogar agora", ou o que você fez e quem falta. */
+  function linkWaitHtml(): string {
+    const s = v!;
+    const { me: mine, opp, expiresAt } = s.link!;
+    const other = s.players[opp ? 1 - s.you : -1]?.nickname;
+    const left = conn ? expiresAt - conn.serverNow() : expiresAt - s.serverNow;
+    const deadline = `O desafio vale por mais ${fmtLeft(left)}.`;
+    const needInvite = s.players.length < 2;
+    if (mine.status === 'pending') {
+      const title =
+        opp?.status === 'done'
+          ? `${esc(other ?? 'O oponente')} já jogou: ${esc(soloScoreText(s.mode, opp))}. Sua vez!`
+          : s.matchNo > 1
+            ? 'Revanche! Sua vez de jogar'
+            : needInvite
+              ? 'Seu desafio está pronto'
+              : `${esc(other ?? 'O oponente')} aceitou. Sua vez!`;
+      return `<div class="live-wait">
+        <h1>${title}</h1>
+        <p class="lead">${esc(RULE[s.mode])}</p>
+        <button class="btn primary big" data-act="start">Jogar agora <span aria-hidden="true">→</span></button>
+        <p class="fine">O relógio começa depois de uma contagem de 3 s e é um jogo só (sem repetir). Fechou a aba no meio?
+          O relógio continua — o que você fizer até o tempo acabar é o que vale.</p>
+        ${needInvite ? `<h2 class="live-h">Mande o link</h2><p class="muted">Dá para jogar antes ou depois de mandar — a pessoa joga quando puder.</p>${inviteShare()}` : ''}
+        <p class="fine">${deadline}</p>
+      </div>`;
+    }
+    const wait = needInvite
+      ? 'Agora mande o link para quem você quer desafiar.'
+      : opp?.status === 'pending'
+        ? `Esperando <b>${esc(other ?? '')}</b> jogar…`
+        : `<b>${esc(other ?? '')}</b> está jogando agora!`;
+    return `<div class="live-wait">
+      <h1>${mine.forfeited ? 'Você desistiu' : `Seu resultado: ${esc(soloScoreText(s.mode, mine))}`}</h1>
+      <p class="live-pulse"><span class="resume-dot" aria-hidden="true"></span> ${wait}</p>
+      ${needInvite ? inviteShare() : ''}
+      <p class="fine">O resultado aparece aqui quando ${needInvite ? 'o oponente' : esc(other ?? 'o oponente')} terminar — com o jogo
+        dos dois. Pode fechar a aba: volte pelo link ou pela lista em <a href="#/1x1">1x1</a>. ${deadline}</p>
     </div>`;
   }
 
@@ -557,8 +682,8 @@ export function mountLiveRoom(main: HTMLElement, rawCode: string): () => void {
       const last = g.round === g.total - 1;
       return `${head}<h1 class="question small">${esc(p.question)}</h1>
         <div class="live-round">
-          ${duelLine(v!.players[me()].nickname, r.me, r.me.points > r.opp.points)}
-          ${duelLine(oppName(), r.opp, r.opp.points > r.me.points)}
+          ${duelLine(v!.players[me()].nickname, r.me, !v!.link && r.me.points > r.opp.points)}
+          ${v!.link ? '' : duelLine(oppName(), r.opp, r.opp.points > r.me.points)}
         </div>
         <p class="live-next">${last ? 'Último round! Calculando o resultado…' : 'Próximo round em <b data-next>6</b> s'}</p>
         ${answersTable(r.answers, r.me.answerId)}`;
@@ -907,13 +1032,16 @@ export function mountLiveRoom(main: HTMLElement, rawCode: string): () => void {
     const wantMe = s.rematch.includes(meSeat);
     const wantOpp = s.rematch.includes(oSeat);
     const oppGone = !s.players[oSeat]?.connected;
-    const rematch = wantMe
+    const rematch = s.link
+      ? `<button class="btn primary big" data-act="rematch">Revanche ⏳</button>
+         <p class="fine">Vira um desafio novo para os dois — cada um joga quando puder.</p>`
+      : wantMe
       ? `<button class="btn big" disabled>Revanche pedida ✓</button><p class="live-pulse">Esperando ${esc(oName)} aceitar…${oppGone ? ' (está sem conexão)' : ''}</p>`
       : `<button class="btn primary big" data-act="rematch">${wantOpp ? 'Aceitar revanche ⚔️' : 'Pedir revanche ⚔️'}</button>${
           wantOpp ? `<p class="live-pulse"><b>${esc(oName)}</b> quer revanche!</p>` : oppGone ? `<p class="fine">${esc(oName)} saiu da sala.</p>` : ''
         }`;
     const shareText = [
-      `⚔️ Trivia VLR · 1x1 ao vivo de ${LIVE_MODE_LABEL[s.mode]}`,
+      `${s.link ? '⏳' : '⚔️'} Trivia VLR · ${KIND_LABEL[s.kind]} de ${LIVE_MODE_LABEL[s.mode]}`,
       `${res.winner === meSeat ? '🏆 ' : ''}${meName} ${scoreShort(meSeat)} × ${scoreShort(oSeat)} ${oName}${res.winner === oSeat ? ' 🏆' : ''}`,
       'Me desafia também:',
       `${location.href.split('#')[0]}#/1x1`,
@@ -994,6 +1122,11 @@ export function mountLiveRoom(main: HTMLElement, rawCode: string): () => void {
       void shareOrCopy(box.querySelector('pre')!.textContent ?? '', box.querySelector<HTMLElement>('[data-share-status]')!);
     });
     mainEl.querySelector('[data-act="ready"]')?.addEventListener('click', () => send({ t: 'ready', ready: !s.players[me()].ready }));
+    mainEl.querySelector('[data-act="start"]')?.addEventListener('click', (e) => {
+      (e.currentTarget as HTMLButtonElement).disabled = true;
+      if (!send({ t: 'start' })) (e.currentTarget as HTMLButtonElement).disabled = false;
+    });
+    wireCopyLink(mainEl, mainEl.querySelector<HTMLElement>('[data-share-status]'));
     mainEl.querySelector('[data-act="rematch"]')?.addEventListener('click', () => send({ t: 'rematch' }));
     mainEl.querySelector('[data-act="forfeit"]')?.addEventListener('click', () => {
       confirmForfeit = true;
@@ -1022,6 +1155,18 @@ export function mountLiveRoom(main: HTMLElement, rawCode: string): () => void {
     const el = mainEl.querySelector<HTMLElement>('[data-oppwait]');
     if (!el) return;
     const name = esc(oppName());
+    if (s.link) {
+      // Por link o oponente joga em outra hora: só a situação dele, sem o jogo.
+      const o = s.link.opp;
+      el.innerHTML = !o
+        ? 'Depois é a vez de quem receber o link.'
+        : o.status === 'pending'
+          ? `${name} ainda não jogou.`
+          : o.status === 'done'
+            ? `${name} já jogou: ${esc(soloScoreText(s.mode, o))}.`
+            : `${name} está jogando agora.`;
+      return;
+    }
     if (s.mode === 'trivia') {
       const g = s.game as TriviaView;
       const op = g.rounds[g.round]?.opp;
@@ -1071,7 +1216,11 @@ export function mountLiveRoom(main: HTMLElement, rawCode: string): () => void {
         host?.insertAdjacentHTML('afterbegin', `<span class="live-left">⏱ <b data-left>${fmtClock(left)}</b></span>`);
       }
     }
-    if (status !== 'online' && v.phase === 'playing') connEl.title = 'Sem conexão: volte em até 45 s para não perder por abandono.';
+    if (status !== 'online' && v.phase === 'playing') {
+      connEl.title = v.link
+        ? 'Sem conexão: o relógio continua correndo — volte logo.'
+        : 'Sem conexão: volte em até 45 s para não perder por abandono.';
+    }
   }
 
   return () => {

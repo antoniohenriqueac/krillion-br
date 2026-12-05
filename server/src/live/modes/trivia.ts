@@ -55,11 +55,13 @@ const emptyEntry = (): TriviaEntry => ({ answerId: null, input: null, points: 0,
 /**
  * Perguntas da partida: sorteadas pela semente da partida, uma por categoria
  * (mesmo `pickDaily` do site), SEM as perguntas das diárias de ontem, hoje e
- * amanhã — o 1x1 não pode estragar a diária de ninguém.
+ * amanhã (ao vivo) ou de todo o prazo do desafio por link — o 1x1 não pode
+ * estragar a diária de ninguém.
  */
-export function livePromptIds(seed: string, now: number, cal?: Calendar | null): string[] {
+export function livePromptIds(seed: string, now: number, cal?: Calendar | null, horizonDays = 1): string[] {
   const today = todayBRT(new Date(now));
-  const blocked = new Set([-1, 0, 1].flatMap((d) => triviaDailyIds(addDays(today, d), cal)));
+  const days = Array.from({ length: horizonDays + 2 }, (_, i) => i - 1); // ontem … hoje + horizonte
+  const blocked = new Set(days.flatMap((d) => triviaDailyIds(addDays(today, d), cal)));
   const pool = serverPrompts.filter((p) => !blocked.has(p.id));
   return pickDaily(`1x1|${seed}`, pool, PROMPTS_PER_GAME).map((p) => p.id);
 }
@@ -80,8 +82,8 @@ export const triviaRules: LiveRules<TriviaGame> = {
   mode: 'trivia',
   maxMs: PROMPTS_PER_GAME * (ROUND_MS + REVEAL_MS) + 10_000,
 
-  create({ seed, startsAt, seats, cal }) {
-    const promptIds = livePromptIds(seed, startsAt, cal);
+  create({ seed, startsAt, seats, cal, pickAt, horizonDays }) {
+    const promptIds = livePromptIds(seed, pickAt ?? startsAt, cal, horizonDays);
     return {
       promptIds,
       round: 0,
@@ -161,6 +163,16 @@ export const triviaRules: LiveRules<TriviaGame> = {
   },
 
   isOver: (g) => lastRound(g) && g.revealUntil !== null,
+
+  combine(games, base) {
+    const b = games[base]!;
+    const rounds = Math.max(...games.map((g) => g?.entries.length ?? 0));
+    return {
+      ...b,
+      // Sempre dois assentos (o oponente pode nem ter entrado ainda).
+      entries: Array.from({ length: rounds }, (_, i) => [0, 1].map((s) => games[s]?.entries[i]?.[0] ?? emptyEntry())),
+    };
+  },
 
   outcome(g, seat) {
     const mine = g.entries.map((r) => r[seat]);

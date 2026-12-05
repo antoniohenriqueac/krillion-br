@@ -31,8 +31,12 @@ com **30 segundos** cada. Qualquer resposta válida pontua, mas **quanto mais ra
 - **1x1 ao vivo** (`#/1x1`): crie uma sala de Trivia, Jogador do dia ou Top 5, mande o link e joguem ao mesmo tempo
   — o servidor (Durable Object por sala) valida cada jogada, mostra o progresso do oponente em tempo real, aguenta
   reconexão e conta abandono como derrota. Tem revanche e ranking próprio (aba **1x1** do ranking). Precisa da API.
-- **Desafio 1x1 por link** (assíncrono, funciona sem API): quem recebe joga as mesmas perguntas e vê o placar comparado round a round
-  (o desafio vai inteiro no link; os pontos são recalculados pelos dados do jogo).
+- **1x1 por link** (`#/1x1`, nos três modos): cada um joga quando puder, com o mesmo desafio e relógio próprio no servidor; o
+  resultado sai quando o segundo termina. Vale por 7 dias, o desafio nunca é uma diária próxima, conta no ranking 1x1 e tem
+  revanche num clique. "Meus desafios" mostra de quem é a vez. Precisa da API.
+- **Desafio de Trivia com as mesmas perguntas** (`#/desafio`, sem conta): quem recebe joga as mesmas perguntas e vê o placar
+  comparado round a round (o desafio vai no link; o servidor confere as respostas).
+- Todo convite tem também um campo **Copiar link** separado da mensagem pronta.
 - **Arquivo** das diárias anteriores, com proteção contra spoiler (respostas só depois de jogar ou confirmando).
 - **Tolerância a typo**, sugestão **“Você quis dizer…?”** e **aliases/abreviações** da comunidade (KJ, Op, Sherif…).
 - **Dica** (custa 20% dos pontos do round).

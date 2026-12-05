@@ -28,9 +28,10 @@ export interface JogadorGame {
 }
 
 /** Sorteio pela semente da partida, fora dos jogadores das diárias. */
-export function liveSecretPlayer(seed: string, now: number, cal?: Calendar | null): string {
+export function liveSecretPlayer(seed: string, now: number, cal?: Calendar | null, horizonDays = 1): string {
   const today = todayBRT(new Date(now));
-  const blocked = new Set([-1, 0, 1].map((d) => jogadorDoDiaServer(addDays(today, d), cal).id));
+  const days = Array.from({ length: horizonDays + 2 }, (_, i) => i - 1);
+  const blocked = new Set(days.map((d) => jogadorDoDiaServer(addDays(today, d), cal).id));
   const pool = players.filter((p) => !blocked.has(p.id)).sort((a, b) => a.id.localeCompare(b.id));
   return pool[hashString(`1x1-jogador|${seed}`) % pool.length].id;
 }
@@ -41,10 +42,10 @@ export const jogadorRules: LiveRules<JogadorGame> = {
   mode: 'jogador',
   maxMs: MAX_MS,
 
-  create({ seed, startsAt, seats, cal }) {
+  create({ seed, startsAt, seats, cal, pickAt, horizonDays }) {
     return {
-      secretId: liveSecretPlayer(seed, startsAt, cal),
-      today: todayBRT(new Date(startsAt)),
+      secretId: liveSecretPlayer(seed, pickAt ?? startsAt, cal, horizonDays),
+      today: todayBRT(new Date(pickAt ?? startsAt)),
       startsAt,
       guesses: Array.from({ length: seats }, () => []),
       doneAt: Array.from({ length: seats }, () => null),
@@ -65,6 +66,13 @@ export const jogadorRules: LiveRules<JogadorGame> = {
   tick: () => false,
   wake: () => null,
   isOver: (g) => g.doneAt.every((d) => d !== null),
+
+  combine: (games, base) => ({
+    ...games[base]!,
+    // Sempre dois assentos (o oponente pode nem ter entrado ainda).
+    guesses: [0, 1].map((i) => games[i]?.guesses[0] ?? []),
+    doneAt: [0, 1].map((i) => games[i]?.doneAt[0] ?? null),
+  }),
 
   outcome(g, seat, now) {
     const won = solved(g, seat);

@@ -26,7 +26,7 @@ import {
 } from './game/challenge';
 import type { PromptResult } from './game/storage';
 import { mountGame, squares } from './ui/game';
-import { answersTable, esc, loadingHtml, reportLink, shareOrCopy, showFailure, zonesLegend } from './ui/html';
+import { answersTable, copyLinkRow, esc, loadingHtml, reportLink, shareOrCopy, showFailure, wireCopyLink, zonesLegend } from './ui/html';
 import { mountJogador } from './ui/jogador';
 import { mountTop5 } from './ui/top5';
 import { mountMaiorMenor } from './ui/maiormenor';
@@ -38,6 +38,7 @@ import { gameName, navHtml } from './ui/nav';
 import { annotateTriviaRounds, annotateTriviaStats, mountRankingPage, mountRankingPanel } from './ui/ranking';
 import { mountApoie } from './ui/apoie';
 import { liveInviteBox, mountLiveCreate, mountLiveLobby, mountLiveRoom } from './ui/live';
+import { LINK_DAYS } from './online/live';
 import { ACCOUNT_EVENT, flushQueue, getAccount, onlineEnabled, queueResult } from './online/api';
 import { triviaPayload } from './online/payload';
 import {
@@ -113,7 +114,7 @@ function viewHome() {
       <div class="hero-actions">
         <a class="btn primary big" href="#/diaria">${done ? 'Ver meu resultado de hoje' : 'Jogar a diária'} <span aria-hidden="true">→</span></a>
         <a class="btn big" href="#/ilimitado">Modo ilimitado</a>
-        <a class="btn big" href="${onlineEnabled() ? '#/1x1/novo/trivia' : '#/desafio'}">⚔️ Desafio 1x1</a>
+        <a class="btn big" href="${onlineEnabled() ? '#/1x1' : '#/desafio'}">⚔️ Desafio 1x1</a>
       </div>
       ${resume}
       <div class="tiles">
@@ -362,8 +363,8 @@ function viewResult(rec: GameRecord) {
         <p class="fine" role="status" data-share-status>O card não mostra as respostas — sem spoiler.</p>
       </div>
       ${ranked ? '<div data-rk-panel></div>' : ''}
-      ${liveInviteBox('trivia', 'Desafie alguém no 1x1 ao vivo')}
-      ${challengeBox(onlineEnabled() ? 'Ou desafie por link (sem ser ao vivo)' : undefined)}
+      ${liveInviteBox('trivia')}
+      ${challengeBox(onlineEnabled() ? 'Ou desafie com estas mesmas perguntas' : undefined)}
       <div class="hero-actions">${again}<a class="btn" href="#/arquivo">Arquivo</a><a class="btn" href="#/estatisticas">Estatísticas</a></div>
     </section>
     <section class="card">
@@ -433,6 +434,7 @@ function challengeBox(title = 'Desafie alguém no 1x1'): string {
       <div class="share" data-duel-out hidden>
         <pre class="share-text" aria-label="Convite para compartilhar"></pre>
         <button class="btn primary" data-act="share">Copiar convite</button>
+        <div data-link-slot></div>
         <p class="fine" role="status" data-share-status>O link não mostra seu placar nem suas respostas.</p>
       </div>
     </div>`;
@@ -453,6 +455,10 @@ function wireChallengeBox(rec: GameRecord) {
     saveStore(store);
     text = inviteText(nick, challengeUrl(code));
     out.querySelector('pre')!.textContent = text;
+    // Também só o link, para quem quer colar sem a mensagem.
+    const slot = out.querySelector<HTMLElement>('[data-link-slot]')!;
+    slot.innerHTML = copyLinkRow(challengeUrl(code));
+    wireCopyLink(slot, out.querySelector<HTMLElement>('[data-share-status]'));
     out.hidden = false;
     out.querySelector<HTMLButtonElement>('[data-act="share"]')!.focus();
   });
@@ -481,11 +487,11 @@ function viewChallengeHome() {
     <h1>⚔️ Desafio 1x1</h1>
     ${
       onlineEnabled()
-        ? `<div class="live-cta" style="--hue:352"><p class="live-cta-title">Quer jogar junto, em tempo real?</p>
-            <p class="muted">No <b>1x1 ao vivo</b> vocês entram na mesma sala, largam juntos e veem o placar um do outro —
-              na Trivia, no Jogador do dia e no Top 5.</p>
-            <a class="btn primary" href="#/1x1">Abrir o 1x1 ao vivo <span aria-hidden="true">→</span></a></div>
-          <h2>Ou desafie por link (sem ser ao vivo)</h2>`
+        ? `<div class="live-cta" style="--hue:352"><p class="live-cta-title">1x1 na Trivia, no Jogador do dia e no Top 5</p>
+            <p class="muted"><b>Ao vivo</b>: vocês largam juntos e veem o placar um do outro. <b>Por link</b>: cada um joga
+              quando puder (até ${LINK_DAYS} dias) e o resultado aparece para os dois. Os dois contam no ranking do 1x1.</p>
+            <a class="btn primary" href="#/1x1">Abrir o 1x1 <span aria-hidden="true">→</span></a></div>
+          <h2>Ou desafie com as perguntas que você jogou</h2>`
         : ''
     }
     <p class="lead">Mesmas perguntas, duas cabeças. Ganha quem pensar nas respostas <b>mais raras</b>.</p>
@@ -582,11 +588,13 @@ function viewOwnChallenge(code: string, ch: Challenge, mine: GameRecord | undefi
     <div class="share">
       <pre class="share-text" aria-label="Convite para compartilhar">${esc(text)}</pre>
       <button class="btn primary" data-act="share">Copiar convite</button>
+      ${copyLinkRow(challengeUrl(code))}
       <p class="fine" role="status" data-share-status>O link não mostra seu placar nem suas respostas.</p>
     </div>
     <div class="hero-actions"><a class="btn" href="#/desafio">Novo desafio</a><a class="btn" href="#/trivia">Início da Trivia</a></div>
   </section>`;
   wireShare(main.querySelector<HTMLElement>('.share')!, text);
+  wireCopyLink(main, main.querySelector<HTMLElement>('[data-share-status]'));
 }
 
 function viewDuel(code: string, ch: Challenge, theirs: PromptResult[], mine: GameRecord, rv: Review) {
@@ -963,7 +971,13 @@ function viewHelp() {
         estourar o tempo conta como derrota. No fim, dá para pedir <b>revanche</b> na mesma sala.</li>
       <li>As partidas entram no <b>ranking do 1x1</b> (vitórias e taxa de vitória), separado do ranking das diárias.</li>
     </ul>
-    <a class="btn" href="#/1x1">Abrir o 1x1 ao vivo</a>
+    <h2>1x1 por link</h2>
+    <p>Sem combinar horário: crie o desafio, mande o link e <b>cada um joga quando puder</b> (o desafio vale por
+      ${LINK_DAYS} dias). É o mesmo desafio para os dois, com as mesmas regras e o mesmo relógio do ao vivo — só que cada
+      um tem o seu. Quem recebe vê se você já jogou e como foi (sem spoiler); quando o segundo terminar, o resultado
+      aparece para os dois, com o jogo de cada um. Também entra no ranking do 1x1. Começou e fechou a aba? O relógio
+      continua — o que você fez até o tempo acabar é o que vale.</p>
+    <a class="btn" href="#/1x1">Abrir o 1x1</a>
     <h2>Compartilhar</h2>
     <p>No fim, o card de compartilhamento mostra pontuação, acertos e quadradinhos de raridade
       (🟨 lendária, 🟪 rara, 🟦 incomum, 🟩 comum, ⬛ sem acerto) — nunca as respostas.</p>
@@ -1006,8 +1020,8 @@ function route() {
     setTitle('1x1 ao vivo');
     cleanup = mountLiveLobby(main);
   } else if (a === '1x1' && b === 'novo' && c) {
-    setTitle('Nova sala 1x1');
-    cleanup = mountLiveCreate(main, c);
+    setTitle(d === 'link' ? 'Novo desafio por link' : 'Nova sala 1x1');
+    cleanup = mountLiveCreate(main, c, d === 'link' ? 'link' : 'live');
   } else if (a === '1x1' && b && !c) {
     setTitle(`Sala ${b.toUpperCase()} · 1x1`);
     cleanup = mountLiveRoom(main, b);
