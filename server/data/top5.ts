@@ -57,7 +57,7 @@ export const top5Rounds: Top5Round[] = [
   { id: 'masters-toquio-2023-a', evento: 'Masters Tóquio 2023', metrica: 'a', itens: [['Ethan', 'EG', 231], ['s0m', 'NRG', 151], ['C0M', 'EG', 147], ['crashies', 'NRG', 139], ['d4v41', 'PRX', 134]] },
   { id: 'masters-toquio-2023-fk', evento: 'Masters Tóquio 2023', metrica: 'fk', itens: [['ZmjjKK', 'EDG', 82], ['Boostio', 'EG', 59], ['ardiis', 'NRG', 57], ['Demon1', 'EG', 56], ['f0rsakeN', 'PRX', 55]] },
   { id: 'lockin-2023-rating', evento: 'LOCK//IN São Paulo 2023', metrica: 'rating', itens: [['Leo', 'FNC', 1.3], ['MaKo', 'KRX', 1.28], ['Less', 'LOUD', 1.19], ['Derke', 'FNC', 1.13], ['aspas', 'LOUD', 1.11]] },
-  { id: 'lockin-2023-adr', evento: 'LOCK//IN São Paulo 2023', metrica: 'adr', itens: [['Derke', 'FNC', 168.9], ['Less', 'LOUD', 159.1], ['cNed', 'tarik', 156.6], ['MaKo', 'KRX', 154.7], ['BuZz', 'KRX', 147.9]] },
+  { id: 'lockin-2023-adr', evento: 'LOCK//IN São Paulo 2023', metrica: 'adr', itens: [['Derke', 'FNC', 168.9], ['Less', 'LOUD', 159.1], ['cNed', 'NAVI', 156.6], ['MaKo', 'KRX', 154.7], ['BuZz', 'KRX', 147.9]] },
   { id: 'lockin-2023-k', evento: 'LOCK//IN São Paulo 2023', metrica: 'k', itens: [['Less', 'LOUD', 312], ['aspas', 'LOUD', 305], ['cauanzin', 'LOUD', 280], ['Derke', 'FNC', 274], ['Leo', 'FNC', 243]] },
   { id: 'americas-2026-stage2-acs', evento: 'VCT Américas 2026 · Stage 2', metrica: 'acs', itens: [['OXY', 'C9', 261], ['Asuna', '100T', 243], ['lukxo', 'LOUD', 238], ['dgzin', 'EG', 233], ['aspas', 'MIBR', 230]] },
   { id: 'americas-2026-stage2-adr', evento: 'VCT Américas 2026 · Stage 2', metrica: 'adr', itens: [['OXY', 'C9', 161.3], ['Asuna', '100T', 160.5], ['lukxo', 'LOUD', 153.9], ['aspas', 'MIBR', 151.7], ['Sato', 'LEV', 150.3]] },

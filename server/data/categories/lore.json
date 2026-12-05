@@ -768,6 +768,17 @@
             "Contenda"
           ],
           "rarity": 0.5
+        },
+        {
+          "id": "the-range",
+          "name": "The Range",
+          "aliases": [
+            "Campo de Treino",
+            "Range",
+            "Treino",
+            "Modo de Treino"
+          ],
+          "rarity": 3
         }
       ],
       "note": "Nomes PT-BR conferidos em dez/2026 no endpoint gamemodes da valorant-api.com (dados oficiais do cliente, pt-BR/en-US): Mata-Mata (Deathmatch), Mata-Mata em Equipe, Disputa da Spike (Spike Rush), Frenético (Swiftplay), Disparada (Escalation), Replicação, Retomada (Retake), Batalha Nevada (Snowball Fight), Nocaute (Knockout), Tudo Aleatório Um Ponto (All Random One Site), Duelo (Skirmish) e Contenda Bugada (Gauntlet: Glitched). 'Sem Classificação' aparece na descrição do modo Padrão. Competitivo, Premier e Personalizada são filas e não constam nesse endpoint: existência conferida no wiki de VALORANT (Fandom: Competitive, Premier, Custom Game); os nomes PT-BR são os de uso corrente e não foram conferidos em fonte primária."

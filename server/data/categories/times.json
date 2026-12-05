@@ -869,9 +869,17 @@
             "Clube do Remo"
           ],
           "rarity": 0.3
+        },
+        {
+          "id": "flamengo",
+          "name": "Flamengo Esports",
+          "aliases": [
+            "Flamengo"
+          ],
+          "rarity": 0.5
         }
       ],
-      "note": "Verificado: cada organização aparece como participante em evento do circuito brasileiro ou do VCT no VLR.gg (VCT Brazil 2021–22, Challengers Brasil 2023–26, Ascension e VCT Américas). LOUD, FURIA e MIBR: VCT Américas. 2021–22: Team Vikings, Keyd Stars, Sharks, Liberty, Gamelanders, paiN, Black Dragons, INGAMING, Imperial, Vorax, Stars Horizon, Los Grandes, TBK. 2023: ODDIK, The Union, TropiCaos (liga principal); Acadêmicos do Tucuruvi (só qualificatória fechada). 2024: 2Game, Hero Base, Legacy, Galorys, SAGAZ, Stellae, Agropesca Jacaré, Grêmio, PEEK, F4TALITY, Paysandu. 2025: Corinthians, Vila do Zana, ELEVATE, Team Solid, Remo. 2026: INTZ e Fluxo W7M (play-ins do VCT Américas Stage 2). RED Canids e TBK aparecem em várias temporadas. Removido: Tropa do Avanço (só aparece em qualificatória de 2024 e não foi possível confirmar que é uma organização). Fora de propósito: Team Liquid Brazil e 00Nation (orgs estrangeiras); LA MASIA, TEAM EGO e ABACATUDOS/TRIBE não confirmadas como organizações brasileiras. A nacionalidade das orgs menores é inferida da participação no circuito brasileiro. Checado em dez/2026."
+      "note": "Verificado: cada organização aparece como participante em evento do circuito brasileiro ou do VCT no VLR.gg (VCT Brazil 2021–22, Challengers Brasil 2023–26, Ascension e VCT Américas). LOUD, FURIA e MIBR: VCT Américas. 2021–22: Team Vikings, Keyd Stars, Sharks, Liberty, Gamelanders, paiN, Black Dragons, INGAMING, Imperial, Vorax, Stars Horizon, Los Grandes, TBK. 2023: ODDIK, The Union, TropiCaos (liga principal); Acadêmicos do Tucuruvi (só qualificatória fechada). 2024: 2Game, Hero Base, Legacy, Galorys, SAGAZ, Stellae, Agropesca Jacaré, Grêmio, PEEK, F4TALITY, Paysandu. 2025: Corinthians, Vila do Zana, ELEVATE, Team Solid, Remo. 2026: Fluxo W7M (play-ins do VCT Américas Stage 2) e INTZ (Challengers Brasil 2026). Flamengo Esports: qualificatória fechada do Challengers Brasil (VCL BR Split 1, dez/2022). RED Canids e TBK aparecem em várias temporadas. Removido: Tropa do Avanço (só aparece em qualificatória de 2024 e não foi possível confirmar que é uma organização). Fora de propósito: Team Liquid Brazil e 00Nation (orgs estrangeiras); LA MASIA, TEAM EGO e ABACATUDOS/TRIBE não confirmadas como organizações brasileiras. A nacionalidade das orgs menores é inferida da participação no circuito brasileiro. Checado em dez/2026."
     },
     {
       "id": "times-10",
@@ -930,6 +938,11 @@
             "EG"
           ],
           "rarity": 4
+        },
+        {
+          "id": "bestia",
+          "name": "BESTIA",
+          "rarity": 0.5
         }
       ]
     },

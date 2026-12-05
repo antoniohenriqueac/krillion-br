@@ -150,9 +150,14 @@
           "id": "sunset",
           "name": "Sunset",
           "rarity": 5
+        },
+        {
+          "id": "abyss",
+          "name": "Abyss",
+          "rarity": 5
         }
       ],
-      "note": "Conferido na Liquipedia (páginas dos mapas, dez/2026): Bind (teleportes de mão única), Split (cordas), Ascent (portas mecânicas com interruptor), Icebox (tirolesas e cordas), Fracture (tirolesas e porta automática), Lotus (portas giratórias e corda), Sunset (porta mecânica com interruptor entre Market e Mid), Breeze (cordas no A, duto de mão única para o Mid e porta mecânica). Summit: três paredes que descem quando alguém atira no interruptor (cobertura de imprensa do lançamento, jun/2026: PCGamesN, TheSpike, Beebom)."
+      "note": "Conferido na Liquipedia (páginas dos mapas, dez/2026): Bind (teleportes de mão única), Split (cordas), Ascent (portas mecânicas com interruptor), Icebox (tirolesas e cordas), Fracture (tirolesas e porta automática), Lotus (portas giratórias e corda), Sunset (porta mecânica com interruptor entre Market e Mid), Breeze (cordas no A, duto de mão única para o Mid e porta mecânica), Abyss (cordas de subida e portas destrutíveis de 120 HP; wiki.playvalorant.com/en-us/Abyss). Summit: três paredes que descem quando alguém atira no interruptor (cobertura de imprensa do lançamento, jun/2026: PCGamesN, TheSpike, Beebom)."
     },
     {
       "id": "mapas-03",
@@ -790,6 +795,21 @@
             "Screen"
           ],
           "rarity": 0.7
+        },
+        {
+          "id": "hut",
+          "name": "Hut",
+          "rarity": 0.5
+        },
+        {
+          "id": "secret",
+          "name": "Secret",
+          "rarity": 0.5
+        },
+        {
+          "id": "art",
+          "name": "Art",
+          "rarity": 0.5
         }
       ],
       "note": "Só entram nomes que aparecem em 2+ mapas de plantar Spike. Fonte: callouts oficiais do cliente PT-BR (valorant-api.com, pt-BR e en-US), conferido em dez/2026; o nome em inglês vale como alias. Heaven e Hell são os únicos termos da comunidade mantidos (guias ExitLag, win.gg, Dot Esports, GamePressure). Removidos: 'Curto' (só existe na Bind), 'Default', 'Corda', 'Céu'/'Inferno' (tradução sem fonte), 'Saguão' (no cliente o Lobby é Acesso; Saguão só na Summit), 'Cotovelo' (no cliente é Esquina). Onde aparece: Meio (Ascent, Split, Breeze, Abyss, Sunset, Pearl, Summit, Icebox, Corrode, Haven); Heaven (Bind, Ascent, Split); Longo (Bind, Haven); Acesso (Ascent, Split, Bind, Breeze, Abyss, Lotus, Sunset, Corrode, Haven); Ponto (Ascent, Split, Fracture, Bind, Breeze, Abyss, Lotus, Sunset, Pearl, Summit, Icebox, Corrode, Haven); Principal (Ascent, Split, Fracture, Breeze, Abyss, Lotus, Sunset, Pearl, Summit, Corrode); Surgimento (Ascent, Split, Fracture, Bind, Breeze, Abyss, Sunset, Pearl, Icebox, Corrode, Haven); Link (Ascent, Split, Fracture, Bind, Abyss, Lotus, Sunset, Pearl, Summit, Corrode, Haven); Janela (Ascent, Bind, Breeze, Summit, Corrode, Haven); Base (Lotus, Summit); Topo (Ascent, Split, Breeze, Abyss, Lotus, Sunset, Pearl, Summit); Torre (Split, Fracture, Bind, Abyss, Pearl, Summit, Corrode, Haven); Nicho (Ascent, Bind, Icebox, Haven); Garagem (Split, Icebox, Haven); Esquina (Bind, Breeze); Hell (Ascent, Bind); Baixo (Ascent, Split, Breeze, Abyss); Jardim (Ascent, Bind, Summit, Haven); Pátio (Ascent, Sunset, Corrode, Haven); Árvore (Ascent, Fracture, Lotus); Vigas (Ascent, Split, Icebox); Ninho (Breeze, Abyss, Icebox); Esgoto (Split, Haven); Fundos (Split, Breeze, Icebox); Mercado (Ascent, Sunset); Duto (Split, Abyss); Passarela (Ascent, Abyss); Beco (Split, Sunset); Escada (Split, Lotus); Porta (Fracture, Lotus); Fonte (Bind, Summit); Caverna (Bind, Summit); Desvio (Lotus, Summit); Ladrilhos (Sunset, Summit); Portas (Pearl, Haven); Passagem (Pearl, Corrode); Salão (Fracture, Bind, Lotus, Pearl, Summit, Icebox); Ponte (Fracture, Breeze, Abyss); Túnel (Fracture, Breeze, Pearl); Descida (Fracture, Lotus, Summit); Rampa (Breeze, Pearl); Tela (Pearl, Icebox)."
