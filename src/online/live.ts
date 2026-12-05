@@ -262,7 +262,28 @@ export interface LiveHandlers {
 
 const PING_MS = 10_000;
 
-export class LiveConnection {
+/** Fechamentos do servidor que encerram a conexão de vez (sem reconectar), com o motivo. */
+const END_CODES: Record<number, string> = { 4410: 'A sala expirou.', 4404: 'A sala expirou.' };
+
+export interface RoomSocketOptions<M> {
+  /** URL do WebSocket para um ingresso. */
+  url: (ticket: string) => string;
+  /** Intervalo do "ping" (o servidor responde "pong" sem acordar a sala). */
+  pingMs: number;
+  onMessage(m: M): void;
+  onStatus?(s: ConnStatus, detail?: string): void;
+  /** Pede um ingresso novo (ex.: o antigo foi trocado em outro aparelho). Devolve null se a sala acabou. */
+  refresh: () => Promise<string | null>;
+  /** Códigos de fechamento que encerram a conexão (além dos de sala expirada). */
+  endCodes?: Record<number, string>;
+}
+
+/**
+ * Base genérica dos WebSockets das salas (1x1 e modo streamer): reconecta sozinho com
+ * espera crescente, manda "ping" no intervalo pedido, mede o relógio do servidor
+ * (`serverNow` dos estados) e reconecta quando a aba volta a ficar visível.
+ */
+export class RoomSocket<M extends { t: string }> {
   private ws: WebSocket | null = null;
   private attempt = 0;
   private closed = false;
@@ -273,11 +294,8 @@ export class LiveConnection {
   offset = 0;
 
   constructor(
-    private code: string,
     private ticket: string,
-    private h: LiveHandlers,
-    /** Pede um ingresso novo (ex.: o antigo foi trocado em outro aparelho). Devolve null se a sala acabou. */
-    private refresh: () => Promise<string | null>,
+    private o: RoomSocketOptions<M>,
   ) {
     this.onWake = this.onWake.bind(this);
     window.addEventListener('online', this.onWake);
@@ -299,10 +317,10 @@ export class LiveConnection {
 
   private open() {
     if (this.closed) return;
-    this.h.onStatus?.(this.attempt === 0 ? 'conectando' : 'reconectando');
+    this.o.onStatus?.(this.attempt === 0 ? 'conectando' : 'reconectando');
     let ws: WebSocket;
     try {
-      ws = new WebSocket(wsUrl(API_URL, this.code, this.ticket));
+      ws = new WebSocket(this.o.url(this.ticket));
     } catch {
       return this.retry();
     }
@@ -311,28 +329,27 @@ export class LiveConnection {
     ws.onopen = () => {
       opened = true;
       this.attempt = 0;
-      this.h.onStatus?.('online');
+      this.o.onStatus?.('online');
       window.clearInterval(this.pingTimer);
-      this.pingTimer = window.setInterval(() => ws.readyState === WebSocket.OPEN && ws.send('ping'), PING_MS);
+      this.pingTimer = window.setInterval(() => ws.readyState === WebSocket.OPEN && ws.send('ping'), this.o.pingMs);
     };
     ws.onmessage = (e) => {
       if (typeof e.data !== 'string' || e.data === 'pong') return;
-      let m: ServerMessage;
+      let m: M;
       try {
-        m = JSON.parse(e.data) as ServerMessage;
+        m = JSON.parse(e.data) as M;
       } catch {
         return;
       }
-      if (m.t === 'state') {
-        this.offset = m.serverNow - Date.now();
-        this.h.onState(m);
-      } else if (m.t === 'reply') this.h.onReply?.(m);
-      else if (m.t === 'error') this.h.onError?.(m);
+      const now = (m as { serverNow?: unknown }).serverNow;
+      if (m.t === 'state' && typeof now === 'number') this.offset = now - Date.now();
+      this.o.onMessage(m);
     };
     ws.onclose = (e) => {
       window.clearInterval(this.pingTimer);
       if (this.ws !== ws || this.closed) return;
-      if (e.code === 4410 || e.code === 4404) return this.end('A sala expirou.');
+      const end = this.o.endCodes?.[e.code] ?? END_CODES[e.code];
+      if (end) return this.end(end);
       // Falhou antes de abrir algumas vezes: talvez o ingresso tenha sido trocado.
       if (!opened && this.attempt >= 2) return void this.recover();
       this.retry();
@@ -340,7 +357,7 @@ export class LiveConnection {
   }
 
   private async recover() {
-    const t = await this.refresh();
+    const t = await this.o.refresh();
     if (this.closed) return;
     if (t === null) return this.end('A sala não existe mais.');
     this.ticket = t;
@@ -349,14 +366,14 @@ export class LiveConnection {
 
   private retry() {
     if (this.closed) return;
-    this.h.onStatus?.('reconectando');
+    this.o.onStatus?.('reconectando');
     window.clearTimeout(this.retryTimer);
     this.retryTimer = window.setTimeout(() => this.open(), backoff(this.attempt++));
   }
 
   private end(detail: string) {
     this.close();
-    this.h.onStatus?.('encerrada', detail);
+    this.o.onStatus?.('encerrada', detail);
   }
 
   /** Manda uma mensagem; devolve o id (as respostas "reply"/"error" trazem o mesmo id). */
@@ -379,6 +396,23 @@ export class LiveConnection {
       /* ignore */
     }
     this.ws = null;
+  }
+}
+
+/** Conexão da sala 1x1 (ping a cada 10 s: o abandono é medido pela conexão). */
+export class LiveConnection extends RoomSocket<ServerMessage> {
+  constructor(code: string, ticket: string, h: LiveHandlers, refresh: () => Promise<string | null>) {
+    super(ticket, {
+      url: (t) => wsUrl(API_URL, code, t),
+      pingMs: PING_MS,
+      refresh,
+      onStatus: (s, d) => h.onStatus?.(s, d),
+      onMessage: (m) => {
+        if (m.t === 'state') h.onState(m);
+        else if (m.t === 'reply') h.onReply?.(m);
+        else if (m.t === 'error') h.onError?.(m);
+      },
+    });
   }
 }
 

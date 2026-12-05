@@ -2,6 +2,7 @@ import { addDays, pickDaily } from '../../../../src/game/daily';
 import { matchAnswer } from '../../../../src/game/match';
 import { PROMPTS_PER_GAME, SECONDS_PER_PROMPT, scoreAnswer } from '../../../../src/game/scoring';
 import { serverPromptById, serverPrompts } from '../../catalog';
+import type { PromptWithCategory } from '../../../../src/data/catalog';
 import type { Calendar } from '../../core/calendar';
 import { triviaDailyIds } from '../../core/dailies';
 import { todayBRT } from '../../core/dates';
@@ -50,7 +51,7 @@ export interface TriviaGame {
   entries: TriviaEntry[][];
 }
 
-const emptyEntry = (): TriviaEntry => ({ answerId: null, input: null, points: 0, usedHint: false, done: false, elapsedMs: null, misses: 0 });
+export const emptyEntry = (): TriviaEntry => ({ answerId: null, input: null, points: 0, usedHint: false, done: false, elapsedMs: null, misses: 0 });
 
 /**
  * Perguntas da partida: sorteadas pela semente da partida, uma por categoria
@@ -64,6 +65,46 @@ export function livePromptIds(seed: string, now: number, cal?: Calendar | null, 
   const blocked = new Set(days.flatMap((d) => triviaDailyIds(addDays(today, d), cal)));
   const pool = serverPrompts.filter((p) => !blocked.has(p.id));
   return pickDaily(`1x1|${seed}`, pool, PROMPTS_PER_GAME).map((p) => p.id);
+}
+
+/**
+ * Uma jogada (dica, passar ou resposta) de UM assento no round aberto. Puro e
+ * compartilhado: o 1x1 e o modo streamer (o time do host) corrigem do mesmo jeito.
+ * `at` = instante da jogada já limitado ao fim do round. Muta `e`.
+ * Resposta errada devolve `miss` (ou `suggest`, o "Você quis dizer…?") só para quem jogou.
+ */
+export function triviaEntryMove(e: TriviaEntry, prompt: PromptWithCategory, msg: Record<string, unknown>, at: number, roundStart: number): MoveResult {
+  if (msg.t === 'hint') {
+    if (e.usedHint) return { ok: true, changed: false };
+    e.usedHint = true;
+    return { ok: true, changed: true };
+  }
+  if (msg.t === 'pass') {
+    e.done = true;
+    e.elapsedMs = at - roundStart;
+  } else if (msg.t === 'answer') {
+    const text = typeof msg.text === 'string' ? msg.text.trim() : '';
+    if (!text || text.length > MAX_INPUT) return { ok: false, error: 'resposta vazia ou longa demais' };
+    const m = matchAnswer(text, prompt.answers);
+    // "suggest" só vale se o jogador confirmou o "Você quis dizer…?" (o servidor confere de novo).
+    const accepted = m.kind === 'match' || (m.kind === 'suggest' && msg.confirm === true) ? m.answer : null;
+    if (!accepted) {
+      e.misses++;
+      return {
+        ok: true,
+        changed: true,
+        reply: m.kind === 'suggest' ? { kind: 'suggest', text, answerId: m.answer.id, name: m.answer.name } : { kind: 'miss', text },
+      };
+    }
+    e.done = true;
+    e.answerId = accepted.id;
+    e.input = text;
+    e.points = scoreAnswer(accepted.rarity, e.usedHint);
+    e.elapsedMs = at - roundStart;
+  } else {
+    return { ok: false, error: 'jogada desconhecida' };
+  }
+  return { ok: true, changed: true, reply: { kind: 'ok' } };
 }
 
 function closeRound(g: TriviaGame, at: number) {
@@ -102,41 +143,10 @@ export const triviaRules: LiveRules<TriviaGame> = {
     }
     if (e.done) return { ok: false, error: 'você já respondeu este round' };
     const prompt = serverPromptById.get(g.promptIds[g.round])!;
-    const at = Math.min(now, g.roundEnd);
-
-    if (msg.t === 'hint') {
-      if (e.usedHint) return { ok: true, changed: false };
-      e.usedHint = true;
-      return { ok: true, changed: true };
-    }
-    if (msg.t === 'pass') {
-      e.done = true;
-      e.elapsedMs = at - g.roundStart;
-    } else if (msg.t === 'answer') {
-      const text = typeof msg.text === 'string' ? msg.text.trim() : '';
-      if (!text || text.length > MAX_INPUT) return { ok: false, error: 'resposta vazia ou longa demais' };
-      const m = matchAnswer(text, prompt.answers);
-      // "suggest" só vale se o jogador confirmou o "Você quis dizer…?" (o servidor confere de novo).
-      const accepted = m.kind === 'match' || (m.kind === 'suggest' && msg.confirm === true) ? m.answer : null;
-      if (!accepted) {
-        e.misses++;
-        return {
-          ok: true,
-          changed: true,
-          reply: m.kind === 'suggest' ? { kind: 'suggest', text, answerId: m.answer.id, name: m.answer.name } : { kind: 'miss', text },
-        };
-      }
-      e.done = true;
-      e.answerId = accepted.id;
-      e.input = text;
-      e.points = scoreAnswer(accepted.rarity, e.usedHint);
-      e.elapsedMs = at - g.roundStart;
-    } else {
-      return { ok: false, error: 'jogada desconhecida' };
-    }
+    const r = triviaEntryMove(e, prompt, msg, Math.min(now, g.roundEnd), g.roundStart);
     // Os dois terminaram o round: fecha já (sem esperar o relógio).
-    if (g.entries[g.round].every((x) => x.done)) closeRound(g, now);
-    return { ok: true, changed: true, reply: { kind: 'ok' } };
+    if (r.ok && e.done && g.entries[g.round].every((x) => x.done)) closeRound(g, now);
+    return r;
   },
 
   tick(g, now) {

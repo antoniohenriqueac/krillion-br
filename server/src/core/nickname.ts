@@ -25,6 +25,22 @@ const BANNED_WORDS = [
 ];
 const RESERVED = ['admin', 'administrador', 'moderador', 'mod', 'triviavlr', 'suporte', 'oficial', 'riot', 'riotgames'];
 
+const lettersOnly = (s: string) => deLeet(s.toLowerCase()).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z]/g, '');
+
+/** Palavrão (mesma lista do apelido), inclusive com "leet" (p0rr4) e acentos. */
+export function hasBannedWords(text: string): boolean {
+  const whole = lettersOnly(text);
+  const words = deLeet(text.toLowerCase())
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .split(/[^a-z]+/)
+    .filter(Boolean);
+  return (
+    BANNED_ANYWHERE.some((w) => whole.includes(w)) ||
+    words.some((w) => BANNED_WORDS.includes(w) || BANNED_WORDS.some((b) => b.length >= 4 && w.startsWith(b) && w.length <= b.length + 2))
+  );
+}
+
 export const nicknameKey = (nick: string) => normalize(nick);
 
 export function cleanNickname(raw: string): string {
@@ -42,16 +58,7 @@ export function validateNickname(raw: unknown): NickCheck {
   if (!ALLOWED.test(nickname)) return { ok: false, error: 'use só letras, números, espaço, _ . ou -' };
   const key = nicknameKey(nickname);
   if (key.length < 2) return { ok: false, error: 'o apelido precisa ter letras ou números' };
-  const whole = deLeet(nickname.toLowerCase()).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z]/g, '');
-  const words = deLeet(nickname.toLowerCase())
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .split(/[^a-z]+/)
-    .filter(Boolean);
-  const bad =
-    BANNED_ANYWHERE.some((w) => whole.includes(w)) ||
-    words.some((w) => BANNED_WORDS.includes(w) || BANNED_WORDS.some((b) => b.length >= 4 && w.startsWith(b) && w.length <= b.length + 2)) ||
-    RESERVED.includes(whole);
+  const bad = hasBannedWords(nickname) || RESERVED.includes(lettersOnly(nickname));
   if (bad) return { ok: false, error: 'esse apelido não é permitido' };
   return { ok: true, nickname, key };
 }

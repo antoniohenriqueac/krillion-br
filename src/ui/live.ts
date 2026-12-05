@@ -128,6 +128,7 @@ export function mountLiveLobby(main: HTMLElement): () => void {
     <p class="fine">${acc ? `Você joga como <b>${esc(acc.nickname)}</b>. ` : 'Precisa só de um apelido (sem cadastro nem e-mail). '}
       Ao vivo, ficar mais de 45 s fora (ou desistir) conta como derrota. As partidas dos dois tipos entram no
       <a href="#/ranking/1x1">ranking do 1x1</a> (vitórias e taxa de vitória), separado do ranking das diárias.</p>
+    <p class="fine stream-entry">🎥 Faz live? Experimente o <a href="#/stream">modo streamer</a>: você joga a Trivia e o chat vota nas respostas.</p>
   </section>`;
   const form = main.querySelector<HTMLFormElement>('.live-code-form')!;
   form.addEventListener('submit', (e) => {
@@ -185,7 +186,7 @@ async function drawMine(box: HTMLElement, alive: () => boolean) {
 }
 
 /** Garante uma conta (apelido) antes de seguir. */
-function withAccount(box: HTMLElement, intro: string, cta: string, then: () => void) {
+export function withAccount(box: HTMLElement, intro: string, cta: string, then: () => void) {
   if (getAccount()) return then();
   box.innerHTML = `<div class="rk-panel live-nick">
     ${intro}

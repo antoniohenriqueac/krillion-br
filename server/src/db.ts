@@ -370,3 +370,60 @@ export async function publicStats(db: D1Database, today: string, weekFrom: strin
     duelsByDay: duels.results.map((r) => ({ date: r.date, n: num(r.n) })),
   };
 }
+
+// ------------------------------------------------------------------ modo streamer
+
+export interface StreamSessionRow {
+  sessionId: string;
+  roomCode: string;
+  hostId: string;
+  mode: string;
+  date: string;
+  score: number;
+  rounds: number;
+  hits: number;
+  viewersPeak: number;
+  voters: number;
+  votes: number;
+  data: unknown;
+  startedAt: number;
+  endedAt: number;
+  perRound: {
+    round: number;
+    promptId: string;
+    teamAnswerId: string | null;
+    teamPoints: number;
+    topText: string | null;
+    topVotes: number;
+    topValid: boolean | null;
+    voters: number;
+    correctVoters: number;
+  }[];
+}
+
+/**
+ * Grava uma partida do modo streamer: SÓ em `stream_sessions`/`stream_rounds`
+ * (nada em results, live_results ou trivia_answers — a live não entra em ranking
+ * nem na raridade real). Idempotente (INSERT OR IGNORE), num único batch.
+ */
+export async function insertStreamSession(db: D1Database, r: StreamSessionRow) {
+  const stmts = [
+    db
+      .prepare(
+        `INSERT OR IGNORE INTO stream_sessions
+          (session_id, room_code, host_id, opponent_id, mode, date, score, opponent_score, rounds, hits, viewers_peak, voters, votes, data, started_at, ended_at)
+         VALUES (?, ?, ?, NULL, ?, ?, ?, NULL, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      )
+      .bind(r.sessionId, r.roomCode, r.hostId, r.mode, r.date, r.score, r.rounds, r.hits, r.viewersPeak, r.voters, r.votes, JSON.stringify(r.data), r.startedAt, r.endedAt),
+    ...r.perRound.map((x) =>
+      db
+        .prepare(
+          `INSERT OR IGNORE INTO stream_rounds
+            (session_id, round, prompt_id, team_answer_id, team_points, top_text, top_votes, top_valid, voters, correct_voters)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        )
+        .bind(r.sessionId, x.round, x.promptId, x.teamAnswerId, x.teamPoints, x.topText, x.topVotes, x.topValid === null ? null : x.topValid ? 1 : 0, x.voters, x.correctVoters),
+    ),
+  ];
+  await db.batch(stmts);
+}

@@ -979,3 +979,93 @@ main { flex: 1; width: 100%; max-width: 960px; margin: 0 auto; padding: 24px 16p
 .loading-card .lead::after { content: ''; display: inline-block; width: 1em; text-align: left; animation: loading-dots 1.2s steps(4) infinite; }
 @keyframes loading-dots { 0% { content: ''; } 25% { content: '.'; } 50% { content: '..'; } 75% { content: '...'; } }
 @media (prefers-reduced-motion: reduce) { .loading-card .lead::after { animation: none; } }
+
+/* ============================================================
+   Modo streamer (painel do host, página de palpite, overlay do OBS)
+   ============================================================ */
+.stream-entry { margin-top: 10px; }
+.stream-lobby .live-kinds li { margin-bottom: 4px; }
+.stream-create { margin: 16px 0 8px; }
+.stream-create label { display: block; font-weight: 700; margin-bottom: 6px; }
+.stream-h { font: 700 1rem var(--display); margin: 18px 0 8px; }
+.stream-safe { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--muted); cursor: pointer; }
+.stream-panel { margin: 16px 0 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.stream-panel > summary { cursor: pointer; font-weight: 700; }
+.stream-options { border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin: 16px auto 0; max-width: 520px; text-align: left; display: grid; gap: 6px; font-size: 0.9rem; }
+.stream-options legend { font-weight: 700; padding: 0 6px; }
+.stream-options select, .stream-ov-opts select { background: var(--bg-2); color: var(--text); border: 1px solid var(--line-strong); border-radius: 8px; padding: 2px 6px; }
+.stream-ov-opts { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 0.9rem; margin: 6px 0 10px; }
+
+.stream-tally { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 6px; }
+.stream-bar {
+  position: relative; width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--text);
+  font: inherit; text-align: left; overflow: hidden; isolation: isolate;
+}
+.stream-bar::before { content: ''; position: absolute; inset: 0; width: var(--w, 0%); background: rgba(92, 184, 255, 0.18); z-index: -1; transition: width 0.4s ease; }
+.stream-bar.mine { border-color: rgba(255, 200, 87, 0.6); }
+button.stream-bar { cursor: pointer; }
+button.stream-bar:hover { border-color: var(--line-strong); }
+.stream-bar-text { font-weight: 700; overflow-wrap: anywhere; }
+.stream-bar-n { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 700; }
+.stream-bar-n small { color: var(--muted); font-weight: 500; }
+.stream-tally-note { margin: 4px 0; }
+.stream-myvote { margin: 8px 0; }
+.stream-team-miss { color: var(--warn); margin: 4px 0 10px; font-weight: 600; }
+.stream-verdict { font-weight: 700; margin: 6px 0 10px; }
+.stream-verdict.good { color: var(--t-comum); }
+.stream-verdict.bad { color: var(--accent-2); }
+.stream-facts { margin: 10px 0; padding-left: 20px; color: var(--muted); }
+.stream-facts b { color: var(--text); }
+.stream-summary { margin: 10px auto; max-width: 560px; }
+.stream-summary-big { font: 700 1.3rem var(--display); margin: 6px 0; }
+.stream-rare { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin: 8px 0; }
+.stream-rare-item { font-weight: 700; }
+.stream-mod { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 6px; }
+.stream-mod li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 10px; }
+.stream-mod li.is-hidden .stream-mod-text { text-decoration: line-through; color: var(--faint); }
+.stream-mod-text { font-weight: 700; overflow-wrap: anywhere; }
+.stream-mod-text small { color: var(--muted); margin-left: 4px; }
+.stream-mod-actions { display: flex; flex-wrap: wrap; gap: 4px; }
+
+/* Overlay do OBS: o site some, fundo transparente, letra grande. */
+/* color-scheme "normal": com "dark" o navegador pinta o fundo da página e o OBS perde a transparência. */
+html.overlay { color-scheme: normal; background: transparent !important; }
+body.overlay { background: transparent !important; min-height: 0; }
+body.overlay::before, body.overlay .topbar, body.overlay .footer, body.overlay .skip { display: none !important; }
+body.overlay main { padding: 0 !important; margin: 0 !important; max-width: none !important; }
+.ov { position: fixed; left: 0; right: 0; padding: 32px 48px; display: flex; justify-content: center; font-size: 22px; }
+.ov-bottom { bottom: 0; }
+.ov-top { top: 0; }
+.ov-panel {
+  --ov-bg: rgba(11, 13, 18, 0.88); --ov-text: #f3f5f9;
+  width: min(1500px, 100%); display: grid; grid-template-columns: 1fr auto; grid-template-areas: 'head head' 'body qr';
+  gap: 10px 28px; padding: 22px 28px; border-radius: 22px; background: var(--ov-bg); color: var(--ov-text);
+  border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+.ov-claro { --text: #11141b; --muted: #4a5263; --faint: #6b7385; }
+.ov-claro .ov-panel { --ov-bg: rgba(255, 255, 255, 0.94); --ov-text: #11141b; border-color: rgba(0, 0, 0, 0.1); }
+.ov-claro .stream-bar { color: #11141b; background: rgba(0, 0, 0, 0.04); border-color: rgba(0, 0, 0, 0.1); }
+.ov-claro .muted, .ov-claro .fine, .ov-claro .stream-bar-n small { color: #4a5263; }
+.ov-head { grid-area: head; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; font-size: 0.85em; }
+.ov-status { font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; padding: 4px 12px; border-radius: 999px; background: var(--surface-3); margin: 0; }
+.ov-open { background: var(--t-comum); color: #04140b; }
+.ov-countdown { background: var(--warn); color: #111; }
+.ov-reveal, .ov-finished { background: var(--accent); color: #fff; }
+.ov-score { margin-left: auto; }
+.ov-score b { font: 700 1.3em var(--display); }
+.ov-off { color: var(--warn); font-weight: 700; }
+.ov-body { grid-area: body; min-width: 0; }
+.ov-cat { margin: 0; opacity: 0.8; font-weight: 600; }
+.ov-question { font: 700 1.6em/1.15 var(--display); margin: 4px 0 12px; letter-spacing: -0.02em; }
+.ov-question.small { font-size: 1.15em; opacity: 0.85; }
+.ov-sub { margin: 0 0 8px; font-weight: 600; color: var(--warn); }
+.ov .timer-row { margin-bottom: 10px; }
+.ov .reveal { padding: 12px 18px; }
+.ov .reveal-answer { font-size: 1.5em; }
+.ov .reveal-pts { font-size: 1.8em; }
+.ov-qr { grid-area: qr; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; }
+.ov-qr-img { width: 150px; height: 150px; background: #fff; border-radius: 10px; padding: 6px; }
+.ov-qr-img:empty { display: none; }
+.ov-qr-img svg { width: 100%; height: 100%; display: block; }
+.ov-link { margin: 0; font-weight: 700; font-size: 0.7em; opacity: 0.85; overflow-wrap: anywhere; max-width: 260px; text-align: center; }

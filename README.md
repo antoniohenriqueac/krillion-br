@@ -34,6 +34,10 @@ com **30 segundos** cada. Qualquer resposta válida pontua, mas **quanto mais ra
 - **1x1 por link** (`#/1x1`, nos três modos): cada um joga quando puder, com o mesmo desafio e relógio próprio no servidor; o
   resultado sai quando o segundo termina. Vale por 7 dias, o desafio nunca é uma diária próxima, conta no ranking 1x1 e tem
   revanche num clique. "Meus desafios" mostra de quem é a vez. Precisa da API.
+- **Modo streamer** (beta, `#/stream`): o streamer joga a Trivia ao vivo e o chat vota nas respostas pelo link público
+  `#/palpite/<CÓDIGO>` (sem conta). O streamer vê os palpites mais votados e trava a resposta do time; o overlay do OBS
+  (`#/overlay/<CÓDIGO>`) mostra a pergunta, o tempo e a barra de votos. O chat só descobre se o palpite valia quando a
+  pergunta fecha. Não conta para nenhum ranking. Precisa da API.
 - **Desafio de Trivia com as mesmas perguntas** (`#/desafio`, sem conta): quem recebe joga as mesmas perguntas e vê o placar
   comparado round a round (o desafio vai no link; o servidor confere as respostas).
 - Todo convite tem também um campo **Copiar link** separado da mensagem pronta.
@@ -98,6 +102,7 @@ server/                   # API: Cloudflare Worker (Hono) + D1 — ver seção "
   src/routes/play.ts      # API dos jogos: diária de hoje rodada a rodada, correção palpite a palpite
   src/core/calendar.ts    # sal secreto do calendário (no D1) e sementes assinadas do modo livre
   src/live/               # motor das salas 1x1 ao vivo (Durable Object) e as regras de cada modo
+  src/stream/             # modo streamer: motor (engine.ts), lógica da sala (host.ts) e Durable Object (room.ts)
 ```
 
 ## Como editar e adicionar perguntas
@@ -226,7 +231,8 @@ VITE_API_URL=http://localhost:8787 npm run dev
 4. Em **Settings → Secrets and variables → Actions → Variables**, crie `VITE_API_URL` com essa URL e rode de novo o
    deploy do site. Sem essa variável o site sai sem ranking (como antes).
 
-As salas do **1x1 ao vivo** usam um Durable Object (`LiveRoom`, binding `ROOMS`, classe SQLite do plano gratuito).
+As salas do **1x1 ao vivo** usam um Durable Object (`LiveRoom`, binding `ROOMS`, classe SQLite do plano gratuito);
+as do **modo streamer**, outro (`StreamRoom`, binding `STREAMS`, migration `v2-salas-streamer`).
 O binding e a migration do Durable Object estão no `server/wrangler.toml` e são aplicados pelo próprio
 `wrangler deploy` do workflow — não há passo manual nem permissão extra no token.
 
