@@ -3,7 +3,7 @@ import { createApp } from '../src/app';
 import { routeWebSocket } from '../src/index';
 import { ABANDON_MS, COUNTDOWN_MS } from '../src/live/engine';
 import type { JogadorGame } from '../src/live/modes/jogador';
-import { players } from '../../src/data/players';
+import { players } from '../data/players';
 import { createTestDb } from './d1-sqlite';
 import { fakeRooms, type FakeRoom } from './live-fakes';
 

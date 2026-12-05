@@ -214,17 +214,20 @@ export async function standings(db: D1Database, mode: GameMode | 'all', from: st
 
 // ------------------------------------------------------------------ Rate limit
 
-/** Janela fixa no D1 (só nas rotas que escrevem). Devolve true se ainda está dentro do limite. */
-export async function hitRateLimit(db: D1Database, key: string, limit: number, windowSec: number, nowMs: number): Promise<boolean> {
+/**
+ * Janela fixa no D1 (rotas que escrevem e rotas que revelam gabarito). Devolve true se
+ * ainda está dentro do limite. `cost` = quanto esta chamada consome (ex.: nº de perguntas reveladas).
+ */
+export async function hitRateLimit(db: D1Database, key: string, limit: number, windowSec: number, nowMs: number, cost = 1): Promise<boolean> {
   const win = Math.floor(nowMs / 1000 / windowSec);
   const row = await db
     .prepare(
-      `INSERT INTO rate_limits (key, count, expires_at) VALUES (?, 1, ?)
-       ON CONFLICT(key) DO UPDATE SET count = count + 1 RETURNING count`,
+      `INSERT INTO rate_limits (key, count, expires_at) VALUES (?, ?, ?)
+       ON CONFLICT(key) DO UPDATE SET count = count + excluded.count RETURNING count`,
     )
-    .bind(`${key}:${win}`, (win + 1) * windowSec * 1000)
+    .bind(`${key}:${win}`, cost, (win + 1) * windowSec * 1000)
     .first<{ count: number }>();
-  return (row?.count ?? 1) <= limit;
+  return (row?.count ?? cost) <= limit;
 }
 
 export async function purgeRateLimits(db: D1Database, nowMs: number) {

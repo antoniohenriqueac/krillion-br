@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { categories, allPrompts } from '../src/data';
+import { serverCategories as categories, serverPrompts as allPrompts } from '../server/src/catalog';
 import { answerKeys, matchAnswer } from '../src/game/match';
 
 /**

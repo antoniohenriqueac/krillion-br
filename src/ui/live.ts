@@ -1,6 +1,6 @@
-import { promptById } from '../data';
-import { playerById, players, type ProPlayer } from '../data/players';
+import type { PlayerOption } from '../data/players';
 import { EMOJI_COR, buscarJogadores, jogadorExato, type Celula } from '../game/jogador';
+import { jogadorPlayers } from '../online/play';
 import { HINT_MULTIPLIER, MISS_EMOJI, formatPoints, tierFor } from '../game/scoring';
 import { forgetAccount, getAccount } from '../online/api';
 import {
@@ -50,7 +50,7 @@ import { nickForm, wireNickForm } from './ranking';
  *
  * O servidor é a fonte da verdade: a tela só desenha o estado que chega pelo
  * WebSocket e manda as jogadas. Sem API configurada, as telas explicam e apontam
- * para o desafio por link (que funciona offline).
+ * para o desafio por link (sem ser ao vivo).
  */
 
 const HUE: Record<LiveMode, number> = { trivia: 352, jogador: 205, top5: 42 };
@@ -68,8 +68,7 @@ function offlineHtml(): string {
     <p class="eyebrow">1x1</p>
     <h1>⚔️ 1x1</h1>
     <p class="lead">O 1x1 (ao vivo e por link) precisa do servidor do Trivia VLR, que não está ativo nesta versão do site.</p>
-    <p>Todos os jogos continuam funcionando. Para desafiar alguém mesmo assim, use o
-      <a href="#/desafio">desafio por link da Trivia</a>: a pessoa joga as mesmas perguntas quando puder e vocês comparam o placar.</p>
+    <a class="btn" href="#/">Voltar ao início</a>
   </section>`;
 }
 
@@ -241,12 +240,16 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 // ------------------------------------------------------------------ sala
 
+/** Lista do autocomplete do Jogador do dia (só nicks; vem do servidor). */
+let players: PlayerOption[] = [];
+
 export function mountLiveRoom(main: HTMLElement, rawCode: string): () => void {
   const code = normalizeCode(rawCode);
   if (!liveEnabled()) {
     main.innerHTML = offlineHtml();
     return () => {};
   }
+  if (!players.length) void jogadorPlayers().then((r) => r.ok && (players = r.data));
   let alive = true;
   let conn: LiveConnection | null = null;
   let v: RoomView | null = null;
@@ -541,7 +544,7 @@ export function mountLiveRoom(main: HTMLElement, rawCode: string): () => void {
       const side = mine ? r.me : r.opp;
       if (!r.closed && !mine) return `<i class="ld${side.done ? ' ld-done' : ''}"></i>`;
       if (!side.done) return '<i class="ld ld-now"></i>';
-      const a = side.answerId ? promptById.get(r.promptId)?.answers.find((x) => x.id === side.answerId) : undefined;
+      const a = side.answer;
       return a ? `<i class="ld tier-dot-${tierFor(a.rarity).id}"></i>` : '<i class="ld ld-miss"></i>';
     }).join('');
   }
@@ -664,8 +667,7 @@ export function mountLiveRoom(main: HTMLElement, rawCode: string): () => void {
   function triviaHtml(): string {
     const g = v!.game as TriviaView;
     const r = g.rounds[g.round];
-    const p = promptById.get(r.promptId);
-    if (!p) return '<p class="muted">Pergunta desconhecida — atualize a página (versão nova do site).</p>';
+    const p = r.prompt;
     if (triviaRound !== g.round) {
       triviaRound = g.round;
       triviaWrong = [];
@@ -680,16 +682,16 @@ export function mountLiveRoom(main: HTMLElement, rawCode: string): () => void {
       const last = g.round === g.total - 1;
       return `${head}<h1 class="question small">${esc(p.question)}</h1>
         <div class="live-round">
-          ${duelLine(v!.players[me()].nickname, r.me, r.promptId, !v!.link && r.me.points > r.opp.points)}
-          ${v!.link ? '' : duelLine(oppName(), r.opp, r.promptId, r.opp.points > r.me.points)}
+          ${duelLine(v!.players[me()].nickname, r.me, !v!.link && r.me.points > r.opp.points)}
+          ${v!.link ? '' : duelLine(oppName(), r.opp, r.opp.points > r.me.points)}
         </div>
         <p class="live-next">${last ? 'Último round! Calculando o resultado…' : 'Próximo round em <b data-next>6</b> s'}</p>
-        ${answersTable(p, r.me.answerId)}`;
+        ${answersTable(r.answers, r.me.answerId)}`;
     }
     const timerRow = `<div class="timer-row"><div class="timer" aria-hidden="true"><div class="timer-bar"></div></div>
       <p class="timer-num"><span class="sr-only">Tempo restante: </span><span data-sec>30</span>s</p></div>`;
     if (r.me.done) {
-      const a = r.me.answerId ? p.answers.find((x) => x.id === r.me.answerId) : null;
+      const a = r.me.answer;
       const box = a
         ? `<div class="reveal tier-bg-${tierFor(a.rarity).id}"><p class="reveal-label">Resposta aceita</p>
             <p class="reveal-answer">${esc(a.name)} ${tierBadge(a.rarity)}</p>
@@ -700,7 +702,7 @@ export function mountLiveRoom(main: HTMLElement, rawCode: string): () => void {
     }
     return `${head}${timerRow}
       <h1 class="question">${esc(p.question)}</h1>
-      <p class="meta">${p.answers.length} respostas válidas · raridade estimada</p>
+      <p class="meta">${p.answerCount} respostas válidas · raridade estimada</p>
       <form class="guess" autocomplete="off" data-trivia>
         <label class="sr-only" for="live-guess">Sua resposta</label>
         <input id="live-guess" data-keep="t${g.round}" type="text" placeholder="Digite sua resposta…" autocomplete="off"
@@ -717,8 +719,8 @@ export function mountLiveRoom(main: HTMLElement, rawCode: string): () => void {
       <p class="live-pulse" data-oppwait></p>`;
   }
 
-  function duelLine(name: string, side: TriviaSide, promptId: string, won: boolean): string {
-    const a = side.answerId ? promptById.get(promptId)?.answers.find((x) => x.id === side.answerId) : undefined;
+  function duelLine(name: string, side: TriviaSide, won: boolean): string {
+    const a = side.answer;
     return `<div class="duel-line${won ? ' won' : ''}">
       <span class="duel-who">${esc(name)}</span>
       <span class="duel-ans">${
@@ -774,15 +776,12 @@ export function mountLiveRoom(main: HTMLElement, rawCode: string): () => void {
 
   const JD_HEAD = ['Time', 'Região', 'País', 'Função', 'Agente', 'Idade', 'Liga desde'];
 
-  function jdBoard(rows: JogadorView['me']['guesses'], today: string, label: string, animateLast: boolean): string {
+  function jdBoard(rows: JogadorView['me']['guesses'], label: string, animateLast: boolean): string {
     if (!rows.length) return '<p class="jd-empty">Comece por qualquer jogador — as cores mostram o quão perto você chegou.</p>';
     return `<div class="jd-board" role="table" aria-label="${esc(label)}">
       <div class="jd-head" role="row"><span class="jd-name" role="columnheader">Jogador</span>${JD_HEAD.map((h) => `<span role="columnheader">${h}</span>`).join('')}</div>
       ${rows
-        .map((r, i) => {
-          const p = playerById.get(r.id);
-          return p ? linhaHtml(p, r.cells as Celula[], today, i + 1, animateLast && i === rows.length - 1) : '';
-        })
+        .map((r, i) => linhaHtml(r.player, r.cells as Celula[], i + 1, animateLast && i === rows.length - 1))
         .reverse()
         .join('')}
     </div>`;
@@ -810,7 +809,7 @@ export function mountLiveRoom(main: HTMLElement, rawCode: string): () => void {
     return `<div class="jd live-jd">
       <h1 class="jd-title">Quem é o pro player?</h1>
       ${form}
-      ${jdBoard(g.me.guesses, g.today, 'Seus palpites', true)}
+      ${jdBoard(g.me.guesses, 'Seus palpites', true)}
       <ul class="jd-legend" aria-label="Legenda">
         <li><span class="jd-dot jd-certo"></span>Igual</li>
         <li><span class="jd-dot jd-parcial"></span>Quase</li>
@@ -828,7 +827,7 @@ export function mountLiveRoom(main: HTMLElement, rawCode: string): () => void {
     const list = form.querySelector<HTMLUListElement>('ul')!;
     const fb = mainEl.querySelector<HTMLElement>('[data-fb]')!;
     const used = g.me.guesses.map((x) => x.id);
-    let opts: ProPlayer[] = [];
+    let opts: PlayerOption[] = [];
     let active = -1;
     const close = () => {
       list.hidden = true;
@@ -844,7 +843,7 @@ export function mountLiveRoom(main: HTMLElement, rawCode: string): () => void {
       list.hidden = false;
       input.setAttribute('aria-expanded', 'true');
     };
-    const guess = (p: ProPlayer) => {
+    const guess = (p: PlayerOption) => {
       jdFb = '';
       if (move({ t: 'guess', id: p.id })) {
         input.value = '';
@@ -868,7 +867,8 @@ export function mountLiveRoom(main: HTMLElement, rawCode: string): () => void {
       const li = (e.target as HTMLElement).closest<HTMLElement>('li[data-id]');
       if (!li) return;
       e.preventDefault();
-      guess(playerById.get(li.dataset.id!)!);
+      const p = players.find((x) => x.id === li.dataset.id);
+      if (p) guess(p);
     });
     form.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -1076,25 +1076,24 @@ export function mountLiveRoom(main: HTMLElement, rawCode: string): () => void {
       const g = s.game as TriviaView;
       const rows = g.rounds
         .map((r, i) => {
-          const p = promptById.get(r.promptId);
-          if (!p) return '';
+          const p = r.prompt;
           return `<li class="res-row"><div class="res-top"><span class="res-n">${i + 1}</span><span class="res-q">${esc(p.question)}</span></div>
-            ${duelLine(s.players[me()].nickname, r.me, r.promptId, r.me.points > r.opp.points)}
-            ${duelLine(oppName(), r.opp, r.promptId, r.opp.points > r.me.points)}
-            ${answersTable(p, r.me.answerId)}</li>`;
+            ${duelLine(s.players[me()].nickname, r.me, r.me.points > r.opp.points)}
+            ${duelLine(oppName(), r.opp, r.opp.points > r.me.points)}
+            ${answersTable(r.answers, r.me.answerId)}</li>`;
         })
         .join('');
       return `<h2>Round a round</h2><ol class="res-list">${rows}</ol>`;
     }
     if (s.mode === 'jogador') {
       const g = s.game as JogadorView;
-      const secret = g.secretId ? playerById.get(g.secretId) : undefined;
+      const secret = g.secret;
       return `<div class="jd live-jd">
         ${secret ? `<div class="reveal"><p class="reveal-label">O jogador era</p>
           <p class="reveal-answer"><span aria-hidden="true">${bandeira(secret.pais)}</span> ${esc(secret.nome)}</p>
-          <p class="reveal-why">${esc(resumoJogador(secret, g.today))}</p></div>` : ''}
-        <h2>Seus palpites</h2>${jdBoard(g.me.guesses, g.today, 'Seus palpites', false)}
-        ${g.opp.guesses ? `<h2>Palpites de ${esc(oppName())}</h2>${jdBoard(g.opp.guesses, g.today, `Palpites de ${oppName()}`, false)}` : ''}
+          <p class="reveal-why">${esc(resumoJogador(secret))}</p></div>` : ''}
+        <h2>Seus palpites</h2>${jdBoard(g.me.guesses, 'Seus palpites', false)}
+        ${g.opp.guesses ? `<h2>Palpites de ${esc(oppName())}</h2>${jdBoard(g.opp.guesses, `Palpites de ${oppName()}`, false)}` : ''}
       </div>`;
     }
     const g = s.game as Top5View;

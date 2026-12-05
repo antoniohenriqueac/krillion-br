@@ -5,11 +5,11 @@ import type { JogadorGame } from '../src/live/modes/jogador';
 import type { Top5Game } from '../src/live/modes/top5';
 import type { TriviaGame } from '../src/live/modes/trivia';
 import { RULES } from '../src/live/modes';
-import { serverPromptById, serverPrompts } from '../src/catalog';
-import { dailyPromptIds } from '../src/core/trivia';
-import { players } from '../../src/data/players';
+import { serverPromptById } from '../src/catalog';
+import { jogadorDoDiaServer, top5DoDiaServer, triviaDailyIds } from '../src/core/dailies';
+import type { Calendar } from '../src/core/calendar';
+import { players } from '../data/players';
 import { addDays } from '../../src/game/daily';
-import { jogadorDoDia } from '../../src/game/jogador';
 import { createTestDb } from './d1-sqlite';
 import { fakeRooms, type FakeRoom, type FakeSocket } from './live-fakes';
 
@@ -140,16 +140,22 @@ describe('1x1 por link: fluxo completo', () => {
     const created = clock;
     const today = '2026-12-05';
     const window = Array.from({ length: LINK_HORIZON_DAYS + 2 }, (_, i) => addDays(today, i - 1));
-    const dailyPlayers = new Set(window.map((d) => jogadorDoDia(d, players).id));
-    const dailyPrompts = new Set(window.flatMap((d) => dailyPromptIds(d, serverPrompts)));
+    // Calendário secreto a partir de amanhã: o prazo mistura dias do sorteio público e dias com sal.
+    const cal: Calendar = { salt: 'ab'.repeat(32), since: addDays(today, 1) };
+    const dailyPlayers = new Set(window.map((d) => jogadorDoDiaServer(d, cal).id));
+    const dailyTop5 = new Set(window.map((d) => top5DoDiaServer(d, cal).id));
+    const dailyPrompts = new Set(window.flatMap((d) => triviaDailyIds(d, cal)));
+    const ctx = (seed: string, startsAt: number) => ({ seed, startsAt, seats: 1, cal, pickAt: created, horizonDays: LINK_HORIZON_DAYS });
     for (let i = 0; i < 25; i++) {
-      const j = RULES.jogador.create({ seed: `s${i}`, startsAt: created + 5 * DAY, seats: 1, pickAt: created, horizonDays: LINK_HORIZON_DAYS }) as JogadorGame;
+      const j = RULES.jogador.create(ctx(`s${i}`, created + 5 * DAY)) as JogadorGame;
       expect(dailyPlayers.has(j.secretId)).toBe(false);
-      const t = RULES.trivia.create({ seed: `s${i}`, startsAt: created + 5 * DAY, seats: 1, pickAt: created, horizonDays: LINK_HORIZON_DAYS }) as TriviaGame;
+      const r = RULES.top5.create(ctx(`s${i}`, created + 5 * DAY)) as Top5Game;
+      expect(dailyTop5.has(r.roundId)).toBe(false);
+      const t = RULES.trivia.create(ctx(`s${i}`, created + 5 * DAY)) as TriviaGame;
       expect(t.promptIds.some((p) => dailyPrompts.has(p))).toBe(false);
       expect(t.promptIds).toHaveLength(7);
       // Mesma semente + mesma data de sorteio = mesmo desafio, em qualquer dia.
-      const again = RULES.trivia.create({ seed: `s${i}`, startsAt: created + DAY, seats: 1, pickAt: created, horizonDays: LINK_HORIZON_DAYS }) as TriviaGame;
+      const again = RULES.trivia.create(ctx(`s${i}`, created + DAY)) as TriviaGame;
       expect(again.promptIds).toEqual(t.promptIds);
     }
   });

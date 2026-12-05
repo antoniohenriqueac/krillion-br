@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { METRICAS, top5ById, top5Rounds } from '../src/data/top5';
+import { METRICAS } from '../src/data/top5';
+import { top5ById, top5Rounds } from '../server/data/top5';
 import { addDays, LAUNCH_DATE } from '../src/game/daily';
 import { shareTop5Text } from '../src/game/share';
 import { emptyJogador, emptyStore, loadStore } from '../src/game/storage';
@@ -133,9 +134,9 @@ describe('regras do Top 5', () => {
 
 describe('Top 5 do dia, compartilhamento e armazenamento', () => {
   it('é determinístico e não repete dentro de um ciclo', () => {
-    expect(top5DoDia('2026-12-05')).toBe(top5DoDia('2026-12-05', [...top5Rounds].reverse()));
+    expect(top5DoDia('2026-12-05', top5Rounds)).toBe(top5DoDia('2026-12-05', [...top5Rounds].reverse()));
     const vistos = new Set<string>();
-    for (let i = 0; i < top5Rounds.length; i++) vistos.add(top5DoDia(addDays(LAUNCH_DATE, i)).id);
+    for (let i = 0; i < top5Rounds.length; i++) vistos.add(top5DoDia(addDays(LAUNCH_DATE, i), top5Rounds).id);
     expect(vistos.size).toBe(top5Rounds.length);
   });
 

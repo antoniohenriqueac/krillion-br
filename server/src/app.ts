@@ -2,7 +2,7 @@ import { Hono, type Context } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
 import { cors } from 'hono/cors';
 import type { D1Database, DurableObjectNamespace } from '@cloudflare/workers-types';
-import { serverPromptById, serverPrompts } from './catalog';
+import { serverPromptById } from './catalog';
 import { acceptsSubmissions, isClosed, isDateKey, periodRange, todayBRT, type Period } from './core/dates';
 import { MODES, MODE_NAMES, isMode, type GameMode } from './core/modes';
 import { validateNickname, withSuffix } from './core/nickname';
@@ -14,7 +14,6 @@ import { LIVE_MODE_NAMES, LIVE_RESULT_MODE, isLiveMode, isRoomKind, type LiveMod
 import { isRoomCode } from './live/host';
 import {
   MIN_SAMPLE,
-  dailyPromptIds,
   gradeTrivia,
   normalizeTrivia,
   parseTriviaSubmission,
@@ -45,10 +44,10 @@ import {
   type PlayerRow,
   type ResultRow,
 } from './db';
-import { jogadorDoDia } from '../../src/game/jogador';
-import { players as proPlayers } from '../../src/data/players';
-import { top5DoDia } from '../../src/game/top5';
-import { top5Rounds } from '../../src/data/top5';
+import { ordemInicial } from '../../src/game/top5';
+import { loadCalendar, type Calendar } from './core/calendar';
+import { jogadorDoDiaServer, top5DoDiaServer, triviaDailyIds } from './core/dailies';
+import { playRoutes } from './routes/play';
 
 export interface Env {
   DB: D1Database;
@@ -150,8 +149,8 @@ export function createApp(opts: AppOptions = {}) {
     return next();
   });
 
-  const writeLimit = async (c: C, route: string, limit: number, windowSec: number) =>
-    hitRateLimit(c.env.DB, `${route}:${await ipKey(c)}`, limit, windowSec, now().getTime());
+  const writeLimit = async (c: C, route: string, limit: number, windowSec: number, cost = 1) =>
+    hitRateLimit(c.env.DB, `${route}:${await ipKey(c)}`, limit, windowSec, now().getTime(), cost);
 
   app.get('/api/health', (c) => c.json({ ok: true, today: todayBRT(now()), modes: MODES }));
 
@@ -252,11 +251,12 @@ export function createApp(opts: AppOptions = {}) {
     const existing = await getResult(c.env.DB, player.id, mode, date);
     if (existing) return err(c, 409, 'você já enviou essa diária', { result: await describe(c.env.DB, player.id, existing, t) });
 
+    const cal = await loadCalendar(c.env.DB, t);
     try {
       if (mode === 'trivia_daily') {
         const sub = parseTriviaSubmission(body);
         if (!sub) return err(c, 400, 'formato de envio inválido');
-        const g = gradeTrivia(sub, date, serverPrompts, serverPromptById);
+        const g = gradeTrivia(sub, triviaDailyIds(date, cal), serverPromptById);
         if (!g.ok) return err(c, 422, g.error);
         const answers = g.rounds.map((r) => ({ promptId: r.promptId, answerId: r.answerId, usedHint: r.usedHint }));
         const stats = await triviaDayStats(c.env.DB, date);
@@ -280,9 +280,10 @@ export function createApp(opts: AppOptions = {}) {
           answers,
         );
       } else {
-        const check = mode === 'jogador_do_dia' ? checkJogador(body, date) : checkTop5(body);
+        const secretId = mode === 'jogador_do_dia' ? jogadorDoDiaServer(date, cal).id : top5DoDiaServer(date, cal).id;
+        // Top 5: as tentativas chegam como letras dos itens na ordem inicial da rodada do dia.
+        const check = mode === 'jogador_do_dia' ? checkJogador(body, secretId) : checkTop5(body, ordemInicial(secretId, date));
         if (!check.ok) return err(c, 422, check.error);
-        const secretId = mode === 'jogador_do_dia' ? jogadorDoDia(date, proPlayers).id : top5DoDia(date, top5Rounds).id;
         await insertResult(c.env.DB, {
           playerId: player.id,
           mode,
@@ -337,7 +338,7 @@ export function createApp(opts: AppOptions = {}) {
       }
     }
     const stats = await triviaDayStats(c.env.DB, date);
-    const rounds = dailyRounds(date, stats);
+    const rounds = dailyRounds(date, stats, await loadCalendar(c.env.DB, t));
     return c.json({ date, closed, submissions: stats.submissions, minSample: MIN_SAMPLE, usingEstimate: stats.submissions < MIN_SAMPLE, rounds });
   });
 
@@ -455,6 +456,14 @@ export function createApp(opts: AppOptions = {}) {
     });
   });
 
+  // ---------------------------------------------------------------- jogos (conteúdo só no servidor)
+
+  playRoutes(app as never, {
+    now,
+    memoryLimit: async (c, route, limit, windowMs) => memoryLimit(`${route}:${await ipKey(c as C)}`, limit, windowMs, now().getTime()),
+    writeLimit: (c, route, limit, windowSec, cost) => writeLimit(c as C, route, limit, windowSec, cost),
+  });
+
   app.notFound((c) => c.json({ error: 'rota não encontrada' }, 404));
   app.onError((e, c) => {
     console.error(e);
@@ -481,8 +490,8 @@ export function addToStats(stats: DayAnswerStats, answers: { promptId: string; a
   return { submissions: stats.submissions + 1, counts };
 }
 
-function dailyRounds(date: string, stats: DayAnswerStats) {
-  const ids = dailyPromptIds(date, serverPrompts); // mesma seleção do site
+function dailyRounds(date: string, stats: DayAnswerStats, cal: Calendar) {
+  const ids = triviaDailyIds(date, cal);
   return ids.map((promptId) => {
     const p = serverPromptById.get(promptId)!;
     const counts = stats.counts[promptId] ?? {};

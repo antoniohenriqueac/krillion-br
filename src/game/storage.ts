@@ -1,10 +1,11 @@
 import { addDays } from './daily';
 import { emptyMM, type MMState } from './maiormenor';
 import { tierFor } from './scoring';
+import type { PublicPrompt } from '../online/play';
 
 /**
- * Tudo fica no navegador (localStorage). O ranking global (src/online) é opcional:
- * sem API, o jogo funciona igual, só com a pontuação local.
+ * Progresso, sequências e estatísticas ficam no navegador (localStorage). O conteúdo
+ * dos jogos (perguntas, respostas, jogador secreto…) vem do servidor (src/online/play.ts).
  */
 
 export type Mode = 'diaria' | 'arquivo' | 'ilimitado' | 'categoria' | 'desafio';
@@ -13,6 +14,8 @@ export interface PromptResult {
   promptId: string;
   /** null = errou/pulou/tempo esgotado. */
   answerId: string | null;
+  /** Nome da resposta aceita (o gabarito não fica no site; o nome vem do servidor no acerto). */
+  answerName?: string | null;
   rarity: number | null;
   points: number;
   usedHint: boolean;
@@ -40,7 +43,12 @@ export interface InProgress {
   gameId: string;
   mode: Mode;
   key: string;
+  /** Na diária, vai sendo preenchido a cada rodada que o servidor entrega. */
   promptIds: string[];
+  /** Número de rodadas da partida (antigo: = promptIds.length). */
+  total?: number;
+  /** Enunciados já recebidos (sem gabarito), por id — para retomar sem pedir de novo. */
+  prompts?: Record<string, PublicPrompt>;
   results: PromptResult[];
   /** Momento (ms) em que o prompt atual acaba. null = ainda não começou. */
   deadline: number | null;

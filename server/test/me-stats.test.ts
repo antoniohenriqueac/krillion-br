@@ -1,8 +1,9 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { createApp, resetStatsCache } from '../src/app';
-import { serverPromptById, serverPrompts } from '../src/catalog';
+import { serverPromptById } from '../src/catalog';
+import { loadCalendar } from '../src/core/calendar';
+import { triviaDailyIds } from '../src/core/dailies';
 import { buildPublicStats, STATS_DAYS } from '../src/core/stats';
-import { dailyPromptIds } from '../src/core/trivia';
 import { insertLiveResults } from '../src/db';
 import { createTestDb } from './d1-sqlite';
 
@@ -36,11 +37,13 @@ async function newPlayer(nickname: string) {
 
 const rename = (token: string, nickname: unknown, ip?: string) => call('PATCH', '/api/me', { token, body: { nickname }, ip });
 
-function triviaBody(date: string) {
+/** Usa o calendário do próprio servidor (o sal é criado na 1ª chamada e vale a partir do dia seguinte). */
+async function triviaBody(date: string) {
   const base = clock.getTime() - 10 * 60_000;
+  const cal = await loadCalendar(env.DB, clock);
   return {
     mode: 'trivia_daily',
-    rounds: dailyPromptIds(date, serverPrompts).map((promptId, i) => {
+    rounds: triviaDailyIds(date, cal).map((promptId, i) => {
       const p = serverPromptById.get(promptId)!;
       const startedAt = base + i * 40_000;
       return { promptId, input: p.answers[0].name, usedHint: false, startedAt, answeredAt: startedAt + 5_000 };
@@ -58,7 +61,7 @@ async function duel(matchId: string, a: string, b: string, date: string) {
 describe('PATCH /api/me — trocar apelido', () => {
   it('troca o nome e mantém o mesmo jogador, com pontos e histórico', async () => {
     const p = await newPlayer('Antigo');
-    expect((await call('POST', `/api/daily/2026-12-05/submit`, { token: p.token, body: triviaBody('2026-12-05') })).status).toBe(201);
+    expect((await call('POST', `/api/daily/2026-12-05/submit`, { token: p.token, body: await triviaBody('2026-12-05') })).status).toBe(201);
     const before = await call('GET', '/api/leaderboard?mode=all&period=day');
     expect(before.json.entries[0].nickname).toBe('Antigo');
 
@@ -73,7 +76,7 @@ describe('PATCH /api/me — trocar apelido', () => {
     expect(after.json.entries).toHaveLength(1);
     expect(after.json.entries[0]).toMatchObject({ nickname: 'Novo Nome', score: before.json.entries[0].score, me: true });
     // A diária enviada continua sendo dele.
-    expect((await call('POST', `/api/daily/2026-12-05/submit`, { token: p.token, body: triviaBody('2026-12-05') })).status).toBe(409);
+    expect((await call('POST', `/api/daily/2026-12-05/submit`, { token: p.token, body: await triviaBody('2026-12-05') })).status).toBe(409);
     // O nome antigo fica livre para outra pessoa.
     expect((await newPlayer('Antigo')).nickname).toBe('Antigo');
   });
@@ -165,11 +168,11 @@ describe('GET /api/stats/public', () => {
     const [a, b, c] = [await newPlayer('Ana Stats'), await newPlayer('Beto Stats'), await newPlayer('Caio Stats')];
     // Ontem (03/12 e 04/12 são de antes): A e B jogaram a Trivia de 04/12 dentro do prazo.
     clock = new Date('2026-12-04T18:00:00Z');
-    for (const p of [a, b]) expect((await call('POST', '/api/daily/2026-12-04/submit', { token: p.token, body: triviaBody('2026-12-04') })).status).toBe(201);
+    for (const p of [a, b]) expect((await call('POST', '/api/daily/2026-12-04/submit', { token: p.token, body: await triviaBody('2026-12-04') })).status).toBe(201);
     await duel('d0', a.playerId, c.playerId, '2026-12-04');
     // Hoje: A joga a Trivia; um duelo A × B.
     clock = new Date('2026-12-05T18:00:00Z');
-    expect((await call('POST', '/api/daily/2026-12-05/submit', { token: a.token, body: triviaBody('2026-12-05') })).status).toBe(201);
+    expect((await call('POST', '/api/daily/2026-12-05/submit', { token: a.token, body: await triviaBody('2026-12-05') })).status).toBe(201);
     await duel('d1', a.playerId, b.playerId, '2026-12-05');
     // Um duelo de 10 dias atrás (fora dos 7 dias) com um jogador que não jogou mais nada.
     const d = await newPlayer('Duda Stats');

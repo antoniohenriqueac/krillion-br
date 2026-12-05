@@ -23,6 +23,8 @@
  * com o relógio correndo e termina quando o tempo acabar.
  */
 
+import type { Calendar } from '../core/calendar';
+
 export const LIVE_MODES = ['trivia', 'jogador', 'top5'] as const;
 export type LiveMode = (typeof LIVE_MODES)[number];
 export const isLiveMode = (s: unknown): s is LiveMode => typeof s === 'string' && (LIVE_MODES as readonly string[]).includes(s);
@@ -151,10 +153,11 @@ export interface LiveRules<G = any> {
   maxMs: number;
   /**
    * Cria o jogo. `seed` é único por partida: o servidor sorteia o desafio a partir dele.
+   * `cal` = calendário secreto das diárias (o 1x1 nunca sorteia a diária de ninguém).
    * `pickAt`/`horizonDays`: a data de referência do sorteio e até quantos dias depois dela
    * as diárias ficam de fora (padrão: a largada e 1 dia — ao vivo).
    */
-  create(ctx: { seed: string; startsAt: number; seats: number; pickAt?: number; horizonDays?: number }): G;
+  create(ctx: { seed: string; startsAt: number; seats: number; cal?: Calendar | null; pickAt?: number; horizonDays?: number }): G;
   /**
    * Desafio por link: junta os jogos solo dos dois assentos num jogo de 2 assentos, com o
    * relógio do assento `base` (para reaproveitar `view`). `null` = ainda não começou.
@@ -245,7 +248,8 @@ export function setConnected(s: RoomState, seat: number, connected: boolean, now
 
 export type OpResult = { ok: true; changed: boolean; reply?: Record<string, unknown> } | { ok: false; error: string };
 
-export function setReady(s: RoomState, seat: number, ready: boolean, now: number, rules: Registry): OpResult {
+/** `cal` = calendário secreto das diárias (para o 1x1 nunca sortear a diária de ninguém). */
+export function setReady(s: RoomState, seat: number, ready: boolean, now: number, rules: Registry, cal?: Calendar | null): OpResult {
   if (isLink(s)) return { ok: false, error: 'no desafio por link cada um joga quando quiser' };
   if (s.phase === 'created') return { ok: false, error: 'espere o oponente entrar na sala' };
   if (s.phase !== 'waiting') return { ok: false, error: 'a partida já começou' };
@@ -257,7 +261,7 @@ export function setReady(s: RoomState, seat: number, ready: boolean, now: number
     // Largada sincronizada: o jogo é sorteado agora e começa para os dois no mesmo instante.
     s.phase = 'ready';
     s.startsAt = now + COUNTDOWN_MS;
-    s.game = rules[s.mode].create({ seed: matchId(s), startsAt: s.startsAt, seats: 2 });
+    s.game = rules[s.mode].create({ seed: matchId(s), startsAt: s.startsAt, seats: 2, cal });
     s.result = null;
   }
   return { ok: true, changed: true };
@@ -508,7 +512,8 @@ export function view(s: RoomState, seat: number, now: number, rules: Registry): 
 // ------------------------------------------------------------------ desafio por link
 
 /** Começa o jogo de um assento (contagem de COUNTDOWN_MS, depois o relógio dele corre). */
-export function startSolo(s: RoomState, seat: number, now: number, rules: Registry): OpResult {
+/** `cal` = calendário secreto das diárias (o desafio nunca é a diária de ninguém). */
+export function startSolo(s: RoomState, seat: number, now: number, rules: Registry, cal?: Calendar | null): OpResult {
   if (!isLink(s)) return { ok: false, error: 'essa sala é ao vivo' };
   tickLink(s, now, rules);
   if (s.phase === 'finished') return { ok: false, error: 'esse desafio já acabou' };
@@ -518,7 +523,7 @@ export function startSolo(s: RoomState, seat: number, now: number, rules: Regist
   p.status = 'countdown';
   p.startsAt = now + COUNTDOWN_MS;
   // Mesma semente e mesma data de sorteio para os dois: o mesmo desafio, em qualquer dia do prazo.
-  p.game = rules[s.mode].create({ seed: matchId(s), startsAt: p.startsAt, seats: 1, pickAt: s.matchAt, horizonDays: LINK_HORIZON_DAYS });
+  p.game = rules[s.mode].create({ seed: matchId(s), startsAt: p.startsAt, seats: 1, cal, pickAt: s.matchAt, horizonDays: LINK_HORIZON_DAYS });
   s.updatedAt = now;
   return { ok: true, changed: true };
 }

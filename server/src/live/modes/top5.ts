@@ -1,8 +1,14 @@
-import { METRICAS, top5ById, top5Rounds } from '../../../../src/data/top5';
+import { METRICAS } from '../../../../src/data/top5';
+import { top5ById, top5Rounds } from '../../../data/top5';
 import { addDays, hashString } from '../../../../src/game/daily';
-import { MAX_TENTATIVAS, TAMANHO, avaliarOrdem, codificar, ordemCerta, ordemInicial, top5DoDia, type Ordem } from '../../../../src/game/top5';
+import { MAX_TENTATIVAS, TAMANHO, avaliarOrdem, codificar, ordemCerta, ordemInicial } from '../../../../src/game/top5';
+import type { Calendar } from '../../core/calendar';
+import { top5DoDiaServer } from '../../core/dailies';
 import { todayBRT } from '../../core/dates';
+import { LETRAS, lettersToOrder, orderToLetters } from '../../core/puzzles';
 import type { LiveRules } from '../engine';
+
+export { LETRAS, lettersToOrder };
 
 /**
  * Top 5 1x1: a mesma lista embaralhada para os dois (sorteada pelo servidor,
@@ -16,7 +22,6 @@ import type { LiveRules } from '../engine';
  */
 
 export const MAX_MS = 4 * 60_000;
-export const LETRAS = 'abcde';
 
 export interface Top5Game {
   roundId: string;
@@ -28,23 +33,15 @@ export interface Top5Game {
   doneAt: (number | null)[];
 }
 
-export function liveTop5Round(seed: string, now: number, horizonDays = 1): string {
+export function liveTop5Round(seed: string, now: number, cal?: Calendar | null, horizonDays = 1): string {
   const today = todayBRT(new Date(now));
   const days = Array.from({ length: horizonDays + 2 }, (_, i) => i - 1);
-  const blocked = new Set(days.map((d) => top5DoDia(addDays(today, d)).id));
+  const blocked = new Set(days.map((d) => top5DoDiaServer(addDays(today, d), cal).id));
   const pool = top5Rounds.filter((r) => !blocked.has(r.id)).sort((a, b) => a.id.localeCompare(b.id));
   return pool[hashString(`1x1-top5|${seed}`) % pool.length].id;
 }
 
-/** "cabde" (letras na ordem escolhida) → ordem pela colocação real; null se não for permutação de a–e. */
-export function lettersToOrder(letters: unknown, initial: number[]): Ordem | null {
-  if (typeof letters !== 'string' || letters.length !== TAMANHO) return null;
-  const idx = [...letters].map((c) => LETRAS.indexOf(c));
-  if (idx.some((i) => i < 0) || new Set(idx).size !== TAMANHO) return null;
-  return idx.map((i) => initial[i]);
-}
-
-const toLetters = (ordem: Ordem, initial: number[]) => ordem.map((real) => LETRAS[initial.indexOf(real)]).join('');
+const toLetters = orderToLetters;
 const decode = (code: string) => [...code].map(Number);
 const bestGreens = (guesses: string[]) =>
   Math.max(0, ...guesses.map((c) => avaliarOrdem(decode(c)).filter((x) => x === 'certo').length));
@@ -54,8 +51,8 @@ export const top5Rules: LiveRules<Top5Game> = {
   mode: 'top5',
   maxMs: MAX_MS,
 
-  create({ seed, startsAt, seats, pickAt, horizonDays }) {
-    const roundId = liveTop5Round(seed, pickAt ?? startsAt, horizonDays);
+  create({ seed, startsAt, seats, cal, pickAt, horizonDays }) {
+    const roundId = liveTop5Round(seed, pickAt ?? startsAt, cal, horizonDays);
     return {
       roundId,
       initial: ordemInicial(roundId, `1x1|${seed}`),

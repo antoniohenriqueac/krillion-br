@@ -1,7 +1,10 @@
-import { playerById, players } from '../../../../src/data/players';
+import { playerById, players } from '../../../data/players';
 import { addDays, hashString } from '../../../../src/game/daily';
-import { MAX_PALPITES, compararPalpite, jogadorDoDia } from '../../../../src/game/jogador';
+import { MAX_PALPITES, compararPalpite } from '../../../../src/game/jogador';
+import type { Calendar } from '../../core/calendar';
+import { jogadorDoDiaServer } from '../../core/dailies';
 import { todayBRT } from '../../core/dates';
+import { playerCard } from '../../core/play';
 import type { LiveRules } from '../engine';
 
 /**
@@ -25,10 +28,10 @@ export interface JogadorGame {
 }
 
 /** Sorteio pela semente da partida, fora dos jogadores das diárias. */
-export function liveSecretPlayer(seed: string, now: number, horizonDays = 1): string {
+export function liveSecretPlayer(seed: string, now: number, cal?: Calendar | null, horizonDays = 1): string {
   const today = todayBRT(new Date(now));
   const days = Array.from({ length: horizonDays + 2 }, (_, i) => i - 1);
-  const blocked = new Set(days.map((d) => jogadorDoDia(addDays(today, d), players).id));
+  const blocked = new Set(days.map((d) => jogadorDoDiaServer(addDays(today, d), cal).id));
   const pool = players.filter((p) => !blocked.has(p.id)).sort((a, b) => a.id.localeCompare(b.id));
   return pool[hashString(`1x1-jogador|${seed}`) % pool.length].id;
 }
@@ -39,9 +42,9 @@ export const jogadorRules: LiveRules<JogadorGame> = {
   mode: 'jogador',
   maxMs: MAX_MS,
 
-  create({ seed, startsAt, seats, pickAt, horizonDays }) {
+  create({ seed, startsAt, seats, cal, pickAt, horizonDays }) {
     return {
-      secretId: liveSecretPlayer(seed, pickAt ?? startsAt, horizonDays),
+      secretId: liveSecretPlayer(seed, pickAt ?? startsAt, cal, horizonDays),
       today: todayBRT(new Date(pickAt ?? startsAt)),
       startsAt,
       guesses: Array.from({ length: seats }, () => []),
@@ -92,8 +95,9 @@ export const jogadorRules: LiveRules<JogadorGame> = {
   view(g, seat, finished) {
     const other = 1 - seat;
     const secret = playerById.get(g.secretId)!;
+    // Cada linha leva o "cartão" do jogador chutado (o site não tem a lista com os atributos).
     const rows = (s: number) =>
-      g.guesses[s].map((id) => ({ id, cells: compararPalpite(playerById.get(id)!, secret, g.today) }));
+      g.guesses[s].map((id) => ({ id, player: playerCard(playerById.get(id)!, g.today), cells: compararPalpite(playerById.get(id)!, secret, g.today) }));
     return {
       today: g.today,
       max: MAX_PALPITES,
@@ -105,7 +109,7 @@ export const jogadorRules: LiveRules<JogadorGame> = {
         // As pistas do oponente só aparecem no fim.
         ...(finished ? { guesses: rows(other) } : {}),
       },
-      ...(finished ? { secretId: g.secretId } : {}),
+      ...(finished ? { secretId: g.secretId, secret: playerCard(secret, g.today) } : {}),
     };
   },
 
