@@ -34,3 +34,19 @@ export function shareText(rec: GameRecord, categoryName?: string): string {
     SITE_URL,
   ].join('\n');
 }
+
+/** Card do modo "Jogador do dia": tentativas e grade de quadradinhos — nunca o nome do jogador. */
+export function shareJogadorText(opts: {
+  mode: 'diaria' | 'livre';
+  key: string;
+  won: boolean;
+  guesses: number;
+  max: number;
+  grid: string;
+}): string {
+  const title =
+    opts.mode === 'diaria'
+      ? `Trivia VLR · Jogador do dia #${dailyNumber(opts.key)} · ${formatDateBR(opts.key)}`
+      : 'Trivia VLR · Jogador do dia (modo livre)';
+  return [title, `🎯 ${opts.won ? opts.guesses : 'X'}/${opts.max}`, opts.grid, `${SITE_URL}#/jogador`].join('\n');
+}

@@ -13,6 +13,9 @@ com **30 segundos** cada. Qualquer resposta válida pontua, mas **quanto mais ra
 
 ## Recursos
 
+- **Jogador do dia** (`#/jogador`): modo estilo Wordle — adivinhe o pro player secreto do VCT em até 8 palpites,
+  com pistas de time, região, país, função, agente, idade e ano de estreia. Tem modo livre, sequência e card de
+  compartilhamento em emojis. Os dados ficam em `src/data/players.ts` (com a data de corte no topo do arquivo).
 - **Partida diária** igual para todo mundo (definida pela data em `America/Sao_Paulo`).
 - **Modo ilimitado** e **jogar por categoria** (9 categorias).
 - **Arquivo** das diárias anteriores, com proteção contra spoiler (respostas só depois de jogar ou confirmando).
@@ -44,10 +47,12 @@ src/
     types.ts              # schema dos dados (comentado)
     index.ts              # carrega automaticamente categories/*.json
     categories/*.json     # UMA categoria por arquivo — é aqui que se edita conteúdo
+    players.ts            # pro players do modo "Jogador do dia" (times, países, agentes)
   game/
     match.ts              # normalização, typo (Damerau-Levenshtein), aliases, "Você quis dizer"
     scoring.ts            # faixas de raridade e pontuação
     daily.ts              # seleção determinística da diária, fuso America/Sao_Paulo, arquivo
+    jogador.ts            # regras do modo "Jogador do dia" (comparação de atributos, jogador do dia, busca)
     storage.ts            # localStorage: partidas, estatísticas, sequências
     share.ts              # texto de compartilhamento sem spoiler
   ui/                     # telas (TypeScript puro, sem framework)

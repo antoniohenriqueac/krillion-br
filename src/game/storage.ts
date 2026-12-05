@@ -53,12 +53,47 @@ export interface Store {
   /** Datas do arquivo cujas respostas o jogador escolheu revelar. */
   revealed: string[];
   inProgress: InProgress | null;
+  /** Modo "Jogador do dia" (estado separado da trivia). */
+  jogador: JogadorState;
+}
+
+/** Partida terminada do modo "Jogador do dia". */
+export interface JogadorRecord {
+  /** Data da diária (AAAA-MM-DD). */
+  key: string;
+  secretId: string;
+  /** IDs dos jogadores chutados, em ordem. */
+  guesses: string[];
+  won: boolean;
+  finishedAt: number;
+}
+
+/** Partida em andamento: guardamos o secreto para ela não mudar se a lista for atualizada. */
+export interface JogadorAndamento {
+  key: string;
+  secretId: string;
+  guesses: string[];
+  /** Preenchido quando a partida termina (só usado no modo livre). */
+  won?: boolean;
+}
+
+export interface JogadorState {
+  /** Diárias terminadas, por data. */
+  dailies: Record<string, JogadorRecord>;
+  daily: JogadorAndamento | null;
+  livre: JogadorAndamento | null;
+  livrePlayed: number;
+  livreWon: number;
+}
+
+export function emptyJogador(): JogadorState {
+  return { dailies: {}, daily: null, livre: null, livrePlayed: 0, livreWon: 0 };
 }
 
 const KEY = 'krillion-br:v1';
 
 export function emptyStore(): Store {
-  return { version: 1, dailies: {}, archive: {}, extras: [], recent: [], revealed: [], inProgress: null };
+  return { version: 1, dailies: {}, archive: {}, extras: [], recent: [], revealed: [], inProgress: null, jogador: emptyJogador() };
 }
 
 export function loadStore(storage: Pick<Storage, 'getItem'> | null = safeStorage()): Store {
@@ -67,7 +102,7 @@ export function loadStore(storage: Pick<Storage, 'getItem'> | null = safeStorage
     if (!raw) return emptyStore();
     const parsed = JSON.parse(raw) as Partial<Store>;
     if (parsed.version !== 1) return emptyStore();
-    return { ...emptyStore(), ...parsed } as Store;
+    return { ...emptyStore(), ...parsed, jogador: { ...emptyJogador(), ...(parsed.jogador ?? {}) } } as Store;
   } catch {
     return emptyStore();
   }
@@ -150,4 +185,44 @@ export function computeStats(store: Store, todayKey: string): Stats {
     legendaries: results.filter((r) => r.answerId && r.rarity !== null && tierFor(r.rarity).id === 'lendaria').length,
     histogram,
   };
+}
+
+export interface JogadorStats {
+  played: number;
+  won: number;
+  /** Vitórias em dias seguidos (derrota ou dia pulado zera). */
+  currentStreak: number;
+  bestStreak: number;
+  /** distribution[i] = vitórias com i+1 palpites. */
+  distribution: number[];
+}
+
+export function computeJogadorStats(state: JogadorState, todayKey: string, maxGuesses: number): JogadorStats {
+  const keys = Object.keys(state.dailies).sort();
+  const wonOn = (k: string) => state.dailies[k]?.won === true;
+
+  let currentStreak = 0;
+  let cursor = state.dailies[todayKey] ? todayKey : addDays(todayKey, -1);
+  while (wonOn(cursor)) {
+    currentStreak++;
+    cursor = addDays(cursor, -1);
+  }
+
+  let bestStreak = 0;
+  let run = 0;
+  let prev: string | null = null;
+  const distribution = new Array(maxGuesses).fill(0);
+  for (const k of keys) {
+    const rec = state.dailies[k];
+    if (rec.won) {
+      run = prev && addDays(prev, 1) === k ? run + 1 : 1;
+      bestStreak = Math.max(bestStreak, run);
+      prev = k;
+      distribution[Math.min(maxGuesses, rec.guesses.length) - 1]++;
+    } else {
+      run = 0;
+      prev = null;
+    }
+  }
+  return { played: keys.length, won: keys.filter(wonOn).length, currentStreak, bestStreak, distribution };
 }

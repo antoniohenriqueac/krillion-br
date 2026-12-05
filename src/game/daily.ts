@@ -31,6 +31,12 @@ export function dateKeyInSaoPaulo(now: Date = new Date()): string {
   return `${get('year')}-${get('month')}-${get('day')}`;
 }
 
+/** Milissegundos até a próxima meia-noite em America/Sao_Paulo (UTC−3, sem horário de verão desde 2019). */
+export function msUntilNextDaily(now: Date = new Date()): number {
+  const [y, m, d] = dateKeyInSaoPaulo(now).split('-').map(Number);
+  return Math.max(0, Date.UTC(y, m - 1, d + 1, 3) - now.getTime());
+}
+
 /** Hash de 53 bits (cyrb53) — rápido, estável entre navegadores. */
 export function hashString(str: string, seed = 0): number {
   let h1 = 0xdeadbeef ^ seed;

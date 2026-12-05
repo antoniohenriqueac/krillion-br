@@ -79,3 +79,17 @@ export function reportLink(prompt: PromptWithCategory, guesses: string[]): strin
   return `<p class="report">Achou que sua resposta devia valer?
     <a href="${esc(url)}" target="_blank" rel="noopener">Avise aqui</a> — a lista é atualizada.</p>`;
 }
+
+/** Compartilha pelo menu nativo (celular) ou copia para a área de transferência, avisando em `status`. */
+export async function shareOrCopy(text: string, status: HTMLElement): Promise<void> {
+  try {
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+      await navigator.share({ text });
+      return;
+    }
+    await navigator.clipboard.writeText(text);
+    status.textContent = 'Copiado! Cole onde quiser.';
+  } catch {
+    status.textContent = 'Não deu para copiar automaticamente — selecione o texto acima.';
+  }
+}
