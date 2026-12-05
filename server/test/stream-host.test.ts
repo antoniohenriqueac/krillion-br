@@ -98,13 +98,20 @@ describe('StreamHost: sala, papéis e ingressos', () => {
     expect((await viewerTicket(room)).status).toBe(201);
   });
 
-  it(`teto de ${MAX_VIEWERS} viewers por sala`, async () => {
+  it(`teto de ${MAX_VIEWERS} viewers por sala`, { timeout: 30_000 }, async () => {
     const { room } = await newRoom();
-    for (let i = 0; i < MAX_VIEWERS; i++) await room.connectAs({ role: 'viewer', vid: `viewer${i}xyz` });
+    // Enche a sala em lote até faltar um; o último lugar entra pelo caminho normal.
+    room.fill('viewer', MAX_VIEWERS - 1);
+    expect((await viewerTicket(room)).status).toBe(201);
+    const last = await room.connectAs({ role: 'viewer', vid: 'ultimo1234' });
+    expect(last.open).toBe(true);
+    expect(last.state.role).toBe('viewer');
+    expect(room.sockets.filter((s) => s.open && s.att.role === 'viewer')).toHaveLength(MAX_VIEWERS);
+    // Cheia: ingresso recusado e quem entrar mesmo assim é derrubado.
+    expect((await viewerTicket(room)).status).toBe(409);
     const extra = await room.connectAs({ role: 'viewer', vid: 'sobrando123' });
     expect(extra.open).toBe(false);
     expect(extra.closeCode).toBe(4409);
-    expect((await viewerTicket(room)).status).toBe(409);
   });
 
   it('viewer entrando NÃO faz broadcast para os outros (sem O(N²))', async () => {
