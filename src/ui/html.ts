@@ -93,3 +93,39 @@ export async function shareOrCopy(text: string, status: HTMLElement): Promise<vo
     status.textContent = 'Não deu para copiar automaticamente — selecione o texto acima.';
   }
 }
+
+/**
+ * Linha "só o link": o endereço num campo de leitura (toque seleciona tudo) e um botão
+ * "Copiar link" — para quem quer colar só o link, sem a mensagem do convite.
+ * Ligue com `wireCopyLink(root)`.
+ */
+export function copyLinkRow(url: string, label = 'Link do convite'): string {
+  return `<div class="copy-link" data-copy-link>
+    <input class="copy-link-url" type="text" readonly value="${esc(url)}" aria-label="${esc(label)}" spellcheck="false" />
+    <button class="btn small" type="button" data-act="copy-link">Copiar link</button>
+  </div>`;
+}
+
+/** Liga todas as linhas de `copyLinkRow` dentro de `root`. `status` recebe o aviso (opcional). */
+export function wireCopyLink(root: HTMLElement, status?: HTMLElement | null) {
+  root.querySelectorAll<HTMLElement>('[data-copy-link]').forEach((row) => {
+    const input = row.querySelector<HTMLInputElement>('input')!;
+    const btn = row.querySelector<HTMLButtonElement>('[data-act="copy-link"]')!;
+    input.addEventListener('focus', () => input.select());
+    btn.addEventListener('click', async () => {
+      const say = (msg: string) => {
+        if (status) status.textContent = msg;
+      };
+      try {
+        await navigator.clipboard.writeText(input.value);
+        btn.textContent = 'Link copiado ✓';
+        say('Link copiado! Cole onde quiser.');
+        window.setTimeout(() => (btn.textContent = 'Copiar link'), 2500);
+      } catch {
+        input.focus();
+        input.select();
+        say('Não deu para copiar automaticamente — o link está selecionado, é só copiar.');
+      }
+    });
+  });
+}

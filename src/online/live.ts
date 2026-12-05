@@ -8,6 +8,8 @@ import { API_URL, api, getAccount, onlineEnabled, type Period } from './api';
  *   recarregar a página, fechar a aba ou trocar de rede volta para a mesma sala.
  * - O WebSocket reconecta sozinho (com espera crescente) e manda "ping" a cada 10 s;
  *   o servidor responde "pong" sem acordar a sala (Hibernation API).
+ * - Sala "por link" (`kind: 'link'`): mesma sala e mesmo WebSocket, mas cada um joga
+ *   quando puder (prazo de 7 dias) e o resultado sai quando o segundo termina.
  */
 
 export type LiveMode = 'trivia' | 'jogador' | 'top5';
@@ -23,6 +25,11 @@ export const isRoomCode = (s: string) => ROOM_CODE.test(s);
 
 export const liveEnabled = onlineEnabled;
 
+/** 'live' = ao vivo (largada juntos); 'link' = cada um joga quando puder. */
+export type RoomKind = 'live' | 'link';
+/** Prazo do desafio por link (igual ao do servidor). */
+export const LINK_DAYS = 7;
+
 // ------------------------------------------------------------------ ingressos
 
 const TICKETS_KEY = 'triviavlr:salas';
@@ -34,6 +41,16 @@ function readTickets(): Tickets {
   } catch {
     return {};
   }
+}
+
+/** Salas desta conta neste navegador, da mais recente para a mais antiga (para "Meus desafios"). */
+export function myRoomCodes(): string[] {
+  const acc = getAccount();
+  if (!acc) return [];
+  const all = readTickets();
+  return Object.keys(all)
+    .filter((k) => all[k].playerId === acc.playerId && ROOM_CODE.test(k))
+    .sort((a, b) => all[b].at - all[a].at);
 }
 
 /** Ingresso salvo para a sala — só vale para a mesma conta. */
@@ -48,8 +65,8 @@ export function saveTicket(code: string, ticket: string, now = Date.now()) {
   if (!acc) return;
   const all = readTickets();
   all[code] = { ticket, playerId: acc.playerId, at: now };
-  // Guarda só as 20 salas mais recentes (salas expiram em 2 h sem uso).
-  for (const k of Object.keys(all).sort((a, b) => all[b].at - all[a].at).slice(20)) delete all[k];
+  // Guarda só as 30 salas mais recentes (ao vivo expira em 2 h; por link, em 7 dias).
+  for (const k of Object.keys(all).sort((a, b) => all[b].at - all[a].at).slice(30)) delete all[k];
   try {
     localStorage.setItem(TICKETS_KEY, JSON.stringify(all));
   } catch {
@@ -62,18 +79,24 @@ export function saveTicket(code: string, ticket: string, now = Date.now()) {
 export interface RoomTicket {
   code: string;
   mode: LiveMode;
+  kind: RoomKind;
   seat: number;
   ticket: string;
 }
 export interface RoomInfo {
   code: string;
   mode: LiveMode;
+  kind: RoomKind;
   phase: Phase;
   players: string[];
+  /** Só por link: quem já jogou, quem ganhou e o prazo (null depois do resultado). */
+  played?: boolean[];
+  winner?: number | null;
+  expiresAt?: number | null;
 }
 
-export async function createRoom(mode: LiveMode) {
-  const r = await api<RoomTicket>('/api/live/rooms', { method: 'POST', body: { mode } });
+export async function createRoom(mode: LiveMode, kind: RoomKind = 'live') {
+  const r = await api<RoomTicket>('/api/live/rooms', { method: 'POST', body: { mode, kind } });
   if (r.ok) saveTicket(r.data.code, r.data.ticket);
   return r;
 }
@@ -138,6 +161,19 @@ export interface RoomView<G = unknown> {
   game: G | null;
   result: { startedAt: number; endedAt: number; winner: number | null; reason: string; outcomes: LiveOutcome[] } | null;
   rematch: number[];
+  kind: RoomKind;
+  /** Só por link: prazo e a situação de cada um (o oponente sem spoiler). */
+  link?: { expiresAt: number; me: SoloView; opp: SoloView | null };
+}
+
+export type SoloStatus = 'pending' | 'countdown' | 'playing' | 'done';
+export interface SoloView {
+  status: SoloStatus;
+  score?: number;
+  attempts?: number;
+  solved?: boolean;
+  timeMs?: number;
+  forfeited?: boolean;
 }
 
 export interface TriviaSide {
@@ -338,6 +374,35 @@ export function liveInviteText(nick: string, mode: LiveMode, url: string): strin
   return [`⚔️ ${nick || 'Alguém'} te chamou para um 1x1 AO VIVO de ${LIVE_MODE_LABEL[mode]} no Trivia VLR!`, 'Entra na sala:', url].join('\n');
 }
 
+/** Convite do desafio por link. `score` = como quem convida foi (se já jogou), para provocar. */
+export function linkInviteText(nick: string, mode: LiveMode, url: string, score?: string): string {
+  return [
+    `⏳ ${nick || 'Alguém'} te desafiou no 1x1 de ${LIVE_MODE_LABEL[mode]} do Trivia VLR!`,
+    score ? `Meu resultado: ${score}. Consegue me passar?` : 'Mesmo desafio para os dois — jogue quando puder.',
+    `Vale por ${LINK_DAYS} dias:`,
+    url,
+  ].join('\n');
+}
+
+/** Como alguém foi num jogo solo do desafio por link (texto curto, sem spoiler). */
+export function soloScoreText(mode: LiveMode, s: SoloView): string {
+  if (s.status !== 'done') return '';
+  if (s.forfeited) return 'desistiu';
+  if (mode === 'trivia') return `${(s.score ?? 0).toLocaleString('pt-BR')} pts`;
+  const unit = mode === 'jogador' ? 'palpite' : 'tentativa';
+  if (!s.solved) return mode === 'top5' ? `não acertou (${s.score ?? 0}/5 no lugar)` : 'não acertou';
+  return `acertou em ${s.attempts} ${unit}${s.attempts === 1 ? '' : 's'}`;
+}
+
+/** "6 dias", "5 h", "40 min" até o prazo. */
+export function fmtLeft(ms: number): string {
+  if (ms <= 0) return 'expirou';
+  const h = Math.floor(ms / 3_600_000);
+  if (h >= 48) return `${Math.floor(h / 24)} dias`;
+  if (h >= 1) return `${h} h`;
+  return `${Math.max(1, Math.ceil(ms / 60_000))} min`;
+}
+
 /** "1:05" */
 export function fmtClock(ms: number): string {
   const s = Math.max(0, Math.ceil(ms / 1000));
@@ -359,6 +424,8 @@ export function reasonText(reason: string, mode: LiveMode, winnerName: string | 
       return `${loserName ?? 'O oponente'} saiu da partida (ficou mais de 45 s fora) — abandono conta como derrota.`;
     case 'abandono_duplo':
       return 'Os dois saíram da partida — derrota para ambos.';
+    case 'desistencia_dupla':
+      return 'Os dois desistiram — derrota para ambos.';
     case 'desistencia':
       return `${loserName ?? 'O oponente'} desistiu.`;
     case 'pontos':

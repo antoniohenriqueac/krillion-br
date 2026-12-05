@@ -10,7 +10,7 @@ import { checkJogador, checkTop5 } from './core/puzzles';
 import { leaderboardView } from './core/ranking';
 import { duelBoardView } from './core/duels';
 import { buildPublicStats, statsRanges, type PublicStats } from './core/stats';
-import { LIVE_MODE_NAMES, LIVE_RESULT_MODE, isLiveMode, type LiveMode } from './live/engine';
+import { LIVE_MODE_NAMES, LIVE_RESULT_MODE, isLiveMode, isRoomKind, type LiveMode } from './live/engine';
 import { isRoomCode } from './live/host';
 import {
   MIN_SAMPLE,
@@ -394,16 +394,21 @@ export function createApp(opts: AppOptions = {}) {
     return next();
   });
 
-  /** Cria uma sala (quem cria já fica sentado). Devolve o código e o ingresso do assento. */
+  /**
+   * Cria uma sala (quem cria já fica sentado). Devolve o código e o ingresso do assento.
+   * `kind`: 'live' (padrão, ao vivo) ou 'link' (cada um joga quando puder, prazo de 7 dias).
+   */
   app.post('/api/live/rooms', async (c) => {
     const player = c.get('player');
     if (!player) return err(c, 401, 'crie um apelido antes de desafiar alguém');
     if (!(await writeLimit(c, 'live', 30, 3600))) return err(c, 429, 'muitas salas criadas deste IP, tente mais tarde');
-    const body = (await c.req.json().catch(() => null)) as { mode?: unknown } | null;
+    const body = (await c.req.json().catch(() => null)) as { mode?: unknown; kind?: unknown } | null;
     if (!isLiveMode(body?.mode)) return err(c, 400, 'modo inválido (trivia, jogador ou top5)');
+    const kind = body.kind ?? 'live';
+    if (!isRoomKind(kind)) return err(c, 400, 'tipo inválido (live ou link)');
     for (let attempt = 0; attempt < 5; attempt++) {
       const code = newRoomCode();
-      const r = await roomCall(c, code, 'init', { code, mode: body.mode, player: { playerId: player.id, nickname: player.nickname } });
+      const r = await roomCall(c, code, 'init', { code, mode: body.mode, kind, player: { playerId: player.id, nickname: player.nickname } });
       if (r.status !== 409) return relay(c, r);
     }
     return err(c, 409, 'não deu para criar a sala, tente de novo');

@@ -4,7 +4,11 @@ import { insertLiveResults } from '../db';
 import {
   LIVE_RESULT_MODE,
   isExpired,
+  isLink,
   isLiveMode,
+  isRoomKind,
+  linkDeadline,
+  startSolo,
   join,
   move,
   forfeit,
@@ -101,7 +105,8 @@ export class RoomHost {
     await this.persistResult(s);
     await this.p.save(s);
     // Durante a partida, acorda também a cada LIVENESS_MS para notar conexões mortas.
-    const live = s.phase === 'ready' || s.phase === 'playing' ? this.p.now() + LIVENESS_MS : Infinity;
+    // (Desafio por link não tem abandono por conexão: não precisa.)
+    const live = !isLink(s) && (s.phase === 'ready' || s.phase === 'playing') ? this.p.now() + LIVENESS_MS : Infinity;
     await this.p.setAlarm(Math.min(nextWake(s, this.rules), live));
     this.broadcast(s);
   }
@@ -145,7 +150,15 @@ export class RoomHost {
             score: o.score,
             attempts: o.attempts,
             timeMs: o.timeMs,
-            data: { seat: i, matchNo: s.matchNo, startedAt: r.startedAt, endedAt: r.endedAt, winner: r.winner, game: r.summary },
+            data: {
+              kind: s.kind ?? 'live',
+              seat: i,
+              matchNo: s.matchNo,
+              startedAt: r.startedAt,
+              endedAt: r.endedAt,
+              winner: r.winner,
+              game: r.summary,
+            },
             now: r.endedAt,
           };
         }),
@@ -162,20 +175,33 @@ export class RoomHost {
     const url = new URL(req.url);
     const now = this.p.now();
     if (req.method === 'POST' && url.pathname === '/init') {
-      const body = (await req.json().catch(() => null)) as { code?: string; mode?: string; player?: PlayerRef } | null;
+      const body = (await req.json().catch(() => null)) as { code?: string; mode?: string; kind?: string; player?: PlayerRef } | null;
       if (!body?.player || !body.code || !isRoomCode(body.code) || !isLiveMode(body.mode)) return json({ error: 'pedido inválido' }, 400);
+      const kind = body.kind ?? 'live';
+      if (!isRoomKind(kind)) return json({ error: 'pedido inválido' }, 400);
       const existing = await this.room();
       if (existing && !isExpired(existing, now)) return json({ error: 'código em uso' }, 409);
       const ticket = newTicket();
-      const s = newRoom(body.code, body.mode, { ...body.player, ticketHash: await sha256(ticket) }, now);
+      const s = newRoom(body.code, body.mode, { ...body.player, ticketHash: await sha256(ticket) }, now, kind);
       this.state = s;
       await this.commit(s);
-      return json({ code: s.code, mode: s.mode, seat: 0, ticket }, 201);
+      return json({ code: s.code, mode: s.mode, kind, seat: 0, ticket }, 201);
     }
     const s = await this.room();
     if (!s || isExpired(s, now)) return json({ error: 'sala não encontrada ou expirada' }, 404);
     if (req.method === 'GET' && url.pathname === '/info') {
-      return json({ code: s.code, mode: s.mode, phase: s.phase, players: s.seats.map((p) => p.nickname) });
+      tick(s, now, this.rules);
+      return json({
+        code: s.code,
+        mode: s.mode,
+        kind: s.kind ?? 'live',
+        phase: s.phase,
+        players: s.seats.map((p) => p.nickname),
+        // Desafio por link: quem já jogou e quem ganhou (sem placar nem respostas), para a lista "Meus desafios".
+        ...(isLink(s)
+          ? { played: s.solo!.map((p) => p.status === 'done'), winner: s.result?.winner ?? null, expiresAt: s.phase === 'finished' ? null : linkDeadline(s) }
+          : {}),
+      });
     }
     if (req.method === 'POST' && url.pathname === '/join') {
       const body = (await req.json().catch(() => null)) as { player?: PlayerRef } | null;
@@ -184,7 +210,7 @@ export class RoomHost {
       const r = join(s, { ...body.player, ticketHash: await sha256(ticket) }, now);
       if (!r.ok) return json({ error: r.error }, r.status);
       await this.commit(s);
-      return json({ code: s.code, mode: s.mode, seat: r.seat, ticket }, r.rejoined ? 200 : 201);
+      return json({ code: s.code, mode: s.mode, kind: s.kind ?? 'live', seat: r.seat, ticket }, r.rejoined ? 200 : 201);
     }
     return json({ error: 'rota não encontrada' }, 404);
   }
@@ -234,6 +260,9 @@ export class RoomHost {
       case 'ready':
         tick(s, now, this.rules);
         r = setReady(s, seat, msg.ready !== false, now, this.rules);
+        break;
+      case 'start':
+        r = startSolo(s, seat, now, this.rules);
         break;
       case 'move':
         r = move(s, seat, (msg.m ?? {}) as Record<string, unknown>, now, this.rules);

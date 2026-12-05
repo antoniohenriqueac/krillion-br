@@ -21,7 +21,7 @@ export interface GameMode {
   badge?: string;
   /** Matiz (0–360) do destaque do card. */
   hue: number;
-  /** Modo do 1x1 ao vivo deste jogo (botão "Desafiar 1x1" no card). */
+  /** Modo do 1x1 deste jogo (botões "Ao vivo" e "Por link" no card). */
   live?: 'trivia' | 'jogador' | 'top5';
   /** Situação de hoje, ex.: "Hoje: 4/8" ou "Diária #5 disponível". */
   status: (store: Store, today: string) => string;
@@ -101,7 +101,9 @@ export function modesMenu(store: Store, today: string): string {
       <span class="mode-go" aria-hidden="true">→</span>
     </a>${
       live && m.live
-        ? `<a class="mode-duel" href="#/1x1/novo/${m.live}" aria-label="Desafiar alguém no 1x1 ao vivo de ${esc(m.name)}">⚔️ Desafiar 1x1</a>`
+        ? `<div class="mode-duels"><span class="mode-duels-label">Desafiar 1x1</span>
+            <a class="mode-duel" href="#/1x1/novo/${m.live}" aria-label="Desafiar alguém no 1x1 ao vivo de ${esc(m.name)}">⚔️ Ao vivo</a>
+            <a class="mode-duel" href="#/1x1/novo/${m.live}/link" aria-label="Desafiar alguém por link no ${esc(m.name)} (cada um joga quando puder)">⏳ Por link</a></div>`
         : ''
     }</div>`,
   ).join('');

@@ -458,17 +458,28 @@ main { flex: 1; width: 100%; max-width: 960px; margin: 0 auto; padding: 24px 16p
 .mode-status { color: hsl(var(--hue) 90% 76%); font-size: 0.8rem; font-weight: 700; margin-top: 2px; }
 .mode-go { color: var(--faint); transition: transform 0.18s, color 0.18s; }
 .mode:hover .mode-go { transform: translateX(3px); color: var(--text); }
-/* Card do hub com o atalho "Desafiar 1x1" embaixo (dois links irmãos, nada aninhado). */
+/* Card do hub com os atalhos do 1x1 embaixo ("Ao vivo" | "Por link"; links irmãos, nada aninhado). */
 .mode-wrap { display: flex; flex-direction: column; min-width: 0; }
 .mode-wrap .mode { flex: 1; }
-.mode-wrap:has(.mode-duel) .mode { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.mode-wrap:has(.mode-duels) .mode { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.mode-duels {
+  display: flex; align-items: stretch; border: 1px solid hsl(var(--hue) 85% 65% / 0.3); border-top: 0;
+  border-radius: 0 0 var(--r) var(--r); background: hsl(var(--hue) 85% 60% / 0.06); overflow: hidden;
+}
+.mode-duels-label {
+  display: flex; align-items: center; padding: 0 12px 0 18px; color: var(--muted); font-size: 0.78rem; font-weight: 600; white-space: nowrap;
+}
 .mode-duel {
-  display: block; padding: 9px 18px; text-align: center; font-weight: 700; font-size: 0.86rem; text-decoration: none;
-  color: hsl(var(--hue) 90% 78%); background: hsl(var(--hue) 85% 60% / 0.08);
-  border: 1px solid hsl(var(--hue) 85% 65% / 0.3); border-top: 0; border-radius: 0 0 var(--r) var(--r);
+  flex: 1; display: flex; align-items: center; justify-content: center; min-height: 40px; padding: 8px 10px;
+  font-weight: 700; font-size: 0.86rem; text-decoration: none; white-space: nowrap;
+  color: hsl(var(--hue) 90% 78%); border-left: 1px solid hsl(var(--hue) 85% 65% / 0.22);
   transition: background-color 0.15s, color 0.15s;
 }
 .mode-duel:hover { color: #fff; background: hsl(var(--hue) 85% 60% / 0.2); }
+@media (max-width: 420px) {
+  .mode-duels-label { display: none; }
+  .mode-duel:first-of-type { border-left: 0; }
+}
 
 /* ---------- jogador do dia ---------- */
 .jd { --jd-certo: #2f9e5f; --jd-parcial: #c9982a; --jd-errado: #2a303d; max-width: 860px; margin-left: auto; margin-right: auto; }
@@ -919,4 +930,41 @@ main { flex: 1; width: 100%; max-width: 960px; margin: 0 auto; padding: 24px 16p
 @media (max-width: 520px) {
   .ch-axis { font-size: 22px; }
   .ch-val { font-size: 24px; }
+}
+
+/* ---------- "só o link" nos convites ---------- */
+.copy-link { display: flex; gap: 8px; align-items: center; margin: 10px 0 6px; }
+.copy-link-url {
+  flex: 1; min-width: 0; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line-strong);
+  background: var(--surface); color: var(--text); font: inherit; font-size: 14px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  text-overflow: ellipsis;
+}
+.copy-link-url:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.copy-link .btn { flex: none; }
+
+/* ---------- 1x1 por link ---------- */
+.live-cta-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.live-kinds { margin: 4px 0 18px; padding-left: 18px; color: var(--muted); line-height: 1.5; }
+.live-kinds b { color: var(--text); }
+.live-kinds li + li { margin-top: 4px; }
+.mode-static { cursor: default; }
+.mode-static:hover { transform: none; }
+.live-h { font-size: 1.05rem; margin: 22px 0 4px; }
+.live-mine-h { font-size: 1.05rem; margin: 22px 0 10px; }
+.live-mine-list { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 8px; }
+.live-mine {
+  display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 12px; text-decoration: none; color: var(--text);
+  border: 1px solid var(--line); background: var(--surface); transition: border-color 0.15s, background 0.15s;
+}
+.live-mine:hover { border-color: var(--line-strong); background: var(--surface-2); }
+.live-mine.turn { border-color: rgba(255, 122, 134, 0.5); background: rgba(255, 77, 94, 0.08); }
+.live-mine.done { opacity: 0.8; }
+.live-mine-emoji { font-size: 1.2rem; }
+.live-mine-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; font-size: 0.92rem; }
+.live-mine-kind { color: var(--faint); font-size: 0.78rem; }
+.live-mine-st { flex: none; max-width: 45%; text-align: right; font-size: 0.82rem; font-weight: 700; color: var(--muted); }
+.live-mine.turn .live-mine-st { color: var(--accent-2); }
+@media (max-width: 520px) {
+  .live-mine { flex-wrap: wrap; }
+  .live-mine-st { max-width: none; width: 100%; text-align: left; padding-left: 32px; }
 }

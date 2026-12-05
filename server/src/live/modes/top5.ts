@@ -28,9 +28,10 @@ export interface Top5Game {
   doneAt: (number | null)[];
 }
 
-export function liveTop5Round(seed: string, now: number): string {
+export function liveTop5Round(seed: string, now: number, horizonDays = 1): string {
   const today = todayBRT(new Date(now));
-  const blocked = new Set([-1, 0, 1].map((d) => top5DoDia(addDays(today, d)).id));
+  const days = Array.from({ length: horizonDays + 2 }, (_, i) => i - 1);
+  const blocked = new Set(days.map((d) => top5DoDia(addDays(today, d)).id));
   const pool = top5Rounds.filter((r) => !blocked.has(r.id)).sort((a, b) => a.id.localeCompare(b.id));
   return pool[hashString(`1x1-top5|${seed}`) % pool.length].id;
 }
@@ -53,8 +54,8 @@ export const top5Rules: LiveRules<Top5Game> = {
   mode: 'top5',
   maxMs: MAX_MS,
 
-  create({ seed, startsAt, seats }) {
-    const roundId = liveTop5Round(seed, startsAt);
+  create({ seed, startsAt, seats, pickAt, horizonDays }) {
+    const roundId = liveTop5Round(seed, pickAt ?? startsAt, horizonDays);
     return {
       roundId,
       initial: ordemInicial(roundId, `1x1|${seed}`),
@@ -79,6 +80,13 @@ export const top5Rules: LiveRules<Top5Game> = {
   tick: () => false,
   wake: () => null,
   isOver: (g) => g.doneAt.every((d) => d !== null),
+
+  combine: (games, base) => ({
+    ...games[base]!,
+    // Sempre dois assentos (o oponente pode nem ter entrado ainda).
+    guesses: [0, 1].map((i) => games[i]?.guesses[0] ?? []),
+    doneAt: [0, 1].map((i) => games[i]?.doneAt[0] ?? null),
+  }),
 
   outcome(g, seat, now) {
     const won = solved(g.guesses[seat]);
