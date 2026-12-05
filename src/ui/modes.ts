@@ -5,6 +5,7 @@ import { RODADAS_DIARIA } from '../game/maiormenor';
 import { formatPoints } from '../game/scoring';
 import type { Store } from '../game/storage';
 import { esc } from './html';
+import { onlineEnabled } from '../online/api';
 
 /**
  * Cards dos jogos no hub (tela inicial). Para plugar um jogo novo, adicione um
@@ -20,6 +21,8 @@ export interface GameMode {
   badge?: string;
   /** Matiz (0–360) do destaque do card. */
   hue: number;
+  /** Modo do 1x1 ao vivo deste jogo (botão "Desafiar 1x1" no card). */
+  live?: 'trivia' | 'jogador' | 'top5';
   /** Situação de hoje, ex.: "Hoje: 4/8" ou "Diária #5 disponível". */
   status: (store: Store, today: string) => string;
 }
@@ -32,6 +35,7 @@ export const MODES: GameMode[] = [
     name: 'Trivia',
     desc: 'Respostas raras valem mais. Diária, modo ilimitado, categorias e desafio 1x1.',
     hue: 352,
+    live: 'trivia',
     status: (store, today) => {
       const rec = store.dailies[today];
       return rec ? `Hoje: ${formatPoints(rec.score)} pts ✓` : `Diária #${dailyNumber(today)} disponível`;
@@ -44,6 +48,7 @@ export const MODES: GameMode[] = [
     name: 'Jogador do dia',
     desc: `Adivinhe o pro player secreto do VCT em até ${MAX_PALPITES} palpites.`,
     hue: 205,
+    live: 'jogador',
     status: (store, today) => {
       const rec = store.jogador.dailies[today];
       if (rec) return `Hoje: ${rec.won ? rec.guesses.length : 'X'}/${MAX_PALPITES} ${rec.won ? '✓' : ''}`.trim();
@@ -58,6 +63,7 @@ export const MODES: GameMode[] = [
     name: 'Top 5',
     desc: `Coloque em ordem os 5 melhores de uma estatística do VCT em até ${MAX_TENTATIVAS} tentativas.`,
     hue: 42,
+    live: 'top5',
     status: (store, today) => {
       const rec = store.top5.dailies[today];
       if (rec) return `Hoje: ${rec.won ? rec.guesses.length : 'X'}/${MAX_TENTATIVAS} ${rec.won ? '✓' : ''}`.trim();
@@ -83,8 +89,9 @@ export const MODES: GameMode[] = [
 ];
 
 export function modesMenu(store: Store, today: string): string {
+  const live = onlineEnabled();
   const cards = MODES.map(
-    (m) => `<a class="mode" href="${esc(m.href)}" style="--hue:${m.hue}">
+    (m) => `<div class="mode-wrap" style="--hue:${m.hue}"><a class="mode" href="${esc(m.href)}">
       <span class="mode-emoji" aria-hidden="true">${m.emoji}</span>
       <span class="mode-body">
         <span class="mode-name">${esc(m.name)}${m.badge ? ` <span class="mode-badge">${esc(m.badge)}</span>` : ''}</span>
@@ -92,8 +99,11 @@ export function modesMenu(store: Store, today: string): string {
         <span class="mode-status">${esc(m.status(store, today))}</span>
       </span>
       <span class="mode-go" aria-hidden="true">→</span>
-    </a>`,
+    </a>${
+      live && m.live
+        ? `<a class="mode-duel" href="#/1x1/novo/${m.live}" aria-label="Desafiar alguém no 1x1 ao vivo de ${esc(m.name)}">⚔️ Desafiar 1x1</a>`
+        : ''
+    }</div>`,
   ).join('');
-  return `<nav class="modes" aria-label="Jogos">${cards}</nav>
-    <p class="fine modes-soon">Em breve: ranking e multiplayer.</p>`;
+  return `<nav class="modes" aria-label="Jogos">${cards}</nav>`;
 }

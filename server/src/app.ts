@@ -1,13 +1,17 @@
 import { Hono, type Context } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
 import { cors } from 'hono/cors';
-import type { D1Database } from '@cloudflare/workers-types';
+import type { D1Database, DurableObjectNamespace } from '@cloudflare/workers-types';
 import { serverPromptById, serverPrompts } from './catalog';
 import { acceptsSubmissions, isClosed, isDateKey, periodRange, todayBRT, type Period } from './core/dates';
 import { MODES, MODE_NAMES, isMode, type GameMode } from './core/modes';
 import { validateNickname, withSuffix } from './core/nickname';
 import { checkJogador, checkTop5 } from './core/puzzles';
 import { leaderboardView } from './core/ranking';
+import { duelBoardView } from './core/duels';
+import { buildPublicStats, statsRanges, type PublicStats } from './core/stats';
+import { LIVE_MODE_NAMES, LIVE_RESULT_MODE, isLiveMode, type LiveMode } from './live/engine';
+import { isRoomCode } from './live/host';
 import {
   MIN_SAMPLE,
   dailyPromptIds,
@@ -27,6 +31,11 @@ import {
   insertPlayer,
   insertResult,
   isUniqueViolation,
+  changeNickname,
+  nicknameChangedAt,
+  nicknameOwner,
+  publicStats,
+  duelStandings,
   liveTriviaScores,
   nicknameTaken,
   playerByTokenHash,
@@ -43,6 +52,8 @@ import { top5Rounds } from '../../src/data/top5';
 
 export interface Env {
   DB: D1Database;
+  /** Durable Objects das salas 1x1 ao vivo (uma por código). */
+  ROOMS?: DurableObjectNamespace;
   /** Origens extras permitidas no CORS, separadas por vírgula (opcional, em [vars]). */
   EXTRA_ORIGINS?: string;
 }
@@ -98,7 +109,13 @@ function memoryLimit(key: string, limit: number, windowMs: number, now: number):
 const boardCache = new Map<string, { at: number; value: Awaited<ReturnType<typeof standings>> }>();
 const BOARD_TTL_MS = 30_000;
 
-const err = (c: C, status: 400 | 401 | 403 | 404 | 409 | 422 | 429, error: string, extra: object = {}) =>
+/** Cache curto (por isolate) do contador público: no máximo uma consulta a cada 60 s. */
+let statsCache: { at: number; today: string; value: PublicStats } | null = null;
+export const STATS_TTL_MS = 60_000;
+/** Troca de apelido: no máximo uma a cada 24h por jogador. */
+export const NICK_CHANGE_MS = 24 * 3_600_000;
+
+const err = (c: C, status: 400 | 401 | 403 | 404 | 409 | 422 | 429 | 503, error: string, extra: object = {}) =>
   c.json({ error, ...extra }, status);
 
 export function createApp(opts: AppOptions = {}) {
@@ -109,7 +126,7 @@ export function createApp(opts: AppOptions = {}) {
     '/api/*',
     cors({
       origin: (origin, c) => (originAllowed(origin, c.env?.EXTRA_ORIGINS) ? origin : null),
-      allowMethods: ['GET', 'POST', 'OPTIONS'],
+      allowMethods: ['GET', 'POST', 'PATCH', 'OPTIONS'],
       allowHeaders: ['Authorization', 'Content-Type'],
       maxAge: 86400,
     }),
@@ -168,6 +185,54 @@ export function createApp(opts: AppOptions = {}) {
   app.get('/api/me', (c) => {
     const p = c.get('player');
     return p ? c.json({ playerId: p.id, nickname: p.nickname }) : err(c, 401, 'token ausente ou inválido');
+  });
+
+  /**
+   * Troca o apelido do jogador do token. Mesmas regras do POST /api/players (3–20 caracteres,
+   * palavrão, unicidade sem caixa/acento, rate limit por IP), sem sufixo automático: se o apelido
+   * é de outra pessoa, devolve 409. O id não muda, então pontos, histórico e 1x1 continuam.
+   */
+  app.patch('/api/me', async (c) => {
+    const player = c.get('player');
+    if (!player) return err(c, 401, 'token ausente ou inválido');
+    if (!(await writeLimit(c, 'nick', 10, 3600))) return err(c, 429, 'muitas tentativas deste IP, tente mais tarde');
+    const body = await c.req.json().catch(() => null);
+    const v = validateNickname((body as { nickname?: unknown } | null)?.nickname);
+    if (!v.ok) return err(c, 400, v.error);
+    if (v.nickname === player.nickname) return err(c, 400, 'esse já é o seu apelido');
+
+    const t = now().getTime();
+    const last = await nicknameChangedAt(c.env.DB, player.id);
+    const nextChangeAt = (at: number) => new Date(at + NICK_CHANGE_MS).toISOString();
+    if (last !== null && t - last < NICK_CHANGE_MS) {
+      return err(c, 429, 'você só pode trocar de apelido uma vez a cada 24 horas', { nextChangeAt: nextChangeAt(last) });
+    }
+    const owner = await nicknameOwner(c.env.DB, v.key);
+    if (owner && owner !== player.id) return err(c, 409, 'esse apelido já está em uso, tente outro');
+    try {
+      const ok = await changeNickname(c.env.DB, { playerId: player.id, nickname: v.nickname, key: v.key, now: t, notAfter: t - NICK_CHANGE_MS });
+      if (!ok) return err(c, 429, 'você só pode trocar de apelido uma vez a cada 24 horas');
+    } catch (e) {
+      if (isUniqueViolation(e)) return err(c, 409, 'esse apelido já está em uso, tente outro');
+      throw e;
+    }
+    boardCache.clear(); // o ranking mostra o nome novo na hora
+    return c.json({ playerId: player.id, nickname: v.nickname, nextChangeAt: nextChangeAt(t) });
+  });
+
+  // ---------------------------------------------------------------- números públicos
+
+  /** Contador público de crescimento: só agregados, sem dados pessoais. Cache de 60 s. */
+  app.get('/api/stats/public', async (c) => {
+    const t = now();
+    const today = todayBRT(t);
+    if (!statsCache || statsCache.today !== today || t.getTime() - statsCache.at >= STATS_TTL_MS) {
+      const { weekFrom, monthFrom } = statsRanges(today);
+      const raw = await publicStats(c.env.DB, today, weekFrom, monthFrom);
+      statsCache = { at: t.getTime(), today, value: buildPublicStats(raw, today, t) };
+    }
+    c.header('Cache-Control', 'public, max-age=60');
+    return c.json(statsCache.value);
   });
 
   // ---------------------------------------------------------------- envio das diárias
@@ -307,6 +372,84 @@ export function createApp(opts: AppOptions = {}) {
     });
   });
 
+  // ---------------------------------------------------------------- 1x1 ao vivo
+
+  /** Código da sala: 6 caracteres sem os ambíguos (0/O, 1/I/L). */
+  const ROOM_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  const newRoomCode = () => [...crypto.getRandomValues(new Uint8Array(6))].map((b) => ROOM_ALPHABET[b % ROOM_ALPHABET.length]).join('');
+  const roomStub = (c: C, code: string) => c.env.ROOMS!.get(c.env.ROOMS!.idFromName(code));
+  const roomCall = async (c: C, code: string, path: string, body?: unknown) => {
+    const res = await roomStub(c, code).fetch(`https://sala/${path}`, {
+      method: body === undefined ? 'GET' : 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
+    return { status: res.status, data: (await res.json().catch(() => ({}))) as Record<string, unknown> };
+  };
+  const relay = (c: C, r: { status: number; data: Record<string, unknown> }) =>
+    c.json(r.data, r.status as 200 | 201 | 400 | 404 | 409);
+
+  app.use('/api/live/*', async (c, next) => {
+    if (!c.env.ROOMS) return err(c, 503, '1x1 ao vivo indisponível agora');
+    return next();
+  });
+
+  /** Cria uma sala (quem cria já fica sentado). Devolve o código e o ingresso do assento. */
+  app.post('/api/live/rooms', async (c) => {
+    const player = c.get('player');
+    if (!player) return err(c, 401, 'crie um apelido antes de desafiar alguém');
+    if (!(await writeLimit(c, 'live', 30, 3600))) return err(c, 429, 'muitas salas criadas deste IP, tente mais tarde');
+    const body = (await c.req.json().catch(() => null)) as { mode?: unknown } | null;
+    if (!isLiveMode(body?.mode)) return err(c, 400, 'modo inválido (trivia, jogador ou top5)');
+    for (let attempt = 0; attempt < 5; attempt++) {
+      const code = newRoomCode();
+      const r = await roomCall(c, code, 'init', { code, mode: body.mode, player: { playerId: player.id, nickname: player.nickname } });
+      if (r.status !== 409) return relay(c, r);
+    }
+    return err(c, 409, 'não deu para criar a sala, tente de novo');
+  });
+
+  app.get('/api/live/rooms/:code', async (c) => {
+    const code = c.req.param('code').toUpperCase();
+    if (!isRoomCode(code)) return err(c, 404, 'sala não encontrada');
+    c.header('Cache-Control', 'no-store');
+    return relay(c, await roomCall(c, code, 'info'));
+  });
+
+  /** Entra na sala (ou volta para ela com um ingresso novo, de outro aparelho). */
+  app.post('/api/live/rooms/:code/join', async (c) => {
+    const player = c.get('player');
+    if (!player) return err(c, 401, 'crie um apelido para entrar na sala');
+    const code = c.req.param('code').toUpperCase();
+    if (!isRoomCode(code)) return err(c, 404, 'sala não encontrada');
+    return relay(c, await roomCall(c, code, 'join', { player: { playerId: player.id, nickname: player.nickname } }));
+  });
+
+  /** Ranking do 1x1: vitórias e taxa de vitória. `mode` = all | trivia | jogador | top5. */
+  app.get('/api/leaderboard/1x1', async (c) => {
+    const t = now();
+    const modeQ = c.req.query('mode') ?? 'all';
+    const period = (c.req.query('period') ?? 'all') as Period;
+    if (modeQ !== 'all' && !isLiveMode(modeQ)) return err(c, 400, 'modo inválido');
+    if (!['day', 'week', 'all'].includes(period)) return err(c, 400, 'período inválido (day, week ou all)');
+    const { from, to } = periodRange(period, todayBRT(t));
+    const rows = await duelStandings(c.env.DB, modeQ === 'all' ? [] : [LIVE_RESULT_MODE[modeQ as LiveMode]], from, to);
+    const me = c.get('player');
+    const v = duelBoardView(rows, me?.id ?? null);
+    const strip = ({ playerId, ...rest }: (typeof v.entries)[number]) => ({ ...rest, me: playerId === me?.id });
+    c.header('Cache-Control', 'no-store');
+    return c.json({
+      mode: modeQ,
+      modeName: modeQ === 'all' ? '1x1 · todos os jogos' : `1x1 · ${LIVE_MODE_NAMES[modeQ as LiveMode]}`,
+      period,
+      from,
+      to,
+      totalPlayers: v.totalPlayers,
+      entries: v.entries.map(strip),
+      me: v.me ? strip(v.me) : null,
+    });
+  });
+
   app.notFound((c) => c.json({ error: 'rota não encontrada' }, 404));
   app.onError((e, c) => {
     console.error(e);
@@ -403,9 +546,15 @@ async function describe(db: D1Database, playerId: string, row: ResultRow, t: Dat
 }
 
 /** Tarefa agendada (cron): fecha os dias da Trivia que passaram do prazo. */
+/** Testes: esquece o cache do contador público. */
+export const resetStatsCache = () => {
+  statsCache = null;
+};
+
 export async function runScheduled(env: Env, now = new Date()) {
   const closed = await closePendingDays(env.DB, now);
   await purgeRateLimits(env.DB, now.getTime());
   boardCache.clear();
+  statsCache = null;
   return closed;
 }

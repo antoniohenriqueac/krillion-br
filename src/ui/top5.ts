@@ -20,6 +20,7 @@ import {
 } from '../game/top5';
 import { esc, shareOrCopy } from './html';
 import { mountRankingPanel } from './ranking';
+import { liveInviteBox } from './live';
 import { queueResult } from '../online/api';
 import { guessPayload } from '../online/payload';
 
@@ -346,6 +347,7 @@ export function mountTop5(root: HTMLElement, store: Store, opts: Top5Options): (
           <p class="fine" role="status" data-share-status>O card não mostra os nomes nem a pergunta — sem spoiler.</p>
         </div>
         ${mode === 'diaria' ? '<div data-rk-panel></div>' : ''}
+        ${liveInviteBox('top5')}
         <div class="hero-actions">
           <button class="btn" data-act="again">${mode === 'livre' ? 'Jogar de novo' : 'Jogar de novo (modo livre)'}</button>
           ${mode === 'diaria' ? '<span class="jd-next">Próximo Top 5 em <b data-countdown>--:--:--</b></span>' : '<a class="btn" href="#/top5">Top 5 do dia</a>'}

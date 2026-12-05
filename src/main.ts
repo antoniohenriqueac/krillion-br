@@ -35,9 +35,11 @@ import { mountMaiorMenor } from './ui/maiormenor';
 import { RODADAS_DIARIA, computeMMStats } from './game/maiormenor';
 import { MAX_TENTATIVAS } from './game/top5';
 import { modesMenu } from './ui/modes';
+import { hubStatsSlot, mountHubStats, mountNumbersPage } from './ui/numeros';
 import { gameName, navHtml } from './ui/nav';
 import { annotateTriviaRounds, annotateTriviaStats, mountRankingPage, mountRankingPanel } from './ui/ranking';
 import { mountApoie } from './ui/apoie';
+import { liveInviteBox, mountLiveCreate, mountLiveLobby, mountLiveRoom } from './ui/live';
 import { ACCOUNT_EVENT, flushQueue, getAccount, onlineEnabled, queueResult } from './online/api';
 import { triviaPayload } from './online/payload';
 
@@ -66,6 +68,7 @@ function viewHub() {
   const t = today();
   main.innerHTML = `
     <section class="hero hub">
+      ${hubStatsSlot()}
       <p class="pill"><span class="pill-dot" aria-hidden="true"></span>${formatDateBR(t)} · jogos de hoje</p>
       <h1>Escolha o seu <em>jogo</em>.</h1>
       <p class="lead">Jogos diários de Valorant e VCT, em português. Cada um tem um desafio novo por dia —
@@ -73,6 +76,7 @@ function viewHub() {
       ${modesMenu(store, t)}
       ${onlineEnabled() ? '<p class="hub-rank"><a class="btn" href="#/ranking">🏆 Ranking global</a></p>' : ''}
     </section>`;
+  cleanup = mountHubStats(main);
 }
 
 function viewHome() {
@@ -97,7 +101,7 @@ function viewHome() {
       <div class="hero-actions">
         <a class="btn primary big" href="#/diaria">${done ? 'Ver meu resultado de hoje' : 'Jogar a diária'} <span aria-hidden="true">→</span></a>
         <a class="btn big" href="#/ilimitado">Modo ilimitado</a>
-        <a class="btn big" href="#/desafio">⚔️ Desafio 1x1</a>
+        <a class="btn big" href="${onlineEnabled() ? '#/1x1/novo/trivia' : '#/desafio'}">⚔️ Desafio 1x1</a>
       </div>
       ${resume}
       <div class="tiles">
@@ -318,7 +322,8 @@ function viewResult(rec: GameRecord) {
         <p class="fine" role="status" data-share-status>O card não mostra as respostas — sem spoiler.</p>
       </div>
       ${ranked ? '<div data-rk-panel></div>' : ''}
-      ${challengeBox()}
+      ${liveInviteBox('trivia', 'Desafie alguém no 1x1 ao vivo')}
+      ${challengeBox(onlineEnabled() ? 'Ou desafie por link (sem ser ao vivo)' : undefined)}
       <div class="hero-actions">${again}<a class="btn" href="#/arquivo">Arquivo</a><a class="btn" href="#/estatisticas">Estatísticas</a></div>
     </section>
     <section class="card">
@@ -421,8 +426,17 @@ function viewChallengeHome() {
   const t = today();
   const daily = store.dailies[t];
   main.innerHTML = `<section class="card prose">
-    <p class="eyebrow">Novo</p>
+    <p class="eyebrow">Desafio por link</p>
     <h1>⚔️ Desafio 1x1</h1>
+    ${
+      onlineEnabled()
+        ? `<div class="live-cta" style="--hue:352"><p class="live-cta-title">Quer jogar junto, em tempo real?</p>
+            <p class="muted">No <b>1x1 ao vivo</b> vocês entram na mesma sala, largam juntos e veem o placar um do outro —
+              na Trivia, no Jogador do dia e no Top 5.</p>
+            <a class="btn primary" href="#/1x1">Abrir o 1x1 ao vivo <span aria-hidden="true">→</span></a></div>
+          <h2>Ou desafie por link (sem ser ao vivo)</h2>`
+        : ''
+    }
     <p class="lead">Mesmas perguntas, duas cabeças. Ganha quem pensar nas respostas <b>mais raras</b>.</p>
     <ol class="steps">
       <li><b>Jogue uma partida</b> — a diária ou uma aleatória.</li>
@@ -433,8 +447,8 @@ function viewChallengeHome() {
       <a class="btn primary big" href="#/ilimitado" data-fresh>Jogar partida nova <span aria-hidden="true">→</span></a>
       <a class="btn big" href="#/diaria">${daily ? 'Desafiar com a diária de hoje' : 'Jogar a diária'}</a>
     </div>
-    <p class="fine">Funciona sem cadastro: o desafio vai inteiro dentro do link. Em live, o chat pode abrir o mesmo
-      link e todo mundo joga contra o seu placar.</p>
+    <p class="fine">Funciona sem cadastro e sem servidor: o desafio vai inteiro dentro do link, e a pessoa joga quando
+      puder. Em live, o chat pode abrir o mesmo link e todo mundo joga contra o seu placar.</p>
   </section>`;
   main.querySelector('[data-fresh]')!.addEventListener('click', () => {
     lastExtra = null;
@@ -852,6 +866,20 @@ function viewHelp() {
       <li>Sem internet ou com o ranking fora do ar, o jogo funciona normalmente e a partida é enviada depois.</li>
     </ul>
     <a class="btn" href="#/ranking">Ver o ranking</a>
+    <h2>1x1 ao vivo</h2>
+    <p>Desafie alguém em tempo real na <b>Trivia</b>, no <b>Jogador do dia</b> ou no <b>Top 5</b>: crie uma sala, mande o
+      link, os dois confirmam que estão prontos e a largada é no mesmo instante. O servidor confere cada jogada.</p>
+    <ul>
+      <li><b>Trivia:</b> as mesmas perguntas e o mesmo relógio para os dois; você vê ao vivo se o oponente já respondeu e
+        quantos pontos ele tem. Mais pontos vence; empate, quem respondeu mais rápido.</li>
+      <li><b>Jogador do dia:</b> o servidor sorteia um pro player secreto (nunca o da diária). Ganha quem acertar com menos
+        palpites; empate, o mais rápido. Você vê quantos palpites o oponente já usou.</li>
+      <li><b>Top 5:</b> a mesma lista para os dois. Menos tentativas vence; empate, o mais rápido.</li>
+      <li>Caiu a conexão? Abra o link de novo e você volta para a mesma partida. Ficar mais de 45 s fora, desistir ou
+        estourar o tempo conta como derrota. No fim, dá para pedir <b>revanche</b> na mesma sala.</li>
+      <li>As partidas entram no <b>ranking do 1x1</b> (vitórias e taxa de vitória), separado do ranking das diárias.</li>
+    </ul>
+    <a class="btn" href="#/1x1">Abrir o 1x1 ao vivo</a>
     <h2>Compartilhar</h2>
     <p>No fim, o card de compartilhamento mostra pontuação, acertos e quadradinhos de raridade
       (🟨 lendária, 🟪 rara, 🟦 incomum, 🟩 comum, ⬛ sem acerto) — nunca as respostas.</p>
@@ -871,7 +899,7 @@ function route() {
   cleanup = null;
   store = loadStore();
   const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
-  const [a, b, c] = parts;
+  const [a, b, c, d] = parts;
   const nav = document.querySelector<HTMLElement>('.nav')!;
   nav.innerHTML = navHtml(a, b);
   nav.setAttribute('aria-label', gameName(a));
@@ -889,14 +917,26 @@ function route() {
   else if (a === 'top5' && b === 'livre' && !c) startTop5('livre');
   else if (a === 'jogador' && !b) startJogador('diaria');
   else if (a === 'jogador' && b === 'livre' && !c) startJogador('livre');
-  else if (a === 'desafio' && b) openChallenge(b);
+  else if (a === '1x1' && !b) {
+    setTitle('1x1 ao vivo');
+    cleanup = mountLiveLobby(main);
+  } else if (a === '1x1' && b === 'novo' && c) {
+    setTitle('Nova sala 1x1');
+    cleanup = mountLiveCreate(main, c);
+  } else if (a === '1x1' && b && !c) {
+    setTitle(`Sala ${b.toUpperCase()} · 1x1`);
+    cleanup = mountLiveRoom(main, b);
+  } else if (a === 'desafio' && b) openChallenge(b);
   else if (a === 'desafio') viewChallengeHome();
   else if (a === 'arquivo' && b && c === 'respostas') viewArchiveAnswers(b);
   else if (a === 'arquivo' && b) startArchive(b);
   else if (a === 'arquivo') viewArchive();
   else if (a === 'ranking') {
     setTitle('Ranking');
-    cleanup = mountRankingPage(main, b, c);
+    cleanup = mountRankingPage(main, b, c, d);
+  } else if (a === 'numeros' && !b) {
+    setTitle('Números');
+    cleanup = mountNumbersPage(main);
   } else if (a === 'estatisticas') viewStats();
   else if (a === 'como-jogar') viewHelp();
   else if (a === 'apoie' && !b) {

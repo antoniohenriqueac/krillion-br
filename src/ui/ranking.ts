@@ -3,6 +3,7 @@ import { formatPoints, formatRarity } from '../game/scoring';
 import {
   createAccount,
   flushQueue,
+  renameAccount,
   getAccount,
   getDayStats,
   getLeaderboard,
@@ -17,6 +18,7 @@ import {
   type ServerResult,
 } from '../online/api';
 import { MODE_LABEL, type RankedMode } from '../online/payload';
+import { LIVE_MODES, LIVE_MODE_LABEL, getDuelLeaderboard, type DuelBoard, type DuelEntry, type LiveMode } from '../online/live';
 import { esc } from './html';
 
 /**
@@ -26,7 +28,7 @@ import { esc } from './html';
 
 const NICK_MAX = 20;
 
-function nickForm(id: string, cta: string): string {
+export function nickForm(id: string, cta: string): string {
   return `<form class="guess rk-form" data-rk-nick autocomplete="off">
       <label class="sr-only" for="${id}">Seu apelido no ranking</label>
       <input id="${id}" type="text" placeholder="Seu apelido (3 a 20 letras)" minlength="3" maxlength="${NICK_MAX}"
@@ -36,7 +38,7 @@ function nickForm(id: string, cta: string): string {
     <p class="fine" role="status" data-rk-msg>Sem cadastro nem e-mail: o apelido fica salvo neste navegador.</p>`;
 }
 
-function wireNickForm(box: HTMLElement, onDone: () => void) {
+export function wireNickForm(box: HTMLElement, onDone: () => void) {
   const form = box.querySelector<HTMLFormElement>('[data-rk-nick]');
   if (!form) return;
   const msg = box.querySelector<HTMLElement>('[data-rk-msg]')!;
@@ -55,6 +57,62 @@ function wireNickForm(box: HTMLElement, onDone: () => void) {
     if (r.changed) msg.textContent = `Esse apelido já existia — você ficou como “${r.account.nickname}”.`;
     await flushQueue();
     onDone();
+  });
+}
+
+/** Formulário "Trocar apelido" (fica escondido até clicar no botão ao lado do apelido). */
+export function renameForm(current: string): string {
+  return `<form class="guess rk-form" data-rk-rename-form autocomplete="off">
+      <label class="sr-only" for="rk-rename-input">Novo apelido</label>
+      <input id="rk-rename-input" type="text" value="${esc(current)}" minlength="3" maxlength="${NICK_MAX}"
+        autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" required />
+      <button class="btn primary" type="submit">Salvar</button>
+    </form>
+    <p class="fine" role="status" data-rk-rename-msg>Você continua o mesmo jogador: pontos, histórico e 1x1 ficam. Dá para trocar uma vez a cada 24 horas.</p>`;
+}
+
+/** Quando dá para trocar de novo, em texto ("amanhã às 15:04", "hoje às 22:10"). */
+export function nextChangeText(iso: string, now = new Date()): string {
+  const at = new Date(iso);
+  const hm = at.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' });
+  const day = (d: Date) => d.toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' });
+  const tomorrow = new Date(now.getTime() + 86_400_000);
+  const when = day(at) === day(now) ? 'hoje' : day(at) === day(tomorrow) ? 'amanhã' : `em ${day(at)}`;
+  return `${when} às ${hm}`;
+}
+
+function wireRenameForm(box: HTMLElement, onDone: () => void) {
+  const toggle = box.querySelector<HTMLButtonElement>('[data-rk-rename]');
+  const wrap = box.querySelector<HTMLElement>('#rk-rename');
+  const form = box.querySelector<HTMLFormElement>('[data-rk-rename-form]');
+  if (!toggle || !wrap || !form) return;
+  const msg = box.querySelector<HTMLElement>('[data-rk-rename-msg]')!;
+  const input = form.querySelector('input')!;
+  toggle.addEventListener('click', () => {
+    const open = wrap.hidden;
+    wrap.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.textContent = open ? 'Cancelar' : 'Trocar apelido';
+    if (open) {
+      input.focus();
+      input.select();
+    }
+  });
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector('button')!;
+    btn.disabled = true;
+    msg.textContent = 'Salvando…';
+    const r = await renameAccount(input.value);
+    btn.disabled = false;
+    if (!r.ok) {
+      const err = r.error.charAt(0).toUpperCase() + r.error.slice(1);
+      msg.textContent = r.nextChangeAt ? `${err}. Você poderá trocar de novo ${nextChangeText(r.nextChangeAt)}.` : `${err}.`;
+      return;
+    }
+    onDone();
+    const done = box.querySelector<HTMLElement>('.rk-me .fine');
+    if (done) done.insertAdjacentHTML('beforeend', ` <span class="rk-saved" role="status">Apelido trocado ✓</span>`);
   });
 }
 
@@ -158,23 +216,31 @@ export async function annotateTriviaStats(root: HTMLElement, date: string) {
 
 // ------------------------------------------------------------------ página Ranking
 
-const TABS: { slug: string; mode: LeaderboardMode; label: string }[] = [
+const TABS: { slug: string; mode: LeaderboardMode; label: string; duel?: true }[] = [
   { slug: 'geral', mode: 'all', label: 'Geral' },
   { slug: 'trivia', mode: 'trivia_daily', label: 'Trivia' },
   { slug: 'jogador', mode: 'jogador_do_dia', label: 'Jogador do dia' },
   { slug: 'top5', mode: 'top5', label: 'Top 5' },
+  // 1x1 ao vivo: ranking à parte (vitórias e taxa de vitória), que NÃO entra no Geral.
+  { slug: '1x1', mode: 'all', label: '⚔️ 1x1', duel: true },
+];
+/** Recorte do ranking do 1x1 por jogo (4º segmento da rota: #/ranking/1x1/<período>/<jogo>). */
+const DUEL_MODES: { slug: string; mode: LiveMode | 'all'; label: string }[] = [
+  { slug: 'todos', mode: 'all', label: 'Todos os jogos' },
+  ...LIVE_MODES.map((m) => ({ slug: m, mode: m, label: LIVE_MODE_LABEL[m] })),
 ];
 const PERIODS: { slug: string; period: Period; label: string }[] = [
   { slug: 'hoje', period: 'day', label: 'Hoje' },
   { slug: 'semana', period: 'week', label: 'Semana' },
   { slug: 'sempre', period: 'all', label: 'Desde o início' },
 ];
-const tabOf = (mode: RankedMode) => TABS.find((t) => t.mode === mode)!.slug;
+const tabOf = (mode: RankedMode) => TABS.find((t) => t.mode === mode && !t.duel)!.slug;
 
-export function rankingTabs(tabSlug?: string, periodSlug?: string) {
+export function rankingTabs(tabSlug?: string, periodSlug?: string, duelSlug?: string) {
   const tab = TABS.find((t) => t.slug === tabSlug) ?? TABS[0];
   const per = PERIODS.find((p) => p.slug === periodSlug) ?? PERIODS[0];
-  return { tab, per };
+  const duel = DUEL_MODES.find((d) => d.slug === duelSlug) ?? DUEL_MODES[0];
+  return { tab, per, duel };
 }
 
 function row(e: LeaderboardEntry): string {
@@ -187,8 +253,8 @@ function row(e: LeaderboardEntry): string {
   </li>`;
 }
 
-export function mountRankingPage(main: HTMLElement, tabSlug?: string, periodSlug?: string): () => void {
-  const { tab, per } = rankingTabs(tabSlug, periodSlug);
+export function mountRankingPage(main: HTMLElement, tabSlug?: string, periodSlug?: string, duelSlug?: string): () => void {
+  const { tab, per, duel } = rankingTabs(tabSlug, periodSlug, duelSlug);
   let alive = true;
   const tabsHtml = TABS.map(
     (t) =>
@@ -196,10 +262,16 @@ export function mountRankingPage(main: HTMLElement, tabSlug?: string, periodSlug
   ).join('');
   const perHtml = PERIODS.map(
     (p) =>
-      `<a class="rk-chip" href="#/ranking/${tab.slug}/${p.slug}"${p === per ? ' aria-current="true"' : ''}>${esc(p.label)}</a>`,
+      `<a class="rk-chip" href="#/ranking/${tab.slug}/${p.slug}${tab.duel ? `/${duel.slug}` : ''}"${p === per ? ' aria-current="true"' : ''}>${esc(p.label)}</a>`,
   ).join('');
-  const explain =
-    tab.mode === 'all'
+  const duelHtml = tab.duel
+    ? `<nav class="rk-chips" aria-label="Jogo do 1x1">${DUEL_MODES.map(
+        (d) => `<a class="rk-chip" href="#/ranking/1x1/${per.slug}/${d.slug}"${d === duel ? ' aria-current="true"' : ''}>${esc(d.label)}</a>`,
+      ).join('')}</nav>`
+    : '';
+  const explain = tab.duel
+    ? 'Partidas do 1x1 ao vivo: ordem por vitórias, depois taxa de vitória. Abandono e desistência contam como derrota. Fica separado do Geral, que soma só as diárias.'
+    : tab.mode === 'all'
       ? 'Soma dos três jogos diários. Cada jogo vale de 0 a 1.000 pontos por dia, para nenhum dominar o outro.'
       : tab.mode === 'trivia_daily'
         ? 'Pontos da Trivia diária com a raridade REAL: quanto menos gente deu a sua resposta, mais ela vale (0 a 1.000 por dia; 1.000 = 7.000 pts na partida).'
@@ -212,7 +284,8 @@ export function mountRankingPage(main: HTMLElement, tabSlug?: string, periodSlug
     <h1>🏆 Ranking</h1>
     <nav class="rk-tabs" aria-label="Jogo">${tabsHtml}</nav>
     <nav class="rk-chips" aria-label="Período">${perHtml}</nav>
-    <p class="fine">${esc(explain)} Só as diárias contam — modo livre, ilimitado, arquivo e categoria ficam de fora.</p>
+    ${duelHtml}
+    <p class="fine">${esc(explain)}${tab.duel ? ' <a href="#/1x1">Desafiar alguém →</a>' : ' Só as diárias contam — modo livre, ilimitado, arquivo e categoria ficam de fora.'}</p>
     <div data-rk-account></div>
     <div data-rk-board aria-live="polite"><p class="muted">Carregando…</p></div>
   </section>`;
@@ -229,7 +302,11 @@ export function mountRankingPage(main: HTMLElement, tabSlug?: string, periodSlug
   const drawAccount = () => {
     const acc = getAccount();
     accountBox.innerHTML = acc
-      ? `<p class="fine">Você joga como <b>${esc(acc.nickname)}</b>.</p>`
+      ? `<div class="rk-me">
+          <p class="fine">Você joga como <b data-rk-me-nick>${esc(acc.nickname)}</b>.
+            <button class="link-btn" type="button" data-rk-rename aria-expanded="false" aria-controls="rk-rename">Trocar apelido</button></p>
+          <div id="rk-rename" hidden>${renameForm(acc.nickname)}</div>
+        </div>`
       : `<div class="rk-panel"><p class="rk-title">Entre no ranking</p>
           <p class="muted">Escolha um apelido. Suas próximas diárias (e as de hoje que ainda estão no prazo) entram automaticamente.</p>
           ${nickForm('rk-nick-page', 'Criar apelido')}</div>`;
@@ -237,9 +314,19 @@ export function mountRankingPage(main: HTMLElement, tabSlug?: string, periodSlug
       drawAccount();
       void load();
     });
+    wireRenameForm(accountBox, () => {
+      drawAccount();
+      void load();
+    });
   };
 
   const load = async () => {
+    if (tab.duel) {
+      const d = await getDuelLeaderboard(duel.mode, per.period);
+      if (!alive) return;
+      board.innerHTML = d.ok ? renderDuelBoard(d.data) : '<p class="muted">Ranking fora do ar agora. Tente de novo em instantes.</p>';
+      return;
+    }
     await flushQueue();
     const r = await getLeaderboard(tab.mode, per.period);
     if (!alive) return;
@@ -278,4 +365,29 @@ function renderBoard(b: Leaderboard): string {
           : ' · parcial (a raridade real da Trivia muda até o dia fechar)'
     }</p>
     <ol class="rk-list">${b.entries.map(row).join('')}${meOutside}</ol>`;
+}
+
+function duelRow(e: DuelEntry): string {
+  const medal = e.rank === 1 ? '🥇' : e.rank === 2 ? '🥈' : e.rank === 3 ? '🥉' : '';
+  const rate = e.winRate.toLocaleString('pt-BR', { maximumFractionDigits: 1 });
+  return `<li class="rk-row${e.me ? ' rk-me' : ''}">
+    <span class="rk-pos">${medal || `#${e.rank}`}</span>
+    <span class="rk-nick">${esc(e.nickname)}${e.me ? ' <span class="you">você</span>' : ''}</span>
+    <span class="rk-days" title="vitórias-derrotas-empates">${e.wins}V ${e.losses}D${e.draws ? ` ${e.draws}E` : ''} · ${rate}%</span>
+    <b class="rk-pts">${formatPoints(e.wins)} <small>vit.</small></b>
+  </li>`;
+}
+
+function renderDuelBoard(b: DuelBoard): string {
+  const range = b.from === b.to ? formatDateBR(b.to) : `${formatDateBR(b.from)} a ${formatDateBR(b.to)}`;
+  if (!b.entries.length) {
+    return `<p class="muted">Nenhuma partida de 1x1 em ${esc(range)}. <a href="#/1x1">Crie uma sala e desafie alguém!</a></p>`;
+  }
+  const meOutside = b.me && !b.entries.some((e) => e.me) ? `<li class="rk-gap" aria-hidden="true">…</li>${duelRow(b.me)}` : '';
+  const mine = b.me
+    ? `<p class="rk-mine">Sua posição: <b>#${b.me.rank}</b> de ${formatPoints(b.totalPlayers)} · ${b.me.wins} vitória${b.me.wins === 1 ? '' : 's'} em ${b.me.played} partida${b.me.played === 1 ? '' : 's'}</p>`
+    : '';
+  return `${mine}
+    <p class="fine">${esc(range)} · ${formatPoints(b.totalPlayers)} jogador${b.totalPlayers === 1 ? '' : 'es'}</p>
+    <ol class="rk-list">${b.entries.map(duelRow).join('')}${meOutside}</ol>`;
 }
