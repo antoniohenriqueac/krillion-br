@@ -13,6 +13,9 @@ com **30 segundos** cada. Qualquer resposta válida pontua, mas **quanto mais ra
 
 ## Recursos
 
+- **Hub de jogos** (`#/`): a tela inicial lista todos os jogos com a situação de hoje. O menu do topo muda conforme
+  o jogo aberto: mostra "Jogos" (volta ao hub) e só os links daquele jogo (`src/ui/nav.ts`). A Trivia tem a própria
+  página inicial em `#/trivia`.
 - **Maior ou menor** (`#/maior-ou-menor`): um jogador com o valor de uma estatística à mostra e outro escondido —
   diga se o segundo é maior ou menor. A sequência do dia tem 10 comparações (errou, acabou); o modo livre vai até
   errar e guarda o recorde. Os temas ficam em `src/data/maiormenor.ts` (estatísticas de evento do VLR.gg, com a data

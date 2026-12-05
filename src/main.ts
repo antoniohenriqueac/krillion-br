@@ -35,6 +35,7 @@ import { mountMaiorMenor } from './ui/maiormenor';
 import { RODADAS_DIARIA, computeMMStats } from './game/maiormenor';
 import { MAX_TENTATIVAS } from './game/top5';
 import { modesMenu } from './ui/modes';
+import { gameName, navHtml } from './ui/nav';
 
 const main = document.getElementById('main')!;
 let store: Store = loadStore();
@@ -56,8 +57,21 @@ function go(hash: string) {
 
 // ---------------------------------------------------------------- Início
 
-function viewHome() {
+function viewHub() {
   setTitle('');
+  const t = today();
+  main.innerHTML = `
+    <section class="hero hub">
+      <p class="pill"><span class="pill-dot" aria-hidden="true"></span>${formatDateBR(t)} · jogos de hoje</p>
+      <h1>Escolha o seu <em>jogo</em>.</h1>
+      <p class="lead">Jogos diários de Valorant e VCT, em português. Cada um tem um desafio novo por dia —
+        igual para todo mundo — e modos para jogar à vontade.</p>
+      ${modesMenu(store, t)}
+    </section>`;
+}
+
+function viewHome() {
+  setTitle('Trivia');
   const t = today();
   const done = store.dailies[t];
   const stats = computeStats(store, t);
@@ -78,9 +92,9 @@ function viewHome() {
       <div class="hero-actions">
         <a class="btn primary big" href="#/diaria">${done ? 'Ver meu resultado de hoje' : 'Jogar a diária'} <span aria-hidden="true">→</span></a>
         <a class="btn big" href="#/ilimitado">Modo ilimitado</a>
+        <a class="btn big" href="#/desafio">⚔️ Desafio 1x1</a>
       </div>
       ${resume}
-      ${modesMenu(store, t)}
       <div class="tiles">
         ${
           done
@@ -460,7 +474,7 @@ function viewOwnChallenge(code: string, ch: Challenge, mine: GameRecord | undefi
       <button class="btn primary" data-act="share">Copiar convite</button>
       <p class="fine" role="status" data-share-status>O link não mostra seu placar nem suas respostas.</p>
     </div>
-    <div class="hero-actions"><a class="btn" href="#/desafio">Novo desafio</a><a class="btn" href="#/">Início</a></div>
+    <div class="hero-actions"><a class="btn" href="#/desafio">Novo desafio</a><a class="btn" href="#/trivia">Início da Trivia</a></div>
   </section>`;
   wireShare(main.querySelector<HTMLElement>('.share')!, text);
 }
@@ -536,7 +550,7 @@ function viewDuel(code: string, ch: Challenge, theirs: PromptResult[], mine: Gam
         <p class="fine" role="status" data-share-status>Sem spoiler: quem abrir o link joga as mesmas perguntas.</p>
       </div>
       ${challengeBox('Revanche: desafie com o seu placar')}
-      <div class="hero-actions"><a class="btn" href="#/desafio">Novo desafio</a><a class="btn" href="#/">Início</a></div>
+      <div class="hero-actions"><a class="btn" href="#/desafio">Novo desafio</a><a class="btn" href="#/trivia">Início da Trivia</a></div>
     </section>
     <section class="card">
       <h2>Round a round</h2>
@@ -821,10 +835,12 @@ function route() {
   store = loadStore();
   const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
   const [a, b, c] = parts;
-  document.querySelectorAll<HTMLAnchorElement>('.nav a').forEach((el) => {
-    el.toggleAttribute('aria-current', el.getAttribute('href') === `#/${a ?? ''}`);
-  });
-  if (!a) viewHome();
+  const nav = document.querySelector<HTMLElement>('.nav')!;
+  nav.innerHTML = navHtml(a, b);
+  nav.setAttribute('aria-label', gameName(a));
+  nav.querySelector<HTMLElement>('[aria-current]')?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+  if (!a) viewHub();
+  else if (a === 'trivia' && !b) viewHome();
   else if (a === 'diaria') startDaily();
   else if (a === 'ilimitado') {
     if (lastExtra && store.inProgress?.mode !== 'ilimitado') lastExtra = null;
