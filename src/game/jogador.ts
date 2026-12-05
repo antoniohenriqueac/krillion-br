@@ -4,7 +4,7 @@ import {
   TIMES,
   type ProPlayer,
 } from '../data/players';
-import { daysBetween, hashString, LAUNCH_DATE, seededShuffle } from './daily';
+import { itemDoDia } from './daily';
 import { normalize } from './match';
 
 /**
@@ -89,11 +89,7 @@ export const acertou = (celulas: Celula[]) => celulas.every((c) => c.cor === 'ce
  * (a data vem de dateKeyInSaoPaulo).
  */
 export function jogadorDoDia(dateKey: string, players: ProPlayer[]): ProPlayer {
-  const ordenados = [...players].sort((a, b) => a.id.localeCompare(b.id));
-  const dia = Math.max(0, daysBetween(LAUNCH_DATE, dateKey));
-  const ciclo = Math.floor(dia / ordenados.length);
-  const ordem = seededShuffle(ordenados, hashString(`jogador-do-dia|${ciclo}`));
-  return ordem[dia % ordenados.length];
+  return itemDoDia(dateKey, players, 'jogador-do-dia');
 }
 
 /** Jogador aleatório para o modo livre (evita repetir o anterior). */

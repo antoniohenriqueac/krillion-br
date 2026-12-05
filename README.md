@@ -13,6 +13,16 @@ com **30 segundos** cada. Qualquer resposta válida pontua, mas **quanto mais ra
 
 ## Recursos
 
+- **Hub de jogos** (`#/`): a tela inicial lista todos os jogos com a situação de hoje. O menu do topo muda conforme
+  o jogo aberto: mostra "Jogos" (volta ao hub) e só os links daquele jogo (`src/ui/nav.ts`). A Trivia tem a própria
+  página inicial em `#/trivia`.
+- **Maior ou menor** (`#/maior-ou-menor`): um jogador com o valor de uma estatística à mostra e outro escondido —
+  diga se o segundo é maior ou menor. A sequência do dia tem 10 comparações (errou, acabou); o modo livre vai até
+  errar e guarda o recorde. Os temas ficam em `src/data/maiormenor.ts` (estatísticas de evento do VLR.gg, com a data
+  de corte no topo do arquivo).
+- **Top 5** (`#/top5`): os 5 primeiros de uma estatística em um evento do VCT aparecem embaralhados; coloque em
+  ordem em até 4 tentativas (toque, setas ou arrastar). Tem modo livre, sequência e card de emojis. As rodadas ficam em
+  `src/data/top5.ts` (geradas das estatísticas de evento do VLR.gg, com a data de corte no topo do arquivo).
 - **Jogador do dia** (`#/jogador`): modo estilo Wordle — adivinhe o pro player secreto do VCT em até 8 palpites,
   com pistas de time, região, país, função e agente em 2026, idade e ano de entrada na liga de franquia do VCT. Tem modo livre, sequência e card de
   compartilhamento em emojis. Os dados ficam em `src/data/players.ts` (com a data de corte no topo do arquivo).
@@ -49,11 +59,15 @@ src/
     types.ts              # schema dos dados (comentado)
     index.ts              # carrega automaticamente categories/*.json
     categories/*.json     # UMA categoria por arquivo — é aqui que se edita conteúdo
+    top5.ts               # rodadas do modo "Top 5" (estatísticas por evento)
+    maiormenor.ts         # temas do modo "Maior ou menor" (jogadores e valores por evento)
     players.ts            # pro players do modo "Jogador do dia" (times, países, agentes)
   game/
     match.ts              # normalização, typo (Damerau-Levenshtein), aliases, "Você quis dizer"
     scoring.ts            # faixas de raridade e pontuação
     daily.ts              # seleção determinística da diária, fuso America/Sao_Paulo, arquivo
+    top5.ts               # regras do modo "Top 5" (ordenar, pistas, travas, rodada do dia)
+    maiormenor.ts         # regras do modo "Maior ou menor" (sequência, acertos, tema do dia)
     jogador.ts            # regras do modo "Jogador do dia" (comparação de atributos, jogador do dia, busca)
     storage.ts            # localStorage: partidas, estatísticas, sequências
     share.ts              # texto de compartilhamento sem spoiler

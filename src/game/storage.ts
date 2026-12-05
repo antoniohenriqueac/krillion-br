@@ -1,4 +1,5 @@
 import { addDays } from './daily';
+import { emptyMM, type MMState } from './maiormenor';
 import { tierFor } from './scoring';
 
 /** Tudo fica só no navegador (localStorage). Sem login, sem backend. */
@@ -55,6 +56,13 @@ export interface Store {
   inProgress: InProgress | null;
   /** Modo "Jogador do dia" (estado separado da trivia). */
   jogador: JogadorState;
+  /**
+   * Modo "Top 5". Mesmo formato do Jogador do dia: `secretId` é o id da rodada e
+   * cada item de `guesses` é uma ordem tentada (ex.: "30142").
+   */
+  top5: JogadorState;
+  /** Modo "Maior ou menor". */
+  maiorMenor: MMState;
   /** Desafios 1x1 que o jogador aceitou, pelo código do link (últimos 50). */
   challenges: Record<string, GameRecord>;
   /** Códigos dos desafios que o próprio jogador criou. */
@@ -99,7 +107,7 @@ export function emptyJogador(): JogadorState {
 const KEY = 'krillion-br:v1';
 
 export function emptyStore(): Store {
-  return { version: 1, dailies: {}, archive: {}, extras: [], recent: [], revealed: [], inProgress: null, challenges: {}, sent: [], nick: '', jogador: emptyJogador() };
+  return { version: 1, dailies: {}, archive: {}, extras: [], recent: [], revealed: [], inProgress: null, challenges: {}, sent: [], nick: '', jogador: emptyJogador(), top5: emptyJogador(), maiorMenor: emptyMM() };
 }
 
 export function loadStore(storage: Pick<Storage, 'getItem'> | null = safeStorage()): Store {
@@ -108,7 +116,7 @@ export function loadStore(storage: Pick<Storage, 'getItem'> | null = safeStorage
     if (!raw) return emptyStore();
     const parsed = JSON.parse(raw) as Partial<Store>;
     if (parsed.version !== 1) return emptyStore();
-    return { ...emptyStore(), ...parsed, jogador: { ...emptyJogador(), ...(parsed.jogador ?? {}) } } as Store;
+    return { ...emptyStore(), ...parsed, jogador: { ...emptyJogador(), ...(parsed.jogador ?? {}) }, top5: { ...emptyJogador(), ...(parsed.top5 ?? {}) }, maiorMenor: { ...emptyMM(), ...(parsed.maiorMenor ?? {}) } } as Store;
   } catch {
     return emptyStore();
   }

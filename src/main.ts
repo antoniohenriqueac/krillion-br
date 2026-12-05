@@ -30,7 +30,12 @@ import type { PromptResult } from './game/storage';
 import { mountGame, squares } from './ui/game';
 import { answersTable, esc, reportLink, shareOrCopy, zonesLegend } from './ui/html';
 import { mountJogador } from './ui/jogador';
+import { mountTop5 } from './ui/top5';
+import { mountMaiorMenor } from './ui/maiormenor';
+import { RODADAS_DIARIA, computeMMStats } from './game/maiormenor';
+import { MAX_TENTATIVAS } from './game/top5';
 import { modesMenu } from './ui/modes';
+import { gameName, navHtml } from './ui/nav';
 
 const main = document.getElementById('main')!;
 let store: Store = loadStore();
@@ -52,8 +57,21 @@ function go(hash: string) {
 
 // ---------------------------------------------------------------- Início
 
-function viewHome() {
+function viewHub() {
   setTitle('');
+  const t = today();
+  main.innerHTML = `
+    <section class="hero hub">
+      <p class="pill"><span class="pill-dot" aria-hidden="true"></span>${formatDateBR(t)} · jogos de hoje</p>
+      <h1>Escolha o seu <em>jogo</em>.</h1>
+      <p class="lead">Jogos diários de Valorant e VCT, em português. Cada um tem um desafio novo por dia —
+        igual para todo mundo — e modos para jogar à vontade.</p>
+      ${modesMenu(store, t)}
+    </section>`;
+}
+
+function viewHome() {
+  setTitle('Trivia');
   const t = today();
   const done = store.dailies[t];
   const stats = computeStats(store, t);
@@ -74,9 +92,9 @@ function viewHome() {
       <div class="hero-actions">
         <a class="btn primary big" href="#/diaria">${done ? 'Ver meu resultado de hoje' : 'Jogar a diária'} <span aria-hidden="true">→</span></a>
         <a class="btn big" href="#/ilimitado">Modo ilimitado</a>
+        <a class="btn big" href="#/desafio">⚔️ Desafio 1x1</a>
       </div>
       ${resume}
-      ${modesMenu(store, t)}
       <div class="tiles">
         ${
           done
@@ -456,7 +474,7 @@ function viewOwnChallenge(code: string, ch: Challenge, mine: GameRecord | undefi
       <button class="btn primary" data-act="share">Copiar convite</button>
       <p class="fine" role="status" data-share-status>O link não mostra seu placar nem suas respostas.</p>
     </div>
-    <div class="hero-actions"><a class="btn" href="#/desafio">Novo desafio</a><a class="btn" href="#/">Início</a></div>
+    <div class="hero-actions"><a class="btn" href="#/desafio">Novo desafio</a><a class="btn" href="#/trivia">Início da Trivia</a></div>
   </section>`;
   wireShare(main.querySelector<HTMLElement>('.share')!, text);
 }
@@ -532,7 +550,7 @@ function viewDuel(code: string, ch: Challenge, theirs: PromptResult[], mine: Gam
         <p class="fine" role="status" data-share-status>Sem spoiler: quem abrir o link joga as mesmas perguntas.</p>
       </div>
       ${challengeBox('Revanche: desafie com o seu placar')}
-      <div class="hero-actions"><a class="btn" href="#/desafio">Novo desafio</a><a class="btn" href="#/">Início</a></div>
+      <div class="hero-actions"><a class="btn" href="#/desafio">Novo desafio</a><a class="btn" href="#/trivia">Início da Trivia</a></div>
     </section>
     <section class="card">
       <h2>Round a round</h2>
@@ -549,6 +567,22 @@ function startJogador(mode: 'diaria' | 'livre') {
   const t = today();
   setTitle(mode === 'diaria' ? `Jogador do dia #${dailyNumber(t)}` : 'Jogador do dia · modo livre');
   cleanup = mountJogador(main, store, { mode, today: t });
+}
+
+// ---------------------------------------------------------------- Top 5
+
+function startTop5(mode: 'diaria' | 'livre') {
+  const t = today();
+  setTitle(mode === 'diaria' ? `Top 5 #${dailyNumber(t)}` : 'Top 5 · modo livre');
+  cleanup = mountTop5(main, store, { mode, today: t });
+}
+
+// ---------------------------------------------------------------- Maior ou menor
+
+function startMaiorMenor(mode: 'diaria' | 'livre') {
+  const t = today();
+  setTitle(mode === 'diaria' ? `Maior ou menor #${dailyNumber(t)}` : 'Maior ou menor · modo livre');
+  cleanup = mountMaiorMenor(main, store, { mode, today: t });
 }
 
 // ---------------------------------------------------------------- Arquivo
@@ -637,6 +671,22 @@ function viewStats() {
       <span class="h-bar"><span style="width:${(n / maxJ) * 100}%"></span></span><span class="h-n">${n}</span></li>`,
     )
     .join('');
+  const t5 = computeJogadorStats(store.top5, today(), MAX_TENTATIVAS);
+  const maxT = Math.max(1, ...t5.distribution);
+  const histT = t5.distribution
+    .map(
+      (n, i) => `<li><span class="h-label">${i + 1}ª tentativa</span>
+      <span class="h-bar"><span style="width:${(n / maxT) * 100}%"></span></span><span class="h-n">${n}</span></li>`,
+    )
+    .join('');
+  const mm = computeMMStats(store.maiorMenor, today());
+  const maxM = Math.max(1, ...mm.distribution);
+  const histM = mm.distribution
+    .map(
+      (n, i) => `<li><span class="h-label">${i} acerto${i === 1 ? '' : 's'}</span>
+      <span class="h-bar"><span style="width:${(n / maxM) * 100}%"></span></span><span class="h-n">${n}</span></li>`,
+    )
+    .join('');
   main.innerHTML = `<section class="card">
     <h1>Estatísticas</h1>
     <h2>Trivia</h2>
@@ -662,6 +712,27 @@ function viewStats() {
     </div>
     <h2>Vitórias por número de palpites</h2>
     <ul class="hist">${histJ}</ul>
+    <h2>Top 5</h2>
+    <div class="stat-grid">
+      <div class="stat"><b>${t5.currentStreak}</b><span>Sequência de vitórias</span></div>
+      <div class="stat"><b>${t5.bestStreak}</b><span>Maior sequência</span></div>
+      <div class="stat"><b>${t5.played}</b><span>Dias jogados</span></div>
+      <div class="stat"><b>${t5.played ? Math.round((t5.won / t5.played) * 100) : 0}%</b><span>Vitórias</span></div>
+      <div class="stat"><b>${store.top5.livreWon}/${store.top5.livrePlayed}</b><span>Modo livre (vitórias/partidas)</span></div>
+    </div>
+    <h2>Vitórias por tentativa</h2>
+    <ul class="hist">${histT}</ul>
+    <h2>Maior ou menor</h2>
+    <div class="stat-grid">
+      <div class="stat"><b>${mm.currentStreak}</b><span>Dias seguidos</span></div>
+      <div class="stat"><b>${mm.played}</b><span>Dias jogados</span></div>
+      <div class="stat"><b>${String(mm.avg).replace('.', ',')}</b><span>Média de acertos</span></div>
+      <div class="stat"><b>${mm.best}/${RODADAS_DIARIA}</b><span>Melhor dia</span></div>
+      <div class="stat"><b>${mm.perfect}</b><span>Dias perfeitos</span></div>
+      <div class="stat"><b>${store.maiorMenor.livreBest}</b><span>Recorde no modo livre</span></div>
+    </div>
+    <h2>Dias por número de acertos</h2>
+    <ul class="hist">${histM}</ul>
     <p class="fine">Tudo fica salvo só neste navegador (localStorage). Limpar os dados do site apaga as estatísticas.</p>
     <button class="btn ghost small" data-act="reset">Apagar meus dados</button>
   </section>`;
@@ -722,6 +793,28 @@ function viewHelp() {
         aleatório e não conta para a sequência.</li>
     </ul>
     <a class="btn" href="#/jogador">Jogar o Jogador do dia</a>
+    <h2>Top 5</h2>
+    <p>Todo dia, os <b>5 primeiros</b> de uma estatística em um evento do VCT (ACS, K/D, abates, first kills…)
+      aparecem embaralhados. Coloque na ordem certa em até <b>${MAX_TENTATIVAS} tentativas</b>.</p>
+    <ul>
+      <li>Para trocar dois jogadores de lugar: toque em um e depois no outro, use as setas <b>↑ ↓</b> ou arraste pelo ⠿.</li>
+      <li><b>🟩 Verde:</b> posição certa (o jogador trava ali). <b>🟨 Amarelo:</b> está a uma posição de distância.
+        <b>⬛ Cinza:</b> está mais longe.</li>
+      <li>Os valores só aparecem no fim. Os números vêm das estatísticas de cada evento no VLR.gg.</li>
+      <li>O Top 5 do dia é o mesmo para todo mundo; o <b>modo livre</b> sorteia outra lista e não conta para a sequência.</li>
+    </ul>
+    <a class="btn" href="#/top5">Jogar o Top 5</a>
+    <h2>Maior ou menor</h2>
+    <p>Aparece um jogador com o valor de uma estatística em um evento do VCT (ACS, K/D, abates…) e outro com o
+      valor escondido. Diga se o segundo teve o número <b>maior</b> ou <b>menor</b>. Acertou, ele vira a
+      referência e vem o próximo.</p>
+    <ul>
+      <li>A sequência do dia tem <b>${RODADAS_DIARIA} comparações</b> e é a mesma para todo mundo. Errou, acabou.</li>
+      <li>Nunca há empate: dois jogadores com o mesmo valor não aparecem em sequência.</li>
+      <li>No teclado, use <b>↑</b> para maior e <b>↓</b> para menor.</li>
+      <li>No <b>modo livre</b> a lista continua até você errar — tente bater o seu recorde.</li>
+    </ul>
+    <a class="btn" href="#/maior-ou-menor">Jogar o Maior ou menor</a>
     <h2>Compartilhar</h2>
     <p>No fim, o card de compartilhamento mostra pontuação, acertos e quadradinhos de raridade
       (🟨 lendária, 🟪 rara, 🟦 incomum, 🟩 comum, ⬛ sem acerto) — nunca as respostas.</p>
@@ -742,15 +835,21 @@ function route() {
   store = loadStore();
   const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
   const [a, b, c] = parts;
-  document.querySelectorAll<HTMLAnchorElement>('.nav a').forEach((el) => {
-    el.toggleAttribute('aria-current', el.getAttribute('href') === `#/${a ?? ''}`);
-  });
-  if (!a) viewHome();
+  const nav = document.querySelector<HTMLElement>('.nav')!;
+  nav.innerHTML = navHtml(a, b);
+  nav.setAttribute('aria-label', gameName(a));
+  nav.querySelector<HTMLElement>('[aria-current]')?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+  if (!a) viewHub();
+  else if (a === 'trivia' && !b) viewHome();
   else if (a === 'diaria') startDaily();
   else if (a === 'ilimitado') {
     if (lastExtra && store.inProgress?.mode !== 'ilimitado') lastExtra = null;
     startUnlimited();
   } else if (a === 'categoria' && b) startCategory(b);
+  else if (a === 'maior-ou-menor' && !b) startMaiorMenor('diaria');
+  else if (a === 'maior-ou-menor' && b === 'livre' && !c) startMaiorMenor('livre');
+  else if (a === 'top5' && !b) startTop5('diaria');
+  else if (a === 'top5' && b === 'livre' && !c) startTop5('livre');
   else if (a === 'jogador' && !b) startJogador('diaria');
   else if (a === 'jogador' && b === 'livre' && !c) startJogador('livre');
   else if (a === 'desafio' && b) openChallenge(b);
