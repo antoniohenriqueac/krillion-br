@@ -6,11 +6,13 @@ import {
   dateKeyInSaoPaulo,
   formatDateBR,
   LAUNCH_DATE,
+  msUntilNextDaily,
   pickDaily,
   hashString,
 } from './game/daily';
 import { MAX_POINTS_PER_GAME, PROMPTS_PER_GAME, SECONDS_PER_PROMPT, formatPoints, tierFor } from './game/scoring';
-import { computeStats, loadStore, saveStore, type GameRecord, type Store } from './game/storage';
+import { MAX_PALPITES } from './game/jogador';
+import { computeJogadorStats, computeStats, loadStore, saveStore, type GameRecord, type Store } from './game/storage';
 import { shareText } from './game/share';
 import {
   NICK_MAX,
@@ -26,7 +28,9 @@ import {
 } from './game/challenge';
 import type { PromptResult } from './game/storage';
 import { mountGame, squares } from './ui/game';
-import { answersTable, esc, reportLink, zonesLegend } from './ui/html';
+import { answersTable, esc, reportLink, shareOrCopy, zonesLegend } from './ui/html';
+import { mountJogador } from './ui/jogador';
+import { modesMenu } from './ui/modes';
 
 const main = document.getElementById('main')!;
 let store: Store = loadStore();
@@ -72,6 +76,7 @@ function viewHome() {
         <a class="btn big" href="#/ilimitado">Modo ilimitado</a>
       </div>
       ${resume}
+      ${modesMenu(store, t)}
       <div class="tiles">
         ${
           done
@@ -86,13 +91,6 @@ function viewHome() {
           <span class="tile-sub">meia-noite de Brasília</span></div>
       </div>
     </section>
-
-    <a class="duel-promo" href="#/desafio">
-      <span class="duel-promo-icon" aria-hidden="true">⚔️</span>
-      <span class="duel-promo-text"><b>Desafio 1x1</b>
-        <span>Jogue, mande o link e veja quem pensa mais raro nas mesmas perguntas.</span></span>
-      <span class="duel-promo-go" aria-hidden="true">→</span>
-    </a>
 
     <section class="section">
       <div class="section-head">
@@ -134,12 +132,6 @@ function viewHome() {
   tick();
   const id = window.setInterval(tick, 1000);
   cleanup = () => window.clearInterval(id);
-}
-
-/** Milissegundos até a próxima meia-noite em America/Sao_Paulo (UTC−3, sem horário de verão desde 2019). */
-function msUntilNextDaily(): number {
-  const [y, m, d] = today().split('-').map(Number);
-  return Math.max(0, Date.UTC(y, m - 1, d + 1, 3) - Date.now());
 }
 
 function resumeHref(mode: string, key: string): string {
@@ -324,18 +316,8 @@ function viewResult(rec: GameRecord) {
 
 /** Copia (ou abre o compartilhamento nativo no celular) e avisa no elemento [data-share-status]. */
 function wireShare(box: HTMLElement, text: string) {
-  box.querySelector('[data-act="share"]')!.addEventListener('click', async () => {
-    const status = box.querySelector<HTMLElement>('[data-share-status]')!;
-    try {
-      if (navigator.share && matchMedia('(pointer: coarse)').matches) {
-        await navigator.share({ text });
-        return;
-      }
-      await navigator.clipboard.writeText(text);
-      status.textContent = 'Copiado! Cole onde quiser.';
-    } catch {
-      status.textContent = 'Não deu para copiar automaticamente — selecione o texto acima.';
-    }
+  box.querySelector('[data-act="share"]')!.addEventListener('click', () => {
+    void shareOrCopy(text, box.querySelector<HTMLElement>('[data-share-status]')!);
   });
 }
 
@@ -561,6 +543,14 @@ function viewDuel(code: string, ch: Challenge, theirs: PromptResult[], mine: Gam
   main.focus();
 }
 
+// ---------------------------------------------------------------- Jogador do dia
+
+function startJogador(mode: 'diaria' | 'livre') {
+  const t = today();
+  setTitle(mode === 'diaria' ? `Jogador do dia #${dailyNumber(t)}` : 'Jogador do dia · modo livre');
+  cleanup = mountJogador(main, store, { mode, today: t });
+}
+
 // ---------------------------------------------------------------- Arquivo
 
 function viewArchive() {
@@ -639,8 +629,17 @@ function viewStats() {
     )
     .join('');
   const pct = s.totalPrompts ? Math.round((s.totalCorrect / s.totalPrompts) * 100) : 0;
+  const j = computeJogadorStats(store.jogador, today(), MAX_PALPITES);
+  const maxJ = Math.max(1, ...j.distribution);
+  const histJ = j.distribution
+    .map(
+      (n, i) => `<li><span class="h-label">${i + 1} palpite${i ? 's' : ''}</span>
+      <span class="h-bar"><span style="width:${(n / maxJ) * 100}%"></span></span><span class="h-n">${n}</span></li>`,
+    )
+    .join('');
   main.innerHTML = `<section class="card">
     <h1>Estatísticas</h1>
+    <h2>Trivia</h2>
     <div class="stat-grid">
       <div class="stat"><b>${s.currentStreak}</b><span>Sequência atual</span></div>
       <div class="stat"><b>${s.bestStreak}</b><span>Maior sequência</span></div>
@@ -653,6 +652,16 @@ function viewStats() {
     </div>
     <h2>Distribuição das diárias</h2>
     <ul class="hist">${hist}</ul>
+    <h2>Jogador do dia</h2>
+    <div class="stat-grid">
+      <div class="stat"><b>${j.currentStreak}</b><span>Sequência de vitórias</span></div>
+      <div class="stat"><b>${j.bestStreak}</b><span>Maior sequência</span></div>
+      <div class="stat"><b>${j.played}</b><span>Dias jogados</span></div>
+      <div class="stat"><b>${j.played ? Math.round((j.won / j.played) * 100) : 0}%</b><span>Vitórias</span></div>
+      <div class="stat"><b>${store.jogador.livreWon}/${store.jogador.livrePlayed}</b><span>Modo livre (vitórias/partidas)</span></div>
+    </div>
+    <h2>Vitórias por número de palpites</h2>
+    <ul class="hist">${histJ}</ul>
     <p class="fine">Tudo fica salvo só neste navegador (localStorage). Limpar os dados do site apaga as estatísticas.</p>
     <button class="btn ghost small" data-act="reset">Apagar meus dados</button>
   </section>`;
@@ -698,6 +707,21 @@ function viewHelp() {
       <li><b>Por categoria:</b> 7 rounds de uma categoria só.</li>
       <li><b>Arquivo:</b> jogue diárias anteriores (não contam para a sequência).</li>
     </ul>
+    <h2>Jogador do dia</h2>
+    <p>Um segundo modo, no estilo Wordle: descubra o <b>pro player secreto</b> do VCT em até
+      <b>${MAX_PALPITES} palpites</b>. Digite um nick, escolha na lista e veja as pistas de cada atributo:</p>
+    <ul>
+      <li><b>🟩 Verde:</b> igual ao do jogador secreto. <b>🟨 Amarelo:</b> quase. <b>⬛ Cinza:</b> diferente.</li>
+      <li><b>Time:</b> amarelo = outro time da mesma liga. <b>Região:</b> Américas, EMEA, Pacífico ou China.</li>
+      <li><b>País:</b> amarelo = mesmo continente. <b>Função</b> (a de 2026, pela classe dos agentes que o jogador mais usou): amarelo = um dos dois é Flex (joga em mais de uma função).</li>
+      <li><b>Agente</b> (o mais jogado em 2026): amarelo = agente da mesma classe.</li>
+      <li><b>Idade:</b> amarelo = até 2 anos de diferença. <b>Liga desde</b> (primeiro ano nas ligas de franquia do
+        VCT, que começaram em 2023 — China em 2024; não é o começo da carreira): amarelo = 1 ano de diferença.
+        As setas <b>↑ ↓</b> dizem se o valor certo é maior ou menor.</li>
+      <li>O jogador do dia é o mesmo para todo mundo e vira à meia-noite de Brasília. No <b>modo livre</b> o jogador é
+        aleatório e não conta para a sequência.</li>
+    </ul>
+    <a class="btn" href="#/jogador">Jogar o Jogador do dia</a>
     <h2>Compartilhar</h2>
     <p>No fim, o card de compartilhamento mostra pontuação, acertos e quadradinhos de raridade
       (🟨 lendária, 🟪 rara, 🟦 incomum, 🟩 comum, ⬛ sem acerto) — nunca as respostas.</p>
@@ -727,6 +751,8 @@ function route() {
     if (lastExtra && store.inProgress?.mode !== 'ilimitado') lastExtra = null;
     startUnlimited();
   } else if (a === 'categoria' && b) startCategory(b);
+  else if (a === 'jogador' && !b) startJogador('diaria');
+  else if (a === 'jogador' && b === 'livre' && !c) startJogador('livre');
   else if (a === 'desafio' && b) openChallenge(b);
   else if (a === 'desafio') viewChallengeHome();
   else if (a === 'arquivo' && b && c === 'respostas') viewArchiveAnswers(b);
