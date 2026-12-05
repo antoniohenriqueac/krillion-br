@@ -40,7 +40,7 @@ import { gameName, navHtml } from './ui/nav';
 import { annotateTriviaRounds, annotateTriviaStats, mountRankingPage, mountRankingPanel } from './ui/ranking';
 import { mountApoie } from './ui/apoie';
 import { liveInviteBox, mountLiveCreate, mountLiveLobby, mountLiveRoom } from './ui/live';
-import { flushQueue, onlineEnabled, queueResult } from './online/api';
+import { ACCOUNT_EVENT, flushQueue, getAccount, onlineEnabled, queueResult } from './online/api';
 import { triviaPayload } from './online/payload';
 
 const main = document.getElementById('main')!;
@@ -950,7 +950,26 @@ function route() {
   window.scrollTo(0, 0);
 }
 
+/** Mostra no topo com qual apelido a pessoa está jogando no ranking (só com o ranking ativo). */
+function drawMeChip() {
+  const chip = document.querySelector<HTMLAnchorElement>('.me-chip');
+  if (!chip) return;
+  const acc = onlineEnabled() ? getAccount() : null;
+  chip.hidden = !acc;
+  if (!acc) {
+    chip.textContent = '';
+    return;
+  }
+  chip.innerHTML = `<span class="me-chip-icon" aria-hidden="true">👤</span><span class="me-chip-nick">${esc(acc.nickname)}</span>`;
+  chip.setAttribute('aria-label', `Jogando como ${acc.nickname} — ver o ranking`);
+  chip.title = `Jogando como ${acc.nickname}`;
+}
+
 window.addEventListener('hashchange', route);
+window.addEventListener(ACCOUNT_EVENT, drawMeChip);
+// Outra aba criou/esqueceu o apelido.
+window.addEventListener('storage', drawMeChip);
+drawMeChip();
 route();
 // Partidas diárias que ficaram na fila (API fora do ar, ou jogadas antes de criar o apelido).
 void flushQueue();
