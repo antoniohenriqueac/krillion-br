@@ -9,6 +9,7 @@ import { validateNickname, withSuffix } from './core/nickname';
 import { checkJogador, checkTop5 } from './core/puzzles';
 import { leaderboardView } from './core/ranking';
 import { duelBoardView } from './core/duels';
+import { buildPublicStats, statsRanges, type PublicStats } from './core/stats';
 import { LIVE_MODE_NAMES, LIVE_RESULT_MODE, isLiveMode, type LiveMode } from './live/engine';
 import { isRoomCode } from './live/host';
 import {
@@ -30,6 +31,10 @@ import {
   insertPlayer,
   insertResult,
   isUniqueViolation,
+  changeNickname,
+  nicknameChangedAt,
+  nicknameOwner,
+  publicStats,
   duelStandings,
   liveTriviaScores,
   nicknameTaken,
@@ -104,6 +109,12 @@ function memoryLimit(key: string, limit: number, windowMs: number, now: number):
 const boardCache = new Map<string, { at: number; value: Awaited<ReturnType<typeof standings>> }>();
 const BOARD_TTL_MS = 30_000;
 
+/** Cache curto (por isolate) do contador público: no máximo uma consulta a cada 60 s. */
+let statsCache: { at: number; today: string; value: PublicStats } | null = null;
+export const STATS_TTL_MS = 60_000;
+/** Troca de apelido: no máximo uma a cada 24h por jogador. */
+export const NICK_CHANGE_MS = 24 * 3_600_000;
+
 const err = (c: C, status: 400 | 401 | 403 | 404 | 409 | 422 | 429 | 503, error: string, extra: object = {}) =>
   c.json({ error, ...extra }, status);
 
@@ -115,7 +126,7 @@ export function createApp(opts: AppOptions = {}) {
     '/api/*',
     cors({
       origin: (origin, c) => (originAllowed(origin, c.env?.EXTRA_ORIGINS) ? origin : null),
-      allowMethods: ['GET', 'POST', 'OPTIONS'],
+      allowMethods: ['GET', 'POST', 'PATCH', 'OPTIONS'],
       allowHeaders: ['Authorization', 'Content-Type'],
       maxAge: 86400,
     }),
@@ -174,6 +185,54 @@ export function createApp(opts: AppOptions = {}) {
   app.get('/api/me', (c) => {
     const p = c.get('player');
     return p ? c.json({ playerId: p.id, nickname: p.nickname }) : err(c, 401, 'token ausente ou inválido');
+  });
+
+  /**
+   * Troca o apelido do jogador do token. Mesmas regras do POST /api/players (3–20 caracteres,
+   * palavrão, unicidade sem caixa/acento, rate limit por IP), sem sufixo automático: se o apelido
+   * é de outra pessoa, devolve 409. O id não muda, então pontos, histórico e 1x1 continuam.
+   */
+  app.patch('/api/me', async (c) => {
+    const player = c.get('player');
+    if (!player) return err(c, 401, 'token ausente ou inválido');
+    if (!(await writeLimit(c, 'nick', 10, 3600))) return err(c, 429, 'muitas tentativas deste IP, tente mais tarde');
+    const body = await c.req.json().catch(() => null);
+    const v = validateNickname((body as { nickname?: unknown } | null)?.nickname);
+    if (!v.ok) return err(c, 400, v.error);
+    if (v.nickname === player.nickname) return err(c, 400, 'esse já é o seu apelido');
+
+    const t = now().getTime();
+    const last = await nicknameChangedAt(c.env.DB, player.id);
+    const nextChangeAt = (at: number) => new Date(at + NICK_CHANGE_MS).toISOString();
+    if (last !== null && t - last < NICK_CHANGE_MS) {
+      return err(c, 429, 'você só pode trocar de apelido uma vez a cada 24 horas', { nextChangeAt: nextChangeAt(last) });
+    }
+    const owner = await nicknameOwner(c.env.DB, v.key);
+    if (owner && owner !== player.id) return err(c, 409, 'esse apelido já está em uso, tente outro');
+    try {
+      const ok = await changeNickname(c.env.DB, { playerId: player.id, nickname: v.nickname, key: v.key, now: t, notAfter: t - NICK_CHANGE_MS });
+      if (!ok) return err(c, 429, 'você só pode trocar de apelido uma vez a cada 24 horas');
+    } catch (e) {
+      if (isUniqueViolation(e)) return err(c, 409, 'esse apelido já está em uso, tente outro');
+      throw e;
+    }
+    boardCache.clear(); // o ranking mostra o nome novo na hora
+    return c.json({ playerId: player.id, nickname: v.nickname, nextChangeAt: nextChangeAt(t) });
+  });
+
+  // ---------------------------------------------------------------- números públicos
+
+  /** Contador público de crescimento: só agregados, sem dados pessoais. Cache de 60 s. */
+  app.get('/api/stats/public', async (c) => {
+    const t = now();
+    const today = todayBRT(t);
+    if (!statsCache || statsCache.today !== today || t.getTime() - statsCache.at >= STATS_TTL_MS) {
+      const { weekFrom, monthFrom } = statsRanges(today);
+      const raw = await publicStats(c.env.DB, today, weekFrom, monthFrom);
+      statsCache = { at: t.getTime(), today, value: buildPublicStats(raw, today, t) };
+    }
+    c.header('Cache-Control', 'public, max-age=60');
+    return c.json(statsCache.value);
   });
 
   // ---------------------------------------------------------------- envio das diárias
@@ -487,9 +546,15 @@ async function describe(db: D1Database, playerId: string, row: ResultRow, t: Dat
 }
 
 /** Tarefa agendada (cron): fecha os dias da Trivia que passaram do prazo. */
+/** Testes: esquece o cache do contador público. */
+export const resetStatsCache = () => {
+  statsCache = null;
+};
+
 export async function runScheduled(env: Env, now = new Date()) {
   const closed = await closePendingDays(env.DB, now);
   await purgeRateLimits(env.DB, now.getTime());
   boardCache.clear();
+  statsCache = null;
   return closed;
 }

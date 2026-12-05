@@ -136,6 +136,26 @@ export async function createAccount(nickname: string): Promise<{ ok: true; accou
   return { ok: true, account, changed: r.data.changed };
 }
 
+export type RenameResult = { ok: true; account: Account; nextChangeAt: string } | { ok: false; error: string; nextChangeAt?: string };
+
+/** Troca o apelido (mesmo jogador: pontos e histórico ficam). Limite de 1 troca a cada 24h. */
+export async function renameAccount(nickname: string): Promise<RenameResult> {
+  const acc = getAccount();
+  if (!acc) return { ok: false, error: 'crie um apelido primeiro' };
+  const r = await api<{ playerId: string; nickname: string; nextChangeAt: string }>('/api/me', { method: 'PATCH', body: { nickname } });
+  if (!r.ok) {
+    const next = (r.data as { nextChangeAt?: unknown } | undefined)?.nextChangeAt;
+    return {
+      ok: false,
+      error: r.status === 0 ? 'Ranking fora do ar agora. Tente mais tarde.' : r.error,
+      ...(typeof next === 'string' ? { nextChangeAt: next } : {}),
+    };
+  }
+  const account = { ...acc, nickname: r.data.nickname };
+  write(ACCOUNT_KEY, account);
+  return { ok: true, account, nextChangeAt: r.data.nextChangeAt };
+}
+
 // ------------------------------------------------------------------ fila de envios
 
 const queue = () => read<QueuedResult[]>(QUEUE_KEY, []);
@@ -250,3 +270,25 @@ export interface DayStats {
 }
 
 export const getDayStats = (date: string) => api<DayStats>(`/api/daily/${date}/stats`);
+
+// ------------------------------------------------------------------ números públicos
+
+export interface PublicDay {
+  date: string;
+  daily: number;
+  duels: number;
+  total: number;
+}
+
+/** GET /api/stats/public: só agregados, sem dados pessoais (cache de 60 s no servidor). */
+export interface PublicStats {
+  today: string;
+  generatedAt: string;
+  totals: { matches: number; dailyMatches: number; duels: number; players: number };
+  activePlayers: { today: number; last7Days: number };
+  record: { date: string; players: number } | null;
+  todayByMode: Partial<Record<RankedMode, number>>;
+  matchesPerDay: PublicDay[];
+}
+
+export const getPublicStats = () => api<PublicStats>('/api/stats/public', { auth: false });

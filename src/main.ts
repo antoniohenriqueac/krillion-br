@@ -35,6 +35,7 @@ import { mountMaiorMenor } from './ui/maiormenor';
 import { RODADAS_DIARIA, computeMMStats } from './game/maiormenor';
 import { MAX_TENTATIVAS } from './game/top5';
 import { modesMenu } from './ui/modes';
+import { hubStatsSlot, mountHubStats, mountNumbersPage } from './ui/numeros';
 import { gameName, navHtml } from './ui/nav';
 import { annotateTriviaRounds, annotateTriviaStats, mountRankingPage, mountRankingPanel } from './ui/ranking';
 import { mountApoie } from './ui/apoie';
@@ -67,6 +68,7 @@ function viewHub() {
   const t = today();
   main.innerHTML = `
     <section class="hero hub">
+      ${hubStatsSlot()}
       <p class="pill"><span class="pill-dot" aria-hidden="true"></span>${formatDateBR(t)} · jogos de hoje</p>
       <h1>Escolha o seu <em>jogo</em>.</h1>
       <p class="lead">Jogos diários de Valorant e VCT, em português. Cada um tem um desafio novo por dia —
@@ -74,6 +76,7 @@ function viewHub() {
       ${modesMenu(store, t)}
       ${onlineEnabled() ? '<p class="hub-rank"><a class="btn" href="#/ranking">🏆 Ranking global</a></p>' : ''}
     </section>`;
+  cleanup = mountHubStats(main);
 }
 
 function viewHome() {
@@ -931,6 +934,9 @@ function route() {
   else if (a === 'ranking') {
     setTitle('Ranking');
     cleanup = mountRankingPage(main, b, c, d);
+  } else if (a === 'numeros' && !b) {
+    setTitle('Números');
+    cleanup = mountNumbersPage(main);
   } else if (a === 'estatisticas') viewStats();
   else if (a === 'como-jogar') viewHelp();
   else if (a === 'apoie' && !b) {

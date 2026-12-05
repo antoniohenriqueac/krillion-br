@@ -282,3 +282,88 @@ export async function duelStandings(db: D1Database, modes: string[], from: strin
     .all<DuelStanding>();
   return rows.results.map((r) => ({ ...r, wins: Number(r.wins), losses: Number(r.losses), draws: Number(r.draws), played: Number(r.played) }));
 }
+
+// ------------------------------------------------------------------ Troca de apelido
+
+export async function nicknameOwner(db: D1Database, key: string): Promise<string | null> {
+  return (await db.prepare('SELECT id FROM players WHERE nickname_key = ?').bind(key).first<{ id: string }>())?.id ?? null;
+}
+
+export async function nicknameChangedAt(db: D1Database, playerId: string): Promise<number | null> {
+  const r = await db.prepare('SELECT nickname_changed_at AS at FROM players WHERE id = ?').bind(playerId).first<{ at: number | null }>();
+  return r?.at ?? null;
+}
+
+/**
+ * Troca o apelido se a última troca foi antes de `notAfter` (a checagem das 24h fica no
+ * próprio UPDATE, então duas trocas simultâneas não passam). Devolve false se o limite barrou.
+ * Lança violação de UNIQUE se outro jogador pegou o apelido no meio do caminho.
+ */
+export async function changeNickname(
+  db: D1Database,
+  p: { playerId: string; nickname: string; key: string; now: number; notAfter: number },
+): Promise<boolean> {
+  const row = await db
+    .prepare(
+      `UPDATE players SET nickname = ?, nickname_key = ?, nickname_changed_at = ?
+       WHERE id = ? AND (nickname_changed_at IS NULL OR nickname_changed_at <= ?) RETURNING id`,
+    )
+    .bind(p.nickname, p.key, p.now, p.playerId, p.notAfter)
+    .first<{ id: string }>();
+  return row !== null;
+}
+
+// ------------------------------------------------------------------ Números públicos
+
+export interface PublicStatsRaw {
+  dailyMatches: number;
+  duels: number;
+  players: number;
+  activeToday: number;
+  active7d: number;
+  record: { date: string; players: number } | null;
+  todayByMode: { mode: string; n: number }[];
+  daily: { date: string; n: number }[];
+  duelsByDay: { date: string; n: number }[];
+}
+
+/**
+ * Agregados anônimos para o contador público. Só conta o que está no servidor:
+ * diárias enviadas (de quem tem apelido) e partidas do 1x1 ao vivo.
+ * Um duelo 1x1 conta como UMA partida (são duas linhas em live_results).
+ */
+export async function publicStats(db: D1Database, today: string, weekFrom: string, monthFrom: string): Promise<PublicStatsRaw> {
+  const activeUnion = `SELECT player_id, date FROM results UNION SELECT player_id, date FROM live_results`;
+  const [totals, today1, week, record, byMode, daily, duels] = await Promise.all([
+    db
+      .prepare(
+        `SELECT (SELECT COUNT(*) FROM results) AS dailyMatches,
+                (SELECT COUNT(DISTINCT match_id) FROM live_results) AS duels,
+                (SELECT COUNT(*) FROM players) AS players`,
+      )
+      .first<{ dailyMatches: number; duels: number; players: number }>(),
+    db.prepare(`SELECT COUNT(DISTINCT player_id) AS n FROM (${activeUnion}) WHERE date = ?`).bind(today).first<{ n: number }>(),
+    db.prepare(`SELECT COUNT(DISTINCT player_id) AS n FROM (${activeUnion}) WHERE date BETWEEN ? AND ?`).bind(weekFrom, today).first<{ n: number }>(),
+    db
+      .prepare(`SELECT date, COUNT(DISTINCT player_id) AS players FROM (${activeUnion}) GROUP BY date ORDER BY players DESC, date ASC LIMIT 1`)
+      .first<{ date: string; players: number }>(),
+    db.prepare('SELECT mode, COUNT(*) AS n FROM results WHERE date = ? GROUP BY mode').bind(today).all<{ mode: string; n: number }>(),
+    db.prepare('SELECT date, COUNT(*) AS n FROM results WHERE date BETWEEN ? AND ? GROUP BY date').bind(monthFrom, today).all<{ date: string; n: number }>(),
+    db
+      .prepare('SELECT date, COUNT(DISTINCT match_id) AS n FROM live_results WHERE date BETWEEN ? AND ? GROUP BY date')
+      .bind(monthFrom, today)
+      .all<{ date: string; n: number }>(),
+  ]);
+  const num = (x: unknown) => Number(x ?? 0);
+  return {
+    dailyMatches: num(totals?.dailyMatches),
+    duels: num(totals?.duels),
+    players: num(totals?.players),
+    activeToday: num(today1?.n),
+    active7d: num(week?.n),
+    record: record ? { date: record.date, players: num(record.players) } : null,
+    todayByMode: byMode.results.map((r) => ({ mode: r.mode, n: num(r.n) })),
+    daily: daily.results.map((r) => ({ date: r.date, n: num(r.n) })),
+    duelsByDay: duels.results.map((r) => ({ date: r.date, n: num(r.n) })),
+  };
+}

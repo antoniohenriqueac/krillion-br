@@ -3,6 +3,7 @@ import { formatPoints, formatRarity } from '../game/scoring';
 import {
   createAccount,
   flushQueue,
+  renameAccount,
   getAccount,
   getDayStats,
   getLeaderboard,
@@ -56,6 +57,62 @@ export function wireNickForm(box: HTMLElement, onDone: () => void) {
     if (r.changed) msg.textContent = `Esse apelido já existia — você ficou como “${r.account.nickname}”.`;
     await flushQueue();
     onDone();
+  });
+}
+
+/** Formulário "Trocar apelido" (fica escondido até clicar no botão ao lado do apelido). */
+export function renameForm(current: string): string {
+  return `<form class="guess rk-form" data-rk-rename-form autocomplete="off">
+      <label class="sr-only" for="rk-rename-input">Novo apelido</label>
+      <input id="rk-rename-input" type="text" value="${esc(current)}" minlength="3" maxlength="${NICK_MAX}"
+        autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" required />
+      <button class="btn primary" type="submit">Salvar</button>
+    </form>
+    <p class="fine" role="status" data-rk-rename-msg>Você continua o mesmo jogador: pontos, histórico e 1x1 ficam. Dá para trocar uma vez a cada 24 horas.</p>`;
+}
+
+/** Quando dá para trocar de novo, em texto ("amanhã às 15:04", "hoje às 22:10"). */
+export function nextChangeText(iso: string, now = new Date()): string {
+  const at = new Date(iso);
+  const hm = at.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' });
+  const day = (d: Date) => d.toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' });
+  const tomorrow = new Date(now.getTime() + 86_400_000);
+  const when = day(at) === day(now) ? 'hoje' : day(at) === day(tomorrow) ? 'amanhã' : `em ${day(at)}`;
+  return `${when} às ${hm}`;
+}
+
+function wireRenameForm(box: HTMLElement, onDone: () => void) {
+  const toggle = box.querySelector<HTMLButtonElement>('[data-rk-rename]');
+  const wrap = box.querySelector<HTMLElement>('#rk-rename');
+  const form = box.querySelector<HTMLFormElement>('[data-rk-rename-form]');
+  if (!toggle || !wrap || !form) return;
+  const msg = box.querySelector<HTMLElement>('[data-rk-rename-msg]')!;
+  const input = form.querySelector('input')!;
+  toggle.addEventListener('click', () => {
+    const open = wrap.hidden;
+    wrap.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.textContent = open ? 'Cancelar' : 'Trocar apelido';
+    if (open) {
+      input.focus();
+      input.select();
+    }
+  });
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector('button')!;
+    btn.disabled = true;
+    msg.textContent = 'Salvando…';
+    const r = await renameAccount(input.value);
+    btn.disabled = false;
+    if (!r.ok) {
+      const err = r.error.charAt(0).toUpperCase() + r.error.slice(1);
+      msg.textContent = r.nextChangeAt ? `${err}. Você poderá trocar de novo ${nextChangeText(r.nextChangeAt)}.` : `${err}.`;
+      return;
+    }
+    onDone();
+    const done = box.querySelector<HTMLElement>('.rk-me .fine');
+    if (done) done.insertAdjacentHTML('beforeend', ` <span class="rk-saved" role="status">Apelido trocado ✓</span>`);
   });
 }
 
@@ -245,11 +302,19 @@ export function mountRankingPage(main: HTMLElement, tabSlug?: string, periodSlug
   const drawAccount = () => {
     const acc = getAccount();
     accountBox.innerHTML = acc
-      ? `<p class="fine">Você joga como <b>${esc(acc.nickname)}</b>.</p>`
+      ? `<div class="rk-me">
+          <p class="fine">Você joga como <b data-rk-me-nick>${esc(acc.nickname)}</b>.
+            <button class="link-btn" type="button" data-rk-rename aria-expanded="false" aria-controls="rk-rename">Trocar apelido</button></p>
+          <div id="rk-rename" hidden>${renameForm(acc.nickname)}</div>
+        </div>`
       : `<div class="rk-panel"><p class="rk-title">Entre no ranking</p>
           <p class="muted">Escolha um apelido. Suas próximas diárias (e as de hoje que ainda estão no prazo) entram automaticamente.</p>
           ${nickForm('rk-nick-page', 'Criar apelido')}</div>`;
     wireNickForm(accountBox, () => {
+      drawAccount();
+      void load();
+    });
+    wireRenameForm(accountBox, () => {
       drawAccount();
       void load();
     });
