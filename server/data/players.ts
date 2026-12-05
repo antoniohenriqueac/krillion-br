@@ -1,7 +1,8 @@
 /**
  * Jogadores do modo "Jogador do dia".
  *
- * DADOS ATÉ: 05/12/2026 (fim da temporada VCT 2026, antes das trocas para 2027).
+ * DADOS ATÉ: 05/12/2026 (temporada VCT 2026). `time` é o time do Stage 2 de 2026:
+ * as trocas da offseason 2026→2027 (out–dez/2026) NÃO estão refletidas.
  *
  * De onde vem cada campo — nada aqui é "de cabeça":
  * - time: time pelo qual o jogador disputou o Stage 2 de 2026 da sua liga

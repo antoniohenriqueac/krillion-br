@@ -109,7 +109,8 @@
         {"id": "jonn", "name": "Jonn", "aliases": ["Walney Reis"], "rarity": 0.6},
         {"id": "v1xen", "name": "v1xen", "aliases": ["vixen"], "rarity": 0.6},
         {"id": "pxs", "name": "PxS", "aliases": ["Josh Brunelli", "Joshua Brunelli"], "rarity": 0.4},
-        {"id": "axeddy", "name": "axeddy", "aliases": ["Carlos Alberto"], "rarity": 0.5}
+        {"id": "axeddy", "name": "axeddy", "aliases": ["Carlos Alberto"], "rarity": 0.5},
+        {"id": "loss", "name": "Loss", "rarity": 0.3}
       ]
     },
     {
@@ -250,7 +251,12 @@
         {"id": "nerve", "name": "nerve", "rarity": 0.8},
         {"id": "robbiebk", "name": "RobbieBk", "aliases": ["Robbie"], "rarity": 0.6},
         {"id": "pa1nt", "name": "Pa1nt", "aliases": ["Paint"], "rarity": 0.4},
-        {"id": "bati", "name": "Bati", "aliases": ["Miguel Batista"], "rarity": 0.4}
+        {"id": "bati", "name": "Bati", "aliases": ["Miguel Batista"], "rarity": 0.4},
+        {"id": "stellar", "name": "stellar", "rarity": 0.3},
+        {"id": "penny", "name": "penny", "rarity": 0.3},
+        {"id": "bdog", "name": "bdog", "rarity": 0.2},
+        {"id": "jakee", "name": "jakee", "rarity": 0.2},
+        {"id": "add3r", "name": "Add3r", "rarity": 0.2}
       ]
     },
     {
@@ -270,7 +276,9 @@
         {"id": "erde", "name": "erde", "aliases": ["Roberto Lobos"], "rarity": 11.7},
         {"id": "delz1k", "name": "delz1k", "aliases": ["delz"], "rarity": 2.8},
         {"id": "mta", "name": "mta", "rarity": 1.4},
-        {"id": "beng", "name": "benG", "rarity": 0.9}
+        {"id": "beng", "name": "benG", "rarity": 0.9},
+        {"id": "chubizin", "name": "chubizin", "rarity": 0.3},
+        {"id": "david", "name": "david", "rarity": 0.3}
       ],
       "note": "Verificado: nacionalidade CHILE na página de cada jogador no VLR.gg + presença em elencos do VCT no VLR.gg. kiNgg, Tacolilla, Shyy, Melser, adverso (Leviatán), Mazino, NagZ, keznit, delz1k, mta, benG (KRÜ), erde (LOUD, campeão e MVP do Champions 2026 segundo a Liquipedia; nenhum elenco campeão anterior tinha chileno). Enunciado ajustado de 'conhecido no competitivo' para 'que já jogou no VCT'. Checado em dez/2026."
     },
@@ -323,7 +331,9 @@
         {"id": "eeiu", "name": "eeiu", "rarity": 0.5},
         {"id": "koalanoob", "name": "koalanoob", "aliases": ["koala"], "rarity": 0.5},
         {"id": "mada", "name": "mada", "rarity": 0.6},
-        {"id": "skuba", "name": "skuba", "rarity": 0.5}
+        {"id": "skuba", "name": "skuba", "rarity": 0.5},
+        {"id": "zombs", "name": "zombs", "rarity": 2},
+        {"id": "babybay", "name": "BABYBAY", "rarity": 1}
       ],
       "note": "Verificado: nacionalidade (ESTADOS UNIDOS ou CANADÁ) na página de cada jogador no VLR.gg. Canadenses da lista: TenZ, Marved, FNS, Subroza, Wardell, JonahP, penny, steel, eeiu, koalanoob, mada. Exceções conferidas na Liquipedia: tex (o VLR mostra a bandeira da Alemanha; a Liquipedia lista Estados Unidos + Alemanha) e jawgemo (o VLR mostra a bandeira do Camboja; a Liquipedia lista Estados Unidos). Lista aberta: há outros pros dos EUA/Canadá que não estão aqui. Checado em dez/2026."
     },
@@ -343,7 +353,9 @@
         {"id": "cgrs", "name": "CGRS", "rarity": 1.9},
         {"id": "monyet", "name": "Monyet", "rarity": 1.9},
         {"id": "patmen", "name": "PatMen", "aliases": ["Patmen"], "rarity": 1.9},
-        {"id": "shiba", "name": "shiba", "rarity": 1}
+        {"id": "shiba", "name": "shiba", "rarity": 1},
+        {"id": "tommy", "name": "Tommy", "rarity": 0.3},
+        {"id": "retla", "name": "Retla", "rarity": 0.2}
       ],
       "note": "Verificado: elencos da Paper Rex em eventos do VCT no VLR.gg. Masters Berlim 2021: mindfreak, f0rsakeN, Benkai, d4v41, shiba. 2022: Jinggg entra. Masters Tóquio 2023: CGRS; Champions 2023: something. Kickoff e Masters Madri 2024: Monyet. Toronto e Champions 2025: PatMen. 2026 (Santiago, Londres, Champions): invy. Elenco atual no VLR (dez/2026): invy, f0rsakeN, something, primmie, PatMen. Enunciado ajustado de 'foi titular' para 'já jogou'. Checado em dez/2026."
     }

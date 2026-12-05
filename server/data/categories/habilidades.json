@@ -788,7 +788,7 @@
       "question": "Cite uma habilidade que deixa o inimigo lento",
       "hint": "Pense em gelo, armadilhas e redes.",
       "rarity_estimated": true,
-      "note": "Descrições conferidas no cliente (valorant-api.com, pt-BR/en-US, dez/2026): Orbe de Lentidão, Marca Registrada, GravNet (força a agachar e andar devagar), Melodia Sísmica, Maré Alta, Temporal, Acerto de Contas, Espinheiro Cortante, Rastreadores e Tour de Force (cada abate cria zona de lentidão). Saturação (Waylay) aplica o efeito 'Reter' (Hinder), que reduz a velocidade de movimento — o texto do cliente não usa a palavra lentidão. Cascata removida: não existe mais no kit do Harbor.",
+      "note": "Descrições conferidas no cliente (valorant-api.com, pt-BR/en-US, dez/2026): Orbe de Lentidão, Marca Registrada, GravNet (força a agachar e andar devagar), Melodia Sísmica, Maré Alta, Temporal, Acerto de Contas, Espinheiro Cortante, Rastreadores e Tour de Force (cada abate cria zona de lentidão). Saturação e Caminhos Convergentes (Waylay) aplicam o efeito 'Reter' (Hinder), que reduz a velocidade de movimento — o texto do cliente não usa a palavra lentidão. Cascata removida: não existe mais no kit do Harbor.",
       "answers": [
         {
           "id": "orbe-de-lentidao",
@@ -875,6 +875,14 @@
           "id": "tour-de-force",
           "name": "Tour de Force",
           "rarity": 1.4
+        },
+        {
+          "id": "caminhos-convergentes",
+          "name": "Caminhos Convergentes",
+          "aliases": [
+            "Convergent Paths"
+          ],
+          "rarity": 1
         }
       ]
     },
