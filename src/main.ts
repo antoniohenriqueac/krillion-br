@@ -30,6 +30,8 @@ import type { PromptResult } from './game/storage';
 import { mountGame, squares } from './ui/game';
 import { answersTable, esc, reportLink, shareOrCopy, zonesLegend } from './ui/html';
 import { mountJogador } from './ui/jogador';
+import { mountTop5 } from './ui/top5';
+import { MAX_TENTATIVAS } from './game/top5';
 import { modesMenu } from './ui/modes';
 
 const main = document.getElementById('main')!;
@@ -551,6 +553,14 @@ function startJogador(mode: 'diaria' | 'livre') {
   cleanup = mountJogador(main, store, { mode, today: t });
 }
 
+// ---------------------------------------------------------------- Top 5
+
+function startTop5(mode: 'diaria' | 'livre') {
+  const t = today();
+  setTitle(mode === 'diaria' ? `Top 5 #${dailyNumber(t)}` : 'Top 5 · modo livre');
+  cleanup = mountTop5(main, store, { mode, today: t });
+}
+
 // ---------------------------------------------------------------- Arquivo
 
 function viewArchive() {
@@ -637,6 +647,14 @@ function viewStats() {
       <span class="h-bar"><span style="width:${(n / maxJ) * 100}%"></span></span><span class="h-n">${n}</span></li>`,
     )
     .join('');
+  const t5 = computeJogadorStats(store.top5, today(), MAX_TENTATIVAS);
+  const maxT = Math.max(1, ...t5.distribution);
+  const histT = t5.distribution
+    .map(
+      (n, i) => `<li><span class="h-label">${i + 1}ª tentativa</span>
+      <span class="h-bar"><span style="width:${(n / maxT) * 100}%"></span></span><span class="h-n">${n}</span></li>`,
+    )
+    .join('');
   main.innerHTML = `<section class="card">
     <h1>Estatísticas</h1>
     <h2>Trivia</h2>
@@ -662,6 +680,16 @@ function viewStats() {
     </div>
     <h2>Vitórias por número de palpites</h2>
     <ul class="hist">${histJ}</ul>
+    <h2>Top 5</h2>
+    <div class="stat-grid">
+      <div class="stat"><b>${t5.currentStreak}</b><span>Sequência de vitórias</span></div>
+      <div class="stat"><b>${t5.bestStreak}</b><span>Maior sequência</span></div>
+      <div class="stat"><b>${t5.played}</b><span>Dias jogados</span></div>
+      <div class="stat"><b>${t5.played ? Math.round((t5.won / t5.played) * 100) : 0}%</b><span>Vitórias</span></div>
+      <div class="stat"><b>${store.top5.livreWon}/${store.top5.livrePlayed}</b><span>Modo livre (vitórias/partidas)</span></div>
+    </div>
+    <h2>Vitórias por tentativa</h2>
+    <ul class="hist">${histT}</ul>
     <p class="fine">Tudo fica salvo só neste navegador (localStorage). Limpar os dados do site apaga as estatísticas.</p>
     <button class="btn ghost small" data-act="reset">Apagar meus dados</button>
   </section>`;
@@ -722,6 +750,17 @@ function viewHelp() {
         aleatório e não conta para a sequência.</li>
     </ul>
     <a class="btn" href="#/jogador">Jogar o Jogador do dia</a>
+    <h2>Top 5</h2>
+    <p>Todo dia, os <b>5 primeiros</b> de uma estatística em um evento do VCT (ACS, K/D, abates, first kills…)
+      aparecem embaralhados. Coloque na ordem certa em até <b>${MAX_TENTATIVAS} tentativas</b>.</p>
+    <ul>
+      <li>Para trocar dois jogadores de lugar: toque em um e depois no outro, use as setas <b>↑ ↓</b> ou arraste pelo ⠿.</li>
+      <li><b>🟩 Verde:</b> posição certa (o jogador trava ali). <b>🟨 Amarelo:</b> está a uma posição de distância.
+        <b>⬛ Cinza:</b> está mais longe.</li>
+      <li>Os valores só aparecem no fim. Os números vêm das estatísticas de cada evento no VLR.gg.</li>
+      <li>O Top 5 do dia é o mesmo para todo mundo; o <b>modo livre</b> sorteia outra lista e não conta para a sequência.</li>
+    </ul>
+    <a class="btn" href="#/top5">Jogar o Top 5</a>
     <h2>Compartilhar</h2>
     <p>No fim, o card de compartilhamento mostra pontuação, acertos e quadradinhos de raridade
       (🟨 lendária, 🟪 rara, 🟦 incomum, 🟩 comum, ⬛ sem acerto) — nunca as respostas.</p>
@@ -751,6 +790,8 @@ function route() {
     if (lastExtra && store.inProgress?.mode !== 'ilimitado') lastExtra = null;
     startUnlimited();
   } else if (a === 'categoria' && b) startCategory(b);
+  else if (a === 'top5' && !b) startTop5('diaria');
+  else if (a === 'top5' && b === 'livre' && !c) startTop5('livre');
   else if (a === 'jogador' && !b) startJogador('diaria');
   else if (a === 'jogador' && b === 'livre' && !c) startJogador('livre');
   else if (a === 'desafio' && b) openChallenge(b);

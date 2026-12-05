@@ -51,3 +51,19 @@ export function shareJogadorText(opts: {
       : 'Trivia VLR · Jogador do dia (modo livre)';
   return [title, `🎯 ${opts.won ? opts.guesses : 'X'}/${opts.max}`, opts.grid, `${SITE_URL}#/jogador`].join('\n');
 }
+
+/** Card do modo "Top 5": tentativas e quadradinhos — nunca os nomes nem a pergunta. */
+export function shareTop5Text(opts: {
+  mode: 'diaria' | 'livre';
+  key: string;
+  won: boolean;
+  guesses: number;
+  max: number;
+  grid: string;
+}): string {
+  const title =
+    opts.mode === 'diaria'
+      ? `Trivia VLR · Top 5 #${dailyNumber(opts.key)} · ${formatDateBR(opts.key)}`
+      : 'Trivia VLR · Top 5 (modo livre)';
+  return [title, `🏆 ${opts.won ? opts.guesses : 'X'}/${opts.max}`, opts.grid, `${SITE_URL}#/top5`].join('\n');
+}

@@ -1,5 +1,6 @@
 import { dailyNumber } from '../game/daily';
 import { MAX_PALPITES } from '../game/jogador';
+import { MAX_TENTATIVAS } from '../game/top5';
 import { formatPoints } from '../game/scoring';
 import type { Store } from '../game/storage';
 import { esc } from './html';
@@ -41,13 +42,27 @@ export const MODES: GameMode[] = [
     emoji: '🕵️',
     name: 'Jogador do dia',
     desc: `Adivinhe o pro player secreto do VCT em até ${MAX_PALPITES} palpites.`,
-    badge: 'Novo',
     hue: 205,
     status: (store, today) => {
       const rec = store.jogador.dailies[today];
       if (rec) return `Hoje: ${rec.won ? rec.guesses.length : 'X'}/${MAX_PALPITES} ${rec.won ? '✓' : ''}`.trim();
       const n = store.jogador.daily?.key === today ? store.jogador.daily.guesses.length : 0;
       return n ? `Em andamento · ${n}/${MAX_PALPITES} palpites` : 'Jogador de hoje disponível';
+    },
+  },
+  {
+    id: 'top5',
+    href: '#/top5',
+    emoji: '🏆',
+    name: 'Top 5',
+    desc: `Coloque em ordem os 5 melhores de uma estatística do VCT em até ${MAX_TENTATIVAS} tentativas.`,
+    badge: 'Novo',
+    hue: 42,
+    status: (store, today) => {
+      const rec = store.top5.dailies[today];
+      if (rec) return `Hoje: ${rec.won ? rec.guesses.length : 'X'}/${MAX_TENTATIVAS} ${rec.won ? '✓' : ''}`.trim();
+      const n = store.top5.daily?.key === today ? store.top5.daily.guesses.length : 0;
+      return n ? `Em andamento · ${n}/${MAX_TENTATIVAS} tentativas` : 'Top 5 de hoje disponível';
     },
   },
   {
@@ -77,5 +92,5 @@ export function modesMenu(store: Store, today: string): string {
     </a>`,
   ).join('');
   return `<nav class="modes" aria-label="Modos de jogo">${cards}</nav>
-    <p class="fine modes-soon">Em breve: Top 5, ranking e multiplayer.</p>`;
+    <p class="fine modes-soon">Em breve: ranking e multiplayer.</p>`;
 }
