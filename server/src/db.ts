@@ -10,21 +10,40 @@ import { normalizeTrivia, triviaRawScore, type DayAnswerStats, type StoredAnswer
 export interface PlayerRow {
   id: string;
   nickname: string;
+  /** 1 = apelido gerado automaticamente (a pessoa ainda não escolheu o dela). */
+  nickname_auto: number;
 }
 
 export async function playerByTokenHash(db: D1Database, hash: string): Promise<PlayerRow | null> {
-  return db.prepare('SELECT id, nickname FROM players WHERE token_hash = ?').bind(hash).first<PlayerRow>();
+  return db.prepare('SELECT id, nickname, nickname_auto FROM players WHERE token_hash = ?').bind(hash).first<PlayerRow>();
 }
 
 export async function nicknameTaken(db: D1Database, key: string): Promise<boolean> {
   return (await db.prepare('SELECT 1 AS x FROM players WHERE nickname_key = ?').bind(key).first()) !== null;
 }
 
-export async function insertPlayer(db: D1Database, p: { id: string; nickname: string; key: string; tokenHash: string; now: number }) {
+export async function insertPlayer(
+  db: D1Database,
+  p: { id: string; nickname: string; key: string; tokenHash: string; auto: boolean; now: number },
+) {
   await db
-    .prepare('INSERT INTO players (id, nickname, nickname_key, token_hash, created_at) VALUES (?, ?, ?, ?, ?)')
-    .bind(p.id, p.nickname, p.key, p.tokenHash, p.now)
+    .prepare('INSERT INTO players (id, nickname, nickname_key, nickname_auto, token_hash, created_at) VALUES (?, ?, ?, ?, ?, ?)')
+    .bind(p.id, p.nickname, p.key, p.auto ? 1 : 0, p.tokenHash, p.now)
     .run();
+}
+
+/**
+ * Troca o apelido. Devolve false se outro jogador já usa esse apelido
+ * (trocar só caixa/acento do próprio apelido é permitido).
+ */
+export async function renamePlayer(db: D1Database, id: string, nickname: string, key: string): Promise<boolean> {
+  const owner = await db.prepare('SELECT id FROM players WHERE nickname_key = ?').bind(key).first<{ id: string }>();
+  if (owner && owner.id !== id) return false;
+  await db
+    .prepare('UPDATE players SET nickname = ?, nickname_key = ?, nickname_auto = 0 WHERE id = ?')
+    .bind(nickname, key, id)
+    .run();
+  return true;
 }
 
 export interface ResultRow {

@@ -53,7 +53,7 @@ describe('POST /api/players', () => {
     expect(p.nickname).toBe('Tenz Fã');
     expect(p.token.length).toBeGreaterThan(30);
     const me = await call('GET', '/api/me', { token: p.token });
-    expect(me.json).toEqual({ playerId: p.playerId, nickname: 'Tenz Fã' });
+    expect(me.json).toEqual({ playerId: p.playerId, nickname: 'Tenz Fã', auto: false });
     expect((await call('GET', '/api/me', { token: 'x'.repeat(40) })).status).toBe(401);
   });
 
@@ -70,10 +70,38 @@ describe('POST /api/players', () => {
     expect(b.nickname).toMatch(/^SACY \d{4}$/);
   });
 
-  it('rate limit: no máximo 5 apelidos por hora por IP', async () => {
+  it('sem apelido, o servidor gera um automático (agente + 4 dígitos)', async () => {
+    const r = await call('POST', '/api/players', { body: {} });
+    expect(r.status).toBe(201);
+    expect(r.json.auto).toBe(true);
+    expect(r.json.nickname).toMatch(/^[A-Za-zÀ-ÿ]+ \d{4}$/);
+    const me = await call('GET', '/api/me', { token: r.json.token });
+    expect(me.json).toMatchObject({ nickname: r.json.nickname, auto: true });
+  });
+
+  it('troca de apelido: valida, recusa o de outra pessoa e marca como escolhido', async () => {
+    const a = (await call('POST', '/api/players', { body: {} })).json;
+    await newPlayer('Ocupado');
+    expect((await call('PATCH', '/api/me', { token: a.token, body: { nickname: 'ocupado' } })).status).toBe(409);
+    expect((await call('PATCH', '/api/me', { token: a.token, body: { nickname: 'caralho' } })).status).toBe(400);
+    expect((await call('PATCH', '/api/me', { body: { nickname: 'Sem Token' } })).status).toBe(401);
+    const ok = await call('PATCH', '/api/me', { token: a.token, body: { nickname: 'Novo Nome' } });
+    expect(ok.status).toBe(200);
+    expect(ok.json).toMatchObject({ nickname: 'Novo Nome', auto: false });
+    expect((await call('GET', '/api/me', { token: a.token })).json).toMatchObject({ nickname: 'Novo Nome', auto: false });
+    // Mudar só caixa/acento do próprio apelido pode.
+    expect((await call('PATCH', '/api/me', { token: a.token, body: { nickname: 'novo nome' } })).status).toBe(200);
+    // O apelido antigo (automático) fica livre e o ranking já mostra o novo.
+    await call('POST', `/api/daily/${DATE}/submit`, { token: a.token, body: { mode: 'top5', guesses: ['01234'] } });
+    const board = await call('GET', '/api/leaderboard?mode=top5&period=day', { token: a.token });
+    expect(board.json.me.nickname).toBe('novo nome');
+  });
+
+  it('rate limit: no máximo 20 jogadores novos por hora por IP', async () => {
     const codes = [];
-    for (let i = 0; i < 6; i++) codes.push((await call('POST', '/api/players', { body: { nickname: `Jogador ${i}` }, ip: '9.9.9.9' })).status);
-    expect(codes).toEqual([201, 201, 201, 201, 201, 429]);
+    for (let i = 0; i < 21; i++) codes.push((await call('POST', '/api/players', { body: {}, ip: '9.9.9.9' })).status);
+    expect(codes.slice(0, 20).every((c) => c === 201)).toBe(true);
+    expect(codes[20]).toBe(429);
   });
 });
 

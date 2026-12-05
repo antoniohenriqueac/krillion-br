@@ -697,3 +697,7 @@ main { flex: 1; width: 100%; max-width: 960px; margin: 0 auto; padding: 24px 16p
   .rk-row { grid-template-columns: 40px minmax(0, 1fr) auto; padding: 10px; }
   .rk-days { display: none; }
 }
+.rk-form[hidden] { display: none; }
+.rk-as { margin: 10px 0 0; font-size: 0.9rem; color: var(--muted); }
+.rk-as b { color: var(--text); }
+.rk-nickbox [data-rk-msg]:empty { display: none; }

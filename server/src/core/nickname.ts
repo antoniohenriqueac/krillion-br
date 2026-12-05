@@ -1,3 +1,4 @@
+import { AGENTES } from '../../../src/data/players';
 import { normalize } from '../../../src/game/match';
 
 /**
@@ -56,8 +57,25 @@ export function validateNickname(raw: unknown): NickCheck {
   return { ok: true, nickname, key };
 }
 
-/** Variação com sufixo numérico para quando o apelido já existe ("Fulano" → "Fulano 4821"). */
+/** Variação com sufixo numérico para quando o apelido escolhido na criação já existe ("Fulano" → "Fulano 4821"). */
 export function withSuffix(nickname: string, n: number): string {
   const suffix = ` ${n}`;
   return nickname.slice(0, NICK_MAX - suffix.length).trimEnd() + suffix;
+}
+
+export const randomSuffix = (rand: () => number = Math.random) => 1000 + Math.floor(rand() * 9000);
+
+/** Nomes de agente que passam na validação de apelido (ex.: "KAY/O" fica de fora por causa da barra). */
+const AUTO_BASES = Object.values(AGENTES)
+  .map((a) => a.nome)
+  .filter((n) => ALLOWED.test(n) && n.length <= NICK_MAX - 5)
+  .sort();
+
+/**
+ * Apelido automático para quem ainda não escolheu o seu: agente + 4 dígitos ("Sova 4821").
+ * Dá ~250 mil combinações; se colidir, o servidor sorteia de novo.
+ */
+export function autoNickname(rand: () => number = Math.random): string {
+  const base = AUTO_BASES[Math.floor(rand() * AUTO_BASES.length)];
+  return `${base} ${randomSuffix(rand)}`;
 }

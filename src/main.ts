@@ -837,8 +837,8 @@ function viewHelp() {
     </ul>
     <a class="btn" href="#/maior-ou-menor">Jogar o Maior ou menor</a>
     <h2>Ranking global</h2>
-    <p>Escolha um apelido (sem cadastro nem e-mail) e suas <b>diárias</b> de Trivia, Jogador do dia e Top 5 entram no
-      ranking. O servidor confere cada partida — só vale o que ele recalcula. Modo livre, ilimitado, arquivo e categoria
+    <p>Sem cadastro nem e-mail: ao terminar uma <b>diária</b> de Trivia, Jogador do dia ou Top 5 você entra no ranking
+      com um apelido automático (tipo “Sova 4821”), que pode trocar pelo seu quando quiser. O servidor confere cada partida — só vale o que ele recalcula. Modo livre, ilimitado, arquivo e categoria
       não contam.</p>
     <ul>
       <li><b>Raridade real na Trivia:</b> no ranking, cada resposta vale pelo <b>% de jogadores que deram a mesma

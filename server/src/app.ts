@@ -5,7 +5,7 @@ import type { D1Database } from '@cloudflare/workers-types';
 import { serverPromptById, serverPrompts } from './catalog';
 import { acceptsSubmissions, isClosed, isDateKey, periodRange, todayBRT, type Period } from './core/dates';
 import { MODES, MODE_NAMES, isMode, type GameMode } from './core/modes';
-import { validateNickname, withSuffix } from './core/nickname';
+import { autoNickname, randomSuffix, validateNickname, withSuffix } from './core/nickname';
 import { checkJogador, checkTop5 } from './core/puzzles';
 import { leaderboardView } from './core/ranking';
 import {
@@ -30,6 +30,7 @@ import {
   liveTriviaScores,
   nicknameTaken,
   playerByTokenHash,
+  renamePlayer,
   purgeRateLimits,
   standings,
   triviaDayStats,
@@ -109,7 +110,7 @@ export function createApp(opts: AppOptions = {}) {
     '/api/*',
     cors({
       origin: (origin, c) => (originAllowed(origin, c.env?.EXTRA_ORIGINS) ? origin : null),
-      allowMethods: ['GET', 'POST', 'OPTIONS'],
+      allowMethods: ['GET', 'POST', 'PATCH', 'OPTIONS'],
       allowHeaders: ['Authorization', 'Content-Type'],
       maxAge: 86400,
     }),
@@ -140,24 +141,32 @@ export function createApp(opts: AppOptions = {}) {
 
   // ---------------------------------------------------------------- jogadores
 
+  /**
+   * Cria um jogador anônimo. Sem `nickname`, o servidor gera um apelido automático
+   * ("Sova 4821"): o site faz isso sozinho ao enviar a primeira diária, e a pessoa
+   * pode trocar depois (PATCH /api/me).
+   */
   app.post('/api/players', async (c) => {
-    if (!(await writeLimit(c, 'players', 5, 3600))) return err(c, 429, 'muitos apelidos criados deste IP, tente mais tarde');
-    const body = await c.req.json().catch(() => null);
-    const v = validateNickname((body as { nickname?: unknown } | null)?.nickname);
-    if (!v.ok) return err(c, 400, v.error);
+    // Limite mais folgado: várias pessoas podem sair pelo mesmo IP (operadora móvel, escola).
+    if (!(await writeLimit(c, 'players', 20, 3600))) return err(c, 429, 'muitos jogadores criados deste IP, tente mais tarde');
+    const body = (await c.req.json().catch(() => null)) as { nickname?: unknown } | null;
+    const wanted = body?.nickname;
+    const auto = wanted === undefined || wanted === null || wanted === '';
+    const v = auto ? null : validateNickname(wanted);
+    if (v && !v.ok) return err(c, 400, v.error);
 
     const token = newToken();
     const tokenHash = await sha256(token);
     const id = crypto.randomUUID();
-    let nickname = v.nickname;
-    for (let attempt = 0; attempt < 8; attempt++) {
-      if (attempt > 0) nickname = withSuffix(v.nickname, 1000 + Math.floor(Math.random() * 9000));
+    const base = v?.ok ? v.nickname : null;
+    for (let attempt = 0; attempt < 10; attempt++) {
+      const nickname = base === null ? autoNickname() : attempt === 0 ? base : withSuffix(base, randomSuffix());
       const key = validateNickname(nickname);
       if (!key.ok) continue;
       if (await nicknameTaken(c.env.DB, key.key)) continue;
       try {
-        await insertPlayer(c.env.DB, { id, nickname, key: key.key, tokenHash, now: now().getTime() });
-        return c.json({ playerId: id, token, nickname, changed: nickname !== v.nickname }, 201);
+        await insertPlayer(c.env.DB, { id, nickname, key: key.key, tokenHash, auto, now: now().getTime() });
+        return c.json({ playerId: id, token, nickname, auto, changed: base !== null && nickname !== base }, 201);
       } catch (e) {
         if (!isUniqueViolation(e)) throw e;
       }
@@ -167,7 +176,27 @@ export function createApp(opts: AppOptions = {}) {
 
   app.get('/api/me', (c) => {
     const p = c.get('player');
-    return p ? c.json({ playerId: p.id, nickname: p.nickname }) : err(c, 401, 'token ausente ou inválido');
+    return p ? c.json({ playerId: p.id, nickname: p.nickname, auto: p.nickname_auto === 1 }) : err(c, 401, 'token ausente ou inválido');
+  });
+
+  /** Troca o apelido (o automático ou um escolhido antes). Se já existir, recusa: a pessoa escolhe outro. */
+  app.patch('/api/me', async (c) => {
+    const p = c.get('player');
+    if (!p) return err(c, 401, 'token ausente ou inválido');
+    if (!(await writeLimit(c, 'rename', 10, 3600))) return err(c, 429, 'muitas trocas de apelido, tente mais tarde');
+    const body = (await c.req.json().catch(() => null)) as { nickname?: unknown } | null;
+    const v = validateNickname(body?.nickname);
+    if (!v.ok) return err(c, 400, v.error);
+    if (v.nickname === p.nickname) return c.json({ playerId: p.id, nickname: p.nickname, auto: false });
+    try {
+      const changed = await renamePlayer(c.env.DB, p.id, v.nickname, v.key);
+      if (!changed) return err(c, 409, 'esse apelido já está em uso, escolha outro');
+    } catch (e) {
+      if (isUniqueViolation(e)) return err(c, 409, 'esse apelido já está em uso, escolha outro');
+      throw e;
+    }
+    boardCache.clear();
+    return c.json({ playerId: p.id, nickname: v.nickname, auto: false });
   });
 
   // ---------------------------------------------------------------- envio das diárias
@@ -253,7 +282,7 @@ export function createApp(opts: AppOptions = {}) {
     const rows = await getResultsOfDay(c.env.DB, player.id, date);
     const results = await Promise.all(rows.map((r) => describe(c.env.DB, player.id, r, t)));
     const overall = leaderboardView(await cachedStandings(c.env.DB, 'all', date, date, t), player.id, 0);
-    return c.json({ date, nickname: player.nickname, results, overall: { rank: overall.me?.rank ?? null, score: overall.me?.score ?? 0, totalPlayers: overall.totalPlayers } });
+    return c.json({ date, nickname: player.nickname, auto: player.nickname_auto === 1, results, overall: { rank: overall.me?.rank ?? null, score: overall.me?.score ?? 0, totalPlayers: overall.totalPlayers } });
   });
 
   // ---------------------------------------------------------------- estatísticas da Trivia

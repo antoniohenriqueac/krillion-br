@@ -6,7 +6,8 @@ import type { Payload, RankedMode } from './payload';
  *
  * Tudo aqui é OPCIONAL: sem VITE_API_URL, ou com a API fora do ar, o site
  * continua 100% jogável com a pontuação local. As partidas diárias entram numa
- * fila no localStorage e são enviadas quando der (inclusive depois de criar o apelido).
+ * fila no localStorage e são enviadas quando der. Não tem cadastro: no primeiro envio o
+ * servidor cria um jogador com apelido automático, que a pessoa pode trocar depois.
  */
 
 export const API_URL = (import.meta.env.VITE_API_URL ?? '').trim().replace(/\/+$/, '');
@@ -21,6 +22,8 @@ export interface Account {
   playerId: string;
   token: string;
   nickname: string;
+  /** true = apelido gerado automaticamente ("Sova 4821"), que a pessoa ainda não trocou. */
+  auto: boolean;
 }
 
 export interface QueuedResult {
@@ -73,7 +76,7 @@ function write(key: string, value: unknown) {
 
 export const getAccount = (): Account | null => {
   const a = read<Account | null>(ACCOUNT_KEY, null);
-  return a && typeof a.token === 'string' && typeof a.nickname === 'string' ? a : null;
+  return a && typeof a.token === 'string' && typeof a.nickname === 'string' ? { ...a, auto: a.auto === true } : null;
 };
 
 export function forgetAccount() {
@@ -124,16 +127,45 @@ export async function api<T>(path: string, init: { method?: string; body?: unkno
   }
 }
 
-export async function createAccount(nickname: string): Promise<{ ok: true; account: Account; changed: boolean } | { ok: false; error: string }> {
-  const r = await api<{ playerId: string; token: string; nickname: string; changed: boolean }>('/api/players', {
+/** Cria o jogador anônimo. Sem `nickname`, o servidor gera um apelido automático. */
+export async function createAccount(nickname?: string): Promise<{ ok: true; account: Account } | { ok: false; error: string }> {
+  const r = await api<{ playerId: string; token: string; nickname: string; auto: boolean }>('/api/players', {
     method: 'POST',
-    body: { nickname },
+    body: nickname ? { nickname } : {},
     auth: false,
   });
-  if (!r.ok) return { ok: false, error: r.status === 0 ? 'Ranking fora do ar agora. Tente mais tarde.' : r.error };
-  const account = { playerId: r.data.playerId, token: r.data.token, nickname: r.data.nickname };
+  if (!r.ok) return { ok: false, error: r.status === 0 ? 'ranking fora do ar agora, tente mais tarde' : r.error };
+  const account = { playerId: r.data.playerId, token: r.data.token, nickname: r.data.nickname, auto: r.data.auto };
   write(ACCOUNT_KEY, account);
-  return { ok: true, account, changed: r.data.changed };
+  return { ok: true, account };
+}
+
+let creating: Promise<Account | null> | null = null;
+
+/** Garante um jogador (cria com apelido automático na primeira vez). Só é chamado quando há algo para enviar. */
+function ensureAccount(): Promise<Account | null> {
+  const acc = getAccount();
+  if (acc) return Promise.resolve(acc);
+  creating ??= createAccount()
+    .then((r) => (r.ok ? r.account : null))
+    .finally(() => {
+      creating = null;
+    });
+  return creating;
+}
+
+/** Troca o apelido. Se outra pessoa já usa, o servidor recusa e a pessoa escolhe outro. */
+export async function renameAccount(nickname: string): Promise<{ ok: true; account: Account } | { ok: false; error: string }> {
+  const acc = getAccount();
+  if (!acc) return { ok: false, error: 'jogue uma diária para entrar no ranking' };
+  const r = await api<{ nickname: string; auto: boolean }>('/api/me', { method: 'PATCH', body: { nickname } });
+  if (!r.ok) {
+    if (r.status === 401) forgetAccount();
+    return { ok: false, error: r.status === 0 ? 'ranking fora do ar agora, tente mais tarde' : r.error };
+  }
+  const account = { ...acc, nickname: r.data.nickname, auto: r.data.auto };
+  write(ACCOUNT_KEY, account);
+  return { ok: true, account };
 }
 
 // ------------------------------------------------------------------ fila de envios
@@ -156,7 +188,7 @@ let flushing: Promise<void> | null = null;
 
 /** Envia o que estiver na fila. Envio aceito (201) ou repetido (409) sai da fila; erro de rede fica para depois. */
 export function flushQueue(): Promise<void> {
-  if (!onlineEnabled() || !getAccount()) return Promise.resolve();
+  if (!onlineEnabled() || queue().length === 0) return Promise.resolve();
   if (flushing) return flushing;
   // O .finally fica FORA da função: com a fila vazia ela termina na hora, e limpar
   // `flushing` lá dentro deixaria a variável presa numa promise já resolvida.
@@ -167,6 +199,8 @@ export function flushQueue(): Promise<void> {
 }
 
 async function sendQueued(): Promise<void> {
+  // Primeira partida enviada: cria o jogador com apelido automático.
+  if (!(await ensureAccount())) return;
   const oldest = addDays(dateKeyInSaoPaulo(), -1);
   const key = (x: QueuedResult) => `${x.payload.mode}|${x.date}`;
   const tried = new Set<string>();
@@ -200,12 +234,20 @@ async function sendQueued(): Promise<void> {
 
 /** Atualiza do servidor os meus resultados do dia (a raridade real muda ao longo do dia). */
 export async function refreshMyDay(date: string): Promise<{ results: ServerResult[]; overall: { rank: number | null; score: number; totalPlayers: number } } | null> {
-  if (!getAccount()) return null;
-  const r = await api<{ results: ServerResult[]; overall: { rank: number | null; score: number; totalPlayers: number } }>(`/api/daily/${date}/me`);
+  const acc = getAccount();
+  if (!acc) return null;
+  const r = await api<{
+    nickname: string;
+    auto: boolean;
+    results: ServerResult[];
+    overall: { rank: number | null; score: number; totalPlayers: number };
+  }>(`/api/daily/${date}/me`);
   if (!r.ok) {
     if (r.status === 401) forgetAccount();
     return null;
   }
+  // Mantém o apelido em dia (ex.: trocado em outra aba).
+  if (r.data.nickname !== acc.nickname || r.data.auto !== acc.auto) write(ACCOUNT_KEY, { ...acc, nickname: r.data.nickname, auto: r.data.auto });
   for (const x of r.data.results) saveSent(x);
   return r.data;
 }

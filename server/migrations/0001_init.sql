@@ -1,10 +1,11 @@
 -- Trivia VLR · schema inicial do ranking (Cloudflare D1 / SQLite)
 
--- Jogadores anônimos: só apelido + hash do token (o token em si nunca é salvo).
+-- Jogadores anônimos: só apelido (automático ou escolhido) + hash do token (o token em si nunca é salvo).
 CREATE TABLE players (
   id            TEXT PRIMARY KEY,              -- UUID
   nickname      TEXT NOT NULL,                 -- como é exibido
   nickname_key  TEXT NOT NULL UNIQUE,          -- normalizado (sem caixa/acento/pontuação) para unicidade
+  nickname_auto INTEGER NOT NULL DEFAULT 0,    -- 1 = apelido gerado pelo servidor ("Sova 4821"), ainda não trocado
   token_hash    TEXT NOT NULL UNIQUE,          -- SHA-256 do token Bearer
   created_at    INTEGER NOT NULL
 );

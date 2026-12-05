@@ -1,7 +1,6 @@
 import { formatDateBR } from '../game/daily';
 import { formatPoints, formatRarity } from '../game/scoring';
 import {
-  createAccount,
   flushQueue,
   getAccount,
   getDayStats,
@@ -9,6 +8,7 @@ import {
   isQueued,
   onlineEnabled,
   refreshMyDay,
+  renameAccount,
   sentResult,
   type Leaderboard,
   type LeaderboardEntry,
@@ -26,35 +26,51 @@ import { esc } from './html';
 
 const NICK_MAX = 20;
 
-function nickForm(id: string, cta: string): string {
-  return `<form class="guess rk-form" data-rk-nick autocomplete="off">
-      <label class="sr-only" for="${id}">Seu apelido no ranking</label>
-      <input id="${id}" type="text" placeholder="Seu apelido (3 a 20 letras)" minlength="3" maxlength="${NICK_MAX}"
-        autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" required />
-      <button class="btn primary" type="submit">${esc(cta)}</button>
-    </form>
-    <p class="fine" role="status" data-rk-msg>Sem cadastro nem e-mail: o apelido fica salvo neste navegador.</p>`;
+/**
+ * "Você aparece como Sova 4821 · Trocar apelido". O apelido automático é criado no
+ * primeiro envio; aqui a pessoa troca pelo dela quando quiser.
+ */
+function nickBox(id: string): string {
+  const acc = getAccount();
+  if (!acc) return '';
+  const hint = acc.auto ? ' <span class="fine">(automático)</span>' : '';
+  return `<div class="rk-nickbox" data-rk-nickbox>
+      <p class="rk-as">Você aparece como <b data-rk-name>${esc(acc.nickname)}</b>${hint} ·
+        <button type="button" class="link-btn" data-act="rename"${acc.auto ? ' data-auto' : ''}>${acc.auto ? 'Escolher meu apelido' : 'Trocar apelido'}</button></p>
+      <form class="guess rk-form" data-rk-nick autocomplete="off" hidden>
+        <label class="sr-only" for="${id}">Novo apelido no ranking</label>
+        <input id="${id}" type="text" placeholder="Novo apelido (3 a 20 letras)" minlength="3" maxlength="${NICK_MAX}"
+          value="${acc.auto ? '' : esc(acc.nickname)}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" required />
+        <button class="btn primary" type="submit">Salvar</button>
+      </form>
+      <p class="fine" role="status" data-rk-msg></p>
+    </div>`;
 }
 
-function wireNickForm(box: HTMLElement, onDone: () => void) {
-  const form = box.querySelector<HTMLFormElement>('[data-rk-nick]');
-  if (!form) return;
+function wireNickBox(root: HTMLElement, onChange: () => void) {
+  const box = root.querySelector<HTMLElement>('[data-rk-nickbox]');
+  if (!box) return;
+  const form = box.querySelector<HTMLFormElement>('[data-rk-nick]')!;
   const msg = box.querySelector<HTMLElement>('[data-rk-msg]')!;
+  const input = form.querySelector('input')!;
+  box.querySelector('[data-act="rename"]')!.addEventListener('click', () => {
+    form.hidden = !form.hidden;
+    msg.textContent = form.hidden ? '' : 'Sem cadastro nem e-mail: o apelido fica salvo neste navegador.';
+    if (!form.hidden) input.focus();
+  });
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const input = form.querySelector('input')!;
     const btn = form.querySelector('button')!;
     btn.disabled = true;
-    msg.textContent = 'Criando…';
-    const r = await createAccount(input.value);
+    msg.textContent = 'Salvando…';
+    const r = await renameAccount(input.value);
     btn.disabled = false;
     if (!r.ok) {
       msg.textContent = r.error.charAt(0).toUpperCase() + r.error.slice(1) + '.';
+      input.focus();
       return;
     }
-    if (r.changed) msg.textContent = `Esse apelido já existia — você ficou como “${r.account.nickname}”.`;
-    await flushQueue();
-    onDone();
+    onChange();
   });
 }
 
@@ -65,6 +81,7 @@ const rankLine = (r: ServerResult) =>
 
 /**
  * Painel "Ranking global" no fim de uma diária (Trivia, Jogador do dia, Top 5).
+ * Não pede nada: a partida vai sozinha (com apelido automático na primeira vez).
  * `onResult` recebe o resultado oficial do servidor (a Trivia usa para mostrar o % real de cada resposta).
  */
 export function mountRankingPanel(
@@ -80,31 +97,27 @@ export function mountRankingPanel(
   }
   el.classList.add('rk-panel');
   const title = `<p class="rk-title"><span aria-hidden="true">🏆</span> Ranking global · ${esc(MODE_LABEL[mode])}</p>`;
+  let last: { r: ServerResult; overall?: { rank: number | null; totalPlayers: number } } | null = null;
+
+  const draw = (text: string) => {
+    el.innerHTML = `${title}<p class="muted" data-rk-body>${text}</p>${nickBox(`rk-nick-${mode}`)}`;
+    wireNickBox(el, () => draw(last ? body(last.r, last.overall) : text));
+  };
 
   const render = async () => {
-    const acc = getAccount();
-    if (!acc) {
-      el.innerHTML = `${title}
-        <p class="muted">Escolha um apelido para entrar no ranking de hoje${
-          isQueued(mode, date) ? ' — sua partida já está guardada e vai junto' : ''
-        }.</p>
-        ${nickForm(`rk-nick-${mode}`, 'Entrar no ranking')}`;
-      wireNickForm(el, () => void render());
-      return;
-    }
     const cached = sentResult(mode, date);
-    el.innerHTML = `${title}<p class="muted" data-rk-body>${cached ? body(cached) : 'Enviando sua partida…'}</p>`;
+    draw(cached ? body(cached) : 'Enviando sua partida…');
     await flushQueue();
     const day = await refreshMyDay(date);
     const fresh = day?.results.find((r) => r.mode === mode) ?? sentResult(mode, date);
-    const target = el.querySelector<HTMLElement>('[data-rk-body]')!;
     if (fresh) {
-      target.innerHTML = body(fresh, day?.overall);
+      last = { r: fresh, overall: day?.overall };
+      draw(body(fresh, day?.overall));
       onResult?.(fresh);
     } else if (isQueued(mode, date)) {
-      target.textContent = 'Ranking fora do ar agora. Sua pontuação local está salva e a partida será enviada depois.';
+      draw('Ranking fora do ar agora. Sua pontuação local está salva e a partida será enviada depois.');
     } else {
-      target.textContent = 'Esta partida não entrou no ranking (foi jogada antes do ranking existir, ou fora do prazo).';
+      draw('Esta partida não entrou no ranking (foi jogada antes do ranking existir, ou fora do prazo).');
     }
   };
 
@@ -119,7 +132,7 @@ export function mountRankingPanel(
         : '';
     const geral = overall?.rank ? `<br>Geral do dia (todos os jogos): <b>#${overall.rank}</b> de ${formatPoints(overall.totalPlayers)}.` : '';
     return `${rankLine(r)} · ${pts}.${geral}${prov}
-      <br><a href="#/ranking/${tabOf(mode)}">Ver ranking completo →</a> <span class="fine">· jogando como ${esc(getAccount()?.nickname ?? '')}</span>`;
+      <br><a href="#/ranking/${tabOf(mode)}">Ver ranking completo →</a>`;
   };
 
   void render();
@@ -227,13 +240,11 @@ export function mountRankingPage(main: HTMLElement, tabSlug?: string, periodSlug
   }
 
   const drawAccount = () => {
-    const acc = getAccount();
-    accountBox.innerHTML = acc
-      ? `<p class="fine">Você joga como <b>${esc(acc.nickname)}</b>.</p>`
-      : `<div class="rk-panel"><p class="rk-title">Entre no ranking</p>
-          <p class="muted">Escolha um apelido. Suas próximas diárias (e as de hoje que ainda estão no prazo) entram automaticamente.</p>
-          ${nickForm('rk-nick-page', 'Criar apelido')}</div>`;
-    wireNickForm(accountBox, () => {
+    accountBox.innerHTML = getAccount()
+      ? nickBox('rk-nick-page')
+      : `<p class="fine">Termine uma diária (Trivia, Jogador do dia ou Top 5) e você entra no ranking automaticamente,
+          com um apelido que pode trocar depois. Sem cadastro.</p>`;
+    wireNickBox(accountBox, () => {
       drawAccount();
       void load();
     });

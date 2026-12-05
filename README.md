@@ -35,7 +35,7 @@ com **30 segundos** cada. Qualquer resposta válida pontua, mas **quanto mais ra
 - **Dica** (custa 20% dos pontos do round).
 - **Faixas de raridade** e **zonas de pontuação** visíveis.
 - **Estatísticas e sequências** (🔥 streak) salvas no `localStorage`, sem login.
-- **Ranking global** (`#/ranking`, opcional): apelido anônimo, ranking por jogo (Trivia, Jogador do dia, Top 5) e
+- **Ranking global** (`#/ranking`, opcional): entra sozinho com apelido automático (dá para trocar), ranking por jogo (Trivia, Jogador do dia, Top 5) e
   geral, com **raridade real** na Trivia. API em Cloudflare Worker + D1 (`server/`). Sem API configurada ou com ela
   fora do ar, o site continua 100% jogável com a pontuação local.
 - **Card de compartilhamento sem spoiler** (pontuação, acertos, quadradinhos de raridade, data/modo).
