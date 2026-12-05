@@ -21,9 +21,20 @@ migrations_dir = "migrations"
 name = "ROOMS"
 class_name = "LiveRoom"
 
+# Modo streamer: classe própria (StreamRoom), separada das salas do 1x1.
+[[durable_objects.bindings]]
+name = "STREAMS"
+class_name = "StreamRoom"
+
 [[migrations]]
 tag = "v1-salas-1x1"
 new_sqlite_classes = ["LiveRoom"]
+
+# Nova migration de DO para o modo streamer (também aplicada pelo `wrangler deploy`).
+# A "v1-salas-1x1" acima fica intacta.
+[[migrations]]
+tag = "v2-salas-streamer"
+new_sqlite_classes = ["StreamRoom"]
 
 [vars]
 # Origens extras no CORS (separadas por vírgula). As de produção e localhost já são liberadas no código.

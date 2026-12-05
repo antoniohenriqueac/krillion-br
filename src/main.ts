@@ -39,6 +39,9 @@ import { annotateTriviaRounds, annotateTriviaStats, mountRankingPage, mountRanki
 import { mountApoie } from './ui/apoie';
 import { liveInviteBox, mountLiveCreate, mountLiveLobby, mountLiveRoom } from './ui/live';
 import { LINK_DAYS } from './online/live';
+import { mountStreamHost, mountStreamLobby } from './ui/stream-host';
+import { mountStreamViewer } from './ui/stream-viewer';
+import { mountStreamOverlay } from './ui/stream-overlay';
 import { ACCOUNT_EVENT, flushQueue, getAccount, onlineEnabled, queueResult } from './online/api';
 import { triviaPayload } from './online/payload';
 import {
@@ -997,8 +1000,13 @@ function route() {
   cleanup?.();
   cleanup = null;
   store = loadStore();
-  const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
+  // Parâmetros depois de "?" no hash (só o overlay usa: #/overlay/CODIGO?pos=top&tema=claro&qr=0).
+  const [path, query = ''] = location.hash.replace(/^#\/?/, '').split('?');
+  const parts = path.split('/').filter(Boolean).map(decodeURIComponent);
   const [a, b, c, d] = parts;
+  // Overlay do OBS: sem topo/rodapé e com fundo transparente.
+  document.body.classList.toggle('overlay', a === 'overlay');
+  document.documentElement.classList.toggle('overlay', a === 'overlay');
   const nav = document.querySelector<HTMLElement>('.nav')!;
   nav.innerHTML = navHtml(a, b);
   nav.setAttribute('aria-label', gameName(a));
@@ -1025,6 +1033,18 @@ function route() {
   } else if (a === '1x1' && b && !c) {
     setTitle(`Sala ${b.toUpperCase()} · 1x1`);
     cleanup = mountLiveRoom(main, b);
+  } else if (a === 'stream' && !b) {
+    setTitle('Modo streamer');
+    cleanup = mountStreamLobby(main);
+  } else if (a === 'stream' && b && !c) {
+    setTitle(`Live ${b.toUpperCase()}`);
+    cleanup = mountStreamHost(main, b);
+  } else if (a === 'palpite' && b && !c) {
+    setTitle(`Palpite · ${b.toUpperCase()}`);
+    cleanup = mountStreamViewer(main, b);
+  } else if (a === 'overlay' && b && !c) {
+    setTitle(`Overlay ${b.toUpperCase()}`);
+    cleanup = mountStreamOverlay(main, b, query);
   } else if (a === 'desafio' && b) openChallenge(b);
   else if (a === 'desafio') viewChallengeHome();
   else if (a === 'arquivo' && b && c === 'respostas') viewArchiveAnswers(b);

@@ -12,6 +12,7 @@ import { duelBoardView } from './core/duels';
 import { buildPublicStats, statsRanges, type PublicStats } from './core/stats';
 import { LIVE_MODE_NAMES, LIVE_RESULT_MODE, isLiveMode, isRoomKind, type LiveMode } from './live/engine';
 import { isRoomCode } from './live/host';
+import { cleanTitle } from './stream/engine';
 import {
   MIN_SAMPLE,
   gradeTrivia,
@@ -53,6 +54,8 @@ export interface Env {
   DB: D1Database;
   /** Durable Objects das salas 1x1 ao vivo (uma por código). */
   ROOMS?: DurableObjectNamespace;
+  /** Durable Objects das salas do modo streamer (classe StreamRoom, separada do 1x1). */
+  STREAMS?: DurableObjectNamespace;
   /** Origens extras permitidas no CORS, separadas por vírgula (opcional, em [vars]). */
   EXTRA_ORIGINS?: string;
 }
@@ -429,6 +432,82 @@ export function createApp(opts: AppOptions = {}) {
     const code = c.req.param('code').toUpperCase();
     if (!isRoomCode(code)) return err(c, 404, 'sala não encontrada');
     return relay(c, await roomCall(c, code, 'join', { player: { playerId: player.id, nickname: player.nickname } }));
+  });
+
+  // ---------------------------------------------------------------- modo streamer (MVP)
+  // Nada daqui entra em ranking: o resumo vai só para stream_sessions/stream_rounds.
+
+  const streamCall = async (c: C, code: string, path: string, body?: unknown) => {
+    const stub = c.env.STREAMS!.get(c.env.STREAMS!.idFromName(code));
+    const res = await stub.fetch(`https://live/${path}`, {
+      method: body === undefined ? 'GET' : 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
+    return { status: res.status, data: (await res.json().catch(() => ({}))) as Record<string, unknown> };
+  };
+  const streamRelay = (c: C, r: { status: number; data: Record<string, unknown> }) =>
+    c.json(r.data, r.status as 200 | 201 | 400 | 403 | 404 | 409 | 429);
+
+  app.use('/api/stream/*', async (c, next) => {
+    if (!c.env.STREAMS) return err(c, 503, 'modo streamer indisponível agora');
+    return next();
+  });
+
+  /** Cria a sala da live (só conta com apelido). Devolve o código e o ingresso do host (nunca vai no link). */
+  app.post('/api/stream/rooms', async (c) => {
+    const player = c.get('player');
+    if (!player) return err(c, 401, 'crie um apelido antes de criar a sala da live');
+    if (!(await writeLimit(c, 'stream', 10, 3600))) return err(c, 429, 'muitas salas de live criadas deste IP, tente mais tarde');
+    const body = (await c.req.json().catch(() => null)) as { mode?: unknown; title?: unknown } | null;
+    if ((body?.mode ?? 'trivia') !== 'trivia') return err(c, 400, 'por enquanto o modo streamer só tem a Trivia');
+    const title = cleanTitle(body?.title);
+    if (!title.ok) return err(c, 400, title.error);
+    for (let attempt = 0; attempt < 5; attempt++) {
+      const code = newRoomCode();
+      const r = await streamCall(c, code, 'init', { code, mode: 'trivia', title: title.title, player: { playerId: player.id, nickname: player.nickname } });
+      if (r.status !== 409) return streamRelay(c, r);
+    }
+    return err(c, 409, 'não deu para criar a sala, tente de novo');
+  });
+
+  /** Ingresso novo de host (outro aparelho, recarregou) — só para a conta que criou a sala. */
+  app.post('/api/stream/rooms/:code/host', async (c) => {
+    const player = c.get('player');
+    if (!player) return err(c, 401, 'token ausente ou inválido');
+    const code = c.req.param('code').toUpperCase();
+    if (!isRoomCode(code)) return err(c, 404, 'sala não encontrada');
+    return streamRelay(c, await streamCall(c, code, 'host', { player: { playerId: player.id, nickname: player.nickname } }));
+  });
+
+  /** Info pública da sala (para a página de palpite e o overlay). Sala inexistente = 404, nunca 500. */
+  app.get('/api/stream/rooms/:code', async (c) => {
+    const code = c.req.param('code').toUpperCase();
+    if (!isRoomCode(code)) return err(c, 404, 'sala não encontrada');
+    c.header('Cache-Control', 'no-store');
+    try {
+      return streamRelay(c, await streamCall(c, code, 'info'));
+    } catch (e) {
+      console.error('falha ao consultar sala de live', e);
+      return err(c, 503, 'sala indisponível agora, tente em instantes');
+    }
+  });
+
+  /**
+   * Ingresso anônimo de viewer (ou do overlay, `as: "overlay"`), sem conta. Os limites
+   * (3 por IP por sala, 20/s por sala, teto de viewers) ficam no Durable Object, em
+   * memória — sem escrita no D1 por viewer. O IP vai só como hash.
+   */
+  app.post('/api/stream/rooms/:code/viewer', async (c) => {
+    const code = c.req.param('code').toUpperCase();
+    if (!isRoomCode(code)) return err(c, 404, 'sala não encontrada');
+    const body = (await c.req.json().catch(() => null)) as { nick?: unknown; as?: unknown } | null;
+    const nick = typeof body?.nick === 'string' ? body.nick : '';
+    if (nick.trim()) {
+      const v = validateNickname(nick);
+      if (!v.ok) return err(c, 400, v.error);
+    }
+    return streamRelay(c, await streamCall(c, code, 'viewer', { nick, as: body?.as === 'overlay' ? 'overlay' : 'viewer', ip: await ipKey(c) }));
   });
 
   /** Ranking do 1x1: vitórias e taxa de vitória. `mode` = all | trivia | jogador | top5. */
