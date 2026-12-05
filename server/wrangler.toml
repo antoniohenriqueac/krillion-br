@@ -11,7 +11,7 @@ database_name = "trivia-vlr"
 # ⚠️ ANTONIO: troque pelo ID real do banco. Crie com:
 #     npx wrangler d1 create trivia-vlr
 # e cole aqui o "database_id" que o comando imprimir. (Não é segredo.)
-database_id = "COLE_AQUI_O_DATABASE_ID_DO_D1"
+database_id = "62ed95aa-47bc-49f4-8232-c590b4435f61"
 migrations_dir = "migrations"
 
 [vars]
