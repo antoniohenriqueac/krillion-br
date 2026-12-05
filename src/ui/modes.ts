@@ -88,6 +88,36 @@ export const MODES: GameMode[] = [
   },
 ];
 
+/**
+ * Modo streamer: card à parte (não é um jogo diário, então fica fora de MODES e
+ * do menu por jogo). Leva ao lobby #/stream; o apelido é pedido lá, na hora de
+ * criar a sala, igual ao 1x1. Os links #/palpite e #/overlay são do streamer
+ * para o chat/OBS e não aparecem aqui.
+ */
+export const STREAM_MODE = {
+  id: 'stream',
+  href: '#/stream',
+  emoji: '🎥',
+  name: 'Modo streamer',
+  desc: 'Jogue a Trivia com o seu chat ao vivo: a galera palpita pelo celular e você trava a resposta.',
+  badge: 'Beta',
+  status: 'Para a sua live · overlay para o OBS',
+  hue: 275,
+} as const;
+
+function streamCard(): string {
+  const m = STREAM_MODE;
+  return `<div class="mode-wrap mode-wide" style="--hue:${m.hue}"><a class="mode" href="${esc(m.href)}" data-mode="${m.id}">
+      <span class="mode-emoji" aria-hidden="true">${m.emoji}</span>
+      <span class="mode-body">
+        <span class="mode-name">${esc(m.name)} <span class="mode-badge">${esc(m.badge)}</span></span>
+        <span class="mode-desc">${esc(m.desc)}</span>
+        <span class="mode-status">${esc(m.status)}</span>
+      </span>
+      <span class="mode-go" aria-hidden="true">→</span>
+    </a></div>`;
+}
+
 export function modesMenu(store: Store, today: string): string {
   const live = onlineEnabled();
   const cards = MODES.map(
@@ -107,5 +137,5 @@ export function modesMenu(store: Store, today: string): string {
         : ''
     }</div>`,
   ).join('');
-  return `<nav class="modes" aria-label="Jogos">${cards}</nav>`;
+  return `<nav class="modes" aria-label="Jogos">${cards}${live ? streamCard() : ''}</nav>`;
 }
