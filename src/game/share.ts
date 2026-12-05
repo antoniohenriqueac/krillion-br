@@ -20,6 +20,7 @@ export function shareText(rec: GameRecord, categoryName?: string): string {
   if (rec.mode === 'diaria') title = `Trivia VLR #${dailyNumber(rec.key)} · ${formatDateBR(rec.key)}`;
   else if (rec.mode === 'arquivo') title = `Trivia VLR #${dailyNumber(rec.key)} (arquivo) · ${formatDateBR(rec.key)}`;
   else if (rec.mode === 'categoria') title = `Trivia VLR · ${categoryName ?? rec.key}`;
+  else if (rec.mode === 'desafio') title = 'Trivia VLR · Desafio 1x1';
   else title = 'Trivia VLR · Ilimitado';
 
   const extras = [`${hits}/${rec.results.length} acertos`];

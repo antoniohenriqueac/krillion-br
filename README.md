@@ -15,6 +15,8 @@ com **30 segundos** cada. Qualquer resposta válida pontua, mas **quanto mais ra
 
 - **Partida diária** igual para todo mundo (definida pela data em `America/Sao_Paulo`).
 - **Modo ilimitado** e **jogar por categoria** (9 categorias).
+- **Desafio 1x1 por link**: quem recebe joga as mesmas perguntas e vê o placar comparado round a round
+  (o desafio vai inteiro no link; os pontos são recalculados pelos dados do jogo).
 - **Arquivo** das diárias anteriores, com proteção contra spoiler (respostas só depois de jogar ou confirmando).
 - **Tolerância a typo**, sugestão **“Você quis dizer…?”** e **aliases/abreviações** da comunidade (KJ, Op, Sherif…).
 - **Dica** (custa 20% dos pontos do round).
@@ -50,6 +52,7 @@ src/
     daily.ts              # seleção determinística da diária, fuso America/Sao_Paulo, arquivo
     storage.ts            # localStorage: partidas, estatísticas, sequências
     share.ts              # texto de compartilhamento sem spoiler
+    challenge.ts          # desafio 1x1: codifica/decodifica o link e compara os placares
   ui/                     # telas (TypeScript puro, sem framework)
   main.ts                 # roteador por hash (#/diaria, #/arquivo, …)
 tests/                    # Vitest

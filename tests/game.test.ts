@@ -189,3 +189,60 @@ describe('compartilhar', () => {
     expect(t).not.toContain('agentes-01');
   });
 });
+
+import { challengeResults, decodeChallenge, duelText, encodeChallenge, inviteText } from '../src/game/challenge';
+
+describe('desafio 1x1', () => {
+  const lookup = new Map([
+    ['agentes-01', { answers }],
+    ['armas-02', { answers: [{ id: 'vandal', rarity: 40 }] }],
+  ]);
+  const rec = {
+    results: [
+      { promptId: 'agentes-01', answerId: 'kayo', rarity: 1, points: 9999, usedHint: true, wrongGuesses: 2 },
+      { promptId: 'armas-02', answerId: null, rarity: null, points: 0, usedHint: false, wrongGuesses: 0 },
+    ],
+  };
+
+  it('codifica e decodifica (com acento no apelido)', () => {
+    const code = encodeChallenge('  João | Sacy  ', rec);
+    expect(code).toMatch(/^[A-Za-z0-9_-]+$/);
+    const ch = decodeChallenge(code)!;
+    expect(ch.name).toBe('João Sacy');
+    expect(ch.rounds).toEqual([
+      { promptId: 'agentes-01', answerId: 'kayo', usedHint: true },
+      { promptId: 'armas-02', answerId: null, usedHint: false },
+    ]);
+  });
+
+  it('recalcula os pontos pelos dados do jogo, ignorando o que vier de fora', () => {
+    const ch = decodeChallenge(encodeChallenge('x', rec))!;
+    const res = challengeResults(ch, lookup)!;
+    expect(res[0].points).toBe(scoreAnswer(1, true));
+    expect(res[1].points).toBe(0);
+  });
+
+  it('resposta inexistente vale 0 e pergunta inexistente invalida o desafio', () => {
+    const fake = { results: [{ ...rec.results[0], answerId: 'inventada' }] };
+    expect(challengeResults(decodeChallenge(encodeChallenge('x', fake))!, lookup)![0].points).toBe(0);
+    const gone = { results: [{ ...rec.results[0], promptId: 'nao-existe' }] };
+    expect(challengeResults(decodeChallenge(encodeChallenge('x', gone))!, lookup)).toBeNull();
+  });
+
+  it('rejeita códigos corrompidos', () => {
+    expect(decodeChallenge('')).toBeNull();
+    expect(decodeChallenge('%%%')).toBeNull();
+    expect(decodeChallenge(btoa('2|x|agentes-01:kayo:0'))).toBeNull();
+    expect(decodeChallenge(btoa('1|x|agentes-01:kayo:0|agentes-01:sage:0'))).toBeNull();
+  });
+
+  it('convite e resultado não dão spoiler', () => {
+    const invite = inviteText('Sacy', 'https://x/#/desafio/abc');
+    expect(invite).toContain('Sacy');
+    expect(invite).not.toMatch(/\d{3}/);
+    const res = challengeResults(decodeChallenge(encodeChallenge('x', rec))!, lookup)!;
+    const t = duelText({ name: 'Eu', results: res }, { name: 'Sacy', results: [res[1], res[1]] }, 'https://x');
+    expect(t).toContain('Eu venceu!');
+    expect(t.toLowerCase()).not.toContain('kayo');
+  });
+});

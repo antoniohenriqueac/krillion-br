@@ -18,7 +18,7 @@
             "Vândalo",
             "Vandau"
           ],
-          "rarity": 38
+          "rarity": 40.4
         },
         {
           "id": "phantom",
@@ -28,7 +28,7 @@
             "Phanton",
             "Fantasma"
           ],
-          "rarity": 32
+          "rarity": 34
         },
         {
           "id": "bulldog",
@@ -37,7 +37,7 @@
             "Buldogue",
             "Bull"
           ],
-          "rarity": 9
+          "rarity": 9.6
         },
         {
           "id": "guardian",
@@ -47,7 +47,7 @@
             "Guardião",
             "Guardin"
           ],
-          "rarity": 9
+          "rarity": 9.6
         },
         {
           "id": "warden",
@@ -56,10 +56,10 @@
             "Uorden",
             "Wardem"
           ],
-          "rarity": 6
+          "rarity": 6.4
         }
       ],
-      "note": "Warden entrou no patch 13.06 (set/2026) como fuzil de 2.900."
+      "note": "Categoria conferida no cliente (valorant-api.com weapons, dez/2026): Bulldog, Guardian, Vandal, Phantom e Warden são da categoria Fuzis (na loja PT-BR: 'Fuzis de Assalto')."
     },
     {
       "id": "armas-02",
@@ -75,7 +75,7 @@
             "Classico",
             "Pistolinha"
           ],
-          "rarity": 22
+          "rarity": 23.7
         },
         {
           "id": "ghost",
@@ -85,7 +85,7 @@
             "Gost",
             "Gosti"
           ],
-          "rarity": 22
+          "rarity": 23.7
         },
         {
           "id": "sheriff",
@@ -96,7 +96,7 @@
             "Sheriffzinho",
             "Xerif"
           ],
-          "rarity": 25
+          "rarity": 26.9
         },
         {
           "id": "frenzy",
@@ -105,7 +105,7 @@
             "Frenzi",
             "Frenesi"
           ],
-          "rarity": 10
+          "rarity": 10.8
         },
         {
           "id": "shorty",
@@ -114,7 +114,7 @@
             "Shortinha",
             "Xorti"
           ],
-          "rarity": 9
+          "rarity": 9.7
         },
         {
           "id": "bandit",
@@ -123,10 +123,10 @@
             "Bandido",
             "Bandi"
           ],
-          "rarity": 5
+          "rarity": 5.4
         }
       ],
-      "note": "Bandit adicionada no patch 12.00 (jan/2026)."
+      "note": "Categoria conferida no cliente (valorant-api.com weapons, dez/2026): Classic, Shorty, Frenzy, Ghost, Bandit e Sheriff são 'Armas Leves' (pistolas) na loja PT-BR."
     },
     {
       "id": "armas-03",
@@ -182,11 +182,11 @@
           "rarity": 6
         }
       ],
-      "note": "Shorty é pistola, mas é uma escopeta de bolso; aceita como resposta rara."
+      "note": "Categorias conferidas no cliente (valorant-api.com weapons, dez/2026): Stinger e Spectre são Submetralhadoras; Bucky e Judge são Escopetas. Shorty fica na categoria Armas Leves, mas é uma escopeta de cano curto (dispara 15 projéteis por tiro, segundo a API); aceita como resposta rara."
     },
     {
       "id": "armas-04",
-      "question": "Cite um Rifle de Precisão ou uma Metralhadora Pesada",
+      "question": "Cite um Fuzil de Precisão (sniper) ou uma Arma Pesada (metralhadora)",
       "hint": "Uma categoria tem luneta, a outra tem pente gigante.",
       "rarity_estimated": true,
       "answers": [
@@ -238,7 +238,8 @@
           ],
           "rarity": 14
         }
-      ]
+      ],
+      "note": "Categorias conferidas no cliente (valorant-api.com weapons, dez/2026): Marshal, Outlaw e Operator são 'Fuzis de Precisão'; Ares e Odin são 'Armas Pesadas' (nomes das categorias na loja PT-BR)."
     },
     {
       "id": "armas-05",
@@ -254,7 +255,7 @@
             "Gost",
             "Gosti"
           ],
-          "rarity": 20
+          "rarity": 22.2
         },
         {
           "id": "sheriff",
@@ -265,7 +266,7 @@
             "Sheriffzinho",
             "Xerif"
           ],
-          "rarity": 22
+          "rarity": 24.4
         },
         {
           "id": "shorty",
@@ -274,7 +275,7 @@
             "Shortinha",
             "Xorti"
           ],
-          "rarity": 10
+          "rarity": 11.1
         },
         {
           "id": "frenzy",
@@ -283,7 +284,7 @@
             "Frenzi",
             "Frenesi"
           ],
-          "rarity": 10
+          "rarity": 11.1
         },
         {
           "id": "marshal",
@@ -293,7 +294,7 @@
             "Marechal",
             "Marsha"
           ],
-          "rarity": 9
+          "rarity": 10
         },
         {
           "id": "bucky",
@@ -302,7 +303,7 @@
             "Bucki",
             "Buck"
           ],
-          "rarity": 8
+          "rarity": 8.9
         },
         {
           "id": "bandit",
@@ -311,7 +312,7 @@
             "Bandido",
             "Bandi"
           ],
-          "rarity": 5
+          "rarity": 5.6
         },
         {
           "id": "classic",
@@ -321,10 +322,10 @@
             "Classico",
             "Pistolinha"
           ],
-          "rarity": 6
+          "rarity": 6.7
         }
       ],
-      "note": "Ghost 500, Sheriff 800, Shorty 300, Frenzy 450, Marshal 950, Bucky 850, Bandit 600; Classic é grátis (0). Preços/atributos conferidos até o patch 13.09 (out/2026)."
+      "note": "Preços conferidos no cliente (valorant-api.com weapons, dez/2026): Classic 0 (grátis), Shorty 300, Frenzy 450, Ghost 500, Bandit 600, Sheriff 800, Bucky 850, Marshal 950."
     },
     {
       "id": "armas-06",
@@ -411,7 +412,7 @@
           "rarity": 4
         }
       ],
-      "note": "Bulldog 2.050, Guardian 2.250, Outlaw 2.400, Vandal/Phantom/Warden 2.900, Odin 3.200, Operator 4.700. Judge (1.850) fica de fora. Preços/atributos conferidos até o patch 13.09 (out/2026)."
+      "note": "Preços conferidos no cliente (valorant-api.com weapons, dez/2026): Bulldog 2.050, Guardian 2.250, Outlaw 2.400, Vandal/Phantom/Warden 2.900, Odin 3.200, Operator 4.700. Judge (1.850) fica de fora."
     },
     {
       "id": "armas-07",
@@ -457,7 +458,7 @@
           "rarity": 16
         }
       ],
-      "note": "Stinger 1.100, Spectre 1.600, Ares 1.600, Judge 1.850. Preços/atributos conferidos até o patch 13.09 (out/2026)."
+      "note": "Preços conferidos no cliente (valorant-api.com weapons, dez/2026): Stinger 1.100, Spectre 1.600, Ares 1.600, Judge 1.850. Nenhuma arma custa exatamente 1.000 ou 2.000."
     },
     {
       "id": "armas-08",
@@ -523,9 +524,18 @@
             "Autlaw"
           ],
           "rarity": 8
+        },
+        {
+          "id": "warden",
+          "name": "Warden",
+          "aliases": [
+            "Uorden",
+            "Wardem"
+          ],
+          "rarity": 4
         }
       ],
-      "note": "Valores de penetração de longa data (Alta: Sheriff, Guardian, Outlaw, Operator, Ares, Odin). Penetração da Bandit e da Warden não verificada; adicionar se forem Alta."
+      "note": "Penetração conferida no cliente (valorant-api.com weapons, dez/2026) (wallPenetration = High): Sheriff, Guardian, Outlaw, Operator, Ares, Odin e Warden. Bandit é Média; Ghost, Marshal, Bulldog, Vandal e Phantom também são Média; o resto é Baixa."
     },
     {
       "id": "armas-09",
@@ -649,7 +659,7 @@
           "rarity": 3
         }
       ],
-      "note": "Warden: rifle de longa distância, assumido com mira (ADS). Bandit não verificada."
+      "note": "Conferido no cliente (valorant-api.com weapons, dez/2026) (disparo alternativo = ADS/mira): Marshal, Outlaw, Operator, Stinger, Spectre, Bulldog, Guardian, Vandal, Phantom, Warden, Ares e Odin. Pistolas (incl. Bandit) e escopetas não têm mira."
     },
     {
       "id": "armas-10",
@@ -665,7 +675,7 @@
             "Classico",
             "Pistolinha"
           ],
-          "rarity": 40
+          "rarity": 37
         },
         {
           "id": "bucky",
@@ -674,7 +684,7 @@
             "Bucki",
             "Buck"
           ],
-          "rarity": 22
+          "rarity": 20.4
         },
         {
           "id": "bulldog",
@@ -683,7 +693,7 @@
             "Buldogue",
             "Bull"
           ],
-          "rarity": 22
+          "rarity": 20.4
         },
         {
           "id": "stinger",
@@ -692,7 +702,7 @@
             "Stinga",
             "Stingue"
           ],
-          "rarity": 16
+          "rarity": 14.8
         },
         {
           "id": "faca",
@@ -704,10 +714,10 @@
             "Knife",
             "Faquinha"
           ],
-          "rarity": 8
+          "rarity": 7.4
         }
       ],
-      "note": "Classic: rajada de 3; Bucky: tiro de ar (projétil único); Bulldog: rajada na mira; Stinger: rajada de 4 na mira. Faca (arma corpo a corpo, \"Confronto\" no cliente pt-BR): botão direito dá o golpe pesado."
+      "note": "Conferido no cliente (valorant-api.com weapons, dez/2026): Classic (disparo alternativo = rajada de 3 projéteis), Bucky (disparo alternativo = projétil que explode no ar), Bulldog (na mira dispara rajada de 3) e Stinger (na mira dispara rajada de 4). Faca ('Confronto' no cliente PT-BR): o botão direito dá o golpe pesado (conhecimento geral do jogo; a API não traz dados da faca)."
     },
     {
       "id": "armas-11",
@@ -798,9 +808,18 @@
             "Jud"
           ],
           "rarity": 4
+        },
+        {
+          "id": "warden",
+          "name": "Warden",
+          "aliases": [
+            "Uorden",
+            "Wardem"
+          ],
+          "rarity": 3
         }
       ],
-      "note": "Judge é escopeta automática. Warden não incluída: fontes divergem sobre o modo de disparo."
+      "note": "Conferido no cliente (valorant-api.com weapons, dez/2026): armas sem a marcação 'Semiautomática' no campo fireMode — Frenzy, Stinger, Spectre, Judge, Bulldog (automática sem mira), Vandal, Phantom, Warden, Ares e Odin. Semiautomáticas: Classic, Shorty, Ghost, Bandit, Sheriff, Bucky, Marshal, Guardian, Outlaw, Operator."
     },
     {
       "id": "armas-12",
@@ -816,7 +835,7 @@
             "Vândalo",
             "Vandau"
           ],
-          "rarity": 40
+          "rarity": 36
         },
         {
           "id": "operator",
@@ -827,7 +846,7 @@
             "Operador",
             "AWP"
           ],
-          "rarity": 15
+          "rarity": 13.5
         },
         {
           "id": "sheriff",
@@ -838,7 +857,7 @@
             "Sheriffzinho",
             "Xerif"
           ],
-          "rarity": 14
+          "rarity": 12.6
         },
         {
           "id": "phantom",
@@ -848,7 +867,7 @@
             "Phanton",
             "Fantasma"
           ],
-          "rarity": 10
+          "rarity": 9
         },
         {
           "id": "guardian",
@@ -858,7 +877,7 @@
             "Guardião",
             "Guardin"
           ],
-          "rarity": 8
+          "rarity": 7.2
         },
         {
           "id": "marshal",
@@ -868,7 +887,7 @@
             "Marechal",
             "Marsha"
           ],
-          "rarity": 6
+          "rarity": 5.4
         },
         {
           "id": "outlaw",
@@ -878,7 +897,7 @@
             "Fora da Lei",
             "Autlaw"
           ],
-          "rarity": 5
+          "rarity": 4.5
         },
         {
           "id": "judge",
@@ -888,7 +907,7 @@
             "Jadge",
             "Jud"
           ],
-          "rarity": 3
+          "rarity": 2.7
         },
         {
           "id": "bucky",
@@ -897,7 +916,7 @@
             "Bucki",
             "Buck"
           ],
-          "rarity": 2
+          "rarity": 1.8
         },
         {
           "id": "shorty",
@@ -906,10 +925,28 @@
             "Shortinha",
             "Xorti"
           ],
-          "rarity": 2
+          "rarity": 1.8
+        },
+        {
+          "id": "warden",
+          "name": "Warden",
+          "aliases": [
+            "Uorden",
+            "Wardem"
+          ],
+          "rarity": 3.6
+        },
+        {
+          "id": "bandit",
+          "name": "Bandit",
+          "aliases": [
+            "Bandido",
+            "Bandi"
+          ],
+          "rarity": 1.8
         }
       ],
-      "note": "Phantom e Sheriff só a curta/média distância (Phantom <15 m 156; Sheriff <30 m 159). Bandit e Warden não verificadas. Escopetas (Judge, Bucky, Shorty) também matam com um tiro na cabeça à queima-roupa."
+      "note": "Dano na cabeça conferido no cliente (valorant-api.com weapons, dez/2026) (damageRanges): Vandal 160, Warden 200, Guardian 195, Marshal 202, Outlaw 238, Operator 255 em qualquer distância; Phantom 156 só até 20 m; Sheriff 159,5 só até 30 m; Bandit 152 só até 10 m. Escopetas (Judge, Bucky, Shorty) passam de 150 somando os projéteis de um único tiro à queima-roupa."
     },
     {
       "id": "armas-13",
@@ -979,7 +1016,7 @@
           "rarity": 7
         }
       ],
-      "note": "Sheriff = xerife, Judge = juiz, Guardian = guardião, Marshal = delegado federal, Operator = operador, Warden = diretor de presídio."
+      "note": "Sheriff = xerife, Judge = juiz, Guardian = guardião, Marshal = delegado federal, Operator = operador, Warden = diretor de presídio. Nomes das armas conferidos no cliente (valorant-api.com, dez/2026); a tradução é linguística."
     },
     {
       "id": "armas-14",
@@ -1044,7 +1081,7 @@
           "rarity": 13.5
         }
       ],
-      "note": "Phantom = fantasma (criatura sobrenatural), como a Ghost."
+      "note": "Odin (deus nórdico), Ares (deus grego), Ghost, Spectre e Phantom (fantasmas/assombrações), Bulldog (cachorro). Nomes das armas conferidos no cliente (valorant-api.com, dez/2026)."
     },
     {
       "id": "armas-15",
@@ -1054,8 +1091,10 @@
       "answers": [
         {
           "id": "escudo-pesado",
-          "name": "Escudo Pesado",
+          "name": "Armadura Pesada",
           "aliases": [
+            "Escudo Pesado",
+            "Heavy Armor",
             "Heavy Shield",
             "Heavy Shields",
             "Colete",
@@ -1066,8 +1105,10 @@
         },
         {
           "id": "escudo-leve",
-          "name": "Escudo Leve",
+          "name": "Armadura Leve",
           "aliases": [
+            "Escudo Leve",
+            "Light Armor",
             "Light Shield",
             "Light Shields",
             "Meio Escudo",
@@ -1100,7 +1141,7 @@
           "rarity": 22
         }
       ],
-      "note": "Nomes PT-BR dos escudos não verificados no cliente; aliases em inglês incluídos. Escudo Regenerativo: patch 9.10."
+      "note": "Nomes e preços conferidos no cliente PT-BR (valorant-api.com gear, dez/2026): Armadura Pesada (1.000), Armadura Leve (400) e Escudo Regenerativo (650), todos na categoria 'Escudos' da loja. Habilidades também são compradas na loja a cada rodada."
     }
   ]
 }

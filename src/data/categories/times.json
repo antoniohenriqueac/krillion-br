@@ -9,7 +9,7 @@
       "question": "Cite um time que já foi campeão mundial (VALORANT Champions)",
       "hint": "Só existe um título por ano, desde 2021. Uma dessas organizações tem dois.",
       "rarity_estimated": true,
-      "note": "Campeões: Acend 2021, LOUD 2022, Evil Geniuses 2023, EDward Gaming 2024, NRG 2025, LOUD 2026. Dados até dez/2026.",
+      "note": "Verificado: campeões na lista de eventos do VCT (VLR.gg /vct-2021…/vct-2026 e página de cada VALORANT Champions; conferido também com a tabela de eventos da Liquipedia, 'VALORANT Champions Tour'): Acend 2021, LOUD 2022, Evil Geniuses 2023, EDward Gaming 2024, NRG 2025, LOUD 2026. Checado em dez/2026.",
       "answers": [
         {
           "id": "loud",
@@ -53,7 +53,7 @@
       "question": "Cite um time que já venceu um VCT Masters",
       "hint": "Reykjavík, Berlim, Copenhague, Tóquio, Madri, Xangai, Bangkok, Toronto, Santiago, Londres...",
       "rarity_estimated": true,
-      "note": "Masters: Sentinels (Reykjavík 2021, Madri 2024), Gambit (Berlim 2021), OpTic (Reykjavík 2022), FPX (Copenhague 2022), Fnatic (Tóquio 2023), Gen.G (Xangai 2024), T1 (Bangkok 2025), Paper Rex (Toronto 2025), Nongshim RedForce (Santiago 2026), Leviatán (Londres 2026). LOCK//IN 2023 (Fnatic) não é Masters. Dados até dez/2026.",
+      "note": "Verificado: 1º lugar de cada Masters internacional (páginas dos eventos no VLR.gg + tabela de eventos da Liquipedia 'VALORANT Champions Tour'): Sentinels (Reykjavík 2021, Madri 2024), Gambit (Berlim 2021), OpTic (Reykjavík 2022), FPX (Copenhague 2022), Fnatic (Tóquio 2023), Gen.G (Xangai 2024), T1 (Bangkok 2025), Paper Rex (Toronto 2025), Nongshim RedForce (Santiago 2026), Leviatán (Londres 2026). LOCK//IN 2023 (Fnatic) não é Masters. Checado em dez/2026.",
       "answers": [
         {
           "id": "sentinels",
@@ -143,7 +143,7 @@
       "question": "Cite um time brasileiro que já jogou um VALORANT Champions",
       "hint": "Vale qualquer edição de 2021 a 2026, inclusive as que entraram pelo Last Chance Qualifier.",
       "rarity_estimated": true,
-      "note": "2021: Team Vikings, Vivo Keyd, FURIA. 2022: LOUD, FURIA. 2023: LOUD. 2024: nenhum. 2025: MIBR. 2026: LOUD. Dados até dez/2026.",
+      "note": "Verificado: lista de participantes (fase de grupos) de cada VALORANT Champions no VLR.gg. 2021: Team Vikings, Keyd Stars (Vivo Keyd), FURIA. 2022: LOUD, FURIA. 2023: LOUD. 2024: nenhum. 2025: MIBR. 2026: LOUD. Checado em dez/2026.",
       "answers": [
         {
           "id": "loud",
@@ -190,7 +190,7 @@
       "question": "Cite um time brasileiro que já disputou um VCT Masters",
       "hint": "O Brasil já mandou times desde a Islândia em 2021. Vale time com elenco brasileiro de organização gringa.",
       "rarity_estimated": true,
-      "note": "Reykjavík 2021: Vikings, Sharks. Berlim 2021: Vivo Keyd, Havan Liberty. Reykjavík 2022: LOUD (vice), NiP (elenco BR). Copenhague 2022: LOUD. Tóquio 2023 e Madri 2024: LOUD. Toronto 2025: MIBR. Santiago 2026: FURIA. LOCK//IN 2023 não contado. Dados até dez/2026.",
+      "note": "Verificado: participantes de cada Masters internacional no VLR.gg. Reykjavík 2021: Team Vikings, Sharks. Berlim 2021: Keyd Stars, Havan Liberty. Reykjavík 2022: LOUD (vice), Ninjas in Pyjamas (elenco majoritariamente BR: xand, Jonn, bezn1, cauanzin + o argentino bnj). Copenhague 2022, Tóquio 2023 e Madri 2024: LOUD. Xangai 2024, Bangkok 2025 e Londres 2026: nenhum time BR. Toronto 2025: MIBR. Santiago 2026: FURIA. LOCK//IN 2023 não contado. Checado em dez/2026.",
       "answers": [
         {
           "id": "loud",
@@ -261,7 +261,7 @@
       "question": "Cite um dos 10 times parceiros originais do VCT Américas (2023)",
       "hint": "A primeira temporada franqueada teve 3 brasileiros, 2 hispânicos e 5 norte-americanos.",
       "rarity_estimated": true,
-      "note": "Parceiros de 2023: LOUD, FURIA, MIBR, Sentinels, Cloud9, 100 Thieves, NRG, Evil Geniuses, KRÜ, Leviatán. G2, 2Game e ENVY vieram depois via Ascension.",
+      "note": "Verificado: 10 participantes da temporada regular do VCT 2023 Americas League (VLR.gg, evento 1189): LOUD, FURIA, MIBR, Sentinels, Cloud9, 100 Thieves, NRG, Evil Geniuses, KRÜ, Leviatán. G2, 2Game e ENVY entraram depois. Checado em dez/2026.",
       "answers": [
         {
           "id": "loud",
@@ -348,9 +348,9 @@
     {
       "id": "times-06",
       "question": "Cite um time que perdeu a final de um VALORANT Champions",
-      "hint": "Os vices de 2021 a 2026 vêm de quatro regiões diferentes.",
+      "hint": "Os vices de 2021 a 2026 vêm de três regiões diferentes, e quatro deles são da EMEA.",
       "rarity_estimated": true,
-      "note": "Vices: Gambit 2021, OpTic 2022, Paper Rex 2023, Team Heretics 2024, Fnatic 2025, Team Vitality 2026. Dados até dez/2026.",
+      "note": "Verificado: 2º lugar de cada VALORANT Champions (VLR.gg, página de cada evento; confere com a tabela de eventos da Liquipedia): Gambit 2021, OpTic 2022, Paper Rex 2023, Team Heretics 2024, Fnatic 2025, Team Vitality 2026. Checado em dez/2026.",
       "answers": [
         {
           "id": "optic",
@@ -409,7 +409,7 @@
       "question": "Cite um time que perdeu a final de um VCT Masters",
       "hint": "Inclui um brasileiro que chegou longe na Islândia em 2022.",
       "rarity_estimated": true,
-      "note": "Vices de Masters: Fnatic (Reykjavík 2021, Toronto 2025), Team Envy (Berlim 2021), LOUD (Reykjavík 2022), Paper Rex (Copenhague 2022, Santiago 2026, Londres 2026), Evil Geniuses (Tóquio 2023), Gen.G (Madri 2024), Team Heretics (Xangai 2024), G2 (Bangkok 2025). Dados até dez/2026.",
+      "note": "Verificado: 2º lugar de cada Masters internacional (VLR.gg + tabela de eventos da Liquipedia): Fnatic (Reykjavík 2021, Toronto 2025), Team Envy (Berlim 2021), LOUD (Reykjavík 2022), Paper Rex (Copenhague 2022, Santiago 2026, Londres 2026), Evil Geniuses (Tóquio 2023), Gen.G (Madri 2024), Team Heretics (Xangai 2024), G2 (Bangkok 2025). Checado em dez/2026.",
       "answers": [
         {
           "id": "loud",
@@ -480,9 +480,9 @@
     {
       "id": "times-08",
       "question": "Cite um time que jogou a liga VCT Américas em 2025",
-      "hint": "Eram 12 times: os 10 parceiros originais mais dois que vieram da Ascension.",
+      "hint": "Eram 12 times: os 10 parceiros originais e mais dois que entraram depois.",
       "rarity_estimated": true,
-      "note": "2025: 100 Thieves, 2Game, Cloud9, Evil Geniuses, FURIA, G2, KRÜ, Leviatán, LOUD, MIBR, NRG, Sentinels. Em 2026 a ENVY entrou no lugar da 2Game.",
+      "note": "Verificado: participantes do Kickoff, Stage 1 e Stage 2 do VCT Américas 2025 (VLR.gg, eventos 2274, 2347 e 2501), os mesmos 12 nas três etapas: 100 Thieves, 2Game, Cloud9, Evil Geniuses, FURIA, G2, KRÜ, Leviatán, LOUD, MIBR, NRG, Sentinels. Checado em dez/2026.",
       "answers": [
         {
           "id": "loud",
@@ -593,7 +593,7 @@
         {
           "id": "loud",
           "name": "LOUD",
-          "rarity": 31.6
+          "rarity": 30.4
         },
         {
           "id": "furia",
@@ -601,7 +601,7 @@
           "aliases": [
             "FURIA Esports"
           ],
-          "rarity": 18.1
+          "rarity": 17.7
         },
         {
           "id": "mibr",
@@ -609,7 +609,7 @@
           "aliases": [
             "Made in Brazil"
           ],
-          "rarity": 16.3
+          "rarity": 15.9
         },
         {
           "id": "vikings",
@@ -617,7 +617,7 @@
           "aliases": [
             "Vikings"
           ],
-          "rarity": 3.6
+          "rarity": 3.5
         },
         {
           "id": "keyd",
@@ -626,7 +626,7 @@
             "Keyd",
             "Keyd Stars"
           ],
-          "rarity": 3.6
+          "rarity": 3.5
         },
         {
           "id": "pain",
@@ -634,7 +634,7 @@
           "aliases": [
             "paiN"
           ],
-          "rarity": 3.6
+          "rarity": 3.5
         },
         {
           "id": "2game",
@@ -644,7 +644,7 @@
             "2Game",
             "2G Esports"
           ],
-          "rarity": 2.7
+          "rarity": 2.6
         },
         {
           "id": "gamelanders",
@@ -664,7 +664,11 @@
         },
         {
           "id": "fluxo",
-          "name": "Fluxo",
+          "name": "Fluxo W7M",
+          "aliases": [
+            "Fluxo",
+            "W7M"
+          ],
           "rarity": 1.8
         },
         {
@@ -741,9 +745,10 @@
         },
         {
           "id": "paysandu",
-          "name": "Paysandu E-Sports",
+          "name": "Paysandu Esports",
           "aliases": [
-            "Paysandu"
+            "Paysandu",
+            "Paysandu E-Sports"
           ],
           "rarity": 0.4
         },
@@ -834,19 +839,46 @@
           "rarity": 0.3
         },
         {
-          "id": "tropa-do-avanco",
-          "name": "Tropa do Avanço",
+          "id": "galorys",
+          "name": "Galorys",
+          "rarity": 0.6
+        },
+        {
+          "id": "imperial",
+          "name": "Imperial Esports",
+          "aliases": [
+            "Imperial"
+          ],
+          "rarity": 0.5
+        },
+        {
+          "id": "vorax",
+          "name": "Vorax",
+          "rarity": 0.4
+        },
+        {
+          "id": "stars-horizon",
+          "name": "Stars Horizon",
+          "rarity": 0.4
+        },
+        {
+          "id": "remo",
+          "name": "Remo Esports",
+          "aliases": [
+            "Remo",
+            "Clube do Remo"
+          ],
           "rarity": 0.3
         }
       ],
-      "note": "Dados até dez/2026. Orgs BR com time em VCT/Challengers Brasil (fontes: VALORANT Esports, Liquipedia, Pichau Arena, THESPIKE). Além das grandes (LOUD, FURIA, MIBR) e das de 2021–22 (Vikings, Keyd, Sharks, Havan Liberty, Gamelanders, paiN, Black Dragons, INGAMING): Challengers 2023 (ODDIK, The Union, Acadêmicos do Tucuruvi, TropiCaos), 2024 (Hero Base, Legacy, Tropa do Avanço, 2GAME), 2025 (Corinthians, Stellae, Vila do Zana, LOS/Los Grandes, Agropesca Jacaré, SAGAZ, PEEK, F4TALITY, Grêmio) e 2026 (Team Solid, RED Canids, TBK, INTZ, ELEVATE, Paysandu). Fora: Team Liquid Brazil (org estrangeira); La Masia, EGO e Abacatudos não confirmados como orgs brasileiras."
+      "note": "Verificado: cada organização aparece como participante em evento do circuito brasileiro ou do VCT no VLR.gg (VCT Brazil 2021–22, Challengers Brasil 2023–26, Ascension e VCT Américas). LOUD, FURIA e MIBR: VCT Américas. 2021–22: Team Vikings, Keyd Stars, Sharks, Liberty, Gamelanders, paiN, Black Dragons, INGAMING, Imperial, Vorax, Stars Horizon, Los Grandes, TBK. 2023: ODDIK, The Union, TropiCaos (liga principal); Acadêmicos do Tucuruvi (só qualificatória fechada). 2024: 2Game, Hero Base, Legacy, Galorys, SAGAZ, Stellae, Agropesca Jacaré, Grêmio, PEEK, F4TALITY, Paysandu. 2025: Corinthians, Vila do Zana, ELEVATE, Team Solid, Remo. 2026: INTZ e Fluxo W7M (play-ins do VCT Américas Stage 2). RED Canids e TBK aparecem em várias temporadas. Removido: Tropa do Avanço (só aparece em qualificatória de 2024 e não foi possível confirmar que é uma organização). Fora de propósito: Team Liquid Brazil e 00Nation (orgs estrangeiras); LA MASIA, TEAM EGO e ABACATUDOS/TRIBE não confirmadas como organizações brasileiras. A nacionalidade das orgs menores é inferida da participação no circuito brasileiro. Checado em dez/2026."
     },
     {
       "id": "times-10",
-      "question": "Cite uma organização estrangeira que já teve jogador brasileiro no elenco titular do VCT",
+      "question": "Cite uma organização estrangeira que já escalou jogador brasileiro no VCT",
       "hint": "Pense em brasileiros que saíram do país: um foi campeão em Madri, outro foi para a Europa.",
       "rarity_estimated": true,
-      "note": "Sentinels (Sacy, pANcada 2023; cortezia 2026), Leviatán (aspas 2024; Sato, spikezin, blowz 2026), KRÜ (Less, mwzera, silentzz 2026), Team Vitality (Less 2025), Evil Geniuses (dgzin 2026), Ninjas in Pyjamas (elenco BR em 2022, antes da franquia). Dados até dez/2026.",
+      "note": "Verificado: elencos por evento no VLR.gg + nacionalidade na página de cada jogador no VLR.gg. Sentinels (Sacy e pANcada, Américas 2023; Sacy campeão em Madri 2024; cortezia 2026), Leviatán (aspas 2024; Sato 2025–26; spikezin e blowz 2026), KRÜ (axeddy 2023; heat 2024 e 2026; Less, mwzera e silentzz 2026), Team Vitality (Less, Masters Bangkok 2025), Evil Geniuses (dgzin 2026), Ninjas in Pyjamas (xand, Jonn, bezn1, cauanzin e v1xen em 2022, antes da franquia). Checado em dez/2026.",
       "answers": [
         {
           "id": "sentinels",
@@ -904,9 +936,9 @@
     {
       "id": "times-11",
       "question": "Cite um time que já disputou a liga VCT China",
-      "hint": "A região que levou o título mundial de 2024.",
+      "hint": "A região que levou o título mundial de 2024. Times do Challengers que jogaram os play-ins do Stage 2 de 2026 também valem.",
       "rarity_estimated": true,
-      "note": "Parceiros iniciais: EDG, FPX, Bilibili, Titan Esports Club, Dragon Ranger Gaming, Wolves, JDG, Nova, Trace Esports, All Gamers. Depois entraram TYLOO e Xi Lai Gaming.",
+      "note": "Verificado: participantes de todas as etapas do VCT China 2024–2026 no VLR.gg (Kickoff, Stage 1 e Stage 2 de cada ano). 2024 (11 times): EDG, FPX, Bilibili, Titan Esports Club, Dragon Ranger Gaming, Wolves, JD Gaming, Nova, Trace, All Gamers, TYLOO. A partir de 2025: Xi Lai Gaming. A Team e KeepBest Gaming jogaram apenas os play-ins do Stage 2 de 2026 (VLR e Liquipedia listam 14 participantes nessa etapa). Checado em dez/2026.",
       "answers": [
         {
           "id": "edward-gaming",
@@ -915,7 +947,7 @@
             "EDG",
             "Edward"
           ],
-          "rarity": 40
+          "rarity": 40.6
         },
         {
           "id": "fpx",
@@ -923,7 +955,7 @@
           "aliases": [
             "FPX"
           ],
-          "rarity": 18
+          "rarity": 18.1
         },
         {
           "id": "bilibili",
@@ -932,7 +964,7 @@
             "BLG",
             "Bilibili"
           ],
-          "rarity": 9
+          "rarity": 9.1
         },
         {
           "id": "tyloo",
@@ -985,7 +1017,8 @@
           "name": "Titan Esports Club",
           "aliases": [
             "TEC",
-            "Titan"
+            "Titan",
+            "Wuxi Titan Esports Club"
           ],
           "rarity": 3
         },
@@ -1001,18 +1034,32 @@
           "id": "xlg",
           "name": "Xi Lai Gaming",
           "aliases": [
-            "XLG"
+            "XLG",
+            "XLG Esports"
           ],
           "rarity": 2
+        },
+        {
+          "id": "a-team",
+          "name": "A Team",
+          "rarity": 0.6
+        },
+        {
+          "id": "keepbest",
+          "name": "KeepBest Gaming",
+          "aliases": [
+            "KeepBest"
+          ],
+          "rarity": 0.6
         }
       ]
     },
     {
       "id": "times-12",
       "question": "Cite um time que já disputou a liga VCT Pacífico",
-      "hint": "Coreia, Japão, Sudeste Asiático, Índia e Oceania na mesma liga.",
+      "hint": "Coreia, Japão, Sudeste Asiático, Índia e Oceania na mesma liga. Times do Challengers que jogaram os play-ins do Stage 2 de 2026 também valem.",
       "rarity_estimated": true,
-      "note": "Dados até dez/2026. Parceiros iniciais: Paper Rex, DRX, Gen.G, T1, ZETA DIVISION, DetonatioN FocusMe, Team Secret, Global Esports, Talon Esports, Rex Regum Qeon. Entradas via Ascension incluem BLEED e Nongshim RedForce. Em 2026: SLT Seongnam (campeã da Ascension Pacífico 2025, joga como VARREL) e Nongshim RedForce subiram; FULL SENSE entrou no lugar da Talon. Times de Challengers que só jogaram o play-in do Stage 2 de 2026 não foram contados.",
+      "note": "Verificado: participantes de todas as etapas do VCT Pacífico 2023–2026 no VLR.gg. 2023 (10): Paper Rex, DRX, Gen.G, T1, ZETA DIVISION, DetonatioN FocusMe, Team Secret, Global Esports, Talon, Rex Regum Qeon. 2024: + BLEED. 2025: + Nongshim RedForce e BOOM Esports (BLEED fora). 2026: + VARREL e FULL SENSE (Talon e BOOM fora). SLT Seongnam venceu a Ascension 2025, mas quem aparece jogando a liga em 2026 é a VARREL, por isso 'SLT' não é aceito. ONSIDE GAMING, QT DIG∞, Sharper Esports e Xipto Esports jogaram apenas os play-ins do Stage 2 de 2026 (16 participantes na etapa segundo VLR e Liquipedia). Checado em dez/2026.",
       "answers": [
         {
           "id": "paper-rex",
@@ -1020,17 +1067,20 @@
           "aliases": [
             "PRX"
           ],
-          "rarity": 28
+          "rarity": 26.8
         },
         {
           "id": "drx",
           "name": "DRX",
-          "rarity": 17
+          "aliases": [
+            "KIWOOM DRX"
+          ],
+          "rarity": 16.3
         },
         {
           "id": "t1",
           "name": "T1",
-          "rarity": 12
+          "rarity": 11.5
         },
         {
           "id": "gen-g",
@@ -1039,7 +1089,7 @@
             "GenG",
             "Gen G Esports"
           ],
-          "rarity": 11
+          "rarity": 10.6
         },
         {
           "id": "zeta",
@@ -1048,7 +1098,7 @@
             "ZETA",
             "ZETA DIV"
           ],
-          "rarity": 8
+          "rarity": 7.7
         },
         {
           "id": "rrq",
@@ -1056,7 +1106,7 @@
           "aliases": [
             "RRQ"
           ],
-          "rarity": 5
+          "rarity": 4.8
         },
         {
           "id": "talon",
@@ -1065,7 +1115,7 @@
             "Talon",
             "TLN"
           ],
-          "rarity": 4
+          "rarity": 3.8
         },
         {
           "id": "team-secret",
@@ -1074,7 +1124,7 @@
             "Secret",
             "TS"
           ],
-          "rarity": 3
+          "rarity": 2.9
         },
         {
           "id": "global-esports",
@@ -1082,7 +1132,7 @@
           "aliases": [
             "GE"
           ],
-          "rarity": 3
+          "rarity": 2.9
         },
         {
           "id": "dfm",
@@ -1091,7 +1141,7 @@
             "DFM",
             "DetonatioN"
           ],
-          "rarity": 3
+          "rarity": 2.9
         },
         {
           "id": "nongshim",
@@ -1101,7 +1151,7 @@
             "Nongshim",
             "NS RedForce"
           ],
-          "rarity": 3
+          "rarity": 2.9
         },
         {
           "id": "bleed",
@@ -1109,14 +1159,12 @@
           "aliases": [
             "BLEED"
           ],
-          "rarity": 2
+          "rarity": 1.9
         },
         {
           "id": "slt",
           "name": "VARREL",
           "aliases": [
-            "SLT",
-            "SLT Seongnam",
             "VL"
           ],
           "rarity": 1
@@ -1129,15 +1177,55 @@
             "Full Sense Esports"
           ],
           "rarity": 1
+        },
+        {
+          "id": "boom",
+          "name": "BOOM Esports",
+          "aliases": [
+            "BOOM"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "onside",
+          "name": "ONSIDE GAMING",
+          "aliases": [
+            "ONSIDE"
+          ],
+          "rarity": 0.4
+        },
+        {
+          "id": "qt-dig",
+          "name": "QT DIG∞",
+          "aliases": [
+            "QT DIG"
+          ],
+          "rarity": 0.4
+        },
+        {
+          "id": "sharper",
+          "name": "Sharper Esports",
+          "aliases": [
+            "Sharper"
+          ],
+          "rarity": 0.4
+        },
+        {
+          "id": "xipto",
+          "name": "Xipto Esports",
+          "aliases": [
+            "Xipto"
+          ],
+          "rarity": 0.4
         }
       ]
     },
     {
       "id": "times-13",
       "question": "Cite um time que já disputou a liga VCT EMEA",
-      "hint": "Europa, Turquia, Oriente Médio e África. Tem time francês, espanhol, turco, ucraniano...",
+      "hint": "Europa, Turquia, Oriente Médio e África. Tem time francês, espanhol, turco, ucraniano... Times do Challengers que jogaram os play-ins do Stage 2 de 2026 também valem.",
       "rarity_estimated": true,
-      "note": "Parceiros iniciais: Fnatic, Team Liquid, Team Heretics, Karmine Corp, Team Vitality, FUT Esports, BBL Esports, NAVI, Giants (GIANTX), KOI. Gentle Mates veio da Ascension 2024. Apeks jogou em 2025 (rebaixada); ULF Esports e BBL PCIFIC subiram pela Ascension EMEA 2025 para 2026.",
+      "note": "Verificado: participantes de todas as etapas do VCT EMEA 2023–2026 no VLR.gg. 2023 (10): Fnatic, Team Liquid, Team Heretics, Karmine Corp, Team Vitality, FUT, BBL, NAVI, Giants (depois GIANTX), KOI. 2024: + Gentle Mates. 2025: + Apeks. 2026: KOI e Apeks fora; ULF Esports (só o Kickoff) e PCIFIC Esports (ex-BBL PCIFIC) entram; Eternal Fire joga os Stages 1 e 2. Eintracht Frankfurt, Enterprise Esports, Fire Flux Esports e Joblife jogaram apenas os play-ins do Stage 2 de 2026 (16 participantes na etapa segundo VLR e Liquipedia; a Fire Flux terminou em 4º). Checado em dez/2026.",
       "answers": [
         {
           "id": "fnatic",
@@ -1145,7 +1233,7 @@
           "aliases": [
             "FNC"
           ],
-          "rarity": 30
+          "rarity": 28.3
         },
         {
           "id": "team-liquid",
@@ -1154,7 +1242,7 @@
             "Liquid",
             "TL"
           ],
-          "rarity": 15
+          "rarity": 14.2
         },
         {
           "id": "heretics",
@@ -1163,7 +1251,7 @@
             "Heretics",
             "TH"
           ],
-          "rarity": 10
+          "rarity": 9.5
         },
         {
           "id": "navi",
@@ -1172,7 +1260,7 @@
             "NAVI",
             "Na'Vi"
           ],
-          "rarity": 10
+          "rarity": 9.5
         },
         {
           "id": "vitality",
@@ -1181,7 +1269,7 @@
             "Vitality",
             "VIT"
           ],
-          "rarity": 9
+          "rarity": 8.5
         },
         {
           "id": "karmine",
@@ -1190,7 +1278,7 @@
             "KC",
             "Karmine"
           ],
-          "rarity": 8
+          "rarity": 7.6
         },
         {
           "id": "koi",
@@ -1198,7 +1286,7 @@
           "aliases": [
             "Movistar KOI"
           ],
-          "rarity": 4
+          "rarity": 3.8
         },
         {
           "id": "giants",
@@ -1208,7 +1296,7 @@
             "Giants Gaming",
             "GX"
           ],
-          "rarity": 4
+          "rarity": 3.8
         },
         {
           "id": "fut",
@@ -1216,7 +1304,7 @@
           "aliases": [
             "FUT"
           ],
-          "rarity": 3
+          "rarity": 2.8
         },
         {
           "id": "bbl",
@@ -1224,7 +1312,7 @@
           "aliases": [
             "BBL"
           ],
-          "rarity": 3
+          "rarity": 2.8
         },
         {
           "id": "gentle-mates",
@@ -1232,12 +1320,12 @@
           "aliases": [
             "M8"
           ],
-          "rarity": 2
+          "rarity": 1.9
         },
         {
           "id": "apeks",
           "name": "Apeks",
-          "rarity": 2
+          "rarity": 1.9
         },
         {
           "id": "ulf",
@@ -1245,15 +1333,53 @@
           "aliases": [
             "ULF"
           ],
-          "rarity": 1.5
+          "rarity": 1.4
         },
         {
           "id": "bbl-pcific",
-          "name": "BBL PCIFIC",
+          "name": "PCIFIC Esports",
           "aliases": [
+            "BBL PCIFIC",
             "PCIFIC"
           ],
-          "rarity": 1
+          "rarity": 0.9
+        },
+        {
+          "id": "eternal-fire",
+          "name": "Eternal Fire",
+          "aliases": [
+            "EF"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "fire-flux",
+          "name": "Fire Flux Esports",
+          "aliases": [
+            "Fire Flux"
+          ],
+          "rarity": 0.5
+        },
+        {
+          "id": "eintracht",
+          "name": "Eintracht Frankfurt",
+          "aliases": [
+            "Eintracht"
+          ],
+          "rarity": 0.4
+        },
+        {
+          "id": "enterprise",
+          "name": "Enterprise Esports",
+          "aliases": [
+            "Enterprise"
+          ],
+          "rarity": 0.4
+        },
+        {
+          "id": "joblife",
+          "name": "Joblife",
+          "rarity": 0.4
         }
       ]
     },
@@ -1262,7 +1388,7 @@
       "question": "Cite um time das Américas que jogou o Champions de 2024 (Seul) ou de 2025 (Paris)",
       "hint": "Nenhum brasileiro foi a Seul. Em Paris, o Brasil teve um representante, e um time americano levantou a taça.",
       "rarity_estimated": true,
-      "note": "Seul 2024: Leviatán, G2, KRÜ, Sentinels. Paris 2025: G2, Sentinels, MIBR, NRG.",
+      "note": "Verificado: fase de grupos do VALORANT Champions 2024 e 2025 no VLR.gg. Seul 2024: Leviatán, G2, KRÜ, Sentinels. Paris 2025: G2, NRG (campeã), Sentinels, MIBR. Checado em dez/2026.",
       "answers": [
         {
           "id": "mibr",
@@ -1321,7 +1447,7 @@
       "question": "Cite um dos 8 times que jogaram o Masters Madri 2024",
       "hint": "Os dois melhores de cada liga no Kickoff. A final foi Américas contra Pacífico.",
       "rarity_estimated": true,
-      "note": "Sentinels (campeão), Gen.G (vice), LOUD, Paper Rex, Karmine Corp, Team Heretics, EDward Gaming, FunPlus Phoenix.",
+      "note": "Verificado: fase suíça do Masters Madri 2024 no VLR.gg (evento 1921): Sentinels (campeã), Gen.G (vice), LOUD, Paper Rex, Karmine Corp, Team Heretics, EDward Gaming, FunPlus Phoenix. Checado em dez/2026.",
       "answers": [
         {
           "id": "sentinels",

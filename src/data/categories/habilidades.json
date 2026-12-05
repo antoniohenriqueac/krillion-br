@@ -9,7 +9,7 @@
       "question": "Cite uma habilidade que cura",
       "hint": "Não precisa ser só de aliado: tem quem se cure sozinho.",
       "rarity_estimated": true,
-      "note": "Labareda e Mãos Quentes curam o Phoenix; Devorar cura a Reyna; Pulso M (Miks) tem modo de cura.",
+      "note": "Descrições conferidas no cliente (valorant-api.com, pt-BR/en-US, dez/2026): Orbe Curativo, Reflorescer, Devorar, Pulso M (modo cura), Evolução (Veto: cura contínua) e Fogo Interior (passiva do Phoenix, que faz Labareda e Mãos Quentes o curarem). Revitalizar (Clove) saiu: concede Sobrecura (vida temporária), não cura.",
       "answers": [
         {
           "id": "orbe-curativo",
@@ -47,14 +47,6 @@
           "rarity": 15
         },
         {
-          "id": "revitalizar",
-          "name": "Revitalizar",
-          "aliases": [
-            "Pick-me-up"
-          ],
-          "rarity": 5
-        },
-        {
           "id": "pulso-m",
           "name": "Pulso M",
           "aliases": [
@@ -70,16 +62,60 @@
             "Parede de Fogo"
           ],
           "rarity": 3
+        },
+        {
+          "id": "evolucao",
+          "name": "Evolução",
+          "aliases": [
+            "Evolution"
+          ],
+          "rarity": 3
+        },
+        {
+          "id": "fogo-interior",
+          "name": "Fogo Interior",
+          "aliases": [
+            "Inner Fire"
+          ],
+          "rarity": 2
         }
       ]
     },
     {
       "id": "habilidades-02",
-      "question": "Cite uma ultimate que revela inimigos",
-      "hint": "Ultimates que mostram onde o inimigo está.",
+      "question": "Cite uma habilidade que revela a posição dos inimigos",
+      "hint": "Flechas, drones, câmeras, armadilhas... e algumas ultimates.",
       "rarity_estimated": true,
-      "note": "Rastreadores (Skye) localiza e persegue os inimigos mais próximos; aceita.",
+      "note": "Pergunta ampliada de 'ultimate que revela' para qualquer habilidade (só três ultimates revelam de fato). Descrições conferidas no cliente (valorant-api.com, pt-BR/en-US, dez/2026): Flecha Rastreadora, Drone Coruja e Fúria do Caçador (Sova) revelam; Assombrar marca e revela e Véu da Noite marca (Fade; inimigos marcados são rastreados); Câmera de Vigilância marca, Fio-armadilha revela e Assalto Neural captura a imagem dos inimigos (Cypher); Drone Furtivo (Tejo) revela. Rastreadores (Skye) saiu: causa Visão Turva e Lentidão, não revela.",
       "answers": [
+        {
+          "id": "flecha-rastreadora",
+          "name": "Flecha Rastreadora",
+          "aliases": [
+            "Recon Bolt",
+            "Recon",
+            "Flecha de Recon"
+          ],
+          "rarity": 28
+        },
+        {
+          "id": "drone-coruja",
+          "name": "Drone Coruja",
+          "aliases": [
+            "Owl Drone",
+            "Drone do Sova"
+          ],
+          "rarity": 14
+        },
+        {
+          "id": "assombrar",
+          "name": "Assombrar",
+          "aliases": [
+            "Haunt",
+            "Olho da Fade"
+          ],
+          "rarity": 14
+        },
         {
           "id": "furia-do-cacador",
           "name": "Fúria do Caçador",
@@ -87,7 +123,17 @@
             "Hunter's Fury",
             "Ult do Sova"
           ],
-          "rarity": 45
+          "rarity": 10
+        },
+        {
+          "id": "camera-de-vigilancia",
+          "name": "Câmera de Vigilância",
+          "aliases": [
+            "Spycam",
+            "Câmera do Cypher",
+            "Camera"
+          ],
+          "rarity": 10
         },
         {
           "id": "assalto-neural",
@@ -95,7 +141,25 @@
           "aliases": [
             "Neural Theft"
           ],
-          "rarity": 25
+          "rarity": 8
+        },
+        {
+          "id": "fio-armadilha",
+          "name": "Fio-armadilha",
+          "aliases": [
+            "Trapwire",
+            "Fio do Cypher"
+          ],
+          "rarity": 5
+        },
+        {
+          "id": "drone-furtivo",
+          "name": "Drone Furtivo",
+          "aliases": [
+            "Stealth Drone",
+            "Drone do Tejo"
+          ],
+          "rarity": 5
         },
         {
           "id": "veu-da-noite",
@@ -103,24 +167,16 @@
           "aliases": [
             "Nightfall"
           ],
-          "rarity": 15
-        },
-        {
-          "id": "rastreadores",
-          "name": "Rastreadores",
-          "aliases": [
-            "Seekers"
-          ],
-          "rarity": 15
+          "rarity": 4
         }
       ]
     },
     {
       "id": "habilidades-03",
-      "question": "Cite uma habilidade que cega (flash)",
-      "hint": "Pense nas habilidades que fazem o inimigo virar a cara.",
+      "question": "Cite uma habilidade que cega o inimigo (flash ou Visão Turva)",
+      "hint": "Clarões que fazem o inimigo virar a cara — e as que deixam a visão turva também valem.",
       "rarity_estimated": true,
-      "note": "Olhar Voraz e Paranoia são \"miopia\", mas a comunidade chama de flash.",
+      "note": "Descrições conferidas no cliente (valorant-api.com, pt-BR/en-US, dez/2026). Flash/cegueira: Bola Curva, Luz Desbravadora, Estopim, GRANADA/clarão, Ponto Cego, Distração (o clone explode em flash), Dizzy, Lampejo, Rosa Arcana. Visão Turva (a 'miopia'; a comunidade também chama de flash): Olhar Voraz, Paranoia, Espreitador, Rastreadores, Temporal e Acerto de Contas. Pergunta ampliada para incluir Visão Turva.",
       "answers": [
         {
           "id": "bola-curva",
@@ -129,7 +185,7 @@
             "Curveball",
             "Flash do Phoenix"
           ],
-          "rarity": 22
+          "rarity": 20
         },
         {
           "id": "luz-desbravadora",
@@ -138,7 +194,7 @@
             "Guiding Light",
             "Passarinho da Skye"
           ],
-          "rarity": 14
+          "rarity": 12.7
         },
         {
           "id": "estopim",
@@ -147,7 +203,7 @@
             "Flashpoint",
             "Flash do Breach"
           ],
-          "rarity": 12
+          "rarity": 10.9
         },
         {
           "id": "granada-clarao",
@@ -156,7 +212,7 @@
             "FLASH/drive",
             "Flash do KAYO"
           ],
-          "rarity": 14
+          "rarity": 12.7
         },
         {
           "id": "ponto-cego",
@@ -164,7 +220,7 @@
           "aliases": [
             "Blindside"
           ],
-          "rarity": 8
+          "rarity": 7.3
         },
         {
           "id": "olhar-voraz",
@@ -173,17 +229,17 @@
             "Leer",
             "Olho da Reyna"
           ],
-          "rarity": 10
+          "rarity": 9.1
         },
         {
           "id": "dizzy",
           "name": "Dizzy",
-          "rarity": 8
+          "rarity": 7.3
         },
         {
           "id": "paranoia",
           "name": "Paranoia",
-          "rarity": 7
+          "rarity": 6.4
         },
         {
           "id": "lampejo",
@@ -191,7 +247,57 @@
           "aliases": [
             "Flashbulb"
           ],
-          "rarity": 3
+          "rarity": 2.7
+        },
+        {
+          "id": "rosa-arcana",
+          "name": "Rosa Arcana",
+          "aliases": [
+            "Arc Rose"
+          ],
+          "rarity": 2.7
+        },
+        {
+          "id": "espreitador",
+          "name": "Espreitador",
+          "aliases": [
+            "Prowler",
+            "Cachorro da Fade"
+          ],
+          "rarity": 2.7
+        },
+        {
+          "id": "distracao",
+          "name": "Distração",
+          "aliases": [
+            "FAKEOUT",
+            "Clone do Yoru"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "rastreadores",
+          "name": "Rastreadores",
+          "aliases": [
+            "Seekers"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "temporal",
+          "name": "Temporal",
+          "aliases": [
+            "Storm Surge"
+          ],
+          "rarity": 0.9
+        },
+        {
+          "id": "acerto-de-contas",
+          "name": "Acerto de Contas",
+          "aliases": [
+            "Reckoning"
+          ],
+          "rarity": 0.9
         }
       ]
     },
@@ -200,7 +306,7 @@
       "question": "Cite uma ultimate de Duelista",
       "hint": "Facas, lança-foguetes, renascer...",
       "rarity_estimated": true,
-      "note": "Lista conferida com dados do cliente (valorant-api.com, pt-BR) de nov/2026, até a Hush (out/2026). Revisar quando sair agente novo.",
+      "note": "Ultimates e funções conferidas no cliente (valorant-api.com, pt-BR/en-US, dez/2026): 9 ultimates de Duelista, até a Hush (out/2026). Revisar quando sair agente novo.",
       "answers": [
         {
           "id": "tormenta-de-aco",
@@ -285,7 +391,7 @@
       "question": "Cite uma ultimate de Controlador",
       "hint": "Bombardeio, viagem pelas sombras, poço de veneno...",
       "rarity_estimated": true,
-      "note": "Lista conferida com dados do cliente (valorant-api.com, pt-BR) de nov/2026, até a Hush (out/2026). Revisar quando sair agente novo.",
+      "note": "Ultimates e funções conferidas no cliente (valorant-api.com, pt-BR/en-US, dez/2026): 7 ultimates de Controlador, até a Hush (out/2026). Revisar quando sair agente novo.",
       "answers": [
         {
           "id": "ataque-orbital",
@@ -351,7 +457,7 @@
       "question": "Cite uma ultimate de Sentinela",
       "hint": "Tem uma que traz aliado de volta à vida.",
       "rarity_estimated": true,
-      "note": "Lista conferida com dados do cliente (valorant-api.com, pt-BR) de nov/2026, até a Hush (out/2026). Revisar quando sair agente novo.",
+      "note": "Ultimates e funções conferidas no cliente (valorant-api.com, pt-BR/en-US, dez/2026): 7 ultimates de Sentinela, até a Hush (out/2026). Revisar quando sair agente novo.",
       "answers": [
         {
           "id": "ressurreicao",
@@ -415,7 +521,7 @@
       "question": "Cite uma ultimate de Iniciador",
       "hint": "Arco, terremoto, criaturas, mísseis...",
       "rarity_estimated": true,
-      "note": "Lista conferida com dados do cliente (valorant-api.com, pt-BR) de nov/2026, até a Hush (out/2026). Revisar quando sair agente novo.",
+      "note": "Ultimates e funções conferidas no cliente (valorant-api.com, pt-BR/en-US, dez/2026): 7 ultimates de Iniciador, até a Hush (out/2026). Revisar quando sair agente novo.",
       "answers": [
         {
           "id": "furia-do-cacador",
@@ -478,7 +584,7 @@
       "question": "Cite uma habilidade de smoke",
       "hint": "Qualquer habilidade que bloqueia a visão com fumaça (ou algo parecido).",
       "rarity_estimated": true,
-      "note": "Inclui as fumaças do Miks (Ressonância) e a Maré Alta da Harbor, que bloqueia visão. Jaula Cibernética (Cypher) e Cascata (Harbor) também bloqueiam a visão.",
+      "note": "Descrições conferidas no cliente (valorant-api.com, pt-BR/en-US, dez/2026): fumaças (Manto Sombrio, Fumaça Celeste, Nuvem Venenosa, Nebulosa, Erupção das Brumas, Artimanha, Enseada, Ressonância), nuvem do Poço Peçonhento, e bloqueios de visão parecidos: Cortina Tóxica e Maré Alta (paredes) e Jaula Cibernética (cilindro). Cascata foi removida: não existe mais no kit do Harbor (hoje: Maré Alta, Temporal, Enseada, Acerto de Contas).",
       "answers": [
         {
           "id": "manto-sombrio",
@@ -583,14 +689,6 @@
             "Jaula"
           ],
           "rarity": 5
-        },
-        {
-          "id": "cascata",
-          "name": "Cascata",
-          "aliases": [
-            "Cascade"
-          ],
-          "rarity": 2
         }
       ]
     },
@@ -599,7 +697,7 @@
       "question": "Cite uma habilidade que causa concussão (atordoa)",
       "hint": "O inimigo fica tonto, com a mira tremendo.",
       "rarity_estimated": true,
-      "note": "Pulso M (Miks) no modo concussão; Wingman concussiona quando não tem bomba para plantar/desarmar. Entrega Especial (Tejo): granada adesiva que causa concussão.",
+      "note": "Descrições conferidas no cliente (valorant-api.com, pt-BR/en-US, dez/2026): todas citam Concussão — Falha Tectônica, Onda Trovejante, Pulso Nova, Sensor Sônico, Wingman, Pulso M (modo concussão), Entrega Especial, Ricochete Elétrico, Predador Explosivo e Deslocamento (Hush: concussão se o alvo colidir com superfície ou outro jogador).",
       "answers": [
         {
           "id": "falha-tectonica",
@@ -608,7 +706,7 @@
             "Fault Line",
             "Stun do Breach"
           ],
-          "rarity": 35
+          "rarity": 29.9
         },
         {
           "id": "onda-trovejante",
@@ -616,7 +714,7 @@
           "aliases": [
             "Rolling Thunder"
           ],
-          "rarity": 20
+          "rarity": 17.1
         },
         {
           "id": "pulso-nova",
@@ -624,7 +722,7 @@
           "aliases": [
             "Nova Pulse"
           ],
-          "rarity": 15
+          "rarity": 12.8
         },
         {
           "id": "sensor-sonico",
@@ -632,12 +730,12 @@
           "aliases": [
             "Sonic Sensor"
           ],
-          "rarity": 12
+          "rarity": 10.3
         },
         {
           "id": "wingman",
           "name": "Wingman",
-          "rarity": 10
+          "rarity": 8.5
         },
         {
           "id": "pulso-m",
@@ -645,7 +743,7 @@
           "aliases": [
             "M-pulse"
           ],
-          "rarity": 8
+          "rarity": 6.8
         },
         {
           "id": "entrega-especial",
@@ -654,7 +752,34 @@
             "Special Delivery",
             "Granada do Tejo"
           ],
-          "rarity": 4
+          "rarity": 3.4
+        },
+        {
+          "id": "ricochete-eletrico",
+          "name": "Ricochete Elétrico",
+          "aliases": [
+            "Relay Bolt",
+            "Stun da Neon"
+          ],
+          "rarity": 5.1
+        },
+        {
+          "id": "predador-explosivo",
+          "name": "Predador Explosivo",
+          "aliases": [
+            "Trailblazer",
+            "Cachorro da Skye",
+            "Tigre da Skye"
+          ],
+          "rarity": 4.3
+        },
+        {
+          "id": "deslocamento",
+          "name": "Deslocamento",
+          "aliases": [
+            "Displacement"
+          ],
+          "rarity": 1.7
         }
       ]
     },
@@ -663,7 +788,7 @@
       "question": "Cite uma habilidade que deixa o inimigo lento",
       "hint": "Pense em gelo, armadilhas e redes.",
       "rarity_estimated": true,
-      "note": "Saturação (Waylay) aplica \"obstrução\", que inclui lentidão; Melodia Sísmica (Miks) também deixa lento. Conferir se houver rework. Maré Alta e Cascata (Harbor) deixam lento quem atravessa a água; Espinheiro Cortante (Vyse) deixa lento e causa dano.",
+      "note": "Descrições conferidas no cliente (valorant-api.com, pt-BR/en-US, dez/2026): Orbe de Lentidão, Marca Registrada, GravNet (força a agachar e andar devagar), Melodia Sísmica, Maré Alta, Temporal, Acerto de Contas, Espinheiro Cortante, Rastreadores e Tour de Force (cada abate cria zona de lentidão). Saturação (Waylay) aplica o efeito 'Reter' (Hinder), que reduz a velocidade de movimento — o texto do cliente não usa a palavra lentidão. Cascata removida: não existe mais no kit do Harbor.",
       "answers": [
         {
           "id": "orbe-de-lentidao",
@@ -672,7 +797,7 @@
             "Slow Orb",
             "Slow da Sage"
           ],
-          "rarity": 46
+          "rarity": 42.8
         },
         {
           "id": "marca-registrada",
@@ -680,7 +805,7 @@
           "aliases": [
             "Trademark"
           ],
-          "rarity": 18.5
+          "rarity": 17.2
         },
         {
           "id": "gravnet",
@@ -688,7 +813,7 @@
           "aliases": [
             "Rede Gravitacional"
           ],
-          "rarity": 14
+          "rarity": 13
         },
         {
           "id": "melodia-sismica",
@@ -696,7 +821,7 @@
           "aliases": [
             "Bassquake"
           ],
-          "rarity": 7.5
+          "rarity": 7
         },
         {
           "id": "saturacao",
@@ -704,7 +829,7 @@
           "aliases": [
             "Saturate"
           ],
-          "rarity": 6.5
+          "rarity": 6
         },
         {
           "id": "mare-alta",
@@ -712,15 +837,7 @@
           "aliases": [
             "High Tide"
           ],
-          "rarity": 3.5
-        },
-        {
-          "id": "cascata",
-          "name": "Cascata",
-          "aliases": [
-            "Cascade"
-          ],
-          "rarity": 2
+          "rarity": 3.3
         },
         {
           "id": "espinheiro-cortante",
@@ -728,7 +845,36 @@
           "aliases": [
             "Razorvine"
           ],
-          "rarity": 3
+          "rarity": 2.8
+        },
+        {
+          "id": "rastreadores",
+          "name": "Rastreadores",
+          "aliases": [
+            "Seekers"
+          ],
+          "rarity": 2.8
+        },
+        {
+          "id": "temporal",
+          "name": "Temporal",
+          "aliases": [
+            "Storm Surge"
+          ],
+          "rarity": 1.9
+        },
+        {
+          "id": "acerto-de-contas",
+          "name": "Acerto de Contas",
+          "aliases": [
+            "Reckoning"
+          ],
+          "rarity": 1.9
+        },
+        {
+          "id": "tour-de-force",
+          "name": "Tour de Force",
+          "rarity": 1.4
         }
       ]
     },
@@ -737,7 +883,7 @@
       "question": "Cite uma habilidade que explode ou queima causando dano",
       "hint": "Granadas, molotovs, robôs explosivos, mísseis...",
       "rarity_estimated": true,
-      "note": "Ultimates também valem. Carga de Explosivos (Raze) ficou de fora: hoje serve para mobilidade, sem dano confiável a inimigos (conferir).",
+      "note": "Ultimates também valem. Descrições conferidas no cliente (valorant-api.com, pt-BR/en-US, dez/2026): todas citam dano por explosão, fogo ou zona de dano. Carga de Explosivos (Raze) causa dano a inimigos quando totalmente armada; Predador Explosivo (Skye) causa dano em acerto direto.",
       "answers": [
         {
           "id": "cartuchos-de-tinta",
@@ -746,7 +892,7 @@
             "Paint Shells",
             "Granada da Raze"
           ],
-          "rarity": 15
+          "rarity": 13.9
         },
         {
           "id": "bumba",
@@ -756,7 +902,7 @@
             "Bumbot",
             "Robozinho da Raze"
           ],
-          "rarity": 10
+          "rarity": 9.3
         },
         {
           "id": "incendiario",
@@ -766,7 +912,7 @@
             "Molly do Brim",
             "Molotov do Brim"
           ],
-          "rarity": 12
+          "rarity": 11.1
         },
         {
           "id": "nanoenxame",
@@ -775,7 +921,7 @@
             "Nanoswarm",
             "Nano"
           ],
-          "rarity": 12
+          "rarity": 11.1
         },
         {
           "id": "estraga-prazeres",
@@ -785,7 +931,7 @@
             "Bazuca da Raze",
             "Lança-foguetes"
           ],
-          "rarity": 10
+          "rarity": 9.3
         },
         {
           "id": "ataque-orbital",
@@ -793,7 +939,7 @@
           "aliases": [
             "Orbital Strike"
           ],
-          "rarity": 6
+          "rarity": 5.6
         },
         {
           "id": "veneno-de-cobra",
@@ -802,7 +948,7 @@
             "Snake Bite",
             "Molly da Viper"
           ],
-          "rarity": 6
+          "rarity": 5.6
         },
         {
           "id": "maos-quentes",
@@ -811,7 +957,7 @@
             "Hot Hands",
             "Molotov do Phoenix"
           ],
-          "rarity": 6
+          "rarity": 5.6
         },
         {
           "id": "flecha-de-choque",
@@ -820,7 +966,7 @@
             "Shock Bolt",
             "Shock Dart"
           ],
-          "rarity": 7
+          "rarity": 6.5
         },
         {
           "id": "frag-mento",
@@ -828,7 +974,7 @@
           "aliases": [
             "FRAG/ment"
           ],
-          "rarity": 5
+          "rarity": 4.6
         },
         {
           "id": "pos-choque",
@@ -836,12 +982,12 @@
           "aliases": [
             "Aftershock"
           ],
-          "rarity": 3
+          "rarity": 2.8
         },
         {
           "id": "mosh-pit",
           "name": "Mosh Pit",
-          "rarity": 3
+          "rarity": 2.8
         },
         {
           "id": "rajada-guiada",
@@ -849,7 +995,7 @@
           "aliases": [
             "Guided Salvo"
           ],
-          "rarity": 2
+          "rarity": 1.9
         },
         {
           "id": "armagedom",
@@ -857,7 +1003,7 @@
           "aliases": [
             "Armageddon"
           ],
-          "rarity": 2
+          "rarity": 1.9
         },
         {
           "id": "labareda",
@@ -866,16 +1012,45 @@
             "Blaze",
             "Parede de Fogo"
           ],
-          "rarity": 2
+          "rarity": 1.9
+        },
+        {
+          "id": "carga-de-explosivos",
+          "name": "Carga de Explosivos",
+          "aliases": [
+            "Blast Pack",
+            "Satchel",
+            "C4 da Raze"
+          ],
+          "rarity": 2.8
+        },
+        {
+          "id": "entrega-especial",
+          "name": "Entrega Especial",
+          "aliases": [
+            "Special Delivery",
+            "Granada do Tejo"
+          ],
+          "rarity": 1.9
+        },
+        {
+          "id": "predador-explosivo",
+          "name": "Predador Explosivo",
+          "aliases": [
+            "Trailblazer",
+            "Cachorro da Skye",
+            "Tigre da Skye"
+          ],
+          "rarity": 1.9
         }
       ]
     },
     {
       "id": "habilidades-12",
-      "question": "Cite uma habilidade que manteve o nome em inglês no cliente brasileiro",
+      "question": "Cite uma habilidade que tem exatamente o mesmo nome no cliente brasileiro e no cliente em inglês",
       "hint": "Os bichinhos de um certo iniciador de Los Angeles ajudam muito aqui.",
       "rarity_estimated": true,
-      "note": "Conferido no cliente pt-BR (nov/2026). Tour de Force é expressão francesa, mas também não foi traduzida.",
+      "note": "Comparação feita por script entre os nomes pt-BR e en-US do cliente (valorant-api.com, pt-BR/en-US, dez/2026): só 8 habilidades têm nome idêntico — Wingman, Dizzy, Mosh Pit, Thrash (Gekko), GravNet (Deadlock), Rendezvous e Tour de Force (Chamber; expressões francesas) e Paranoia (Omen; a palavra é igual nas duas línguas).",
       "answers": [
         {
           "id": "wingman",
@@ -917,6 +1092,11 @@
           "id": "tour-de-force",
           "name": "Tour de Force",
           "rarity": 5
+        },
+        {
+          "id": "paranoia",
+          "name": "Paranoia",
+          "rarity": 4
         }
       ]
     },
@@ -925,7 +1105,7 @@
       "question": "Cite uma habilidade da Jett",
       "hint": "Vale a passiva e a ultimate também.",
       "rarity_estimated": true,
-      "note": "Nomes oficiais pt-BR; \"Tempestade de Lâminas\" aceito como alias por ser tradução comum.",
+      "note": "Kit completo conferido no cliente (valorant-api.com, pt-BR/en-US, dez/2026); nome oficial PT-BR, inglês como alias.",
       "answers": [
         {
           "id": "tormenta-de-aco",
@@ -1016,7 +1196,8 @@
           ],
           "rarity": 15
         }
-      ]
+      ],
+      "note": "Kit completo conferido no cliente (valorant-api.com, pt-BR/en-US, dez/2026); nome oficial PT-BR, inglês como alias."
     },
     {
       "id": "habilidades-15",
@@ -1089,23 +1270,16 @@
             "Chokehold"
           ],
           "rarity": 3
-        },
-        {
-          "id": "rosa-arcana",
-          "name": "Rosa Arcana",
-          "aliases": [
-            "Arc Rose"
-          ],
-          "rarity": 2
         }
-      ]
+      ],
+      "note": "Descrições conferidas no cliente (valorant-api.com, pt-BR/en-US, dez/2026): Fio-armadilha, Robô de Alarme, Marca Registrada, Sensor Sônico, Cerca-Viva e Imobilidade disparam sozinhos quando o inimigo chega perto; Nanoenxame e Espinheiro Cortante ficam furtivos no chão e são ativados pelo jogador. Rosa Arcana saiu: é um flash posicionado e acionado manualmente, não uma armadilha."
     },
     {
       "id": "habilidades-16",
       "question": "Cite uma habilidade de teleporte",
       "hint": "Sombras, fendas e âncoras.",
       "rarity_estimated": true,
-      "note": "Travessia (Veto) e Refração (Waylay) incluídas; Refração te leva de volta ao ponto marcado.",
+      "note": "Descrições conferidas no cliente (valorant-api.com, pt-BR/en-US, dez/2026): Passos Tenebrosos, Salto das Sombras, Passagem Dimensional, Rendezvous e Travessia usam literalmente 'teleporte'. Refração (Waylay) saiu: ela 'viaja' de volta ao marcador, não se teleporta.",
       "answers": [
         {
           "id": "passos-tenebrosos",
@@ -1113,7 +1287,7 @@
           "aliases": [
             "Shrouded Step"
           ],
-          "rarity": 30
+          "rarity": 31.9
         },
         {
           "id": "salto-das-sombras",
@@ -1121,7 +1295,7 @@
           "aliases": [
             "From the Shadows"
           ],
-          "rarity": 20
+          "rarity": 21.3
         },
         {
           "id": "passagem-dimensional",
@@ -1129,7 +1303,7 @@
           "aliases": [
             "Gatecrash"
           ],
-          "rarity": 20
+          "rarity": 21.3
         },
         {
           "id": "rendezvous",
@@ -1137,7 +1311,7 @@
           "aliases": [
             "Teleporte do Chamber"
           ],
-          "rarity": 18
+          "rarity": 19.1
         },
         {
           "id": "travessia",
@@ -1145,15 +1319,7 @@
           "aliases": [
             "Crosscut"
           ],
-          "rarity": 6
-        },
-        {
-          "id": "refracao",
-          "name": "Refração",
-          "aliases": [
-            "Refract"
-          ],
-          "rarity": 6
+          "rarity": 6.4
         }
       ]
     },
@@ -1162,7 +1328,7 @@
       "question": "Cite uma ultimate que te dá uma arma especial",
       "hint": "Facas, foguete, sniper... e um raio.",
       "rarity_estimated": true,
-      "note": "Sobrecarga (Neon) dá um raio que dispara das mãos.",
+      "note": "Descrições conferidas no cliente (valorant-api.com, pt-BR/en-US, dez/2026): Tormenta de Aço (facas de arremesso), Estraga-prazeres (lança-foguetes), Tour de Force (rifle de precisão) e Sobrecarga (raio elétrico da Neon).",
       "answers": [
         {
           "id": "tormenta-de-aco",
@@ -1204,7 +1370,7 @@
       "question": "Cite uma habilidade da Reyna",
       "hint": "Reyna é Duelista. Vale qualquer uma das 5 habilidades do kit — inclusive a ultimate e a passiva.",
       "rarity_estimated": true,
-      "note": "Nomes oficiais do cliente PT-BR e EN (dados do valorant-api.com, release 13.10, nov/2026). Nome em inglês aceito como alias. Raridade estimada: ultimate e assinatura mais lembradas.",
+      "note": "Nomes oficiais do cliente PT-BR e EN (dados do valorant-api.com, conferido de novo em dez/2026). Nome em inglês aceito como alias. Raridade estimada: ultimate e assinatura mais lembradas.",
       "answers": [
         {
           "id": "devour",
@@ -1253,7 +1419,7 @@
       "question": "Cite uma habilidade do Omen",
       "hint": "Omen é Controlador. Vale qualquer uma das 4 habilidades do kit — inclusive a ultimate.",
       "rarity_estimated": true,
-      "note": "Nomes oficiais do cliente PT-BR e EN (dados do valorant-api.com, release 13.10, nov/2026). Nome em inglês aceito como alias. Raridade estimada: ultimate e assinatura mais lembradas.",
+      "note": "Nomes oficiais do cliente PT-BR e EN (dados do valorant-api.com, conferido de novo em dez/2026). Nome em inglês aceito como alias. Raridade estimada: ultimate e assinatura mais lembradas.",
       "answers": [
         {
           "id": "paranoia",
@@ -1291,7 +1457,7 @@
       "question": "Cite uma habilidade da Sage",
       "hint": "Sage é Sentinela. Vale qualquer uma das 4 habilidades do kit — inclusive a ultimate.",
       "rarity_estimated": true,
-      "note": "Nomes oficiais do cliente PT-BR e EN (dados do valorant-api.com, release 13.10, nov/2026). Nome em inglês aceito como alias. Raridade estimada: ultimate e assinatura mais lembradas.",
+      "note": "Nomes oficiais do cliente PT-BR e EN (dados do valorant-api.com, conferido de novo em dez/2026). Nome em inglês aceito como alias. Raridade estimada: ultimate e assinatura mais lembradas.",
       "answers": [
         {
           "id": "slow-orb",
@@ -1332,7 +1498,7 @@
       "question": "Cite uma habilidade da Killjoy",
       "hint": "Killjoy é Sentinela. Vale qualquer uma das 4 habilidades do kit — inclusive a ultimate.",
       "rarity_estimated": true,
-      "note": "Nomes oficiais do cliente PT-BR e EN (dados do valorant-api.com, release 13.10, nov/2026). Nome em inglês aceito como alias. Raridade estimada: ultimate e assinatura mais lembradas.",
+      "note": "Nomes oficiais do cliente PT-BR e EN (dados do valorant-api.com, conferido de novo em dez/2026). Nome em inglês aceito como alias. Raridade estimada: ultimate e assinatura mais lembradas.",
       "answers": [
         {
           "id": "nanoswarm",
@@ -1373,7 +1539,7 @@
       "question": "Cite uma habilidade da Raze",
       "hint": "Raze é Duelista. Vale qualquer uma das 4 habilidades do kit — inclusive a ultimate.",
       "rarity_estimated": true,
-      "note": "Nomes oficiais do cliente PT-BR e EN (dados do valorant-api.com, release 13.10, nov/2026). Nome em inglês aceito como alias. Raridade estimada: ultimate e assinatura mais lembradas.",
+      "note": "Nomes oficiais do cliente PT-BR e EN (dados do valorant-api.com, conferido de novo em dez/2026). Nome em inglês aceito como alias. Raridade estimada: ultimate e assinatura mais lembradas.",
       "answers": [
         {
           "id": "blast-pack",
@@ -1414,7 +1580,7 @@
       "question": "Cite uma habilidade do Phoenix",
       "hint": "Phoenix é Duelista. Vale qualquer uma das 5 habilidades do kit — inclusive a ultimate e a passiva.",
       "rarity_estimated": true,
-      "note": "Nomes oficiais do cliente PT-BR e EN (dados do valorant-api.com, release 13.10, nov/2026). Nome em inglês aceito como alias. Raridade estimada: ultimate e assinatura mais lembradas.",
+      "note": "Nomes oficiais do cliente PT-BR e EN (dados do valorant-api.com, conferido de novo em dez/2026). Nome em inglês aceito como alias. Raridade estimada: ultimate e assinatura mais lembradas.",
       "answers": [
         {
           "id": "blaze",
@@ -1463,7 +1629,7 @@
       "question": "Cite uma habilidade do Cypher",
       "hint": "Cypher é Sentinela. Vale qualquer uma das 4 habilidades do kit — inclusive a ultimate.",
       "rarity_estimated": true,
-      "note": "Nomes oficiais do cliente PT-BR e EN (dados do valorant-api.com, release 13.10, nov/2026). Nome em inglês aceito como alias. Raridade estimada: ultimate e assinatura mais lembradas.",
+      "note": "Nomes oficiais do cliente PT-BR e EN (dados do valorant-api.com, conferido de novo em dez/2026). Nome em inglês aceito como alias. Raridade estimada: ultimate e assinatura mais lembradas.",
       "answers": [
         {
           "id": "cyber-cage",
@@ -1504,7 +1670,7 @@
       "question": "Cite uma habilidade da Viper",
       "hint": "Viper é Controlador. Vale qualquer uma das 5 habilidades do kit — inclusive a ultimate e a passiva.",
       "rarity_estimated": true,
-      "note": "Nomes oficiais do cliente PT-BR e EN (dados do valorant-api.com, release 13.10, nov/2026). Nome em inglês aceito como alias. Raridade estimada: ultimate e assinatura mais lembradas.",
+      "note": "Nomes oficiais do cliente PT-BR e EN (dados do valorant-api.com, conferido de novo em dez/2026). Nome em inglês aceito como alias. Raridade estimada: ultimate e assinatura mais lembradas.",
       "answers": [
         {
           "id": "poison-cloud",
@@ -1553,7 +1719,7 @@
       "question": "Cite uma habilidade do Brimstone",
       "hint": "Brimstone é Controlador. Vale qualquer uma das 4 habilidades do kit — inclusive a ultimate.",
       "rarity_estimated": true,
-      "note": "Nomes oficiais do cliente PT-BR e EN (dados do valorant-api.com, release 13.10, nov/2026). Nome em inglês aceito como alias. Raridade estimada: ultimate e assinatura mais lembradas.",
+      "note": "Nomes oficiais do cliente PT-BR e EN (dados do valorant-api.com, conferido de novo em dez/2026). Nome em inglês aceito como alias. Raridade estimada: ultimate e assinatura mais lembradas.",
       "answers": [
         {
           "id": "stim-beacon",
@@ -1594,7 +1760,7 @@
       "question": "Cite uma habilidade do Chamber",
       "hint": "Chamber é Sentinela. Vale qualquer uma das 4 habilidades do kit — inclusive a ultimate.",
       "rarity_estimated": true,
-      "note": "Nomes oficiais do cliente PT-BR e EN (dados do valorant-api.com, release 13.10, nov/2026). Nome em inglês aceito como alias. Raridade estimada: ultimate e assinatura mais lembradas.",
+      "note": "Nomes oficiais do cliente PT-BR e EN (dados do valorant-api.com, conferido de novo em dez/2026). Nome em inglês aceito como alias. Raridade estimada: ultimate e assinatura mais lembradas.",
       "answers": [
         {
           "id": "rendezvous",
@@ -1629,7 +1795,7 @@
       "question": "Cite uma habilidade de Clove",
       "hint": "Clove é Controlador. Vale qualquer uma das 4 habilidades do kit — inclusive a ultimate.",
       "rarity_estimated": true,
-      "note": "Nomes oficiais do cliente PT-BR e EN (dados do valorant-api.com, release 13.10, nov/2026). Nome em inglês aceito como alias. Raridade estimada: ultimate e assinatura mais lembradas.",
+      "note": "Nomes oficiais do cliente PT-BR e EN (dados do valorant-api.com, conferido de novo em dez/2026). Nome em inglês aceito como alias. Raridade estimada: ultimate e assinatura mais lembradas.",
       "answers": [
         {
           "id": "pick-me-up",
@@ -1670,7 +1836,7 @@
       "question": "Cite uma habilidade da Skye",
       "hint": "Skye é Iniciador. Vale qualquer uma das 4 habilidades do kit — inclusive a ultimate.",
       "rarity_estimated": true,
-      "note": "Nomes oficiais do cliente PT-BR e EN (dados do valorant-api.com, release 13.10, nov/2026). Nome em inglês aceito como alias. Raridade estimada: ultimate e assinatura mais lembradas.",
+      "note": "Nomes oficiais do cliente PT-BR e EN (dados do valorant-api.com, conferido de novo em dez/2026). Nome em inglês aceito como alias. Raridade estimada: ultimate e assinatura mais lembradas.",
       "answers": [
         {
           "id": "trailblazer",
@@ -1711,7 +1877,7 @@
       "question": "Cite uma habilidade da Neon",
       "hint": "Neon é Duelista. Vale qualquer uma das 5 habilidades do kit — inclusive a ultimate e a passiva.",
       "rarity_estimated": true,
-      "note": "Nomes oficiais do cliente PT-BR e EN (dados do valorant-api.com, release 13.10, nov/2026). Nome em inglês aceito como alias. Raridade estimada: ultimate e assinatura mais lembradas.",
+      "note": "Nomes oficiais do cliente PT-BR e EN (dados do valorant-api.com, conferido de novo em dez/2026). Nome em inglês aceito como alias. Raridade estimada: ultimate e assinatura mais lembradas.",
       "answers": [
         {
           "id": "high-gear",
@@ -1760,7 +1926,7 @@
       "question": "Cite uma habilidade do KAY/O",
       "hint": "KAY/O é Iniciador. Vale qualquer uma das 4 habilidades do kit — inclusive a ultimate.",
       "rarity_estimated": true,
-      "note": "Nomes oficiais do cliente PT-BR e EN (dados do valorant-api.com, release 13.10, nov/2026). Nome em inglês aceito como alias. Raridade estimada: ultimate e assinatura mais lembradas.",
+      "note": "Nomes oficiais do cliente PT-BR e EN (dados do valorant-api.com, conferido de novo em dez/2026). Nome em inglês aceito como alias. Raridade estimada: ultimate e assinatura mais lembradas.",
       "answers": [
         {
           "id": "frag-ment",
@@ -1801,7 +1967,7 @@
       "question": "Cite uma habilidade da Fade",
       "hint": "Fade é Iniciador. Vale qualquer uma das 5 habilidades do kit — inclusive a ultimate e a passiva.",
       "rarity_estimated": true,
-      "note": "Nomes oficiais do cliente PT-BR e EN (dados do valorant-api.com, release 13.10, nov/2026). Nome em inglês aceito como alias. Raridade estimada: ultimate e assinatura mais lembradas.",
+      "note": "Nomes oficiais do cliente PT-BR e EN (dados do valorant-api.com, conferido de novo em dez/2026). Nome em inglês aceito como alias. Raridade estimada: ultimate e assinatura mais lembradas.",
       "answers": [
         {
           "id": "seize",
@@ -1850,7 +2016,7 @@
       "question": "Cite uma habilidade do Breach",
       "hint": "Breach é Iniciador. Vale qualquer uma das 4 habilidades do kit — inclusive a ultimate.",
       "rarity_estimated": true,
-      "note": "Nomes oficiais do cliente PT-BR e EN (dados do valorant-api.com, release 13.10, nov/2026). Nome em inglês aceito como alias. Raridade estimada: ultimate e assinatura mais lembradas.",
+      "note": "Nomes oficiais do cliente PT-BR e EN (dados do valorant-api.com, conferido de novo em dez/2026). Nome em inglês aceito como alias. Raridade estimada: ultimate e assinatura mais lembradas.",
       "answers": [
         {
           "id": "flashpoint",
@@ -1891,7 +2057,7 @@
       "question": "Cite uma habilidade do Gekko",
       "hint": "Gekko é Iniciador. Vale qualquer uma das 5 habilidades do kit — inclusive a ultimate e a passiva.",
       "rarity_estimated": true,
-      "note": "Nomes oficiais do cliente PT-BR e EN (dados do valorant-api.com, release 13.10, nov/2026). Nome em inglês aceito como alias. Raridade estimada: ultimate e assinatura mais lembradas.",
+      "note": "Nomes oficiais do cliente PT-BR e EN (dados do valorant-api.com, conferido de novo em dez/2026). Nome em inglês aceito como alias. Raridade estimada: ultimate e assinatura mais lembradas.",
       "answers": [
         {
           "id": "wingman",
@@ -1928,7 +2094,7 @@
       "question": "Cite uma habilidade do Yoru",
       "hint": "Yoru é Duelista. Vale qualquer uma das 4 habilidades do kit — inclusive a ultimate.",
       "rarity_estimated": true,
-      "note": "Nomes oficiais do cliente PT-BR e EN (dados do valorant-api.com, release 13.10, nov/2026). Nome em inglês aceito como alias. Raridade estimada: ultimate e assinatura mais lembradas.",
+      "note": "Nomes oficiais do cliente PT-BR e EN (dados do valorant-api.com, conferido de novo em dez/2026). Nome em inglês aceito como alias. Raridade estimada: ultimate e assinatura mais lembradas.",
       "answers": [
         {
           "id": "fakeout",
@@ -1969,7 +2135,7 @@
       "question": "Cite uma habilidade da Astra",
       "hint": "Astra é Controlador. Vale qualquer uma das 5 habilidades do kit — inclusive a ultimate e a passiva.",
       "rarity_estimated": true,
-      "note": "Nomes oficiais do cliente PT-BR e EN (dados do valorant-api.com, release 13.10, nov/2026). Nome em inglês aceito como alias. Raridade estimada: ultimate e assinatura mais lembradas.",
+      "note": "Nomes oficiais do cliente PT-BR e EN (dados do valorant-api.com, conferido de novo em dez/2026). Nome em inglês aceito como alias. Raridade estimada: ultimate e assinatura mais lembradas.",
       "answers": [
         {
           "id": "nova-pulse",
@@ -2018,7 +2184,7 @@
       "question": "Cite uma habilidade do Harbor",
       "hint": "Harbor é Controlador. Vale qualquer uma das 4 habilidades do kit — inclusive a ultimate.",
       "rarity_estimated": true,
-      "note": "Nomes oficiais do cliente PT-BR e EN (dados do valorant-api.com, release 13.10, nov/2026). Nome em inglês aceito como alias. Raridade estimada: ultimate e assinatura mais lembradas.",
+      "note": "Nomes oficiais do cliente PT-BR e EN (dados do valorant-api.com, conferido de novo em dez/2026). Nome em inglês aceito como alias. Raridade estimada: ultimate e assinatura mais lembradas.",
       "answers": [
         {
           "id": "high-tide",
@@ -2059,7 +2225,7 @@
       "question": "Cite uma habilidade do Iso",
       "hint": "Iso é Duelista. Vale qualquer uma das 5 habilidades do kit — inclusive a ultimate e a passiva.",
       "rarity_estimated": true,
-      "note": "Nomes oficiais do cliente PT-BR e EN (dados do valorant-api.com, release 13.10, nov/2026). Nome em inglês aceito como alias. Raridade estimada: ultimate e assinatura mais lembradas.",
+      "note": "Nomes oficiais do cliente PT-BR e EN (dados do valorant-api.com, conferido de novo em dez/2026). Nome em inglês aceito como alias. Raridade estimada: ultimate e assinatura mais lembradas.",
       "answers": [
         {
           "id": "undercut",
@@ -2108,7 +2274,7 @@
       "question": "Cite uma habilidade da Deadlock",
       "hint": "Deadlock é Sentinela. Vale qualquer uma das 4 habilidades do kit — inclusive a ultimate.",
       "rarity_estimated": true,
-      "note": "Nomes oficiais do cliente PT-BR e EN (dados do valorant-api.com, release 13.10, nov/2026). Nome em inglês aceito como alias. Raridade estimada: ultimate e assinatura mais lembradas.",
+      "note": "Nomes oficiais do cliente PT-BR e EN (dados do valorant-api.com, conferido de novo em dez/2026). Nome em inglês aceito como alias. Raridade estimada: ultimate e assinatura mais lembradas.",
       "answers": [
         {
           "id": "sonic-sensor",
@@ -2146,7 +2312,7 @@
       "question": "Cite uma habilidade da Vyse",
       "hint": "Vyse é Sentinela. Vale qualquer uma das 4 habilidades do kit — inclusive a ultimate.",
       "rarity_estimated": true,
-      "note": "Nomes oficiais do cliente PT-BR e EN (dados do valorant-api.com, release 13.10, nov/2026). Nome em inglês aceito como alias. Raridade estimada: ultimate e assinatura mais lembradas.",
+      "note": "Nomes oficiais do cliente PT-BR e EN (dados do valorant-api.com, conferido de novo em dez/2026). Nome em inglês aceito como alias. Raridade estimada: ultimate e assinatura mais lembradas.",
       "answers": [
         {
           "id": "shear",
@@ -2187,7 +2353,7 @@
       "question": "Cite uma habilidade do Tejo",
       "hint": "Tejo é Iniciador. Vale qualquer uma das 4 habilidades do kit — inclusive a ultimate.",
       "rarity_estimated": true,
-      "note": "Nomes oficiais do cliente PT-BR e EN (dados do valorant-api.com, release 13.10, nov/2026). Nome em inglês aceito como alias. Raridade estimada: ultimate e assinatura mais lembradas.",
+      "note": "Nomes oficiais do cliente PT-BR e EN (dados do valorant-api.com, conferido de novo em dez/2026). Nome em inglês aceito como alias. Raridade estimada: ultimate e assinatura mais lembradas.",
       "answers": [
         {
           "id": "guided-salvo",
@@ -2228,7 +2394,7 @@
       "question": "Cite uma habilidade da Waylay",
       "hint": "Waylay é Duelista. Vale qualquer uma das 4 habilidades do kit — inclusive a ultimate.",
       "rarity_estimated": true,
-      "note": "Nomes oficiais do cliente PT-BR e EN (dados do valorant-api.com, release 13.10, nov/2026). Nome em inglês aceito como alias. Raridade estimada: ultimate e assinatura mais lembradas.",
+      "note": "Nomes oficiais do cliente PT-BR e EN (dados do valorant-api.com, conferido de novo em dez/2026). Nome em inglês aceito como alias. Raridade estimada: ultimate e assinatura mais lembradas.",
       "answers": [
         {
           "id": "refract",
@@ -2269,7 +2435,7 @@
       "question": "Cite uma habilidade de Veto",
       "hint": "Veto é Sentinela. Vale qualquer uma das 4 habilidades do kit — inclusive a ultimate.",
       "rarity_estimated": true,
-      "note": "Nomes oficiais do cliente PT-BR e EN (dados do valorant-api.com, release 13.10, nov/2026). Nome em inglês aceito como alias. Raridade estimada: ultimate e assinatura mais lembradas.",
+      "note": "Nomes oficiais do cliente PT-BR e EN (dados do valorant-api.com, conferido de novo em dez/2026). Nome em inglês aceito como alias. Raridade estimada: ultimate e assinatura mais lembradas.",
       "answers": [
         {
           "id": "interceptor",
@@ -2310,7 +2476,7 @@
       "question": "Cite uma habilidade de Miks",
       "hint": "Miks é Controlador. Vale qualquer uma das 4 habilidades do kit — inclusive a ultimate.",
       "rarity_estimated": true,
-      "note": "Nomes oficiais do cliente PT-BR e EN (dados do valorant-api.com, release 13.10, nov/2026). Nome em inglês aceito como alias. Raridade estimada: ultimate e assinatura mais lembradas.",
+      "note": "Nomes oficiais do cliente PT-BR e EN (dados do valorant-api.com, conferido de novo em dez/2026). Nome em inglês aceito como alias. Raridade estimada: ultimate e assinatura mais lembradas.",
       "answers": [
         {
           "id": "m-pulse",
@@ -2351,7 +2517,7 @@
       "question": "Cite uma habilidade de Hush",
       "hint": "Hush é Duelista. Vale qualquer uma das 5 habilidades do kit — inclusive a ultimate e a passiva.",
       "rarity_estimated": true,
-      "note": "Nomes oficiais do cliente PT-BR e EN (dados do valorant-api.com, release 13.10, nov/2026). Nome em inglês aceito como alias. Raridade estimada: ultimate e assinatura mais lembradas.",
+      "note": "Nomes oficiais do cliente PT-BR e EN (dados do valorant-api.com, conferido de novo em dez/2026). Nome em inglês aceito como alias. Raridade estimada: ultimate e assinatura mais lembradas.",
       "answers": [
         {
           "id": "flashbulb",

@@ -3,7 +3,7 @@ import { tierFor } from './scoring';
 
 /** Tudo fica só no navegador (localStorage). Sem login, sem backend. */
 
-export type Mode = 'diaria' | 'arquivo' | 'ilimitado' | 'categoria';
+export type Mode = 'diaria' | 'arquivo' | 'ilimitado' | 'categoria' | 'desafio';
 
 export interface PromptResult {
   promptId: string;
@@ -19,7 +19,7 @@ export interface PromptResult {
 
 export interface GameRecord {
   mode: Mode;
-  /** Data da daily (diaria/arquivo) ou id da categoria. */
+  /** Data da daily (diaria/arquivo), id da categoria ou código do desafio. */
   key: string;
   promptIds: string[];
   results: PromptResult[];
@@ -53,12 +53,18 @@ export interface Store {
   /** Datas do arquivo cujas respostas o jogador escolheu revelar. */
   revealed: string[];
   inProgress: InProgress | null;
+  /** Desafios 1x1 que o jogador aceitou, pelo código do link (últimos 50). */
+  challenges: Record<string, GameRecord>;
+  /** Códigos dos desafios que o próprio jogador criou. */
+  sent: string[];
+  /** Apelido usado nos desafios. */
+  nick: string;
 }
 
 const KEY = 'krillion-br:v1';
 
 export function emptyStore(): Store {
-  return { version: 1, dailies: {}, archive: {}, extras: [], recent: [], revealed: [], inProgress: null };
+  return { version: 1, dailies: {}, archive: {}, extras: [], recent: [], revealed: [], inProgress: null, challenges: {}, sent: [], nick: '' };
 }
 
 export function loadStore(storage: Pick<Storage, 'getItem'> | null = safeStorage()): Store {
@@ -92,7 +98,11 @@ function safeStorage(): Storage | null {
 export function recordGame(store: Store, rec: GameRecord): void {
   if (rec.mode === 'diaria') store.dailies[rec.key] = rec;
   else if (rec.mode === 'arquivo') store.archive[rec.key] = rec;
-  else {
+  else if (rec.mode === 'desafio') {
+    store.challenges[rec.key] = rec;
+    const keys = Object.keys(store.challenges).sort((a, b) => store.challenges[b].finishedAt - store.challenges[a].finishedAt);
+    for (const k of keys.slice(50)) delete store.challenges[k];
+  } else {
     store.extras.unshift(rec);
     store.extras = store.extras.slice(0, 100);
   }
@@ -114,7 +124,7 @@ export interface Stats {
 
 export function computeStats(store: Store, todayKey: string): Stats {
   const dailyKeys = Object.keys(store.dailies).sort();
-  const all = [...Object.values(store.dailies), ...Object.values(store.archive), ...store.extras];
+  const all = [...Object.values(store.dailies), ...Object.values(store.archive), ...Object.values(store.challenges), ...store.extras];
   const dailyScores = dailyKeys.map((k) => store.dailies[k].score);
 
   // Sequência atual: termina hoje, ou ontem se hoje ainda não foi jogado.

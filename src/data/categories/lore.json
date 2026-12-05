@@ -37,7 +37,7 @@
           "rarity": 10
         }
       ],
-      "note": "Cypher=Marrocos, Astra=Gana, Veto=Senegal, Skye=Austrália."
+      "note": "Origem conferida em dez/2026 na descrição oficial de cada agente no cliente (valorant-api.com (dados oficiais do cliente, pt-BR/en-US)): Cypher (Marrocos), Astra (Gana), Veto (Senegal), Skye (Austrália). Nenhum outro agente até a Hush (out/2026) vem da África ou da Oceania."
     },
     {
       "id": "lore-05",
@@ -224,7 +224,7 @@
           "rarity": 0.5
         }
       ],
-      "note": "Omen, KAY/O e Vyse não têm país revelado. Escócia (Clove) e Inglaterra (Phoenix) contam como Reino Unido."
+      "note": "Conferido em dez/2026 na descrição oficial de cada agente no cliente (valorant-api.com (dados oficiais do cliente, pt-BR/en-US)), com apoio das páginas de agentes da Liquipedia: Brasil (Raze), EUA (Brimstone, Viper, Gekko), Coreia do Sul (Jett), Japão (Yoru), México (Reyna), China (Sage, Iso, Hush), Reino Unido (Phoenix; Clove é da Escócia), França (Chamber), Alemanha (Killjoy), Rússia (Sova), Marrocos (Cypher), Austrália (Skye), Suécia (Breach), Gana (Astra), Filipinas (Neon), Colômbia (Tejo), Turquia (Fade), Índia (Harbor), Noruega (Deadlock), Tailândia (Waylay), Senegal (Veto), Croácia (Miks). Omen, KAY/O e Vyse não têm país revelado."
     },
     {
       "id": "lore-06",
@@ -238,7 +238,7 @@
           "aliases": [
             "Tayane"
           ],
-          "rarity": 15
+          "rarity": 13.3
         },
         {
           "id": "liam-byrne",
@@ -247,7 +247,7 @@
             "Liam",
             "Byrne"
           ],
-          "rarity": 12
+          "rarity": 10.6
         },
         {
           "id": "sabine-callas",
@@ -256,7 +256,7 @@
             "Sabine",
             "Callas"
           ],
-          "rarity": 10
+          "rarity": 8.8
         },
         {
           "id": "klara-bohringer",
@@ -265,7 +265,7 @@
             "Klara",
             "Bohringer"
           ],
-          "rarity": 8
+          "rarity": 7.1
         },
         {
           "id": "jamie-adeyemi",
@@ -274,7 +274,7 @@
             "Jamie",
             "Adeyemi"
           ],
-          "rarity": 8
+          "rarity": 7.1
         },
         {
           "id": "amir-el-amari",
@@ -283,16 +283,18 @@
             "Amir",
             "El Amari"
           ],
-          "rarity": 6
+          "rarity": 5.3
         },
         {
           "id": "sasha-novikov",
           "name": "Sasha Novikov",
           "aliases": [
             "Sasha",
-            "Novikov"
+            "Novikov",
+            "Alexander Novikov",
+            "Alexander Sasha Novikov"
           ],
-          "rarity": 6
+          "rarity": 5.3
         },
         {
           "id": "zyanya-mondragon",
@@ -301,15 +303,16 @@
             "Zyanya",
             "Mondragon"
           ],
-          "rarity": 6
+          "rarity": 5.3
         },
         {
           "id": "han-sunwoo",
           "name": "Han Sunwoo",
           "aliases": [
+            "Sunwoo Han",
             "Sunwoo"
           ],
-          "rarity": 5
+          "rarity": 4.4
         },
         {
           "id": "vincent-fabron",
@@ -318,7 +321,7 @@
             "Vincent",
             "Fabron"
           ],
-          "rarity": 5
+          "rarity": 4.4
         },
         {
           "id": "erik-torsten",
@@ -327,7 +330,7 @@
             "Erik",
             "Torsten"
           ],
-          "rarity": 4
+          "rarity": 3.5
         },
         {
           "id": "kirra-foster",
@@ -336,16 +339,17 @@
             "Kirra",
             "Foster"
           ],
-          "rarity": 4
+          "rarity": 3.5
         },
         {
           "id": "ryo-kiritani",
           "name": "Ryo Kiritani",
           "aliases": [
             "Ryo",
-            "Kiritani"
+            "Kiritani",
+            "Kiritani Ryo"
           ],
-          "rarity": 4
+          "rarity": 3.5
         },
         {
           "id": "efia-danso",
@@ -354,16 +358,16 @@
             "Efia",
             "Danso"
           ],
-          "rarity": 3
+          "rarity": 2.7
         },
         {
           "id": "wei-ling-ying",
-          "name": "Wei Ling Ying",
+          "name": "Ling Ying Wei",
           "aliases": [
-            "Ling Ying",
-            "Wei"
+            "Wei Ling Ying",
+            "Ling Ying"
           ],
-          "rarity": 3
+          "rarity": 2.7
         },
         {
           "id": "tala-nicole-dimaapi-valdez",
@@ -373,17 +377,17 @@
             "Tala Valdez",
             "Dimaapi"
           ],
-          "rarity": 3
+          "rarity": 2.7
         },
         {
           "id": "mateo-armendariz-de-la-fuente",
-          "name": "Mateo Armendáriz de la Fuente",
+          "name": "Mateo Armendáriz De la Fuente",
           "aliases": [
             "Mateo",
             "Armendariz",
             "Mateo Armendariz"
           ],
-          "rarity": 3
+          "rarity": 2.7
         },
         {
           "id": "hazal-eyletmez",
@@ -392,7 +396,7 @@
             "Hazal",
             "Eyletmez"
           ],
-          "rarity": 2
+          "rarity": 1.8
         },
         {
           "id": "varun-batra",
@@ -401,7 +405,7 @@
             "Varun",
             "Batra"
           ],
-          "rarity": 2
+          "rarity": 1.8
         },
         {
           "id": "li-zhao-yu",
@@ -409,10 +413,28 @@
           "aliases": [
             "Zhao Yu"
           ],
-          "rarity": 1
+          "rarity": 0.9
+        },
+        {
+          "id": "ollie-baird",
+          "name": "Ollie Baird",
+          "aliases": [
+            "Ollie",
+            "Baird"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "iselin-solem",
+          "name": "Iselin Solem",
+          "aliases": [
+            "Iselin",
+            "Solem"
+          ],
+          "rarity": 1.3
         }
       ],
-      "note": "Raze=Tayane Alves, Brimstone=Liam Byrne, Viper=Sabine Callas, Killjoy=Klara Böhringer, Phoenix=Jamie Adeyemi, Cypher=Amir El Amari, Sova=Sasha Novikov, Reyna=Zyanya Mondragón, Jett=Han Sunwoo, Chamber=Vincent Fabron, Breach=Erik Torsten, Skye=Kirra Foster, Yoru=Ryo Kiritani, Astra=Efia Danso, Sage=Wei Ling Ying, Neon=Tala Nicole Dimaapi Valdez, Gekko=Mateo Armendáriz de la Fuente, Fade=Hazal Eyletmez, Harbor=Varun Batra, Iso=Li Zhao Yu. Jett e Iso são os menos verificados (fontes secundárias); conferir."
+      "note": "Só entram nomes reais que constam nas páginas dos agentes na Liquipedia E no wiki de VALORANT (Fandom), conferidos em dez/2026: Raze=Tayane Alves, Brimstone=Liam Byrne, Viper=Sabine Callas, Killjoy=Klara Böhringer, Phoenix=Jamie Adeyemi, Cypher=Amir El Amari, Sova=Alexander 'Sasha' Novikov, Reyna=Zyanya Mondragón, Jett=Han Sunwoo, Chamber=Vincent Fabron, Breach=Erik Torsten, Skye=Kirra Foster, Yoru=Ryo Kiritani, Astra=Efia Danso, Sage=Ling Ying Wei, Neon=Tala Nicole Dimaapi Valdez, Gekko=Mateo Armendáriz De la Fuente, Fade=Hazal Eyletmez, Harbor=Varun Batra, Iso=Li Zhao Yu, Clove=Ollie Baird, Deadlock=Iselin Solem. Ficaram de fora por só aparecerem no Fandom: Miks (Adrijan Vidović) e Waylay (Ariya Saengkaew). Omen, KAY/O, Tejo, Veto, Vyse e Hush não têm nome real nessas fontes."
     },
     {
       "id": "lore-07",
@@ -426,37 +448,37 @@
           "aliases": [
             "Fenix"
           ],
-          "rarity": 15
+          "rarity": 14.6
         },
         {
           "id": "jett",
           "name": "Jett",
-          "rarity": 15
+          "rarity": 14.6
         },
         {
           "id": "sage",
           "name": "Sage",
-          "rarity": 12
+          "rarity": 11.7
         },
         {
           "id": "reyna",
           "name": "Reyna",
-          "rarity": 12
+          "rarity": 11.7
         },
         {
           "id": "omen",
           "name": "Omen",
-          "rarity": 10
+          "rarity": 9.8
         },
         {
           "id": "neon",
           "name": "Neon",
-          "rarity": 6
+          "rarity": 5.9
         },
         {
           "id": "yoru",
           "name": "Yoru",
-          "rarity": 6
+          "rarity": 5.9
         },
         {
           "id": "skye",
@@ -464,35 +486,50 @@
           "aliases": [
             "Sky"
           ],
-          "rarity": 5
+          "rarity": 4.9
         },
         {
           "id": "astra",
           "name": "Astra",
-          "rarity": 5
+          "rarity": 4.9
         },
         {
           "id": "fade",
           "name": "Fade",
-          "rarity": 4
+          "rarity": 3.9
         },
         {
           "id": "iso",
           "name": "Iso",
-          "rarity": 3
+          "rarity": 2.9
         },
         {
           "id": "clove",
           "name": "Clove",
-          "rarity": 3
+          "rarity": 2.9
         },
         {
           "id": "waylay",
           "name": "Waylay",
           "rarity": 2
+        },
+        {
+          "id": "miks",
+          "name": "Miks",
+          "rarity": 1.5
+        },
+        {
+          "id": "hush",
+          "name": "Hush",
+          "rarity": 1.5
+        },
+        {
+          "id": "vyse",
+          "name": "Vyse",
+          "rarity": 1.5
         }
       ],
-      "note": "Lista conservadora; Harbor (poder vem de artefato), Vyse e outros casos ambíguos ficaram de fora."
+      "note": "Conferido em dez/2026. Fonte: página 'Radiants' e fichas de agentes do wiki de VALORANT (Fandom), que citam a Riot; a descrição oficial do cliente confirma só a Waylay ('Radiante prismática'). A Liquipedia não registra essa informação. Lista: Astra, Clove, Fade, Hush, Iso, Jett, Miks, Neon, Omen, Phoenix, Reyna, Sage, Skye, Vyse, Waylay, Yoru. Ficam de fora o Veto (a fonte diz que o poder vem de mutação genética e que ele 'pode não ser classificado como Radiante') e o Gekko (sem classificação na fonte)."
     },
     {
       "id": "lore-08",
@@ -506,12 +543,12 @@
           "aliases": [
             "KJ"
           ],
-          "rarity": 20
+          "rarity": 19
         },
         {
           "id": "raze",
           "name": "Raze",
-          "rarity": 15
+          "rarity": 14.3
         },
         {
           "id": "cypher",
@@ -519,7 +556,7 @@
           "aliases": [
             "Cifra"
           ],
-          "rarity": 12
+          "rarity": 11.4
         },
         {
           "id": "brimstone",
@@ -527,7 +564,7 @@
           "aliases": [
             "Brim"
           ],
-          "rarity": 10
+          "rarity": 9.5
         },
         {
           "id": "viper",
@@ -535,7 +572,7 @@
           "aliases": [
             "Vaiper"
           ],
-          "rarity": 10
+          "rarity": 9.5
         },
         {
           "id": "kay-o",
@@ -545,22 +582,22 @@
             "Kay O",
             "Kayo"
           ],
-          "rarity": 8
+          "rarity": 7.6
         },
         {
           "id": "sova",
           "name": "Sova",
-          "rarity": 8
+          "rarity": 7.6
         },
         {
           "id": "breach",
           "name": "Breach",
-          "rarity": 7
+          "rarity": 6.7
         },
         {
           "id": "chamber",
           "name": "Chamber",
-          "rarity": 5
+          "rarity": 4.8
         },
         {
           "id": "deadlock",
@@ -568,15 +605,20 @@
           "aliases": [
             "DL"
           ],
-          "rarity": 4
+          "rarity": 3.8
         },
         {
           "id": "tejo",
           "name": "Tejo",
-          "rarity": 3
+          "rarity": 2.9
+        },
+        {
+          "id": "harbor",
+          "name": "Harbor",
+          "rarity": 2.9
         }
       ],
-      "note": "KAY/O é um robô construído justamente para suprimir Radiantes. Lista conservadora."
+      "note": "Conferido em dez/2026 nas fichas de agentes do wiki de VALORANT (Fandom): Breach, Brimstone, Chamber, Cypher, Deadlock, Harbor, Killjoy, Raze, Sova, Tejo e Viper constam como humanos e KAY/O como máquina (a descrição oficial do cliente diz que ele foi construído para neutralizar Radiantes; a do Harbor fala em 'tecnologia ancestral'). Gekko e Veto ficam de fora (classificação ambígua na fonte)."
     },
     {
       "id": "lore-10",
@@ -593,7 +635,7 @@
             "Rankeada",
             "Ranqueado"
           ],
-          "rarity": 25
+          "rarity": 23.7
         },
         {
           "id": "sem-classificacao",
@@ -603,19 +645,19 @@
             "Normal",
             "Sem Rank"
           ],
-          "rarity": 15
+          "rarity": 14.2
         },
         {
           "id": "mata-mata-tct",
-          "name": "Mata-Mata TCT",
+          "name": "Mata-Mata",
           "aliases": [
-            "Mata-Mata",
             "Deathmatch",
             "DM",
+            "Mata-Mata TCT",
             "TCT",
             "Todos Contra Todos"
           ],
-          "rarity": 15
+          "rarity": 14.2
         },
         {
           "id": "disputa-da-spike",
@@ -623,7 +665,7 @@
           "aliases": [
             "Spike Rush"
           ],
-          "rarity": 12
+          "rarity": 11.4
         },
         {
           "id": "mata-mata-em-equipe",
@@ -632,26 +674,31 @@
             "Team Deathmatch",
             "TDM"
           ],
-          "rarity": 10
+          "rarity": 9.5
         },
         {
           "id": "swiftplay",
-          "name": "Swiftplay",
-          "rarity": 6
+          "name": "Frenético",
+          "aliases": [
+            "Swiftplay",
+            "Swift Play"
+          ],
+          "rarity": 5.7
         },
         {
           "id": "premier",
           "name": "Premier",
-          "rarity": 4
+          "rarity": 3.8
         },
         {
           "id": "personalizada",
           "name": "Personalizada",
           "aliases": [
+            "Partida Personalizada",
             "Custom",
-            "Partida Personalizada"
+            "Custom Game"
           ],
-          "rarity": 4
+          "rarity": 3.8
         },
         {
           "id": "disparada",
@@ -659,7 +706,7 @@
           "aliases": [
             "Escalation"
           ],
-          "rarity": 3
+          "rarity": 2.8
         },
         {
           "id": "replicacao",
@@ -667,26 +714,63 @@
           "aliases": [
             "Replication"
           ],
-          "rarity": 3
+          "rarity": 2.8
         },
         {
           "id": "retake",
-          "name": "Retake",
-          "rarity": 2
+          "name": "Retomada",
+          "aliases": [
+            "Retake"
+          ],
+          "rarity": 1.9
         },
         {
           "id": "snowball",
-          "name": "Snowball Fight",
+          "name": "Batalha Nevada",
           "aliases": [
-            "Guerra de Bolas de Neve",
-            "Guerra de Bola de Neve",
-            "Bola de Neve",
+            "Snowball Fight",
             "Snowball"
           ],
-          "rarity": 3
+          "rarity": 2.8
+        },
+        {
+          "id": "nocaute",
+          "name": "Nocaute",
+          "aliases": [
+            "Knockout"
+          ],
+          "rarity": 0.9
+        },
+        {
+          "id": "tudo-aleatorio-um-ponto",
+          "name": "Tudo Aleatório Um Ponto",
+          "aliases": [
+            "All Random One Site",
+            "AROS",
+            "Tudo Aleatório"
+          ],
+          "rarity": 0.8
+        },
+        {
+          "id": "duelo",
+          "name": "Duelo",
+          "aliases": [
+            "Skirmish"
+          ],
+          "rarity": 0.9
+        },
+        {
+          "id": "contenda-bugada",
+          "name": "Contenda Bugada",
+          "aliases": [
+            "Gauntlet Glitched",
+            "Gauntlet",
+            "Contenda"
+          ],
+          "rarity": 0.5
         }
       ],
-      "note": "Nomes PT-BR confirmados em playvalorant.com/pt-br e suporte Riot: 'Disputa da Spike' (Spike Rush), 'Disparada' (Escalation!), 'Replicação', 'Mata-Mata em Equipe', 'Mata-Mata TCT'. Nome PT-BR do Swiftplay não confirmado. Retake (3v3) chegou no Ato 4 de 2026. Snowball Fight: modo de fim de ano (2020, 2021, 2025); nome PT-BR não confirmado, aceitamos variações."
+      "note": "Nomes PT-BR conferidos em dez/2026 no endpoint gamemodes da valorant-api.com (dados oficiais do cliente, pt-BR/en-US): Mata-Mata (Deathmatch), Mata-Mata em Equipe, Disputa da Spike (Spike Rush), Frenético (Swiftplay), Disparada (Escalation), Replicação, Retomada (Retake), Batalha Nevada (Snowball Fight), Nocaute (Knockout), Tudo Aleatório Um Ponto (All Random One Site), Duelo (Skirmish) e Contenda Bugada (Gauntlet: Glitched). 'Sem Classificação' aparece na descrição do modo Padrão. Competitivo, Premier e Personalizada são filas e não constam nesse endpoint: existência conferida no wiki de VALORANT (Fandom: Competitive, Premier, Custom Game); os nomes PT-BR são os de uso corrente e não foram conferidos em fonte primária."
     },
     {
       "id": "lore-11",
@@ -714,7 +798,7 @@
         },
         {
           "id": "primeiro-raio",
-          "name": "Primeiro Raio",
+          "name": "Primeira Luz",
           "aliases": [
             "First Light"
           ],
@@ -735,8 +819,8 @@
           "name": "Terra Ômega",
           "aliases": [
             "Omega Earth",
-            "Terra Espelhada",
-            "Mirror Earth"
+            "Mirror Earth",
+            "Terra Omega"
           ],
           "rarity": 10
         },
@@ -753,29 +837,28 @@
           "id": "terra-alfa",
           "name": "Terra Alfa",
           "aliases": [
-            "Alpha Earth"
+            "Alpha Earth",
+            "Terra Alpha"
           ],
           "rarity": 5
         },
         {
           "id": "spike",
           "name": "Spike",
-          "aliases": [
-            "Bomba"
-          ],
           "rarity": 5
         },
         {
           "id": "radivoros",
-          "name": "Radívoros",
+          "name": "Radivores",
           "aliases": [
-            "Radivores",
-            "Radivoro"
+            "Radívoros",
+            "Radívoro",
+            "Radivore"
           ],
           "rarity": 3
         }
       ],
-      "note": "Primeiro Raio = evento que espalhou radianita e criou os Radiantes. Terra Alfa/Ômega = as duas Terras paralelas. A Spike é um dispositivo de radianita. Radívoros = criaturas que se alimentam de radianita (Gekko, Fade)."
+      "note": "Conferido em dez/2026 no wiki de VALORANT (Fandom: First Light, Radianite, Radiants, VALORANT Protocol, Kingdom Corporation / Kingdom Industries, Omega Earth, Alpha Earth, Spike; 'radivores' na página do Gekko). Nomes em português: 'Radiantes' vem do cliente PT-BR (descrição do KAY/O); 'Primeira Luz', 'radianita' e 'Protocolo VALORANT' vêm do resumo da história no TecMundo; 'Terra Alfa/Ômega' e 'Radívoros' são adaptações diretas e ficam como forma aceita (o nome exibido de Radivores está em inglês). Corrigido: 'Primeiro Raio' não foi encontrado em nenhuma fonte e virou 'Primeira Luz'."
     },
     {
       "id": "lore-12",
@@ -786,93 +869,87 @@
         {
           "id": "wushu",
           "name": "Wushu",
-          "rarity": 18
+          "rarity": 16.7
         },
         {
           "id": "pandemic",
           "name": "Pandemic",
-          "aliases": [
-            "Pandemia"
-          ],
-          "rarity": 13.5
+          "rarity": 12.5
         },
         {
           "id": "wraith",
           "name": "Wraith",
-          "rarity": 11
+          "rarity": 10.2
         },
         {
           "id": "thorne",
           "name": "Thorne",
-          "rarity": 9
+          "rarity": 8.3
         },
         {
           "id": "gumshoe",
           "name": "Gumshoe",
-          "rarity": 7
+          "rarity": 6.5
         },
         {
           "id": "hunter",
           "name": "Hunter",
-          "rarity": 7
+          "rarity": 6.5
         },
         {
           "id": "sarge",
           "name": "Sarge",
-          "rarity": 5.5
+          "rarity": 5.1
         },
         {
           "id": "vampire",
           "name": "Vampire",
-          "aliases": [
-            "Vampiro"
-          ],
-          "rarity": 4.5
+          "rarity": 4.2
         },
         {
           "id": "deadeye",
           "name": "Deadeye",
-          "rarity": 3.5
+          "rarity": 3.2
         },
         {
           "id": "grenadier",
           "name": "Grenadier",
-          "rarity": 2.5
+          "rarity": 2.3
         },
         {
           "id": "rift",
           "name": "Rift",
-          "rarity": 2.5
+          "rarity": 2.3
         },
         {
           "id": "clay",
           "name": "Clay",
-          "rarity": 2.5
+          "rarity": 2.3
         },
         {
           "id": "smonk",
           "name": "Smonk",
-          "rarity": 2
+          "rarity": 1.9
         },
         {
           "id": "stealth",
           "name": "Stealth",
-          "rarity": 2
+          "rarity": 1.9
         },
         {
           "id": "guide",
           "name": "Guide",
-          "rarity": 2
+          "rarity": 1.9
         },
         {
           "id": "sprinter",
           "name": "Sprinter",
-          "rarity": 1
+          "rarity": 0.9
         },
         {
           "id": "aggrobot",
           "name": "Aggrobot",
-          "rarity": 1
+          "rarity": 0.9
         },
         {
           "id": "bountyhunter",
@@ -880,25 +957,55 @@
           "aliases": [
             "Bounty Hunter"
           ],
-          "rarity": 2
+          "rarity": 1.9
         },
         {
           "id": "mage",
           "name": "Mage",
-          "rarity": 1.5
+          "rarity": 1.4
         },
         {
           "id": "cable",
           "name": "Cable",
-          "rarity": 1.5
+          "rarity": 1.4
         },
         {
           "id": "sequoia",
           "name": "Sequoia",
-          "rarity": 1
+          "rarity": 0.9
+        },
+        {
+          "id": "cashew",
+          "name": "Cashew",
+          "rarity": 1.4
+        },
+        {
+          "id": "terra",
+          "name": "Terra",
+          "rarity": 1.4
+        },
+        {
+          "id": "nox",
+          "name": "Nox",
+          "rarity": 1.4
+        },
+        {
+          "id": "pine",
+          "name": "Pine",
+          "rarity": 0.9
+        },
+        {
+          "id": "iris",
+          "name": "Iris",
+          "rarity": 0.9
+        },
+        {
+          "id": "paprika",
+          "name": "Paprika",
+          "rarity": 0.9
         }
       ],
-      "note": "Confirmados em reportagem: Wushu (Jett), Pandemic (Viper), Wraith (Omen), Thorne (Sage), Gumshoe (Cypher), Hunter (Sova). Os demais vêm de datamines conhecidos: Sarge (Brimstone), Vampire (Reyna), Deadeye (Chamber), Grenadier (KAY/O), Rift (Astra), Clay (Raze), Smonk (Clove), Stealth (Yoru), Guide (Skye), Sprinter (Neon), Aggrobot (Gekko) — menos certos. Também do datamine (developerName na valorant-api): BountyHunter (Fade), Mage (Harbor), Cable (Deadlock), Sequoia (Iso)."
+      "note": "Todos os codinomes são o campo developerName da valorant-api.com (dados oficiais do cliente), conferidos em dez/2026: Wushu (Jett), Pandemic (Viper), Wraith (Omen), Thorne (Sage), Gumshoe (Cypher), Hunter (Sova), Sarge (Brimstone), Vampire (Reyna), Deadeye (Chamber), Grenadier (KAY/O), Rift (Astra), Clay (Raze), Smonk (Clove), Stealth (Yoru), Guide (Skye), Sprinter (Neon), Aggrobot (Gekko), BountyHunter (Fade), Mage (Harbor), Cable (Deadlock), Sequoia (Iso), Nox (Vyse), Cashew (Tejo), Terra (Waylay), Pine (Veto), Iris (Miks), Paprika (Hush). Breach, Killjoy e Phoenix têm codinome igual ao próprio nome e não entram."
     },
     {
       "id": "lore-14",
@@ -908,22 +1015,26 @@
       "answers": [
         {
           "id": "pontos-valorant",
-          "name": "Pontos VALORANT",
+          "name": "VALORANT Points",
           "aliases": [
             "VP",
-            "Valorant Points"
+            "Pontos VALORANT",
+            "Valorant Point"
           ],
-          "rarity": 35
+          "rarity": 35.4
         },
         {
           "id": "pontos-radianita",
-          "name": "Pontos Radianita",
+          "name": "Radianite Points",
           "aliases": [
             "RP",
-            "Radianite Points",
-            "Radianita"
+            "Radianite Point",
+            "Pontos Radianita",
+            "Pontos de Radianita",
+            "Radianita",
+            "Radianite"
           ],
-          "rarity": 25
+          "rarity": 25.3
         },
         {
           "id": "creditos-kingdom",
@@ -931,61 +1042,58 @@
           "aliases": [
             "Kingdom Credits",
             "KC",
-            "Creditos da Kingdom"
+            "Crédito Kingdom"
           ],
-          "rarity": 15
+          "rarity": 15.2
         },
         {
           "id": "creditos",
           "name": "Créditos",
           "aliases": [
             "Credits",
-            "Grana",
-            "Creditos da partida"
+            "Créditos da partida"
           ],
-          "rarity": 12
-        },
-        {
-          "id": "pontos-de-ultimate",
-          "name": "Pontos de Ultimate",
-          "aliases": [
-            "Ult Points",
-            "Orbes",
-            "Orbes de Ultimate"
-          ],
-          "rarity": 3
+          "rarity": 12.1
         },
         {
           "id": "rr",
-          "name": "Pontos de Classificação",
+          "name": "RR",
           "aliases": [
-            "RR",
-            "Ranked Rating",
-            "PDL",
-            "Pontos de Rank",
-            "Pontos de Ranqueada"
+            "Rank Rating",
+            "Ranked Rating"
           ],
-          "rarity": 6
+          "rarity": 6.1
         },
         {
           "id": "xp",
-          "name": "Experiência",
+          "name": "XP",
           "aliases": [
-            "XP",
             "EXP",
-            "Pontos de Experiencia"
+            "Experiência",
+            "Experience Points",
+            "Pontos de Experiência"
           ],
           "rarity": 4
+        },
+        {
+          "id": "tokens-de-agente",
+          "name": "Tokens de Agente",
+          "aliases": [
+            "Token de Agente",
+            "Agent Tokens",
+            "Agent Token"
+          ],
+          "rarity": 2
         }
       ],
-      "note": "Nome PT-BR exato de Kingdom Credits no cliente não confirmado. RR (pontos de classificação da ranqueada) e XP também aceitos; nome PT-BR exato do RR no cliente não confirmado."
+      "note": "Conferido em dez/2026 no endpoint currencies da valorant-api.com (dados oficiais do cliente, pt-BR/en-US): no cliente PT-BR as moedas se chamam VALORANT Points, Radianite Points, Créditos Kingdom e Tokens de Agente. 'Créditos' (dinheiro da partida) aparece nas descrições dos modos no cliente. RR (Rank Rating) e XP (Experience Points) conferidos no wiki de VALORANT (Fandom). Removido 'Pontos de Ultimate' (termo não encontrado no cliente nem em fonte)."
     },
     {
       "id": "lore-15",
       "question": "Cite uma patente (elo) do modo Competitivo",
       "hint": "São nove, do metal mais barato até o topo da ladeira.",
       "rarity_estimated": true,
-      "note": "Dados até dez/2026. Nomes oficiais do cliente PT-BR: Ferro, Bronze, Prata, Ouro, Platina, Diamante, Ascendente (adicionada em 2022), Imortal, Radiante. Aliases em inglês aceitos.",
+      "note": "Conferido em dez/2026 no endpoint competitivetiers (pt-BR) da valorant-api.com: Ferro, Bronze, Prata, Ouro, Platina, Diamante, Ascendente, Imortal e Radiante. Nomes em inglês aceitos como alias.",
       "answers": [
         {
           "id": "ferro",
@@ -1068,14 +1176,13 @@
       "question": "Cite o nome de um Episódio do VALORANT (2020–2024)",
       "hint": "Foram nove, cada um com um nome em inglês de uma palavra só; em 2025 viraram Temporadas.",
       "rarity_estimated": true,
-      "note": "Dados até dez/2026. Episódios 1–9: Ignition, Formation, Reflection, Disruption, Dimension, Revelation, Evolution, Defiance, Collision (fontes: afkgaming, destructoid, bo3.gg, Strafe, playvalorant). A partir de 2025 a Riot trocou Episódios por Temporadas anuais (V25, V26) com Atos numerados, sem nomes. Tradução PT aceita como alias.",
+      "note": "Conferido em dez/2026. Episódios 8 (DEFIANCE / CONTESTAÇÃO) e 9 (COLLISION / COLISÃO) constam com título no endpoint seasons da valorant-api.com (en-US e pt-BR); os Episódios 1–7 (Ignition, Formation, Reflection, Disruption, Dimension, Revelation, Evolution) constam no wiki de VALORANT (Fandom). 'Disrupção' é o título oficial PT-BR do Ep. 4 (playvalorant.com/pt-br); os demais títulos em português dos Eps. 1–7 são a tradução direta, aceitos só como alias. A partir de 2025 os Episódios deram lugar às temporadas V25/V26, sem nome.",
       "answers": [
         {
           "id": "ignition",
           "name": "Ignition",
           "aliases": [
-            "Ignição",
-            "Ignicao"
+            "Ignição"
           ],
           "rarity": 22
         },
@@ -1091,8 +1198,7 @@
           "id": "reflection",
           "name": "Reflection",
           "aliases": [
-            "Reflexão",
-            "Reflexo"
+            "Reflexão"
           ],
           "rarity": 9
         },
@@ -1100,7 +1206,6 @@
           "id": "disruption",
           "name": "Disruption",
           "aliases": [
-            "Ruptura",
             "Disrupção"
           ],
           "rarity": 7
@@ -1133,8 +1238,7 @@
           "id": "defiance",
           "name": "Defiance",
           "aliases": [
-            "Desafio",
-            "Rebeldia"
+            "Contestação"
           ],
           "rarity": 12
         },
@@ -1150,10 +1254,10 @@
     },
     {
       "id": "lore-17",
-      "question": "Cite uma cinemática oficial de lore do VALORANT (vídeo de episódio ou aniversário)",
+      "question": "Cite uma cinemática oficial de lore do VALORANT (de lançamento de episódio/temporada ou de aniversário)",
       "hint": "Os títulos são em inglês e quase sempre saem na virada de episódio; uma delas mostra o outro lado do espelho.",
       "rarity_estimated": true,
-      "note": "Dados até dez/2026. Duelists (jun/2020), Retake (jan/2021), Duality (jun/2021), Warm Up (jan/2022), Shattered (jun/2022), Revelation (Ep. 6, jan/2023), Unmade (Ep. 7, jun/2023), Why We Fight ('Por que Resistimos', 5º aniversário, jun/2025). Fontes: playvalorant, win.gg, sportskeeda, esports.gg, invenglobal, einerd. Fora (dúvida): cinemática de abertura de 2026 (título divergente: 'Welcome to My World' x 'Why We Fight Back') e os nomes das cinemáticas dos Eps. 8 e 9 (fonte única). Cinemáticas de Masters/Champions não contam.",
+      "note": "Conferido em dez/2026 na lista de 'season cinematics' do wiki de VALORANT (Fandom, páginas Cinematics e Cinematics/Season): DUELISTS (lançamento, jun/2020), RETAKE (Ep. 2), DUALITY (exibida na final do Masters Reykjavík 2021), WARM UP (Ep. 4), SHATTERED (Ep. 5), REVELATION (Ep. 6), UNMADE (Ep. 7), RECKONING (Ep. 8), WHY WE FIGHT (5º aniversário, 2025) e WHY WE FIGHT BACK (abertura da temporada 2026). Trailers de agente/mapa e cinemáticas de Masters/Champions não contam. Títulos em português não conferidos foram removidos dos aliases (ficaram só traduções literais óbvias).",
       "answers": [
         {
           "id": "duelists",
@@ -1161,7 +1265,7 @@
           "aliases": [
             "Duelistas"
           ],
-          "rarity": 25
+          "rarity": 24.3
         },
         {
           "id": "duality",
@@ -1169,30 +1273,25 @@
           "aliases": [
             "Dualidade"
           ],
-          "rarity": 22
+          "rarity": 21.4
         },
         {
           "id": "retake",
           "name": "Retake",
-          "rarity": 15
+          "rarity": 14.6
         },
         {
           "id": "warm-up",
           "name": "Warm Up",
           "aliases": [
-            "Aquecimento",
             "Warmup"
           ],
-          "rarity": 10
+          "rarity": 9.7
         },
         {
           "id": "why-we-fight",
           "name": "Why We Fight",
-          "aliases": [
-            "Por que Resistimos",
-            "Por que Lutamos"
-          ],
-          "rarity": 12
+          "rarity": 11.7
         },
         {
           "id": "revelation",
@@ -1200,20 +1299,27 @@
           "aliases": [
             "Revelação"
           ],
-          "rarity": 5
+          "rarity": 4.9
         },
         {
           "id": "shattered",
           "name": "Shattered",
-          "aliases": [
-            "Estilhaçado"
-          ],
-          "rarity": 4
+          "rarity": 3.9
         },
         {
           "id": "unmade",
           "name": "Unmade",
-          "rarity": 3
+          "rarity": 2.9
+        },
+        {
+          "id": "reckoning",
+          "name": "Reckoning",
+          "rarity": 2.9
+        },
+        {
+          "id": "why-we-fight-back",
+          "name": "Why We Fight Back",
+          "rarity": 3.9
         }
       ]
     },
@@ -1222,7 +1328,7 @@
       "question": "Cite um agente cujo nome é uma palavra que existe no dicionário inglês",
       "hint": "Pense nos codinomes que dá pra traduzir pro português. Jett e Skye não valem: a grafia não é de dicionário.",
       "rarity_estimated": true,
-      "note": "Dados até dez/2026 (agentes até a Hush, out/2026). Palavras: Phoenix (fênix), Viper (víbora), Sage (sábio/sálvia), Omen (presságio), Killjoy (estraga-prazeres), Breach (brecha), Brimstone (enxofre), Raze (arrasar), Cypher (cifra), Chamber (câmara), Harbor (porto), Deadlock (impasse), Fade (desvanecer), Neon (néon), Clove (cravo), Veto (veto), Hush (silêncio), Waylay (emboscar). Não valem: Jett, Skye, Gekko, Iso, Astra, Reyna, Sova, Yoru, KAY/O, Vyse, Tejo, Miks.",
+      "note": "Lista de agentes conferida em dez/2026 na valorant-api.com (30 agentes, até a Hush, de out/2026). Palavras de dicionário inglês: Phoenix, Viper, Sage, Omen, Killjoy, Breach, Brimstone, Raze, Cypher (grafia variante de cipher), Chamber, Harbor, Deadlock, Fade, Neon, Clove, Veto, Hush, Waylay. Não valem: Jett, Skye, Gekko, Iso, Astra, Reyna, Sova, Yoru, KAY/O, Vyse, Tejo, Miks. O critério 'está no dicionário' é editorial.",
       "answers": [
         {
           "id": "phoenix",
@@ -1333,7 +1439,7 @@
       "question": "Cite alguém da Riot que trabalha ou trabalhou no desenvolvimento ou no esports do VALORANT",
       "hint": "Tem a chefe do estúdio, diretores de jogo, um ex-pro de CS que virou designer e um brasileiro que comanda o esports global.",
       "rarity_estimated": true,
-      "note": "Dados até dez/2026. Anna Donlon (ex-produtora executiva, chefe do estúdio), Joe Ziegler (diretor de jogo até 2024), Andy Ho (diretor/produtor executivo), Joe Lee (diretor de jogo, out/2026), David Nottingham (diretor), Trevor Romleski e Salvatore Garozzo (designers), John Goscicki (produtor de personagens), Max Grossman (design), Leo Faria (chefe global do esports de VALORANT). Fontes: riotgames.com (liderança), playvalorant, esports.gg, esportsinsider, Wikipedia (mirror), Windows Central, MobyGames.",
+      "note": "Conferido em dez/2026 (não é dado da Liquipedia). Anna Donlon e Andy Ho: página de liderança da Riot (riotgames.com). Joe Lee: nomeado diretor de jogo em out/2026 (esports.gg, Esports Insider). Joe Ziegler: primeiro diretor de jogo, deixou o cargo (GamesRadar). Max Grossman: diretor de design (riotgames.com). John Goscicki: produtor de personagens / líder de agentes (playvalorant 'State of the Agents', Esports Insider). David Nottingham (diretor criativo), Trevor Romleski (designer) e Salvatore 'Volcano' Garozzo (designer de mapas, ex-jogador de CS): Sportskeeda e ficha do jogo na Wikipédia. Leo Faria: chefe global de esports do VALORANT (win.gg, valorantesports).",
       "answers": [
         {
           "id": "anna-donlon",
@@ -1417,7 +1523,7 @@
       "question": "Cite um dos agentes que já vêm liberados numa conta nova do VALORANT",
       "hint": "São cinco, todos do lançamento de 2020, e cobrem as quatro funções.",
       "rarity_estimated": true,
-      "note": "Dados até dez/2026. Conta nova começa com Brimstone, Jett, Phoenix, Sage e Sova; os demais saem com Créditos Kingdom, VP ou tokens do passe inicial (fontes: esports.net/br, PlayNews, playvalorant 'Guia para Iniciantes').",
+      "note": "Conferido em dez/2026 no campo isBaseContent da valorant-api.com (dados oficiais do cliente): só Brimstone, Jett, Phoenix, Sage e Sova vêm liberados em conta nova.",
       "answers": [
         {
           "id": "jett",
