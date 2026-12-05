@@ -940,7 +940,9 @@ main { flex: 1; width: 100%; max-width: 960px; margin: 0 auto; padding: 24px 16p
   text-overflow: ellipsis;
 }
 .copy-link-url:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-.copy-link .btn { flex: none; }
+/* O botão fica do tamanho do texto (dentro de .share os botões ocupam a linha toda) e o campo cresce. */
+.copy-link .copy-link-url { flex: 1 1 auto; min-width: 8rem; }
+.share .copy-link .btn, .copy-link .btn { flex: none; width: auto; }
 
 /* ---------- 1x1 por link ---------- */
 .live-cta-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
