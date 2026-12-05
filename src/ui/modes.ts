@@ -1,6 +1,7 @@
 import { dailyNumber } from '../game/daily';
 import { MAX_PALPITES } from '../game/jogador';
 import { MAX_TENTATIVAS } from '../game/top5';
+import { RODADAS_DIARIA } from '../game/maiormenor';
 import { formatPoints } from '../game/scoring';
 import type { Store } from '../game/storage';
 import { esc } from './html';
@@ -56,13 +57,27 @@ export const MODES: GameMode[] = [
     emoji: '🏆',
     name: 'Top 5',
     desc: `Coloque em ordem os 5 melhores de uma estatística do VCT em até ${MAX_TENTATIVAS} tentativas.`,
-    badge: 'Novo',
     hue: 42,
     status: (store, today) => {
       const rec = store.top5.dailies[today];
       if (rec) return `Hoje: ${rec.won ? rec.guesses.length : 'X'}/${MAX_TENTATIVAS} ${rec.won ? '✓' : ''}`.trim();
       const n = store.top5.daily?.key === today ? store.top5.daily.guesses.length : 0;
       return n ? `Em andamento · ${n}/${MAX_TENTATIVAS} tentativas` : 'Top 5 de hoje disponível';
+    },
+  },
+  {
+    id: 'maior-menor',
+    href: '#/maior-ou-menor',
+    emoji: '📈',
+    name: 'Maior ou menor',
+    desc: `Quem teve o número maior? ${RODADAS_DIARIA} comparações de estatísticas do VCT — errou, acabou.`,
+    badge: 'Novo',
+    hue: 150,
+    status: (store, today) => {
+      const rec = store.maiorMenor.dailies[today];
+      if (rec) return `Hoje: ${rec.score}/${RODADAS_DIARIA} ✓`;
+      const n = store.maiorMenor.daily?.key === today ? store.maiorMenor.daily.palpites.length : 0;
+      return n ? `Em andamento · ${n}/${RODADAS_DIARIA}` : 'Sequência de hoje disponível';
     },
   },
   {

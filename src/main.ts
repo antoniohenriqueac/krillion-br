@@ -31,6 +31,8 @@ import { mountGame, squares } from './ui/game';
 import { answersTable, esc, reportLink, shareOrCopy, zonesLegend } from './ui/html';
 import { mountJogador } from './ui/jogador';
 import { mountTop5 } from './ui/top5';
+import { mountMaiorMenor } from './ui/maiormenor';
+import { RODADAS_DIARIA, computeMMStats } from './game/maiormenor';
 import { MAX_TENTATIVAS } from './game/top5';
 import { modesMenu } from './ui/modes';
 
@@ -561,6 +563,14 @@ function startTop5(mode: 'diaria' | 'livre') {
   cleanup = mountTop5(main, store, { mode, today: t });
 }
 
+// ---------------------------------------------------------------- Maior ou menor
+
+function startMaiorMenor(mode: 'diaria' | 'livre') {
+  const t = today();
+  setTitle(mode === 'diaria' ? `Maior ou menor #${dailyNumber(t)}` : 'Maior ou menor · modo livre');
+  cleanup = mountMaiorMenor(main, store, { mode, today: t });
+}
+
 // ---------------------------------------------------------------- Arquivo
 
 function viewArchive() {
@@ -655,6 +665,14 @@ function viewStats() {
       <span class="h-bar"><span style="width:${(n / maxT) * 100}%"></span></span><span class="h-n">${n}</span></li>`,
     )
     .join('');
+  const mm = computeMMStats(store.maiorMenor, today());
+  const maxM = Math.max(1, ...mm.distribution);
+  const histM = mm.distribution
+    .map(
+      (n, i) => `<li><span class="h-label">${i} acerto${i === 1 ? '' : 's'}</span>
+      <span class="h-bar"><span style="width:${(n / maxM) * 100}%"></span></span><span class="h-n">${n}</span></li>`,
+    )
+    .join('');
   main.innerHTML = `<section class="card">
     <h1>Estatísticas</h1>
     <h2>Trivia</h2>
@@ -690,6 +708,17 @@ function viewStats() {
     </div>
     <h2>Vitórias por tentativa</h2>
     <ul class="hist">${histT}</ul>
+    <h2>Maior ou menor</h2>
+    <div class="stat-grid">
+      <div class="stat"><b>${mm.currentStreak}</b><span>Dias seguidos</span></div>
+      <div class="stat"><b>${mm.played}</b><span>Dias jogados</span></div>
+      <div class="stat"><b>${String(mm.avg).replace('.', ',')}</b><span>Média de acertos</span></div>
+      <div class="stat"><b>${mm.best}/${RODADAS_DIARIA}</b><span>Melhor dia</span></div>
+      <div class="stat"><b>${mm.perfect}</b><span>Dias perfeitos</span></div>
+      <div class="stat"><b>${store.maiorMenor.livreBest}</b><span>Recorde no modo livre</span></div>
+    </div>
+    <h2>Dias por número de acertos</h2>
+    <ul class="hist">${histM}</ul>
     <p class="fine">Tudo fica salvo só neste navegador (localStorage). Limpar os dados do site apaga as estatísticas.</p>
     <button class="btn ghost small" data-act="reset">Apagar meus dados</button>
   </section>`;
@@ -761,6 +790,17 @@ function viewHelp() {
       <li>O Top 5 do dia é o mesmo para todo mundo; o <b>modo livre</b> sorteia outra lista e não conta para a sequência.</li>
     </ul>
     <a class="btn" href="#/top5">Jogar o Top 5</a>
+    <h2>Maior ou menor</h2>
+    <p>Aparece um jogador com o valor de uma estatística em um evento do VCT (ACS, K/D, abates…) e outro com o
+      valor escondido. Diga se o segundo teve o número <b>maior</b> ou <b>menor</b>. Acertou, ele vira a
+      referência e vem o próximo.</p>
+    <ul>
+      <li>A sequência do dia tem <b>${RODADAS_DIARIA} comparações</b> e é a mesma para todo mundo. Errou, acabou.</li>
+      <li>Nunca há empate: dois jogadores com o mesmo valor não aparecem em sequência.</li>
+      <li>No teclado, use <b>↑</b> para maior e <b>↓</b> para menor.</li>
+      <li>No <b>modo livre</b> a lista continua até você errar — tente bater o seu recorde.</li>
+    </ul>
+    <a class="btn" href="#/maior-ou-menor">Jogar o Maior ou menor</a>
     <h2>Compartilhar</h2>
     <p>No fim, o card de compartilhamento mostra pontuação, acertos e quadradinhos de raridade
       (🟨 lendária, 🟪 rara, 🟦 incomum, 🟩 comum, ⬛ sem acerto) — nunca as respostas.</p>
@@ -790,6 +830,8 @@ function route() {
     if (lastExtra && store.inProgress?.mode !== 'ilimitado') lastExtra = null;
     startUnlimited();
   } else if (a === 'categoria' && b) startCategory(b);
+  else if (a === 'maior-ou-menor' && !b) startMaiorMenor('diaria');
+  else if (a === 'maior-ou-menor' && b === 'livre' && !c) startMaiorMenor('livre');
   else if (a === 'top5' && !b) startTop5('diaria');
   else if (a === 'top5' && b === 'livre' && !c) startTop5('livre');
   else if (a === 'jogador' && !b) startJogador('diaria');
