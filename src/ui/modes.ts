@@ -50,6 +50,18 @@ export const MODES: GameMode[] = [
       return n ? `Em andamento · ${n}/${MAX_PALPITES} palpites` : 'Jogador de hoje disponível';
     },
   },
+  {
+    id: 'desafio',
+    href: '#/desafio',
+    emoji: '⚔️',
+    name: 'Desafio 1x1',
+    desc: 'Jogue, mande o link e veja quem pensa mais raro nas mesmas perguntas.',
+    hue: 268,
+    status: (store) => {
+      const n = Object.keys(store.challenges).length;
+      return n ? `${n} desafio${n > 1 ? 's' : ''} aceito${n > 1 ? 's' : ''}` : 'Desafie um amigo';
+    },
+  },
 ];
 
 export function modesMenu(store: Store, today: string): string {
@@ -65,5 +77,5 @@ export function modesMenu(store: Store, today: string): string {
     </a>`,
   ).join('');
   return `<nav class="modes" aria-label="Modos de jogo">${cards}</nav>
-    <p class="fine modes-soon">Em breve: Top 5, desafio diário, ranking e multiplayer.</p>`;
+    <p class="fine modes-soon">Em breve: Top 5, ranking e multiplayer.</p>`;
 }

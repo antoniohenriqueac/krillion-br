@@ -14,6 +14,19 @@ import { MAX_POINTS_PER_GAME, PROMPTS_PER_GAME, SECONDS_PER_PROMPT, formatPoints
 import { MAX_PALPITES } from './game/jogador';
 import { computeJogadorStats, computeStats, loadStore, saveStore, type GameRecord, type Store } from './game/storage';
 import { shareText } from './game/share';
+import {
+  NICK_MAX,
+  challengeResults,
+  cleanNick,
+  decodeChallenge,
+  duelText,
+  encodeChallenge,
+  inviteText,
+  samePrompts,
+  totalPoints,
+  type Challenge,
+} from './game/challenge';
+import type { PromptResult } from './game/storage';
 import { mountGame, squares } from './ui/game';
 import { answersTable, esc, reportLink, shareOrCopy, zonesLegend } from './ui/html';
 import { mountJogador } from './ui/jogador';
@@ -125,6 +138,7 @@ function resumeHref(mode: string, key: string): string {
   if (mode === 'arquivo') return `#/arquivo/${key}`;
   if (mode === 'categoria') return `#/categoria/${key}`;
   if (mode === 'ilimitado') return '#/ilimitado';
+  if (mode === 'desafio') return `#/desafio/${key}`;
   return '#/diaria';
 }
 
@@ -217,6 +231,7 @@ function modeLabel(rec: GameRecord): string {
   if (rec.mode === 'diaria') return `Diária #${dailyNumber(rec.key)} · ${formatDateBR(rec.key)}`;
   if (rec.mode === 'arquivo') return `Arquivo · Diária #${dailyNumber(rec.key)} · ${formatDateBR(rec.key)}`;
   if (rec.mode === 'categoria') return `Categoria · ${getCategory(rec.key)?.name ?? rec.key}`;
+  if (rec.mode === 'desafio') return 'Desafio 1x1';
   return 'Modo ilimitado';
 }
 
@@ -276,6 +291,7 @@ function viewResult(rec: GameRecord) {
         <button class="btn primary" data-act="share">Compartilhar resultado</button>
         <p class="fine" role="status" data-share-status>O card não mostra as respostas — sem spoiler.</p>
       </div>
+      ${challengeBox()}
       <div class="hero-actions">${again}<a class="btn" href="#/arquivo">Arquivo</a><a class="btn" href="#/estatisticas">Estatísticas</a></div>
     </section>
     <section class="card">
@@ -283,9 +299,8 @@ function viewResult(rec: GameRecord) {
       <ol class="res-list">${rows}</ol>
     </section>`;
 
-  main.querySelector('[data-act="share"]')!.addEventListener('click', () => {
-    void shareOrCopy(text, main.querySelector<HTMLElement>('[data-share-status]')!);
-  });
+  wireShare(main.querySelector<HTMLElement>('.share')!, text);
+  wireChallengeBox(rec);
   // "Jogar de novo" precisa forçar uma partida nova mesmo com o mesmo hash.
   main.querySelector('[data-new]')?.addEventListener('click', (e) => {
     const href = (e.currentTarget as HTMLAnchorElement).getAttribute('href')!;
@@ -294,6 +309,237 @@ function viewResult(rec: GameRecord) {
       route();
     }
   });
+  main.focus();
+}
+
+// ---------------------------------------------------------------- Desafio 1x1
+
+/** Copia (ou abre o compartilhamento nativo no celular) e avisa no elemento [data-share-status]. */
+function wireShare(box: HTMLElement, text: string) {
+  box.querySelector('[data-act="share"]')!.addEventListener('click', () => {
+    void shareOrCopy(text, box.querySelector<HTMLElement>('[data-share-status]')!);
+  });
+}
+
+const challengeUrl = (code: string) => `${location.href.split('#')[0]}#/desafio/${code}`;
+
+function challengeBox(title = 'Desafie alguém no 1x1'): string {
+  return `<div class="duel-box" data-duel-box>
+      <p class="duel-box-title"><span aria-hidden="true">⚔️</span> ${esc(title)}</p>
+      <p class="muted">A pessoa joga <b>estas mesmas perguntas</b> e vocês comparam round a round.
+        Seu placar só aparece para ela no fim.</p>
+      <form class="guess duel-form" autocomplete="off">
+        <label class="sr-only" for="nick">Seu apelido</label>
+        <input id="nick" type="text" placeholder="Seu apelido" maxlength="${NICK_MAX}" value="${esc(store.nick)}"
+          autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" />
+        <button class="btn primary" type="submit">Criar link</button>
+      </form>
+      <div class="share" data-duel-out hidden>
+        <pre class="share-text" aria-label="Convite para compartilhar"></pre>
+        <button class="btn primary" data-act="share">Copiar convite</button>
+        <p class="fine" role="status" data-share-status>O link não mostra seu placar nem suas respostas.</p>
+      </div>
+    </div>`;
+}
+
+function wireChallengeBox(rec: GameRecord) {
+  const box = main.querySelector<HTMLElement>('[data-duel-box]');
+  if (!box) return;
+  const out = box.querySelector<HTMLElement>('[data-duel-out]')!;
+  let text = '';
+  box.querySelector('form')!.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const nick = cleanNick(box.querySelector<HTMLInputElement>('#nick')!.value);
+    const code = encodeChallenge(nick, rec);
+    store = loadStore();
+    store.nick = nick;
+    store.sent = [code, ...store.sent.filter((c) => c !== code)].slice(0, 50);
+    saveStore(store);
+    text = inviteText(nick, challengeUrl(code));
+    out.querySelector('pre')!.textContent = text;
+    out.hidden = false;
+    out.querySelector<HTMLButtonElement>('[data-act="share"]')!.focus();
+  });
+  // O texto muda a cada "Criar link", então o botão lê o valor atual.
+  out.querySelector('[data-act="share"]')!.addEventListener('click', async () => {
+    const status = out.querySelector<HTMLElement>('[data-share-status]')!;
+    try {
+      if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+        await navigator.share({ text });
+        return;
+      }
+      await navigator.clipboard.writeText(text);
+      status.textContent = 'Convite copiado! Mande para quem você quer desafiar.';
+    } catch {
+      status.textContent = 'Não deu para copiar automaticamente — selecione o texto acima.';
+    }
+  });
+}
+
+function viewChallengeHome() {
+  setTitle('Desafio 1x1');
+  const t = today();
+  const daily = store.dailies[t];
+  main.innerHTML = `<section class="card prose">
+    <p class="eyebrow">Novo</p>
+    <h1>⚔️ Desafio 1x1</h1>
+    <p class="lead">Mesmas perguntas, duas cabeças. Ganha quem pensar nas respostas <b>mais raras</b>.</p>
+    <ol class="steps">
+      <li><b>Jogue uma partida</b> — a diária ou uma aleatória.</li>
+      <li>No resultado, clique em <b>Criar link</b> e mande para quem você quer desafiar.</li>
+      <li>A pessoa joga as mesmas perguntas e vê o <b>placar comparado</b>, round a round.</li>
+    </ol>
+    <div class="hero-actions">
+      <a class="btn primary big" href="#/ilimitado" data-fresh>Jogar partida nova <span aria-hidden="true">→</span></a>
+      <a class="btn big" href="#/diaria">${daily ? 'Desafiar com a diária de hoje' : 'Jogar a diária'}</a>
+    </div>
+    <p class="fine">Funciona sem cadastro: o desafio vai inteiro dentro do link. Em live, o chat pode abrir o mesmo
+      link e todo mundo joga contra o seu placar.</p>
+  </section>`;
+  main.querySelector('[data-fresh]')!.addEventListener('click', () => {
+    lastExtra = null;
+  });
+}
+
+function findMyRecord(code: string, ids: string[]): GameRecord | undefined {
+  if (store.challenges[code]) return store.challenges[code];
+  const all = [
+    ...Object.values(store.challenges),
+    ...Object.values(store.dailies),
+    ...Object.values(store.archive),
+    ...store.extras,
+  ];
+  return all.find((r) => samePrompts(r.promptIds, ids));
+}
+
+function openChallenge(code: string) {
+  const ch = decodeChallenge(code);
+  const theirs = ch && challengeResults(ch, promptById);
+  if (!ch || !theirs) {
+    setTitle('Desafio 1x1');
+    main.innerHTML = `<section class="card"><h1>Este desafio não abre mais</h1>
+      <p class="lead">O link está incompleto ou é de uma versão antiga das perguntas. Peça um link novo — ou crie o seu.</p>
+      <a class="btn primary" href="#/desafio">Criar um desafio</a></section>`;
+    return;
+  }
+  const ids = ch.rounds.map((r) => r.promptId);
+  const mine = findMyRecord(code, ids);
+  if (store.sent.includes(code)) return viewOwnChallenge(code, ch, mine);
+  if (mine) return viewDuel(code, ch, theirs, mine);
+
+  const who = ch.name || 'Desafiante';
+  setTitle(`Desafio de ${who}`);
+  const t = today();
+  // Se o desafio é a diária de hoje, jogar aqui também vale como a diária (e não estraga a surpresa).
+  const isToday = samePrompts(ids, dailyIds(t));
+  cleanup = mountGame(main, store, {
+    mode: isToday ? 'diaria' : 'desafio',
+    key: isToday ? t : code,
+    title: `⚔️ Desafio de ${who}`,
+    subtitle: isToday ? 'É a diária de hoje · o placar aparece no fim' : 'Mesmas perguntas · o placar aparece no fim',
+    promptIds: ids,
+    onFinish: (rec) => viewDuel(code, ch, theirs, rec),
+  });
+}
+
+function viewOwnChallenge(code: string, ch: Challenge, mine: GameRecord | undefined) {
+  setTitle('Seu desafio');
+  const text = inviteText(ch.name, challengeUrl(code));
+  main.innerHTML = `<section class="card result">
+    <p class="eyebrow">Desafio 1x1</p>
+    <h1>Este desafio é seu</h1>
+    <p class="lead">Mande o link para quem você quer enfrentar. Quando a pessoa terminar, ela vê o placar comparado
+      — peça o print ou o link de revanche.</p>
+    ${mine ? `<p class="big-score"><b>${formatPoints(mine.score)}</b> <span>seu placar</span></p><p class="squares">${squares(mine)}</p>` : ''}
+    <div class="share">
+      <pre class="share-text" aria-label="Convite para compartilhar">${esc(text)}</pre>
+      <button class="btn primary" data-act="share">Copiar convite</button>
+      <p class="fine" role="status" data-share-status>O link não mostra seu placar nem suas respostas.</p>
+    </div>
+    <div class="hero-actions"><a class="btn" href="#/desafio">Novo desafio</a><a class="btn" href="#/">Início</a></div>
+  </section>`;
+  wireShare(main.querySelector<HTMLElement>('.share')!, text);
+}
+
+function viewDuel(code: string, ch: Challenge, theirs: PromptResult[], mine: GameRecord) {
+  cleanup?.();
+  cleanup = null;
+  store = loadStore();
+  setTitle('Resultado do 1x1');
+  const meName = store.nick || 'Você';
+  const themName = ch.name || 'Desafiante';
+  const a = mine.score;
+  const b = totalPoints(theirs);
+  const headline = a === b ? 'Empate!' : a > b ? 'Você venceu! 🏆' : `${themName} venceu.`;
+  const sub =
+    a === b
+      ? 'Mesma pontuação. Só uma revanche resolve.'
+      : `Diferença de ${formatPoints(Math.abs(a - b))} pontos. ${a > b ? 'Manda o print.' : 'Pede revanche.'}`;
+  const text = duelText({ name: meName, results: mine.results }, { name: themName, results: theirs }, challengeUrl(code));
+
+  const line = (name: string, r: PromptResult | undefined, p: NonNullable<ReturnType<typeof promptById.get>>, won: boolean) => {
+    const ans = p.answers.find((x) => x.id === r?.answerId);
+    const t = ans ? tierFor(ans.rarity) : null;
+    return `<div class="duel-line${won ? ' won' : ''}">
+        <span class="duel-who">${esc(name)}</span>
+        <span class="duel-ans">${
+          ans && t
+            ? `${esc(ans.name)} <span class="tier tier-${t.id}">${t.name}</span>${r!.usedHint ? ' <span class="chip">💡</span>' : ''}`
+            : '<span class="muted">Sem acerto</span>'
+        }</span>
+        <span class="res-pts">${formatPoints(r?.points ?? 0)}</span>
+      </div>`;
+  };
+  let myRounds = 0;
+  let theirRounds = 0;
+  const rows = theirs
+    .map((their, i) => {
+      const p = promptById.get(their.promptId);
+      if (!p) return '';
+      const my = mine.results.find((r) => r.promptId === their.promptId);
+      const mp = my?.points ?? 0;
+      if (mp > their.points) myRounds++;
+      else if (their.points > mp) theirRounds++;
+      return `<li class="res-row">
+        <div class="res-top"><span class="res-n">${i + 1}</span><span class="res-q">${esc(p.question)}</span></div>
+        ${line(meName, my, p, mp > their.points)}
+        ${line(themName, their, p, their.points > mp)}
+        ${answersTable(p, my?.answerId ?? null)}
+      </li>`;
+    })
+    .join('');
+
+  const side = (name: string, score: number, sq: string, won: boolean) =>
+    `<div class="duel-side${won ? ' won' : ''}">
+      <span class="duel-name">${esc(name)}</span>
+      <b>${formatPoints(score)}</b>
+      <span class="duel-squares" aria-hidden="true">${sq}</span>
+    </div>`;
+
+  main.innerHTML = `
+    <section class="card result">
+      <p class="eyebrow">Desafio 1x1</p>
+      <h1 class="duel-headline">${esc(headline)}</h1>
+      <div class="duel-score">
+        ${side(meName, a, squares(mine), a > b)}
+        <span class="duel-x" aria-hidden="true">×</span>
+        ${side(themName, b, squares({ results: theirs } as GameRecord), b > a)}
+      </div>
+      <p class="lead">${esc(sub)} Rounds: ${myRounds} a ${theirRounds}.</p>
+      <div class="share">
+        <pre class="share-text" aria-label="Texto para compartilhar">${esc(text)}</pre>
+        <button class="btn primary" data-act="share">Compartilhar o resultado</button>
+        <p class="fine" role="status" data-share-status>Sem spoiler: quem abrir o link joga as mesmas perguntas.</p>
+      </div>
+      ${challengeBox('Revanche: desafie com o seu placar')}
+      <div class="hero-actions"><a class="btn" href="#/desafio">Novo desafio</a><a class="btn" href="#/">Início</a></div>
+    </section>
+    <section class="card">
+      <h2>Round a round</h2>
+      <ol class="res-list">${rows}</ol>
+    </section>`;
+  wireShare(main.querySelector<HTMLElement>('.share')!, text);
+  wireChallengeBox(mine);
   main.focus();
 }
 
@@ -507,6 +753,8 @@ function route() {
   } else if (a === 'categoria' && b) startCategory(b);
   else if (a === 'jogador' && !b) startJogador('diaria');
   else if (a === 'jogador' && b === 'livre' && !c) startJogador('livre');
+  else if (a === 'desafio' && b) openChallenge(b);
+  else if (a === 'desafio') viewChallengeHome();
   else if (a === 'arquivo' && b && c === 'respostas') viewArchiveAnswers(b);
   else if (a === 'arquivo' && b) startArchive(b);
   else if (a === 'arquivo') viewArchive();
