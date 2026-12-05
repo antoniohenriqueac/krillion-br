@@ -1,4 +1,4 @@
-import { top5Rounds, type Top5Round } from '../data/top5';
+import type { Top5Round } from '../data/top5';
 import { hashString, itemDoDia, seededShuffle } from './daily';
 import { EMOJI_COR, type Cor } from './jogador';
 
@@ -64,8 +64,8 @@ export function vizinhoLivre(pos: number, dir: -1 | 1, travadas: Set<number>): n
 }
 
 /** Rodada do dia: a mesma para todo mundo na data (America/Sao_Paulo). */
-export function top5DoDia(dateKey: string, rounds: Top5Round[] = top5Rounds): Top5Round {
-  return itemDoDia(dateKey, rounds, 'top5');
+export function top5DoDia(dateKey: string, rounds: Top5Round[], sal = 'top5', inicio?: string): Top5Round {
+  return itemDoDia(dateKey, rounds, sal, inicio);
 }
 
 export function top5Aleatorio(rounds: Top5Round[], evitarId?: string, rand: () => number = Math.random): Top5Round {

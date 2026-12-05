@@ -1,4 +1,4 @@
-import { mmFormata, mmTemas, type MMTema } from '../data/maiormenor';
+import { mmFormata, type MMTema } from '../data/maiormenor';
 import { addDays, hashString, itemDoDia, seededShuffle } from './daily';
 
 /**
@@ -47,8 +47,8 @@ export function terminou(seq: MMItem[], palpites: Palpite[]): boolean {
   return acertos(seq, palpites) < palpites.length || palpites.length >= seq.length - 1;
 }
 
-export function temaDoDia(dateKey: string, temas: MMTema[] = mmTemas): MMTema {
-  return itemDoDia(dateKey, temas, 'maior-ou-menor');
+export function temaDoDia(dateKey: string, temas: MMTema[], sal = 'maior-ou-menor', inicio?: string): MMTema {
+  return itemDoDia(dateKey, temas, sal, inicio);
 }
 
 export function temaAleatorio(temas: MMTema[], evitarId?: string, rand: () => number = Math.random): MMTema {

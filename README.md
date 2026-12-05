@@ -39,13 +39,16 @@ com **30 segundos** cada. Qualquer resposta válida pontua, mas **quanto mais ra
 - **Faixas de raridade** e **zonas de pontuação** visíveis.
 - **Estatísticas e sequências** (🔥 streak) salvas no `localStorage`, sem login.
 - **Ranking global** (`#/ranking`, opcional): apelido anônimo, ranking por jogo (Trivia, Jogador do dia, Top 5) e
-  geral, com **raridade real** na Trivia. API em Cloudflare Worker + D1 (`server/`). Sem API configurada ou com ela
-  fora do ar, o site continua 100% jogável com a pontuação local.
+  geral, com **raridade real** na Trivia. API em Cloudflare Worker + D1 (`server/`).
 - **Trocar apelido** (botão na página do Ranking): mesmo jogador, pontos e histórico ficam; uma troca a cada 24h.
 - **Números públicos** (`#/numeros` e faixa no topo do hub): partidas jogadas, jogadores, duelos 1x1 e partidas por dia.
   Só conta o que chegou ao servidor (diárias de quem tem apelido + 1x1 ao vivo). Sem API, a faixa some.
 - **Card de compartilhamento sem spoiler** (pontuação, acertos, quadradinhos de raridade, data/modo).
-- 100% estático, sem IA em runtime: custo zero para hospedar.
+- **Respostas protegidas no servidor**: perguntas, respostas, jogador secreto, Top 5 e Maior ou menor ficam só no
+  Worker (`server/data`). O site (estático, no GitHub Pages) pede uma rodada por vez e o servidor confere cada
+  palpite; a resposta só aparece depois que o round termina. Por isso **os jogos precisam de internet** — sem
+  conexão (ou com a API fora do ar) o site mostra um aviso em vez do jogo.
+- Sem IA em runtime: custo zero para hospedar (Pages + plano gratuito do Cloudflare).
 
 ## Rodando localmente
 
@@ -54,9 +57,9 @@ Requer Node.js 20.19+ (recomendado 22).
 ```bash
 npm install
 npm run dev        # servidor de desenvolvimento (http://localhost:5173/)
-npm test           # testes unitários (regras do jogo + validação dos dados)
+npm test           # testes unitários (regras do jogo + validação dos dados + trava do bundle)
 npm run validate   # só a validação dos arquivos de perguntas
-npm run build      # gera o site estático em dist/
+npm run build      # gera o site estático em dist/ (FALHA se algum dado de resposta vazar para o bundle)
 npm run preview    # serve o dist/ localmente
 ```
 
@@ -64,13 +67,9 @@ npm run preview    # serve o dist/ localmente
 
 ```
 src/
-  data/
+  data/                   # SÓ metadados/tipos (sem respostas): times, agentes, países, métricas
     types.ts              # schema dos dados (comentado)
-    index.ts              # carrega automaticamente categories/*.json
-    categories/*.json     # UMA categoria por arquivo — é aqui que se edita conteúdo
-    top5.ts               # rodadas do modo "Top 5" (estatísticas por evento)
-    maiormenor.ts         # temas do modo "Maior ou menor" (jogadores e valores por evento)
-    players.ts            # pro players do modo "Jogador do dia" (times, países, agentes)
+    top5.ts / maiormenor.ts / players.ts  # tipos e rótulos de cada modo
   game/
     match.ts              # normalização, typo (Damerau-Levenshtein), aliases, "Você quis dizer"
     scoring.ts            # faixas de raridade e pontuação
@@ -83,15 +82,25 @@ src/
     challenge.ts          # desafio 1x1: codifica/decodifica o link e compara os placares
   ui/                     # telas (TypeScript puro, sem framework)
   main.ts                 # roteador por hash (#/diaria, #/arquivo, …)
-  online/                 # cliente da API do ranking (fila offline, apelido, payloads) e das salas 1x1 ao vivo
+  online/                 # cliente da API: jogos (play.ts), ranking (fila, apelido, payloads) e salas 1x1 ao vivo
+scripts/bundle-guard.ts   # trava do build: derruba o `vite build` se um gabarito aparecer em dist/
 tests/                    # Vitest
-server/                   # API do ranking: Cloudflare Worker (Hono) + D1 — ver seção "API do ranking"
+server/                   # API: Cloudflare Worker (Hono) + D1 — ver seção "API do ranking"
+  data/
+    categories/*.json     # UMA categoria da Trivia por arquivo — é aqui que se edita conteúdo
+    top5.ts               # rodadas do modo "Top 5" (estatísticas por evento)
+    maiormenor.ts         # temas do modo "Maior ou menor" (jogadores e valores por evento)
+    players.ts            # pro players do modo "Jogador do dia" (times, países, agentes, nascimento)
+  src/routes/play.ts      # API dos jogos: diária de hoje rodada a rodada, correção palpite a palpite
+  src/core/calendar.ts    # sal secreto do calendário (no D1) e sementes assinadas do modo livre
   src/live/               # motor das salas 1x1 ao vivo (Durable Object) e as regras de cada modo
 ```
 
 ## Como editar e adicionar perguntas
 
-Todo o conteúdo fica em `src/data/categories/<categoria>.json`. Não é preciso mexer na UI.
+Todo o conteúdo fica em `server/data/categories/<categoria>.json` (só no servidor — o site nunca recebe o arquivo
+inteiro). Não é preciso mexer na UI. Categoria nova: crie o JSON e importe-o em `server/src/catalog.ts` (um teste
+avisa se faltar).
 
 ```json
 {

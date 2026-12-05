@@ -26,8 +26,9 @@ import { liveSecretPlayer, type JogadorGame } from '../src/live/modes/jogador';
 import { LETRAS, lettersToOrder, liveTop5Round, type Top5Game } from '../src/live/modes/top5';
 import { addDays } from '../../src/game/daily';
 import { jogadorDoDia, MAX_PALPITES } from '../../src/game/jogador';
-import { players } from '../../src/data/players';
+import { players } from '../data/players';
 import { top5DoDia, MAX_TENTATIVAS } from '../../src/game/top5';
+import { top5Rounds } from '../data/top5';
 
 /** 15h de Brasília, 05/12/2026. */
 const T0 = Date.parse('2026-12-05T18:00:00Z');
@@ -183,8 +184,9 @@ describe('sala: estados created → waiting → ready → playing → finished',
   it('a visão de cada um não mostra o id dos jogadores nem o ingresso', () => {
     const { s, start } = startRoom('trivia');
     const txt = JSON.stringify(view(s, 0, start, RULES));
-    expect(txt).not.toContain('pa');
-    expect(txt).not.toContain('hb');
+    expect(txt).not.toContain('"pa"');
+    expect(txt).not.toContain('"hb"');
+    expect(txt).not.toContain('playerId');
     expect(view(s, 1, start, RULES).you).toBe(1);
   });
 });
@@ -359,7 +361,7 @@ describe('Top 5 1x1', () => {
       const at = T0 + d * 86_400_000;
       const today = new Date(at - 3 * 3_600_000).toISOString().slice(0, 10);
       const id = liveTop5Round(`seed-${d}`, at);
-      for (const k of [-1, 0, 1]) expect(id).not.toBe(top5DoDia(addDays(today, k)).id);
+      for (const k of [-1, 0, 1]) expect(id).not.toBe(top5DoDia(addDays(today, k), top5Rounds).id);
     }
   });
 

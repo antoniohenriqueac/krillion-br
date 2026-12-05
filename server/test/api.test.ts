@@ -3,7 +3,10 @@ import { createApp } from '../src/app';
 import { serverPromptById, serverPrompts } from '../src/catalog';
 import { dailyPromptIds, MIN_SAMPLE } from '../src/core/trivia';
 import { jogadorDoDia } from '../../src/game/jogador';
-import { players as proPlayers } from '../../src/data/players';
+import { ordemInicial, top5DoDia } from '../../src/game/top5';
+import { top5Rounds } from '../data/top5';
+import { LETRAS } from '../src/core/puzzles';
+import { players as proPlayers } from '../data/players';
 import { createTestDb } from './d1-sqlite';
 
 const DATE = '2026-12-05';
@@ -31,6 +34,15 @@ async function newPlayer(nickname: string) {
   const r = await call('POST', '/api/players', { body: { nickname }, ip: `172.16.${++ipSeq % 250}.1` });
   expect(r.status).toBe(201);
   return r.json as { playerId: string; token: string; nickname: string };
+}
+
+/**
+ * Top 5: o cliente manda as tentativas como LETRAS dos itens na ordem inicial. Aqui convertemos
+ * de "colocação real por posição" (ex.: "01234" = ordem certa) para as letras daquela data.
+ */
+function top5Letters(date: string, codes: string[]): string[] {
+  const initial = ordemInicial(top5DoDia(date, top5Rounds).id, date);
+  return codes.map((code) => [...code].map((real) => LETRAS[initial.indexOf(Number(real))]).join(''));
 }
 
 /** Partida da Trivia: `pick(i)` escolhe o índice da resposta no round i (null = sem acerto). */
@@ -212,23 +224,23 @@ describe('Jogador do dia e Top 5', () => {
 
   it('Top 5: vitória e derrota com crédito parcial', async () => {
     const a = await newPlayer('Ordenador');
-    const r = await call('POST', `/api/daily/${DATE}/submit`, { token: a.token, body: { mode: 'top5', guesses: ['10234', '01234'] } });
+    const r = await call('POST', `/api/daily/${DATE}/submit`, { token: a.token, body: { mode: 'top5', guesses: top5Letters(DATE, ['10234', '01234']) } });
     expect(r.json).toMatchObject({ won: true, attempts: 2, score: 800 });
     const b = await newPlayer('Bagunçado');
     const s = await call('POST', `/api/daily/${DATE}/submit`, {
       token: b.token,
-      body: { mode: 'top5', guesses: ['10234', '10243', '43210', '12340'] },
+      body: { mode: 'top5', guesses: top5Letters(DATE, ['10234', '10243', '43210', '12340']) },
     });
     expect(s.json).toMatchObject({ won: false, attempts: 4, score: 150 });
-    expect((await call('POST', `/api/daily/${DATE}/submit`, { token: b.token, body: { mode: 'top5', guesses: ['01234'] } })).status).toBe(409);
+    expect((await call('POST', `/api/daily/${DATE}/submit`, { token: b.token, body: { mode: 'top5', guesses: top5Letters(DATE, ['01234']) } })).status).toBe(409);
   });
 
   it('ranking geral soma os pontos normalizados de todos os jogos', async () => {
     const a = await newPlayer('Completo');
     const b = await newPlayer('Só Top5');
-    await call('POST', `/api/daily/${DATE}/submit`, { token: a.token, body: { mode: 'top5', guesses: ['01234'] } });
+    await call('POST', `/api/daily/${DATE}/submit`, { token: a.token, body: { mode: 'top5', guesses: top5Letters(DATE, ['01234']) } });
     await call('POST', `/api/daily/${DATE}/submit`, { token: a.token, body: triviaBody(DATE, () => null) });
-    await call('POST', `/api/daily/${DATE}/submit`, { token: b.token, body: { mode: 'top5', guesses: ['10234', '01234'] } });
+    await call('POST', `/api/daily/${DATE}/submit`, { token: b.token, body: { mode: 'top5', guesses: top5Letters(DATE, ['10234', '01234']) } });
     const secret = jogadorDoDia(DATE, proPlayers).id;
     await call('POST', `/api/daily/${DATE}/submit`, { token: a.token, body: { mode: 'jogador_do_dia', guesses: [secret] } });
 

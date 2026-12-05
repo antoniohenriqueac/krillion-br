@@ -1,5 +1,4 @@
 import './style.css';
-import { allPrompts, categories, getCategory, promptById } from './data';
 import {
   archiveDates,
   dailyNumber,
@@ -7,7 +6,6 @@ import {
   formatDateBR,
   LAUNCH_DATE,
   msUntilNextDaily,
-  pickDaily,
   hashString,
 } from './game/daily';
 import { MAX_POINTS_PER_GAME, PROMPTS_PER_GAME, SECONDS_PER_PROMPT, formatPoints, tierFor } from './game/scoring';
@@ -28,7 +26,7 @@ import {
 } from './game/challenge';
 import type { PromptResult } from './game/storage';
 import { mountGame, squares } from './ui/game';
-import { answersTable, esc, reportLink, shareOrCopy, zonesLegend } from './ui/html';
+import { answersTable, esc, loadingHtml, reportLink, shareOrCopy, showFailure, zonesLegend } from './ui/html';
 import { mountJogador } from './ui/jogador';
 import { mountTop5 } from './ui/top5';
 import { mountMaiorMenor } from './ui/maiormenor';
@@ -42,6 +40,18 @@ import { mountApoie } from './ui/apoie';
 import { liveInviteBox, mountLiveCreate, mountLiveLobby, mountLiveRoom } from './ui/live';
 import { ACCOUNT_EVENT, flushQueue, getAccount, onlineEnabled, queueResult } from './online/api';
 import { triviaPayload } from './online/payload';
+import {
+  triviaCategories,
+  triviaDailyAnswers,
+  triviaDeal,
+  triviaPrompts,
+  triviaReveal,
+  cachedPrompt,
+  type CategoryInfo,
+  type PlayResult,
+  type PublicAnswer,
+  type PublicPrompt,
+} from './online/play';
 
 const main = document.getElementById('main')!;
 let store: Store = loadStore();
@@ -50,7 +60,9 @@ let cleanup: (() => void) | null = null;
 let lastExtra: GameRecord | null = null;
 
 const today = () => dateKeyInSaoPaulo();
-const dailyIds = (key: string) => pickDaily(key, allPrompts, PROMPTS_PER_GAME).map((p) => p.id);
+/** Telas assíncronas: a resposta do servidor só desenha se o jogador ainda estiver na mesma tela. */
+let viewSeq = 0;
+const stillOn = (seq: number) => seq === viewSeq;
 
 function setTitle(t: string) {
   document.title = t ? `${t} · Trivia VLR` : 'Trivia VLR — trivia de respostas raras de Valorant';
@@ -89,7 +101,7 @@ function viewHome() {
     inProg && inProg.mode !== 'diaria'
       ? `<a class="resume" href="${resumeHref(inProg.mode, inProg.key)}">
           <span class="resume-dot" aria-hidden="true"></span>
-          Partida em andamento · round ${inProg.results.length + 1} de ${inProg.promptIds.length}
+          Partida em andamento · round ${inProg.results.length + 1} de ${inProg.total ?? inProg.promptIds.length}
           <span class="resume-go">Continuar →</span></a>`
       : '';
   main.innerHTML = `
@@ -128,24 +140,38 @@ function viewHome() {
       ${zonesLegend()}
     </section>
 
-    <section class="section">
+    <section class="section" data-cats>
       <div class="section-head">
         <h2>Jogar por categoria</h2>
-        <p>${categories.length} categorias · ${allPrompts.length} rounds no total</p>
+        <p class="muted" data-cats-sub>Carregando categorias…</p>
       </div>
-      <div class="cat-grid">
-        ${categories
-          .map(
-            (c) => `<a class="cat" href="#/categoria/${esc(c.id)}" style="--hue:${hashString(c.id) % 360}">
-              <span class="cat-emoji" aria-hidden="true">${esc(c.emoji)}</span>
-              <span class="cat-name">${esc(c.name)}</span>
-              <span class="cat-desc">${esc(c.description)}</span>
-              <span class="cat-foot"><span class="cat-count">${c.prompts.length} rounds</span><span class="cat-go" aria-hidden="true">→</span></span>
-            </a>`,
-          )
-          .join('')}
-      </div>
+      <div class="cat-grid" data-cats-grid></div>
     </section>`;
+
+  // As categorias (nomes e quantas perguntas) vêm do servidor; as perguntas, só na hora de jogar.
+  const seq = viewSeq;
+  void triviaCategories().then((r) => {
+    if (!stillOn(seq)) return;
+    const sub = main.querySelector<HTMLElement>('[data-cats-sub]');
+    const grid = main.querySelector<HTMLElement>('[data-cats-grid]');
+    if (!sub || !grid) return;
+    if (!r.ok) {
+      sub.textContent = r.offline ? 'Sem conexão: os jogos precisam de internet para carregar as perguntas.' : r.error;
+      return;
+    }
+    sub.classList.remove('muted');
+    sub.textContent = `${r.data.categories.length} categorias · ${r.data.total} rounds no total`;
+    grid.innerHTML = r.data.categories
+      .map(
+        (c) => `<a class="cat" href="#/categoria/${esc(c.id)}" style="--hue:${hashString(c.id) % 360}">
+          <span class="cat-emoji" aria-hidden="true">${esc(c.emoji)}</span>
+          <span class="cat-name">${esc(c.name)}</span>
+          <span class="cat-desc">${esc(c.description)}</span>
+          <span class="cat-foot"><span class="cat-count">${c.count} rounds</span><span class="cat-go" aria-hidden="true">→</span></span>
+        </a>`,
+      )
+      .join('');
+  });
 
   const cd = main.querySelector<HTMLElement>('[data-countdown]')!;
   const tick = () => {
@@ -180,7 +206,7 @@ function startDaily() {
     key: t,
     title: `Diária #${dailyNumber(t)}`,
     subtitle: `${formatDateBR(t)} · a mesma para todo mundo hoje`,
-    promptIds: dailyIds(t),
+    source: { kind: 'daily', date: t, total: PROMPTS_PER_GAME },
     onFinish: (rec) => viewResult(rec),
   });
 }
@@ -197,58 +223,56 @@ function startArchive(key: string) {
     key,
     title: `Diária #${dailyNumber(key)} (arquivo)`,
     subtitle: `${formatDateBR(key)} · não conta para a sequência`,
-    promptIds: dailyIds(key),
+    source: { kind: 'daily', date: key, total: PROMPTS_PER_GAME },
     onFinish: (rec) => viewResult(rec),
   });
 }
 
-function pickRandom(pool: typeof allPrompts, n: number): string[] {
-  const recent = new Set(store.recent);
-  const fresh = pool.filter((p) => !recent.has(p.id));
-  const base = fresh.length >= n ? fresh : pool;
-  const shuffled = [...base].sort(() => Math.random() - 0.5);
-  // Prefere categorias diferentes quando houver várias.
-  const picked: typeof allPrompts = [];
-  const cats = new Set<string>();
-  for (const p of shuffled) if (picked.length < n && !cats.has(p.categoryId)) (picked.push(p), cats.add(p.categoryId));
-  for (const p of shuffled) if (picked.length < n && !picked.includes(p)) picked.push(p);
-  return picked.map((p) => p.id);
+/**
+ * Partida nova do ilimitado / categoria: o servidor sorteia (sem mandar respostas), evitando
+ * as perguntas recentes deste navegador. Retomada: usa a partida salva.
+ */
+function startExtra(mode: 'ilimitado' | 'categoria', cat: CategoryInfo | null) {
+  const ip = store.inProgress;
+  const resuming = ip?.mode === mode && (mode === 'ilimitado' || ip.key === cat?.id);
+  const mount = (key: string, ids: string[]) => {
+    cleanup = mountGame(main, store, {
+      mode,
+      key,
+      title: cat ? `${cat.emoji} ${cat.name}` : 'Modo ilimitado',
+      subtitle: cat ? cat.description : 'Rounds aleatórios de todas as categorias',
+      source: { kind: 'ids', ids },
+      onFinish: (rec) => {
+        lastExtra = rec;
+        viewResult(rec);
+      },
+    });
+  };
+  if (resuming) return mount(ip!.key, ip!.promptIds);
+  const seq = viewSeq;
+  main.innerHTML = loadingHtml('Sorteando as perguntas…');
+  void triviaDeal(cat?.id ?? null, store.recent).then((r) => {
+    if (!stillOn(seq)) return;
+    if (!r.ok) return showFailure(main, r, () => route());
+    mount(cat ? cat.id : String(Date.now()), r.data.prompts.map((p) => p.id));
+  });
 }
 
 function startUnlimited() {
   setTitle('Ilimitado');
-  const ip = store.inProgress;
-  const resuming = ip?.mode === 'ilimitado';
-  cleanup = mountGame(main, store, {
-    mode: 'ilimitado',
-    key: resuming ? ip!.key : String(Date.now()),
-    title: 'Modo ilimitado',
-    subtitle: 'Rounds aleatórios de todas as categorias',
-    promptIds: resuming ? ip!.promptIds : pickRandom(allPrompts, PROMPTS_PER_GAME),
-    onFinish: (rec) => {
-      lastExtra = rec;
-      viewResult(rec);
-    },
-  });
+  startExtra('ilimitado', null);
 }
 
 function startCategory(id: string) {
-  const cat = getCategory(id);
-  if (!cat) return viewNotFound();
-  setTitle(cat.name);
-  const ip = store.inProgress;
-  const resuming = ip?.mode === 'categoria' && ip.key === id;
-  const pool = allPrompts.filter((p) => p.categoryId === id);
-  cleanup = mountGame(main, store, {
-    mode: 'categoria',
-    key: id,
-    title: `${cat.emoji} ${cat.name}`,
-    subtitle: cat.description,
-    promptIds: resuming ? ip!.promptIds : pickRandom(pool, Math.min(PROMPTS_PER_GAME, pool.length)),
-    onFinish: (rec) => {
-      lastExtra = rec;
-      viewResult(rec);
-    },
+  const seq = viewSeq;
+  main.innerHTML = loadingHtml();
+  void triviaCategories().then((r) => {
+    if (!stillOn(seq)) return;
+    if (!r.ok) return showFailure(main, r, () => route());
+    const cat = r.data.categories.find((c) => c.id === id);
+    if (!cat) return viewNotFound();
+    setTitle(cat.name);
+    startExtra('categoria', cat);
   });
 }
 
@@ -257,9 +281,24 @@ function startCategory(id: string) {
 function modeLabel(rec: GameRecord): string {
   if (rec.mode === 'diaria') return `Diária #${dailyNumber(rec.key)} · ${formatDateBR(rec.key)}`;
   if (rec.mode === 'arquivo') return `Arquivo · Diária #${dailyNumber(rec.key)} · ${formatDateBR(rec.key)}`;
-  if (rec.mode === 'categoria') return `Categoria · ${getCategory(rec.key)?.name ?? rec.key}`;
+  if (rec.mode === 'categoria') return `Categoria · ${categoryName(rec) ?? rec.key}`;
   if (rec.mode === 'desafio') return 'Desafio 1x1';
   return 'Modo ilimitado';
+}
+
+/** Nome da categoria de uma partida por categoria (vem do enunciado guardado). */
+const categoryName = (rec: GameRecord) => cachedPrompt(rec.promptIds[0] ?? '')?.categoryName;
+
+/** Enunciados + gabaritos das perguntas de uma partida já terminada (gabarito null = não carregou). */
+interface Review {
+  prompts: Map<string, PublicPrompt>;
+  answers: Record<string, PublicAnswer[]> | null;
+}
+
+async function loadReview(ids: string[]): Promise<PlayResult<Review>> {
+  const [pr, ar] = await Promise.all([triviaPrompts(ids), triviaReveal(ids)]);
+  if (!pr.ok) return pr;
+  return { ok: true, data: { prompts: new Map(pr.data.prompts.map((p) => [p.id, p])), answers: ar.ok ? ar.data : null } };
 }
 
 function verdict(score: number): string {
@@ -276,34 +315,35 @@ function viewResult(rec: GameRecord) {
   cleanup = null;
   store = loadStore();
   setTitle('Resultado');
-  const catName = rec.mode === 'categoria' ? getCategory(rec.key)?.name : undefined;
+  const catName = rec.mode === 'categoria' ? categoryName(rec) : undefined;
   const text = shareText(rec, catName);
   const hits = rec.results.filter((r) => r.answerId).length;
   // Só a diária (do dia ou de ontem, dentro do prazo) entra no ranking global.
   const ranked = rec.mode === 'diaria' && onlineEnabled();
-  const rows = rec.results
-    .map((r, i) => {
-      const p = promptById.get(r.promptId);
-      if (!p) return '';
-      const a = p.answers.find((x) => x.id === r.answerId);
-      const t = r.rarity !== null ? tierFor(r.rarity) : null;
-      return `<li class="res-row">
+  const rowsHtml = (rv: Review | null) =>
+    rec.results
+      .map((r, i) => {
+        const p = rv?.prompts.get(r.promptId);
+        const answers = rv?.answers?.[r.promptId];
+        const name = answers?.find((x) => x.id === r.answerId)?.name ?? r.answerName;
+        const t = r.answerId && r.rarity !== null ? tierFor(r.rarity) : null;
+        return `<li class="res-row">
         <div class="res-top">
           <span class="res-n">${i + 1}</span>
-          <span class="res-q">${esc(p.question)}</span>
+          <span class="res-q">${p ? esc(p.question) : '<span class="muted">Pergunta não carregou</span>'}</span>
           <span class="res-pts">${formatPoints(r.points)}</span>
         </div>
         <div class="res-a">${
-          a && t
-            ? `${esc(a.name)} <span class="tier tier-${t.id}">${t.name}</span>${r.usedHint ? ' <span class="chip">💡 dica</span>' : ''}`
+          t
+            ? `${esc(name ?? '')} <span class="tier tier-${t.id}">${t.name}</span>${r.usedHint ? ' <span class="chip">💡 dica</span>' : ''}`
             : '<span class="muted">Sem acerto</span>'
         }</div>
-        ${ranked ? `<p class="res-real" data-real="${esc(p.id)}"></p><p class="res-real fine" data-top="${esc(p.id)}"></p>` : ''}
-        ${answersTable(p, r.answerId)}
-        ${reportLink(p, r.guesses ?? [])}
+        ${ranked ? `<p class="res-real" data-real="${esc(r.promptId)}"></p><p class="res-real fine" data-top="${esc(r.promptId)}"></p>` : ''}
+        ${p ? answersTable(rv?.answers ? (answers ?? []) : null, r.answerId) : ''}
+        ${p ? reportLink(p, r.guesses ?? []) : ''}
       </li>`;
-    })
-    .join('');
+      })
+      .join('');
 
   const again =
     rec.mode === 'categoria'
@@ -328,22 +368,33 @@ function viewResult(rec: GameRecord) {
     </section>
     <section class="card">
       <h2>Suas respostas</h2>
-      <ol class="res-list">${rows}</ol>
+      <ol class="res-list" data-res-list>${rowsHtml(null)}</ol>
     </section>`;
 
   wireShare(main.querySelector<HTMLElement>('.share')!, text);
   wireChallengeBox(rec);
+  // Enunciados e gabaritos vêm do servidor (ou do que já ficou guardado ao terminar a partida).
+  const seq = viewSeq;
+  const reviewed = loadReview(rec.results.map((r) => r.promptId)).then((r) => {
+    if (!stillOn(seq)) return;
+    const list = main.querySelector<HTMLElement>('[data-res-list]');
+    if (list && r.ok) list.innerHTML = rowsHtml(r.data);
+  });
   if (ranked) {
     const payload = triviaPayload(rec);
     if (payload) queueResult(rec.key, payload); // idempotente: já enviado = ignora
     const view = main;
     let statsLoaded = false;
     mountRankingPanel(view.querySelector('[data-rk-panel]'), 'trivia_daily', rec.key, (server) => {
-      annotateTriviaRounds(view, server);
-      if (!statsLoaded) {
-        statsLoaded = true;
-        void annotateTriviaStats(view, rec.key);
-      }
+      // As anotações entram nas linhas da lista: espera a lista final estar desenhada.
+      void reviewed.then(() => {
+        if (!stillOn(seq)) return;
+        annotateTriviaRounds(view, server);
+        if (!statsLoaded) {
+          statsLoaded = true;
+          void annotateTriviaStats(view, rec.key);
+        }
+      });
     });
   }
   // "Jogar de novo" precisa forçar uma partida nova mesmo com o mesmo hash.
@@ -447,8 +498,8 @@ function viewChallengeHome() {
       <a class="btn primary big" href="#/ilimitado" data-fresh>Jogar partida nova <span aria-hidden="true">→</span></a>
       <a class="btn big" href="#/diaria">${daily ? 'Desafiar com a diária de hoje' : 'Jogar a diária'}</a>
     </div>
-    <p class="fine">Funciona sem cadastro e sem servidor: o desafio vai inteiro dentro do link, e a pessoa joga quando
-      puder. Em live, o chat pode abrir o mesmo link e todo mundo joga contra o seu placar.</p>
+    <p class="fine">Funciona sem cadastro: o desafio vai inteiro dentro do link, e a pessoa joga quando
+      puder (precisa de internet, como todos os jogos). Em live, o chat pode abrir o mesmo link e todo mundo joga contra o seu placar.</p>
   </section>`;
   main.querySelector('[data-fresh]')!.addEventListener('click', () => {
     lastExtra = null;
@@ -466,33 +517,56 @@ function findMyRecord(code: string, ids: string[]): GameRecord | undefined {
   return all.find((r) => samePrompts(r.promptIds, ids));
 }
 
+const challengeGone = () => {
+  setTitle('Desafio 1x1');
+  main.innerHTML = `<section class="card"><h1>Este desafio não abre mais</h1>
+    <p class="lead">O link está incompleto ou é de uma versão antiga das perguntas. Peça um link novo — ou crie o seu.</p>
+    <a class="btn primary" href="#/desafio">Criar um desafio</a></section>`;
+};
+
+/** Busca os gabaritos (a partida já acabou), calcula o placar de quem desafiou e mostra o duelo. */
+function showDuel(code: string, ch: Challenge, mine: GameRecord) {
+  const seq = viewSeq;
+  const ids = ch.rounds.map((r) => r.promptId);
+  main.innerHTML = loadingHtml('Comparando os placares…');
+  void loadReview(ids).then((r) => {
+    if (!stillOn(seq)) return;
+    if (!r.ok) return showFailure(main, r, () => showDuel(code, ch, mine));
+    const answers = r.data.answers;
+    if (!answers) return showFailure(main, { offline: true, error: '' }, () => showDuel(code, ch, mine));
+    const theirs = challengeResults(ch, { get: (id) => (answers[id] ? { answers: answers[id] } : undefined) });
+    if (!theirs) return challengeGone();
+    viewDuel(code, ch, theirs, mine, r.data);
+  });
+}
+
 function openChallenge(code: string) {
   const ch = decodeChallenge(code);
-  const theirs = ch && challengeResults(ch, promptById);
-  if (!ch || !theirs) {
-    setTitle('Desafio 1x1');
-    main.innerHTML = `<section class="card"><h1>Este desafio não abre mais</h1>
-      <p class="lead">O link está incompleto ou é de uma versão antiga das perguntas. Peça um link novo — ou crie o seu.</p>
-      <a class="btn primary" href="#/desafio">Criar um desafio</a></section>`;
-    return;
-  }
+  if (!ch) return challengeGone();
   const ids = ch.rounds.map((r) => r.promptId);
   const mine = findMyRecord(code, ids);
   if (store.sent.includes(code)) return viewOwnChallenge(code, ch, mine);
-  if (mine) return viewDuel(code, ch, theirs, mine);
+  if (mine) return showDuel(code, ch, mine);
 
   const who = ch.name || 'Desafiante';
   setTitle(`Desafio de ${who}`);
   const t = today();
-  // Se o desafio é a diária de hoje, jogar aqui também vale como a diária (e não estraga a surpresa).
-  const isToday = samePrompts(ids, dailyIds(t));
-  cleanup = mountGame(main, store, {
-    mode: isToday ? 'diaria' : 'desafio',
-    key: isToday ? t : code,
-    title: `⚔️ Desafio de ${who}`,
-    subtitle: isToday ? 'É a diária de hoje · o placar aparece no fim' : 'Mesmas perguntas · o placar aparece no fim',
-    promptIds: ids,
-    onFinish: (rec) => viewDuel(code, ch, theirs, rec),
+  const seq = viewSeq;
+  main.innerHTML = loadingHtml('Abrindo o desafio…');
+  // O servidor confere se as perguntas existem e diz se o desafio é a diária de hoje (sem mandar respostas).
+  void triviaPrompts(ids, true).then((r) => {
+    if (!stillOn(seq)) return;
+    if (!r.ok) return r.status === 404 || r.status === 400 ? challengeGone() : showFailure(main, r, () => route());
+    // Se o desafio é a diária de hoje, jogar aqui também vale como a diária (e não estraga a surpresa).
+    const isToday = r.data.daily === t;
+    cleanup = mountGame(main, store, {
+      mode: isToday ? 'diaria' : 'desafio',
+      key: isToday ? t : code,
+      title: `⚔️ Desafio de ${who}`,
+      subtitle: isToday ? 'É a diária de hoje · o placar aparece no fim' : 'Mesmas perguntas · o placar aparece no fim',
+      source: isToday ? { kind: 'daily', date: t, total: PROMPTS_PER_GAME } : { kind: 'ids', ids },
+      onFinish: (rec) => showDuel(code, ch, rec),
+    });
   });
 }
 
@@ -515,7 +589,7 @@ function viewOwnChallenge(code: string, ch: Challenge, mine: GameRecord | undefi
   wireShare(main.querySelector<HTMLElement>('.share')!, text);
 }
 
-function viewDuel(code: string, ch: Challenge, theirs: PromptResult[], mine: GameRecord) {
+function viewDuel(code: string, ch: Challenge, theirs: PromptResult[], mine: GameRecord, rv: Review) {
   cleanup?.();
   cleanup = null;
   store = loadStore();
@@ -531,8 +605,8 @@ function viewDuel(code: string, ch: Challenge, theirs: PromptResult[], mine: Gam
       : `Diferença de ${formatPoints(Math.abs(a - b))} pontos. ${a > b ? 'Manda o print.' : 'Pede revanche.'}`;
   const text = duelText({ name: meName, results: mine.results }, { name: themName, results: theirs }, challengeUrl(code));
 
-  const line = (name: string, r: PromptResult | undefined, p: NonNullable<ReturnType<typeof promptById.get>>, won: boolean) => {
-    const ans = p.answers.find((x) => x.id === r?.answerId);
+  const line = (name: string, r: PromptResult | undefined, answers: PublicAnswer[], won: boolean) => {
+    const ans = answers.find((x) => x.id === r?.answerId);
     const t = ans ? tierFor(ans.rarity) : null;
     return `<div class="duel-line${won ? ' won' : ''}">
         <span class="duel-who">${esc(name)}</span>
@@ -548,7 +622,8 @@ function viewDuel(code: string, ch: Challenge, theirs: PromptResult[], mine: Gam
   let theirRounds = 0;
   const rows = theirs
     .map((their, i) => {
-      const p = promptById.get(their.promptId);
+      const p = rv.prompts.get(their.promptId);
+      const answers = rv.answers?.[their.promptId] ?? [];
       if (!p) return '';
       const my = mine.results.find((r) => r.promptId === their.promptId);
       const mp = my?.points ?? 0;
@@ -556,9 +631,9 @@ function viewDuel(code: string, ch: Challenge, theirs: PromptResult[], mine: Gam
       else if (their.points > mp) theirRounds++;
       return `<li class="res-row">
         <div class="res-top"><span class="res-n">${i + 1}</span><span class="res-q">${esc(p.question)}</span></div>
-        ${line(meName, my, p, mp > their.points)}
-        ${line(themName, their, p, their.points > mp)}
-        ${answersTable(p, my?.answerId ?? null)}
+        ${line(meName, my, answers, mp > their.points)}
+        ${line(themName, their, answers, their.points > mp)}
+        ${answersTable(answers, my?.answerId ?? null)}
       </li>`;
     })
     .join('');
@@ -676,14 +751,19 @@ function viewArchiveAnswers(key: string) {
     });
     return;
   }
-  const items = dailyIds(key)
-    .map((id) => promptById.get(id)!)
-    .map((p, i) => `<li class="res-row"><div class="res-top"><span class="res-n">${i + 1}</span>
-      <span class="res-q">${esc(p.question)}</span></div>${answersTable(p, null, true)}</li>`)
-    .join('');
-  main.innerHTML = `<section class="card"><h1>Respostas · Diária #${dailyNumber(key)} (${formatDateBR(key)})</h1>
-    <ol class="res-list">${items}</ol>
-    <a class="btn" href="#/arquivo">← Voltar ao arquivo</a></section>`;
+  const seq = viewSeq;
+  main.innerHTML = loadingHtml('Buscando as respostas…');
+  void triviaDailyAnswers(key).then((r) => {
+    if (!stillOn(seq)) return;
+    if (!r.ok) return showFailure(main, r, () => viewArchiveAnswers(key));
+    const items = r.data.prompts
+      .map((p, i) => `<li class="res-row"><div class="res-top"><span class="res-n">${i + 1}</span>
+        <span class="res-q">${esc(p.question)}</span></div>${answersTable(p.answers, null, true)}</li>`)
+      .join('');
+    main.innerHTML = `<section class="card"><h1>Respostas · Diária #${dailyNumber(key)} (${formatDateBR(key)})</h1>
+      <ol class="res-list">${items}</ol>
+      <a class="btn" href="#/arquivo">← Voltar ao arquivo</a></section>`;
+  });
 }
 
 // ---------------------------------------------------------------- Estatísticas
@@ -863,8 +943,12 @@ function viewHelp() {
       <li><b>Cada jogo vale de 0 a 1.000 por dia</b>: Trivia = pontos ÷ 7; Jogador do dia = 1.000 − 100 por palpite a
         mais; Top 5 = 1.000/800/600/400 conforme a tentativa (ou 50 por posição certa, se errar). O ranking
         <b>Geral</b> soma os três.</li>
-      <li>Sem internet ou com o ranking fora do ar, o jogo funciona normalmente e a partida é enviada depois.</li>
+      <li>Se o envio para o ranking falhar no fim da partida, ele fica guardado e é enviado depois.</li>
     </ul>
+    <h2>Precisa de internet</h2>
+    <p>As perguntas e respostas ficam no servidor, não no site: cada round é buscado na hora e cada palpite é conferido
+      lá — assim ninguém descobre as respostas (nem as diárias dos próximos dias) olhando o código da página. Por isso
+      todos os jogos precisam de internet. Sem conexão, o site avisa e você pode tentar de novo quando ela voltar.</p>
     <a class="btn" href="#/ranking">Ver o ranking</a>
     <h2>1x1 ao vivo</h2>
     <p>Desafie alguém em tempo real na <b>Trivia</b>, no <b>Jogador do dia</b> ou no <b>Top 5</b>: crie uma sala, mande o
@@ -895,6 +979,7 @@ function viewNotFound() {
 // ---------------------------------------------------------------- Roteador (hash)
 
 function route() {
+  viewSeq++;
   cleanup?.();
   cleanup = null;
   store = loadStore();

@@ -2,8 +2,11 @@ import { addDays, pickDaily } from '../../../../src/game/daily';
 import { matchAnswer } from '../../../../src/game/match';
 import { PROMPTS_PER_GAME, SECONDS_PER_PROMPT, scoreAnswer } from '../../../../src/game/scoring';
 import { serverPromptById, serverPrompts } from '../../catalog';
+import type { Calendar } from '../../core/calendar';
+import { triviaDailyIds } from '../../core/dailies';
 import { todayBRT } from '../../core/dates';
-import { dailyPromptIds, MAX_INPUT } from '../../core/trivia';
+import { publicAnswers, publicPrompt } from '../../core/play';
+import { MAX_INPUT } from '../../core/trivia';
 import type { LiveRules, MoveResult } from '../engine';
 
 /**
@@ -54,9 +57,9 @@ const emptyEntry = (): TriviaEntry => ({ answerId: null, input: null, points: 0,
  * (mesmo `pickDaily` do site), SEM as perguntas das diárias de ontem, hoje e
  * amanhã — o 1x1 não pode estragar a diária de ninguém.
  */
-export function livePromptIds(seed: string, now: number): string[] {
+export function livePromptIds(seed: string, now: number, cal?: Calendar | null): string[] {
   const today = todayBRT(new Date(now));
-  const blocked = new Set([-1, 0, 1].flatMap((d) => dailyPromptIds(addDays(today, d), serverPrompts)));
+  const blocked = new Set([-1, 0, 1].flatMap((d) => triviaDailyIds(addDays(today, d), cal)));
   const pool = serverPrompts.filter((p) => !blocked.has(p.id));
   return pickDaily(`1x1|${seed}`, pool, PROMPTS_PER_GAME).map((p) => p.id);
 }
@@ -77,8 +80,8 @@ export const triviaRules: LiveRules<TriviaGame> = {
   mode: 'trivia',
   maxMs: PROMPTS_PER_GAME * (ROUND_MS + REVEAL_MS) + 10_000,
 
-  create({ seed, startsAt, seats }) {
-    const promptIds = livePromptIds(seed, startsAt);
+  create({ seed, startsAt, seats, cal }) {
+    const promptIds = livePromptIds(seed, startsAt, cal);
     return {
       promptIds,
       round: 0,
@@ -186,14 +189,24 @@ export const triviaRules: LiveRules<TriviaGame> = {
         const closed = i < g.round || g.revealUntil !== null || finished;
         const me = g.entries[i]?.[seat] ?? emptyEntry();
         const op = g.entries[i]?.[other] ?? emptyEntry();
+        const p = serverPromptById.get(promptId)!;
+        // O site não tem o gabarito: a pergunta vem daqui, e as respostas só quando dá para mostrar.
+        const named = (answerId: string | null) => {
+          const a = answerId ? p.answers.find((x) => x.id === answerId) : undefined;
+          return a ? { name: a.name, rarity: a.rarity } : null;
+        };
         return {
           promptId,
           closed,
-          me: { answerId: me.answerId, points: me.points, usedHint: me.usedHint, done: me.done, misses: me.misses, elapsedMs: me.elapsedMs },
+          // A dica só vem depois de pedida (ou com o round fechado).
+          prompt: { ...publicPrompt(p), hint: me.usedHint || closed ? p.hint : '' },
+          me: { answerId: me.answerId, answer: named(me.answerId), points: me.points, usedHint: me.usedHint, done: me.done, misses: me.misses, elapsedMs: me.elapsedMs },
           // Do oponente, ao vivo: se já respondeu e quantos pontos fez. A resposta só aparece quando o round fecha.
           opp: closed
-            ? { answerId: op.answerId, points: op.points, usedHint: op.usedHint, done: true, misses: op.misses }
-            : { answerId: null, points: op.points, usedHint: false, done: op.done, misses: op.misses },
+            ? { answerId: op.answerId, answer: named(op.answerId), points: op.points, usedHint: op.usedHint, done: true, misses: op.misses }
+            : { answerId: null, answer: null, points: op.points, usedHint: false, done: op.done, misses: op.misses },
+          // Lista completa de respostas: só com o round fechado.
+          ...(closed ? { answers: publicAnswers(p) } : {}),
         };
       }),
     };

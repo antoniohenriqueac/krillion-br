@@ -1,0 +1,76 @@
+import { mmTemaById, mmTemas } from '../../data/maiormenor';
+import { playerById, players } from '../../data/players';
+import { top5ById, top5Rounds } from '../../data/top5';
+import type { MMTema } from '../../../src/data/maiormenor';
+import type { ProPlayer } from '../../../src/data/players';
+import type { Top5Round } from '../../../src/data/top5';
+import { addDays, hashString, pickDaily } from '../../../src/game/daily';
+import { jogadorDoDia } from '../../../src/game/jogador';
+import { temaDoDia } from '../../../src/game/maiormenor';
+import { PROMPTS_PER_GAME } from '../../../src/game/scoring';
+import { top5DoDia } from '../../../src/game/top5';
+import { serverPrompts } from '../catalog';
+import { saltFor, type Calendar } from './calendar';
+
+/**
+ * "Do dia" de cada jogo, no servidor. Antes de `cal.since` é o sorteio público de
+ * sempre (as mesmas funções de src/game); a partir dele, o sorteio mistura o sal
+ * secreto (ver ./calendar.ts) e os ciclos sem repetição recomeçam em `since`.
+ */
+
+/** Ids das perguntas da Trivia diária da data. */
+export function triviaDailyIds(date: string, cal: Calendar | null | undefined): string[] {
+  const salt = saltFor(date, cal);
+  return pickDaily(salt ? `${date}|${salt}` : date, serverPrompts, PROMPTS_PER_GAME).map((p) => p.id);
+}
+
+export function jogadorDoDiaServer(date: string, cal: Calendar | null | undefined): ProPlayer {
+  const salt = saltFor(date, cal);
+  return salt ? jogadorDoDia(date, players, `jogador-do-dia|${salt}`, cal!.since) : jogadorDoDia(date, players);
+}
+
+export function top5DoDiaServer(date: string, cal: Calendar | null | undefined): Top5Round {
+  const salt = saltFor(date, cal);
+  return salt ? top5DoDia(date, top5Rounds, `top5|${salt}`, cal!.since) : top5DoDia(date, top5Rounds);
+}
+
+export function mmTemaDoDia(date: string, cal: Calendar | null | undefined): MMTema {
+  const salt = saltFor(date, cal);
+  return salt ? temaDoDia(date, mmTemas, `maior-ou-menor|${salt}`, cal!.since) : temaDoDia(date, mmTemas);
+}
+
+/** Semente da sequência do Maior ou menor diário (antes: a própria data). */
+export function mmSementeDoDia(date: string, cal: Calendar | null | undefined): string {
+  const salt = saltFor(date, cal);
+  return salt ? `${date}|${salt}` : date;
+}
+
+// ------------------------------------------------------------------ modos livres
+
+/** Escolhe um item pela semente (assinada) da partida + sal, fora dos itens de `evitar`. */
+function porSemente<T extends { id: string }>(itens: T[], seed: string, cal: Calendar, sal: string, evitar: Set<string>): T {
+  const pool = itens.filter((x) => !evitar.has(x.id)).sort((a, b) => a.id.localeCompare(b.id));
+  const lista = pool.length ? pool : [...itens].sort((a, b) => a.id.localeCompare(b.id));
+  return lista[hashString(`${sal}|${cal.salt}|${seed}`) % lista.length];
+}
+
+/** Datas cujas diárias o modo livre não deve estragar: ontem e hoje (amanhã NÃO, para não dar pista dela). */
+const vizinhas = (today: string) => [addDays(today, -1), today];
+
+/** `issued` = data em que a semente foi emitida (vem dentro dela). */
+export function jogadorLivre(seed: string, cal: Calendar, issued: string): ProPlayer {
+  const evitar = new Set(vizinhas(issued).map((d) => jogadorDoDiaServer(d, cal).id));
+  return porSemente(players, seed, cal, 'jogador-livre', evitar);
+}
+
+export function top5Livre(seed: string, cal: Calendar, issued: string): Top5Round {
+  const evitar = new Set(vizinhas(issued).map((d) => top5DoDiaServer(d, cal).id));
+  return porSemente(top5Rounds, seed, cal, 'top5-livre', evitar);
+}
+
+export function mmLivre(seed: string, cal: Calendar, issued: string): MMTema {
+  const evitar = new Set(vizinhas(issued).map((d) => mmTemaDoDia(d, cal).id));
+  return porSemente(mmTemas, seed, cal, 'mm-livre', evitar);
+}
+
+export { mmTemaById, playerById, top5ById };
