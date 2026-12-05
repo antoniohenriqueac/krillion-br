@@ -1,0 +1,285 @@
+import type { D1Database } from '@cloudflare/workers-types';
+import { todayBRT } from '../core/dates';
+import { insertLiveResults } from '../db';
+import {
+  LIVE_RESULT_MODE,
+  isExpired,
+  isLiveMode,
+  join,
+  move,
+  forfeit,
+  newRoom,
+  nextWake,
+  requestRematch,
+  setConnected,
+  setReady,
+  tick,
+  view,
+  type OpResult,
+  type Registry,
+  type RoomState,
+} from './engine';
+import { RULES } from './modes';
+
+/**
+ * Lógica de UMA sala ao vivo, independente da Cloudflare: o Durable Object
+ * (./room.ts) só faz a ponte com o storage, o alarme e os WebSockets de verdade.
+ * Assim dá para testar reconexão, abandono, alarmes e gravação no D1 em Node.
+ *
+ * Fluxo: o Worker autentica o jogador (token do /api/players) e chama /init ou
+ * /join aqui; a sala devolve um INGRESSO aleatório só daquele assento. O
+ * WebSocket se conecta com o ingresso (nunca com o token da conta). Toda mudança
+ * de estado é salva, reagenda o alarme e manda a visão de cada um para os dois.
+ */
+
+export interface HostSocket {
+  send(data: string): void;
+  close(code?: number, reason?: string): void;
+}
+
+export interface HostPlatform {
+  load(): Promise<RoomState | undefined>;
+  save(s: RoomState): Promise<void>;
+  /** Apaga tudo da sala (expirada). */
+  clear(): Promise<void>;
+  setAlarm(at: number): Promise<void>;
+  /** WebSockets abertos, com o assento de cada um. */
+  sockets(): { ws: HostSocket; seat: number }[];
+  /** A conexão ainda responde (ping recente)? */
+  alive(ws: HostSocket): boolean;
+  db: D1Database | null;
+  now(): number;
+}
+
+export interface PlayerRef {
+  playerId: string;
+  nickname: string;
+}
+
+const CODE_RE = /^[A-HJKMNP-Z2-9]{6}$/;
+export const isRoomCode = (s: string) => CODE_RE.test(s);
+const MAX_MESSAGE = 2_048;
+/** Intervalo da checagem de conexões durante a partida. */
+export const LIVENESS_MS = 15_000;
+/** Sem ping há mais que isso = conexão morta (o cliente pinga a cada 10 s). */
+export const STALE_MS = 35_000;
+
+const enc = new TextEncoder();
+async function sha256(text: string): Promise<string> {
+  const buf = await crypto.subtle.digest('SHA-256', enc.encode(text));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+function newTicket(): string {
+  const bytes = crypto.getRandomValues(new Uint8Array(24));
+  let bin = '';
+  for (const b of bytes) bin += String.fromCharCode(b);
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+const json = (data: unknown, status = 200) =>
+  new Response(JSON.stringify(data), { status, headers: { 'Content-Type': 'application/json' } });
+
+export class RoomHost {
+  private state: RoomState | null = null;
+  private loaded = false;
+
+  constructor(
+    private p: HostPlatform,
+    private rules: Registry = RULES,
+  ) {}
+
+  private async room(): Promise<RoomState | null> {
+    if (!this.loaded) {
+      this.state = (await this.p.load()) ?? null;
+      this.loaded = true;
+    }
+    return this.state;
+  }
+
+  /** Salva, reagenda o alarme, grava o resultado (se acabou) e manda o estado para todo mundo. */
+  private async commit(s: RoomState) {
+    await this.persistResult(s);
+    await this.p.save(s);
+    // Durante a partida, acorda também a cada LIVENESS_MS para notar conexões mortas.
+    const live = s.phase === 'ready' || s.phase === 'playing' ? this.p.now() + LIVENESS_MS : Infinity;
+    await this.p.setAlarm(Math.min(nextWake(s, this.rules), live));
+    this.broadcast(s);
+  }
+
+  private broadcast(s: RoomState) {
+    const now = this.p.now();
+    const views = new Map<number, string>();
+    for (const { ws, seat } of this.p.sockets()) {
+      if (!views.has(seat)) views.set(seat, JSON.stringify(view(s, seat, now, this.rules)));
+      try {
+        ws.send(views.get(seat)!);
+      } catch {
+        /* conexão já fechando */
+      }
+    }
+  }
+
+  /** Grava a partida no D1 uma única vez (INSERT OR IGNORE; se falhar, o alarme tenta de novo). */
+  private async persistResult(s: RoomState) {
+    const r = s.result;
+    if (!r || r.saved || s.seats.length < 2) return;
+    if (!this.p.db) {
+      r.saved = true;
+      return;
+    }
+    try {
+      const date = todayBRT(new Date(r.endedAt));
+      await insertLiveResults(
+        this.p.db,
+        s.seats.map((p, i) => {
+          const o = r.outcomes[i];
+          return {
+            matchId: r.matchId,
+            playerId: p.playerId,
+            opponentId: s.seats[1 - i].playerId,
+            mode: LIVE_RESULT_MODE[s.mode],
+            date,
+            outcome: o.result,
+            reason: r.reason,
+            status: o.status,
+            score: o.score,
+            attempts: o.attempts,
+            timeMs: o.timeMs,
+            data: { seat: i, matchNo: s.matchNo, startedAt: r.startedAt, endedAt: r.endedAt, winner: r.winner, game: r.summary },
+            now: r.endedAt,
+          };
+        }),
+      );
+      r.saved = true;
+    } catch (e) {
+      console.error('falha ao gravar partida 1x1', e);
+    }
+  }
+
+  // ------------------------------------------------------------ HTTP interno (chamado pelo Worker)
+
+  async handle(req: Request): Promise<Response> {
+    const url = new URL(req.url);
+    const now = this.p.now();
+    if (req.method === 'POST' && url.pathname === '/init') {
+      const body = (await req.json().catch(() => null)) as { code?: string; mode?: string; player?: PlayerRef } | null;
+      if (!body?.player || !body.code || !isRoomCode(body.code) || !isLiveMode(body.mode)) return json({ error: 'pedido inválido' }, 400);
+      const existing = await this.room();
+      if (existing && !isExpired(existing, now)) return json({ error: 'código em uso' }, 409);
+      const ticket = newTicket();
+      const s = newRoom(body.code, body.mode, { ...body.player, ticketHash: await sha256(ticket) }, now);
+      this.state = s;
+      await this.commit(s);
+      return json({ code: s.code, mode: s.mode, seat: 0, ticket }, 201);
+    }
+    const s = await this.room();
+    if (!s || isExpired(s, now)) return json({ error: 'sala não encontrada ou expirada' }, 404);
+    if (req.method === 'GET' && url.pathname === '/info') {
+      return json({ code: s.code, mode: s.mode, phase: s.phase, players: s.seats.map((p) => p.nickname) });
+    }
+    if (req.method === 'POST' && url.pathname === '/join') {
+      const body = (await req.json().catch(() => null)) as { player?: PlayerRef } | null;
+      if (!body?.player) return json({ error: 'pedido inválido' }, 400);
+      const ticket = newTicket();
+      const r = join(s, { ...body.player, ticketHash: await sha256(ticket) }, now);
+      if (!r.ok) return json({ error: r.error }, r.status);
+      await this.commit(s);
+      return json({ code: s.code, mode: s.mode, seat: r.seat, ticket }, r.rejoined ? 200 : 201);
+    }
+    return json({ error: 'rota não encontrada' }, 404);
+  }
+
+  /** Assento dono do ingresso (para aceitar o WebSocket), ou null. */
+  async seatForTicket(ticket: string | null): Promise<number | null> {
+    if (!ticket || ticket.length > 100) return null;
+    const s = await this.room();
+    if (!s || isExpired(s, this.p.now())) return null;
+    const h = await sha256(ticket);
+    const seat = s.seats.findIndex((p) => p.ticketHash === h);
+    return seat === -1 ? null : seat;
+  }
+
+  // ------------------------------------------------------------ WebSocket
+
+  /** Socket aceito: marca o assento como conectado e manda o estado completo (reconexão sem perder nada). */
+  async connected(ws: HostSocket, seat: number) {
+    const s = await this.room();
+    if (!s) return ws.close(4404, 'sala não encontrada');
+    const now = this.p.now();
+    tick(s, now, this.rules);
+    setConnected(s, seat, true, now);
+    await this.commit(s);
+  }
+
+  async message(ws: HostSocket, seat: number, raw: string | ArrayBuffer) {
+    const s = await this.room();
+    if (!s) return ws.close(4404, 'sala não encontrada');
+    if (typeof raw !== 'string' || raw.length > MAX_MESSAGE) return;
+    let msg: Record<string, unknown>;
+    try {
+      msg = JSON.parse(raw);
+    } catch {
+      return;
+    }
+    if (!msg || typeof msg !== 'object') return;
+    const now = this.p.now();
+    const id = typeof msg.id === 'number' ? msg.id : undefined;
+    setConnected(s, seat, true, now);
+    let r: OpResult;
+    switch (msg.t) {
+      case 'sync':
+        tick(s, now, this.rules);
+        r = { ok: true, changed: true };
+        break;
+      case 'ready':
+        tick(s, now, this.rules);
+        r = setReady(s, seat, msg.ready !== false, now, this.rules);
+        break;
+      case 'move':
+        r = move(s, seat, (msg.m ?? {}) as Record<string, unknown>, now, this.rules);
+        break;
+      case 'forfeit':
+        r = forfeit(s, seat, now, this.rules);
+        break;
+      case 'rematch':
+        r = requestRematch(s, seat, now);
+        break;
+      default:
+        r = { ok: false, error: 'mensagem desconhecida' };
+    }
+    if (!r.ok) ws.send(JSON.stringify({ t: 'error', id, error: r.error }));
+    else if (r.reply) ws.send(JSON.stringify({ t: 'reply', id, ...r.reply }));
+    await this.commit(s);
+  }
+
+  async closed(_ws: HostSocket, seat: number) {
+    const s = await this.room();
+    if (!s) return;
+    const now = this.p.now();
+    // Pode haver outra aba/conexão do mesmo jogador ainda aberta.
+    const still = this.p.sockets().some((x) => x.seat === seat && x.ws !== _ws && this.p.alive(x.ws));
+    if (!still && setConnected(s, seat, false, now)) {
+      tick(s, now, this.rules);
+      await this.commit(s);
+    }
+  }
+
+  /** Alarme: avança o relógio, detecta conexões mortas (celular trocou de rede), expira salas paradas. */
+  async alarm() {
+    const s = await this.room();
+    if (!s) return;
+    const now = this.p.now();
+    if (isExpired(s, now)) {
+      for (const { ws } of this.p.sockets()) ws.close(4410, 'sala expirada');
+      this.state = null;
+      await this.p.clear();
+      return;
+    }
+    const live = new Set(this.p.sockets().filter((x) => this.p.alive(x.ws)).map((x) => x.seat));
+    s.seats.forEach((p, seat) => {
+      if (p.connected && !live.has(seat)) setConnected(s, seat, false, now);
+    });
+    tick(s, now, this.rules);
+    await this.commit(s);
+  }
+}

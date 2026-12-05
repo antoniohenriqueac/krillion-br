@@ -28,7 +28,10 @@ com **30 segundos** cada. Qualquer resposta válida pontua, mas **quanto mais ra
   compartilhamento em emojis. Os dados ficam em `src/data/players.ts` (com a data de corte no topo do arquivo).
 - **Partida diária** igual para todo mundo (definida pela data em `America/Sao_Paulo`).
 - **Modo ilimitado** e **jogar por categoria** (9 categorias).
-- **Desafio 1x1 por link**: quem recebe joga as mesmas perguntas e vê o placar comparado round a round
+- **1x1 ao vivo** (`#/1x1`): crie uma sala de Trivia, Jogador do dia ou Top 5, mande o link e joguem ao mesmo tempo
+  — o servidor (Durable Object por sala) valida cada jogada, mostra o progresso do oponente em tempo real, aguenta
+  reconexão e conta abandono como derrota. Tem revanche e ranking próprio (aba **1x1** do ranking). Precisa da API.
+- **Desafio 1x1 por link** (assíncrono, funciona sem API): quem recebe joga as mesmas perguntas e vê o placar comparado round a round
   (o desafio vai inteiro no link; os pontos são recalculados pelos dados do jogo).
 - **Arquivo** das diárias anteriores, com proteção contra spoiler (respostas só depois de jogar ou confirmando).
 - **Tolerância a typo**, sugestão **“Você quis dizer…?”** e **aliases/abreviações** da comunidade (KJ, Op, Sherif…).
@@ -77,9 +80,10 @@ src/
     challenge.ts          # desafio 1x1: codifica/decodifica o link e compara os placares
   ui/                     # telas (TypeScript puro, sem framework)
   main.ts                 # roteador por hash (#/diaria, #/arquivo, …)
-  online/                 # cliente da API do ranking (fila offline, apelido, payloads)
+  online/                 # cliente da API do ranking (fila offline, apelido, payloads) e das salas 1x1 ao vivo
 tests/                    # Vitest
 server/                   # API do ranking: Cloudflare Worker (Hono) + D1 — ver seção "API do ranking"
+  src/live/               # motor das salas 1x1 ao vivo (Durable Object) e as regras de cada modo
 ```
 
 ## Como editar e adicionar perguntas
@@ -205,6 +209,10 @@ VITE_API_URL=http://localhost:8787 npm run dev
    `https://trivia-vlr-api.<sua-conta>.workers.dev`.
 4. Em **Settings → Secrets and variables → Actions → Variables**, crie `VITE_API_URL` com essa URL e rode de novo o
    deploy do site. Sem essa variável o site sai sem ranking (como antes).
+
+As salas do **1x1 ao vivo** usam um Durable Object (`LiveRoom`, binding `ROOMS`, classe SQLite do plano gratuito).
+O binding e a migration do Durable Object estão no `server/wrangler.toml` e são aplicados pelo próprio
+`wrangler deploy` do workflow — não há passo manual nem permissão extra no token.
 
 ### Cloudflare Pages (opcional)
 

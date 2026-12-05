@@ -54,6 +54,8 @@ export function navItems(a: string | undefined, b?: string): NavItem[] {
   const game = gameOfRoute(a);
   const geral: NavItem[] = [
     { href: '#/ranking', label: 'Ranking', current: a === 'ranking' },
+    // 1x1: o ao vivo (#/1x1) e, na Trivia, o desafio por link (#/desafio) que continua como alternativa offline.
+    { href: '#/1x1', label: '1x1', aria: 'Desafio 1x1 ao vivo', current: a === '1x1' || a === 'desafio' },
     { href: '#/estatisticas', label: 'Stats', current: a === 'estatisticas' },
     { href: '#/como-jogar', label: '?', aria: 'Como jogar', current: a === 'como-jogar' },
   ];
@@ -65,7 +67,6 @@ export function navItems(a: string | undefined, b?: string): NavItem[] {
       { href: '#/trivia', label: 'Trivia', current: a === 'trivia' || a === 'categoria' },
       { href: '#/diaria', label: 'Diária', current: a === 'diaria' },
       { href: '#/ilimitado', label: 'Ilimitado', current: a === 'ilimitado' },
-      { href: '#/desafio', label: '1x1', aria: 'Desafio 1x1', current: a === 'desafio' },
       { href: '#/arquivo', label: 'Arquivo', current: a === 'arquivo' },
       ...geral,
     ];

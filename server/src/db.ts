@@ -3,6 +3,7 @@ import { serverPromptById } from './catalog';
 import { isClosed } from './core/dates';
 import type { GameMode } from './core/modes';
 import type { Standing } from './core/ranking';
+import type { DuelStanding } from './core/duels';
 import { normalizeTrivia, triviaRawScore, type DayAnswerStats, type StoredAnswer } from './core/trivia';
 
 /** Consultas ao D1. Tudo parametrizado (nada de SQL montado com texto do usuário). */
@@ -228,4 +229,56 @@ export async function hitRateLimit(db: D1Database, key: string, limit: number, w
 
 export async function purgeRateLimits(db: D1Database, nowMs: number) {
   await db.prepare('DELETE FROM rate_limits WHERE expires_at < ?').bind(nowMs).run();
+}
+
+// ------------------------------------------------------------------ 1x1 ao vivo
+
+export interface LiveResultRow {
+  matchId: string;
+  playerId: string;
+  opponentId: string;
+  mode: string;
+  date: string;
+  outcome: 'win' | 'loss' | 'draw';
+  reason: string;
+  status: string;
+  score: number;
+  attempts: number;
+  timeMs: number;
+  data: unknown;
+  now: number;
+}
+
+/** Grava as duas linhas de uma partida 1x1 (idempotente: reenvio da mesma partida é ignorado). */
+export async function insertLiveResults(db: D1Database, rows: LiveResultRow[]) {
+  await db.batch(
+    rows.map((r) =>
+      db
+        .prepare(
+          `INSERT OR IGNORE INTO live_results
+             (match_id, player_id, opponent_id, mode, date, outcome, reason, status, score, attempts, time_ms, data, created_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        )
+        .bind(r.matchId, r.playerId, r.opponentId, r.mode, r.date, r.outcome, r.reason, r.status, r.score, r.attempts, r.timeMs, JSON.stringify(r.data), r.now),
+    ),
+  );
+}
+
+/** Vitórias/derrotas/empates por jogador no intervalo (`modes` vazio = todos os modos do 1x1). */
+export async function duelStandings(db: D1Database, modes: string[], from: string, to: string): Promise<DuelStanding[]> {
+  const modeSql = modes.length ? ` AND l.mode IN (${modes.map(() => '?').join(', ')})` : '';
+  const rows = await db
+    .prepare(
+      `SELECT l.player_id AS playerId, p.nickname AS nickname,
+              SUM(CASE WHEN l.outcome = 'win' THEN 1 ELSE 0 END) AS wins,
+              SUM(CASE WHEN l.outcome = 'loss' THEN 1 ELSE 0 END) AS losses,
+              SUM(CASE WHEN l.outcome = 'draw' THEN 1 ELSE 0 END) AS draws,
+              COUNT(*) AS played
+       FROM live_results l JOIN players p ON p.id = l.player_id
+       WHERE l.date BETWEEN ? AND ?${modeSql}
+       GROUP BY l.player_id, p.nickname`,
+    )
+    .bind(from, to, ...modes)
+    .all<DuelStanding>();
+  return rows.results.map((r) => ({ ...r, wins: Number(r.wins), losses: Number(r.losses), draws: Number(r.draws), played: Number(r.played) }));
 }

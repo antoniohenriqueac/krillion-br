@@ -6,9 +6,11 @@ const hrefs = (a?: string, b?: string) => navItems(a, b).map((i) => i.href);
 
 describe('menu do topo (hub de jogos)', () => {
   it('fora de um jogo mostra só o geral', () => {
-    for (const a of [undefined, 'ranking', 'estatisticas', 'como-jogar', 'nao-existe']) {
-      expect(hrefs(a)).toEqual(['#/', '#/ranking', '#/estatisticas', '#/como-jogar']);
+    for (const a of [undefined, 'ranking', '1x1', 'estatisticas', 'como-jogar', 'nao-existe']) {
+      expect(hrefs(a)).toEqual(['#/', '#/ranking', '#/1x1', '#/estatisticas', '#/como-jogar']);
     }
+    expect(gameOfRoute('1x1')).toBeNull();
+    expect(navItems('1x1', 'K7M2QX').find((i) => i.current)?.href).toBe('#/1x1');
     expect(navItems('ranking').find((i) => i.current)?.href).toBe('#/ranking');
     expect(navItems(undefined).find((i) => i.current)?.href).toBe('#/');
     expect(navItems('estatisticas').find((i) => i.current)?.href).toBe('#/estatisticas');
@@ -19,15 +21,19 @@ describe('menu do topo (hub de jogos)', () => {
       expect(gameOfRoute(a)).toBe('trivia');
       const h = hrefs(a);
       expect(h[0]).toBe('#/');
-      expect(h).toEqual(expect.arrayContaining(['#/trivia', '#/diaria', '#/ilimitado', '#/desafio', '#/arquivo']));
+      expect(h).toEqual(expect.arrayContaining(['#/trivia', '#/diaria', '#/ilimitado', '#/1x1', '#/arquivo']));
       expect(h.some((x) => /jogador|top5|maior/.test(x))).toBe(false);
       expect(navItems(a).filter((i) => i.current)).toHaveLength(1);
     }
   });
 
+  it('o desafio por link (Trivia) marca o 1x1 como página atual', () => {
+    expect(navItems('desafio', 'abc').find((i) => i.current)?.href).toBe('#/1x1');
+  });
+
   it('nos outros jogos mostra só Diário e Modo livre daquele jogo', () => {
     for (const base of ['jogador', 'top5', 'maior-ou-menor']) {
-      expect(hrefs(base)).toEqual(['#/', `#/${base}`, `#/${base}/livre`, '#/ranking', '#/estatisticas', '#/como-jogar']);
+      expect(hrefs(base)).toEqual(['#/', `#/${base}`, `#/${base}/livre`, '#/ranking', '#/1x1', '#/estatisticas', '#/como-jogar']);
       expect(navItems(base).find((i) => i.current)?.href).toBe(`#/${base}`);
       expect(navItems(base, 'livre').find((i) => i.current)?.href).toBe(`#/${base}/livre`);
     }

@@ -27,6 +27,7 @@ import { shareJogadorText } from '../game/share';
 import { computeJogadorStats, saveStore, type JogadorAndamento, type Store } from '../game/storage';
 import { esc, shareOrCopy } from './html';
 import { mountRankingPanel } from './ranking';
+import { liveInviteBox } from './live';
 import { queueResult } from '../online/api';
 import { guessPayload } from '../online/payload';
 
@@ -80,7 +81,7 @@ function valorCelula(p: ProPlayer, attr: Atributo, hoje: string): { html: string
   }
 }
 
-function linhaHtml(p: ProPlayer, celulas: Celula[], hoje: string, n: number, nova: boolean): string {
+export function linhaHtml(p: ProPlayer, celulas: Celula[], hoje: string, n: number, nova: boolean): string {
   const cells = celulas
     .map((c, i) => {
       const v = valorCelula(p, c.attr, hoje);
@@ -95,7 +96,7 @@ function linhaHtml(p: ProPlayer, celulas: Celula[], hoje: string, n: number, nov
     <div class="jd-name" role="rowheader"><span class="jd-n">${n}</span>${esc(p.nome)}</div>${cells}</div>`;
 }
 
-function resumoJogador(p: ProPlayer, hoje: string): string {
+export function resumoJogador(p: ProPlayer, hoje: string): string {
   const t = TIMES[p.time];
   return [
     t.nome,
@@ -259,6 +260,7 @@ export function mountJogador(root: HTMLElement, store: Store, opts: JogadorOptio
           <p class="fine" role="status" data-share-status>O card não mostra o nome do jogador — sem spoiler.</p>
         </div>
         ${mode === 'diaria' ? '<div data-rk-panel></div>' : ''}
+        ${liveInviteBox('jogador')}
         <div class="hero-actions">
           <button class="btn" data-act="again">${mode === 'livre' ? 'Jogar de novo' : 'Jogar de novo (modo livre)'}</button>
           ${mode === 'diaria' ? '<span class="jd-next">Próximo jogador em <b data-countdown>--:--:--</b></span>' : '<a class="btn" href="#/jogador">Jogador do dia</a>'}

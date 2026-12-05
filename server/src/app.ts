@@ -1,13 +1,16 @@
 import { Hono, type Context } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
 import { cors } from 'hono/cors';
-import type { D1Database } from '@cloudflare/workers-types';
+import type { D1Database, DurableObjectNamespace } from '@cloudflare/workers-types';
 import { serverPromptById, serverPrompts } from './catalog';
 import { acceptsSubmissions, isClosed, isDateKey, periodRange, todayBRT, type Period } from './core/dates';
 import { MODES, MODE_NAMES, isMode, type GameMode } from './core/modes';
 import { validateNickname, withSuffix } from './core/nickname';
 import { checkJogador, checkTop5 } from './core/puzzles';
 import { leaderboardView } from './core/ranking';
+import { duelBoardView } from './core/duels';
+import { LIVE_MODE_NAMES, LIVE_RESULT_MODE, isLiveMode, type LiveMode } from './live/engine';
+import { isRoomCode } from './live/host';
 import {
   MIN_SAMPLE,
   dailyPromptIds,
@@ -27,6 +30,7 @@ import {
   insertPlayer,
   insertResult,
   isUniqueViolation,
+  duelStandings,
   liveTriviaScores,
   nicknameTaken,
   playerByTokenHash,
@@ -43,6 +47,8 @@ import { top5Rounds } from '../../src/data/top5';
 
 export interface Env {
   DB: D1Database;
+  /** Durable Objects das salas 1x1 ao vivo (uma por código). */
+  ROOMS?: DurableObjectNamespace;
   /** Origens extras permitidas no CORS, separadas por vírgula (opcional, em [vars]). */
   EXTRA_ORIGINS?: string;
 }
@@ -98,7 +104,7 @@ function memoryLimit(key: string, limit: number, windowMs: number, now: number):
 const boardCache = new Map<string, { at: number; value: Awaited<ReturnType<typeof standings>> }>();
 const BOARD_TTL_MS = 30_000;
 
-const err = (c: C, status: 400 | 401 | 403 | 404 | 409 | 422 | 429, error: string, extra: object = {}) =>
+const err = (c: C, status: 400 | 401 | 403 | 404 | 409 | 422 | 429 | 503, error: string, extra: object = {}) =>
   c.json({ error, ...extra }, status);
 
 export function createApp(opts: AppOptions = {}) {
@@ -304,6 +310,84 @@ export function createApp(opts: AppOptions = {}) {
       totalPlayers: view.totalPlayers,
       entries: view.entries.map(strip),
       me: view.me ? strip(view.me) : null,
+    });
+  });
+
+  // ---------------------------------------------------------------- 1x1 ao vivo
+
+  /** Código da sala: 6 caracteres sem os ambíguos (0/O, 1/I/L). */
+  const ROOM_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  const newRoomCode = () => [...crypto.getRandomValues(new Uint8Array(6))].map((b) => ROOM_ALPHABET[b % ROOM_ALPHABET.length]).join('');
+  const roomStub = (c: C, code: string) => c.env.ROOMS!.get(c.env.ROOMS!.idFromName(code));
+  const roomCall = async (c: C, code: string, path: string, body?: unknown) => {
+    const res = await roomStub(c, code).fetch(`https://sala/${path}`, {
+      method: body === undefined ? 'GET' : 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
+    return { status: res.status, data: (await res.json().catch(() => ({}))) as Record<string, unknown> };
+  };
+  const relay = (c: C, r: { status: number; data: Record<string, unknown> }) =>
+    c.json(r.data, r.status as 200 | 201 | 400 | 404 | 409);
+
+  app.use('/api/live/*', async (c, next) => {
+    if (!c.env.ROOMS) return err(c, 503, '1x1 ao vivo indisponível agora');
+    return next();
+  });
+
+  /** Cria uma sala (quem cria já fica sentado). Devolve o código e o ingresso do assento. */
+  app.post('/api/live/rooms', async (c) => {
+    const player = c.get('player');
+    if (!player) return err(c, 401, 'crie um apelido antes de desafiar alguém');
+    if (!(await writeLimit(c, 'live', 30, 3600))) return err(c, 429, 'muitas salas criadas deste IP, tente mais tarde');
+    const body = (await c.req.json().catch(() => null)) as { mode?: unknown } | null;
+    if (!isLiveMode(body?.mode)) return err(c, 400, 'modo inválido (trivia, jogador ou top5)');
+    for (let attempt = 0; attempt < 5; attempt++) {
+      const code = newRoomCode();
+      const r = await roomCall(c, code, 'init', { code, mode: body.mode, player: { playerId: player.id, nickname: player.nickname } });
+      if (r.status !== 409) return relay(c, r);
+    }
+    return err(c, 409, 'não deu para criar a sala, tente de novo');
+  });
+
+  app.get('/api/live/rooms/:code', async (c) => {
+    const code = c.req.param('code').toUpperCase();
+    if (!isRoomCode(code)) return err(c, 404, 'sala não encontrada');
+    c.header('Cache-Control', 'no-store');
+    return relay(c, await roomCall(c, code, 'info'));
+  });
+
+  /** Entra na sala (ou volta para ela com um ingresso novo, de outro aparelho). */
+  app.post('/api/live/rooms/:code/join', async (c) => {
+    const player = c.get('player');
+    if (!player) return err(c, 401, 'crie um apelido para entrar na sala');
+    const code = c.req.param('code').toUpperCase();
+    if (!isRoomCode(code)) return err(c, 404, 'sala não encontrada');
+    return relay(c, await roomCall(c, code, 'join', { player: { playerId: player.id, nickname: player.nickname } }));
+  });
+
+  /** Ranking do 1x1: vitórias e taxa de vitória. `mode` = all | trivia | jogador | top5. */
+  app.get('/api/leaderboard/1x1', async (c) => {
+    const t = now();
+    const modeQ = c.req.query('mode') ?? 'all';
+    const period = (c.req.query('period') ?? 'all') as Period;
+    if (modeQ !== 'all' && !isLiveMode(modeQ)) return err(c, 400, 'modo inválido');
+    if (!['day', 'week', 'all'].includes(period)) return err(c, 400, 'período inválido (day, week ou all)');
+    const { from, to } = periodRange(period, todayBRT(t));
+    const rows = await duelStandings(c.env.DB, modeQ === 'all' ? [] : [LIVE_RESULT_MODE[modeQ as LiveMode]], from, to);
+    const me = c.get('player');
+    const v = duelBoardView(rows, me?.id ?? null);
+    const strip = ({ playerId, ...rest }: (typeof v.entries)[number]) => ({ ...rest, me: playerId === me?.id });
+    c.header('Cache-Control', 'no-store');
+    return c.json({
+      mode: modeQ,
+      modeName: modeQ === 'all' ? '1x1 · todos os jogos' : `1x1 · ${LIVE_MODE_NAMES[modeQ as LiveMode]}`,
+      period,
+      from,
+      to,
+      totalPlayers: v.totalPlayers,
+      entries: v.entries.map(strip),
+      me: v.me ? strip(v.me) : null,
     });
   });
 
