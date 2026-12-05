@@ -37,10 +37,10 @@ const ROTULOS: Record<Atributo, { nome: string; curto: string }> = {
   time: { nome: 'Time', curto: 'Time' },
   regiao: { nome: 'Região', curto: 'Região' },
   pais: { nome: 'País', curto: 'País' },
-  funcao: { nome: 'Função', curto: 'Função' },
-  agente: { nome: 'Agente', curto: 'Agente' },
+  funcao: { nome: 'Função em 2026', curto: 'Função' },
+  agente: { nome: 'Agente mais jogado em 2026', curto: 'Agente' },
   idade: { nome: 'Idade', curto: 'Idade' },
-  estreia: { nome: 'Estreia', curto: 'Estreia' },
+  estreia: { nome: 'Na liga do VCT desde', curto: 'Liga desde' },
 };
 const COR_TEXTO = { certo: 'certo', parcial: 'quase', errado: 'errado' } as const;
 
@@ -98,10 +98,9 @@ function resumoJogador(p: ProPlayer, hoje: string): string {
     t.nome,
     REGIOES[t.regiao].nome,
     PAISES[p.pais].nome,
-    FUNCOES[p.funcao].nome,
-    AGENTES[p.agente].nome,
+    `${FUNCOES[p.funcao].nome} de ${AGENTES[p.agente].nome} em 2026`,
     `${idadeEm(p.nascimento, hoje)} anos`,
-    `estreia em ${p.estreia}`,
+    `na liga do VCT desde ${p.estreia}`,
   ].join(' · ');
 }
 
@@ -206,7 +205,8 @@ export function mountJogador(root: HTMLElement, store: Store, opts: JogadorOptio
           <li><b>↑ ↓</b> o certo é maior / menor</li>
         </ul>
         <p class="fine">Time, função e agente consideram a temporada VCT 2026 (elenco e agente mais jogado até o fim do
-          Stage 2). “Estreia” é o primeiro ano do jogador em uma liga internacional do VCT.
+          Stage 2) — quem mudou de função ao longo da carreira aparece com a de 2026. “Liga desde” é o primeiro ano do
+          jogador nas ligas de franquia do VCT (criadas em 2023; China em 2024), não o começo da carreira.
           <a href="#/como-jogar">Como funciona →</a></p>
       </section>`;
 

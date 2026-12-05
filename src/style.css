@@ -448,7 +448,8 @@ main { flex: 1; width: 100%; max-width: 960px; margin: 0 auto; padding: 24px 16p
 
 .jd-board { display: grid; gap: 8px; margin: 4px 0 16px; }
 .jd-head, .jd-row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
-.jd-head span { color: var(--muted); font-size: 0.64rem; font-weight: 700; text-align: center; white-space: nowrap; }
+.jd-head { align-items: end; }
+.jd-head span { color: var(--muted); font-size: 0.64rem; font-weight: 700; line-height: 1.15; text-align: center; overflow-wrap: anywhere; }
 .jd-head .jd-name { display: none; }
 .jd-name { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; font: 700 1rem var(--display); min-width: 0; overflow-wrap: anywhere; }
 .jd-n { flex: none; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: var(--surface-3); color: var(--muted); font: 700 0.72rem var(--font); }
