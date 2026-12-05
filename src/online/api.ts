@@ -71,6 +71,16 @@ function write(key: string, value: unknown) {
   }
 }
 
+/** Evento disparado em `window` quando o apelido é criado ou esquecido (o topo do site escuta). */
+export const ACCOUNT_EVENT = 'trivia-vlr:account';
+const accountChanged = () => {
+  try {
+    window.dispatchEvent(new Event(ACCOUNT_EVENT));
+  } catch {
+    /* fora do navegador (testes) */
+  }
+};
+
 export const getAccount = (): Account | null => {
   const a = read<Account | null>(ACCOUNT_KEY, null);
   return a && typeof a.token === 'string' && typeof a.nickname === 'string' ? a : null;
@@ -82,6 +92,7 @@ export function forgetAccount() {
   } catch {
     /* ignore */
   }
+  accountChanged();
 }
 
 const resultKey = (mode: RankedMode, date: string) => `${mode}|${date}`;
@@ -133,6 +144,7 @@ export async function createAccount(nickname: string): Promise<{ ok: true; accou
   if (!r.ok) return { ok: false, error: r.status === 0 ? 'Ranking fora do ar agora. Tente mais tarde.' : r.error };
   const account = { playerId: r.data.playerId, token: r.data.token, nickname: r.data.nickname };
   write(ACCOUNT_KEY, account);
+  accountChanged();
   return { ok: true, account, changed: r.data.changed };
 }
 
