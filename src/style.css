@@ -672,6 +672,8 @@ main { flex: 1; width: 100%; max-width: 960px; margin: 0 auto; padding: 24px 16p
 .hub .modes { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 26px; }
 .hub .mode { padding-top: 20px; padding-bottom: 20px; }
 @media (max-width: 720px) { .hub .modes { grid-template-columns: 1fr; } }
+/* Card largo (modo streamer): ocupa a linha inteira abaixo dos jogos. */
+.modes .mode-wide { grid-column: 1 / -1; }
 
 /* ---------- ranking global ---------- */
 
